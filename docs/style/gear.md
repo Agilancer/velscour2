@@ -96,4 +96,5 @@ Then: `hands.js` (which list), `items.js` (its name), critics.
 - [ ] Head, grip, back and underside are all painted
 - [ ] In the hand: standing, walking, the three blows, the guard
 - [ ] Stowed, on hip or back: standing, walking, running, from behind and from both sides, over the widest suit of the class
+- [ ] It has its skeleton (`node tools/tests/bones.mjs`); steel and wood never bend (`rigid.mjs`), and what hangs on it swings, comes to rest and goes through nothing (`node tools/review/sway.mjs`)
 - [ ] The icon is taken from the model, on the dark ground, lit like the others

@@ -9,7 +9,7 @@ let bad = 0; for (const n of L.length ? L : Object.keys(HEROES)) {
   for (const [w, v] of [['stand', 0], ['walk', sp * .42], ['run', sp]]) {
     b.st.vz = v; const go = (h) => { b.st.z += v * h; b.update(h); }; for (let i = 0; i < 150; i++) go(1 / 60); let hip = 0, knee = 0, lean = 0; const N = w === 'stand' ? 600 : 180;
     for (let i = 0; i < N; i++) { go(1 / 60); hip += P('hips')[1]; const k = ['L', 'R'].map((s) => [P('foot' + s)[1], ang(sub(P('shin' + s), P('thigh' + s)), sub(P('foot' + s), P('shin' + s)))]); knee += w === 'stand' ? Math.min(k[0][1], k[1][1]) : (k[0][0] < k[1][0] ? k[0] : k[1])[1]; const t = sub(P('chest'), P('hips')); lean += Math.atan2(t[2], t[1]) * 57.3; }
-    hip /= N * full; knee /= N; lean /= N; out.push(`${w} ${Math.round(hip * 100)}% ${Math.round(knee)}° ${Math.round(lean)}°`); if (hip < HIP[w]) faults.push(`${w}: hips at ${Math.round(hip * 100)}%`); if (knee > KNEE[w]) faults.push(`${w}: knee bent ${Math.round(knee)}°`); if (lean > (w === 'run' && SPRINT[n] || LEAN[w])) faults.push(`${w}: bent over ${Math.round(lean)}°`);
+    hip /= N * full; knee /= N; lean /= N; if (![hip, knee, lean].every(Number.isFinite)) faults.push(`${w}: not a number, he is gone from the picture`); out.push(`${w} ${Math.round(hip * 100)}% ${Math.round(knee)}° ${Math.round(lean)}°`); if (hip < HIP[w]) faults.push(`${w}: hips at ${Math.round(hip * 100)}%`); if (knee > KNEE[w]) faults.push(`${w}: knee bent ${Math.round(knee)}°`); if (lean > (w === 'run' && SPRINT[n] || LEAN[w])) faults.push(`${w}: bent over ${Math.round(lean)}°`);
   }
   if (faults.length) bad++; console.log(`${faults.length ? 'CROUCHES' : 'upright '}  ${n.padEnd(17)} ${out.join(' · ')}${faults.length ? '   <- ' + faults.join(', ') : ''}`);
 }

@@ -3,6 +3,7 @@
 **The rule in a line:** the weight goes over before the foot moves, the hip strikes before the hand, the blow stops on contact, and nobody else in the game moves like this one.
 
 What a single picture of it must be (weight, line, outline, face, the three pictures of a blow): [`posing.md`](posing.md), with what others in the trade say about it.
+What was read about swings, thrusts, shots and casting, weapon by weapon, and the rules that follow (first the body and then the weapon; the quickest part at six tenths of the arc; a hero's blow has next to no wind-up and a foe's a long one; a spell gathers, holds or lets go): [`../research/weapons_in_motion.md`](../research/weapons_in_motion.md). **Read its part one before touching a blow or a skill.**
 
 The code's words (channels, `cut`, `splice`, `take`, `fall`, `clip`) are at the top of `src/anim/rig.js` and `cuts.js`; the order in which a hero is put together: COMMON < style < school < **OWN** (`own/<class>.js`, one file a hero). Write what belongs to one class there; `ENGINE.md` ("How a hero moves") says what a clip may carry.
 
@@ -77,6 +78,14 @@ They stand in `signs: { signature, great }` of `src/anim/own/<class>.js`; `signe
 ## Recorded or by hand?
 
 Recorded motion (`assets/motion/*.bin`) for weight and walks; keys over it for the idea and the timing. Neither alone is good enough: a raw recording is slow and ordinary, hand keys alone are a puppet. The original recordings never go into the repository, only the converted `.bin` (`tools/motion/pack.py`).
+
+**The clip leads** (the owner, 29 December 2026: "You should be using the clips more than doing this by hand"). A move begins as the bare clip: body, arms and timing as recorded. By hand comes only what no clip can know: the second weapon, which way a shield's face or an edge looks, the grip, something that would go through his body, a joint past what a man can do, his own proportions. A clip that does not suit is changed for another one, never bent until it does. Above every move stands which clip and which seconds it is, and every single thing done by hand. Whose clips they are: [`../CREDITS.md`](../CREDITS.md).
+
+**A clip recorded on the spot has no speed of its own.** Its speed is read off the boot that carries, and a sprint touches the floor for so few pictures that this once went wrong: the Paladin ran at 5.7 m/s instead of 10.5 and the rest was made up as a surge of the whole body, 58 cm fore and aft every round (critics' round 8). After every new walk, run or charge: `node tools/tests/surge.mjs <hero>`, hips within a hand's breadth, and then look at the boots.
+
+**A man runs with a quiet breast.** The owner, 30 December: "Their upper body/shoulders swing back and forth too much." The shoulder line of a heavy man at a run turns 25 to 30 degrees in all, never 90; the elbows stay at the ribs, the fists drive forward and not across. The jog of the library does neither, on its man as little as on its woman: `tools/motion/steady.py` quiets it and leaves legs and timing as recorded.
+
+**Sixteen angles, every time** (the owner, the same day). Whoever looks at a move, be it for a second, looks from all sixteen sides (eight round him at eye height, four from the game's height, straight above, from under the floor, both hands, both shoulders) at nine moments or more, twelve is better: `node tools/review/bench.mjs` with `round=16`. A move not seen like that is not finished and is not called so.
 
 **A recording is fitted to the body before it is used.** It was made by a slim man with empty hands, or with a stick for a sword. On broader shoulders the same turns put the hands somewhere else, and nobody told him how large the shield is. `tools/motion/fit.py` puts the hands back where they were against the breastbone, straightens the back and lifts the hips for a camera that looks down fifty degrees. First done for the Paladin; the way, step by step, for the next hero: [`../briefs/paladin_state.md`](../briefs/paladin_state.md).
 

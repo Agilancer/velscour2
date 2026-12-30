@@ -27,7 +27,11 @@ void main(){
   vec4 q = modelViewMatrix * vec4(transformed, 1.);
   vec2 o = mix(modelMatrix[3].xz, uFoot.xy, uFoot.z);
   vec4 h = upOf(o); vec3 e = mat3(viewMatrix) * vec3(0., 1., 0.);
-  q.xyz += e * (h.x + dot(clamp((modelMatrix * vec4(transformed, 1.)).xz - o, -1.2, 1.2), h.yz));
+  vec2 a = (modelMatrix * vec4(transformed, 1.)).xz - o;
+#ifndef FAR
+  a = clamp(a, -1.2, 1.2);
+#endif
+  q.xyz += e * (h.x + dot(a, h.yz));
 #ifdef SHY
   vec4 m = modelViewMatrix * vec4(uB.xyz, 1.); m.xyz += e * h.x;
   vZ = max(q.z, m.z + uB.w * .75 * length(modelViewMatrix[0].xyz));
@@ -87,8 +91,8 @@ export class Outline {
     let mat = this.mats[key];
     if (!mat) {
       const U = { ...UP, uFoot: foot, tDepth: this.depth, tMap: { value: map }, uC: { value: new THREE.Vector3(...c) }, ...(shy ? { uP: { value: this.px }, uB: { value: new THREE.Vector4(b.center.x, b.center.y, b.center.z, b.radius) } } : {}) };
-      mat = this.mats[key] = GPU.on ? GPU.outline(U, shy, !!map, GPU.samples > 1) : new THREE.ShaderMaterial({
-        vertexShader: VS, fragmentShader: FS, uniforms: U, defines: { ...(shy ? { SHY: 1 } : {}), ...(map ? { CUT: 1 } : {}) }, side: THREE.DoubleSide,
+      mat = this.mats[key] = GPU.on ? GPU.outline(U, shy, !!map, GPU.samples > 1, foot !== NOBODY) : new THREE.ShaderMaterial({
+        vertexShader: VS, fragmentShader: FS, uniforms: U, defines: { ...(shy ? { SHY: 1 } : {}), ...(map ? { CUT: 1 } : {}), ...(foot !== NOBODY ? { FAR: 1 } : {}) }, side: THREE.DoubleSide,
       });
     }
     mat.userData.lastOutline = this.frame;

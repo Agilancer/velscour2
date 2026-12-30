@@ -3,7 +3,7 @@
 A loop loses its travel and starts on the left footfall; other moves lose the smooth part of theirs, which is kept beside them (r). Frames that can be guessed from their neighbours are left out."""
 import numpy as np, sys, os, glob, json, re, struct, hashlib
 SETS = dict(rokoko='Rokoko', gait='Gait', strike='Strike', sword='Pro_Sword_and_Shield Lite_Sword_and_Shield', great='Great_Sword', bow='Pro_Longbow Longbow_Locomotion Lite_Longbow', magic='Pro_Magic Magic_Spell Magic_Locomotion Lite_Magic', axe='Pro_Melee_Axe', beast='Creature Creature_NPC', dead='Scary_Zombie', plain='Locomotion Action_Adventure', paladin='Paladin', folk='Folk')
-FREE = 'ranger wizard necromancer barbarian dragoon totem_master death_knight arcane_sorcerer carrion_witch bard slime_lord boomerang_knight lancer dragon_knight gunner monk rogue ninja vampire'.split()          # each of them has a set of free recordings of his own (rokoko.py), named after him without the strokes
+FREE = 'ranger wizard necromancer barbarian dragoon totem_master death_knight arcane_sorcerer carrion_witch bard slime_lord boomerang_knight lancer dragon_knight gunner monk rogue ninja vampire ualm ualf'.split()          # each of them has a set of free recordings of his own (rokoko.py), named after him without the strokes
 SETS.update({h.replace('_', ''): h.title() for h in FREE})
 OWN = {'paladin', 'rokoko', 'folk', *(h.replace('_', '') for h in FREE)}                                                                        # sets one hero has for himself, fitted to his body (fit.py): turns on the spot stay in, and fewer pictures are left out, for he is looked at from near by
 SKIP = re.compile(r'turn|cover|aim_walk|fall_a|falling_idle|crouch_to|land_to|jump_running_landing')
@@ -38,6 +38,13 @@ def thin(x, q, tol):
         if e[i] > 1: c = a + 1 + i; keep.add(c); todo += [(a, c), (c, b)]
     return sorted(keep)
 
+def belt(q, p, H, axis):
+    """How fast the floor ran by under somebody recorded on the spot, in metres for the whole round: the middle of what the lowest heel or toe does while it carries (within 3.5 cm of the ground), a boot that is just coming down or going up left out. None where too little carries to say so."""
+    n = len(p) - 1; pts = np.stack([p[:, 1 + f] + rot(q[:, 13 + f], np.array([0, -H, z])) for f in (0, 1) for z in (-.06, .06, .15)], 1); lo = pts[:, :, 1].min(); v = []
+    for f in (0, 1):
+        P = pts[:, f * 3:f * 3 + 3]; i = P[:, :, 1].argmin(1); v += [((P[k + 1, i[k]] - P[k, i[k]])[[0, 2]] @ axis) for k in range(n) if P[k, i[k], 1] < lo + .035]
+    v = -np.array(v); return float(np.median(v[v > v.max() * .6]) * n) if len(v) > 5 else None
+
 def plant(q, p, H, d):
     """How the body really surged along: whichever heel or toe is lowest stands still on the ground. p: [n, 3, 3] without its even travel d. Returns the surge to add, and the true travel."""
     n = len(p) - 1; pts = np.stack([p[:, 1 + f] + rot(q[:, 13 + f], np.array([0, -H, z])) for f in (0, 1) for z in (-.06, .06, .15)], 1); lo = pts[:, :, 1].min(); w = np.exp(-((pts[:, :, 1] - pts[:, :, 1].min(1, keepdims=True)) / .012) ** 2)[:n]; w /= w.sum(1, keepdims=True); step = (np.diff(pts, axis=0)[:, :, [0, 2]] * w[..., None]).sum(1)
@@ -57,13 +64,15 @@ for S, packs in SETS.items():
             while name in clips: name += 'b'
             seen[h] = S + '/' + name; n = len(q); d = p[-1, 0] - p[0, 0]; d[1] = 0; dist = float(np.hypot(d[0], d[2])); c = dict(); base = os.path.basename(f).split('__')[1]; loop = bool(LOOP.search(base)) and not re.search('attack|death|idle_to|stop', base)
             p[:, :, [0, 2]] -= p[:1, :1, [0, 2]]; r = np.zeros((n, 2))
-            if loop and dist < .3 and re.search('walk|run|sprint|jog', base):          # taken on the spot, as on a treadmill: the boot that stands says how fast the floor went by, and that way is given back to him
-                tr = plant(q, p, rest.reshape(-1)[4], np.zeros(3))[1]; w = np.linspace(0, 1, n)[:, None]; p[:, :, 0] += w * tr[0]; p[:, :, 2] += w * tr[1]; d = np.array([tr[0], 0, tr[1]]); dist = float(np.hypot(*tr))
+            fast = None; spot = bool(loop and dist < .3 and re.search('walk|run|sprint|jog', base))
+            if spot:          # taken on the spot, as on a treadmill: the boot that stands says how fast the floor went by, and that way is given back to him
+                g, tr, _ = plant(q, p, rest.reshape(-1)[4], np.zeros(3)); fast = belt(q, p, rest.reshape(-1)[4], tr / max(1e-6, float(np.hypot(*tr)))) if np.abs(g).max() > .12 else None; tr = tr * (fast / float(np.hypot(*tr)) if fast else 1); w = np.linspace(0, 1, n)[:, None]; p[:, :, 0] += w * tr[0]; p[:, :, 2] += w * tr[1]; d = np.array([tr[0], 0, tr[1]]); dist = float(np.hypot(*tr))
             if loop and dist > .3:                                                  # a way of going
                 r = np.linspace(0, 1, n)[:, None] * d[[0, 2]]; p[:, :, 0] -= r[:, :1]; p[:, :, 2] -= r[:, 1:]; u = d / dist; m = p[:, 0].mean(0); p[:, :, [0, 2]] -= m[[0, 2]]
                 a = ((p[:-1, 1] - p[:-1, 0]) * u).sum(1); pk = [i for i, v in peaks(np.concatenate([a[-3:], a, a[:3]]) - a.min(), 0, 8)]; pk = [i for i in range(n - 1) if a[i] == max(a[(i + j) % (n - 1)] for j in range(-7, 8))]; hi = [i for i in pk if a[i] > a.max() * .5] or [int(a.argmax())]; s = hi[0]; o = [(i + s) % (n - 1) for i in range(n - 1)] + [s]; q, p, k = q[o], p[o], k[o]; c['n'] = len(hi); c['go'] = [round(float(d[0] / len(hi)), 3), round(float(d[2] / len(hi)), 3)]; r[:] = 0
                 g, tr, bad = plant(q, p, rest.reshape(-1)[4], d)
-                if bad > .16 and 'crawl' not in name: c['go'] = [round(float(v / len(hi)), 3) for v in tr]; p[:, :, 0] += g[:, :1]; p[:, :, 2] += g[:, 1:]; print(f"   {S}/{name}: slid {bad:.2f} a second; travel {d[0]:.2f} {d[2]:.2f} is truly {tr[0]:.2f} {tr[1]:.2f}, surge {np.abs(g).max():.2f}")
+                if spot and np.abs(g).max() > .12: g *= .03 / float(np.abs(g).max())          # whoever was recorded on the spot stood still over his floor: a sprint touches the ground too shortly to be read, and the Paladin once shot 58 cm to and fro
+                if bad > .16 and 'crawl' not in name: tr = d[[0, 2]] if fast else tr; c['go'] = [round(float(v / len(hi)), 3) for v in tr]; p[:, :, 0] += g[:, :1]; p[:, :, 2] += g[:, 1:]; print(f"   {S}/{name}: slid {bad:.2f} a second; travel {d[0]:.2f} {d[2]:.2f} is truly {tr[0]:.2f} {tr[1]:.2f}, surge {np.abs(g).max():.2f}")
                 for i in range(1, n): q[i][np.sum(q[i] * q[i - 1], 1) < 0] *= -1
             elif not loop and dist > .22 and not LYING.search(base): s = smooth(p[:, 0][:, [0, 2]], 7); s -= s[0]; keepk = 0 if dist > .5 else .4; r = s * (1 - keepk); p[:, :, 0] -= r[:, :1]; p[:, :, 2] -= r[:, 1:]
             if loop: c['loop'] = 1

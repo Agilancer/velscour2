@@ -2,7 +2,6 @@
 import { discharge } from './discharge.js';
 // curtain, the trap in the floor, the great chandelier, and applause from gloves with nobody in them. See kit.js for the words.
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
-import { read } from './gestures.js';
 const rose = P('#ff6fa8', 2, '#4a0a22', 1), gilt = P('#ffcf6a', 2, '#5a3408', 1), lime = P('#f4ffd8', 2.1, '#3c4430', 1), velv = P('#e0243c', 1.7, '#2c0208', 1), ivor = P('#ffeccc', 1.8, '#5a4a34', 1), hum = P('#a8c4ff', 1.8, '#101c40', 1), tear = P('#7f86ff', 1.9, '#0a0a2c', 1), ember = P('#ff8a3a', 2.2, '#4a1204', 1), spark = P('#ffe9a0', 2.3, '#5a3c08', 1), storm = P('#c8b0ff', 2.1, '#1a1048', 1), jade = P('#8affd0', 1.7, '#06352a', 1);
 const HALF = Math.PI / 2, CAM = Math.PI / 4, V = (y) => [Math.sin(y), Math.cos(y)], back = (t) => { const e = t - 1; return 1 + 2.7 * e * e * e + 1.7 * e * e; }, LAY = -.80;
 /** What the house is made of: brass, black iron, bright steel, fiddle wood, black lacquer, red plush, kid gloves, ivory, a page. k: how much light it keeps. */
@@ -458,7 +457,7 @@ export const signature = {
 };
 /** The Grand Crescendo: somebody very large has been conducting all along. He raises both hands; everything holds its breath; he closes one. */
 export const ultimate = {
-  pal: [rose, gilt, hum], clip: read('twirl+exalt@.74'), snd: { cast: [['choir', .7, .7], ['drum', .4, 1.4, .1], ['drum', .5, 1.4, .24], ['drum', .6, 1.4, .36], ['drum', .7, 1.4, .46], ['drum', .8, 1.4, .54], ['~tone', .3, 110, 440, .72, 'sawtooth']], land: [['slam', 1, .5], ['choir', 1, 1.1], ...horn(.9, 98, 1.6), ['note', .8, .5], ['note', .7, .75], ['note', .7, 1], ['shatter', .5, .7, .08]], hit: [['note', .3, .7], ['squelch', .5, .8]] },
+  pal: [rose, gilt, hum], snd: { cast: [['choir', .7, .7], ['drum', .4, 1.4, .1], ['drum', .5, 1.4, .24], ['drum', .6, 1.4, .36], ['drum', .7, 1.4, .46], ['drum', .8, 1.4, .54], ['~tone', .3, 110, 440, .72, 'sawtooth']], land: [['slam', 1, .5], ['choir', 1, 1.1], ...horn(.9, 98, 1.6), ['note', .8, .5], ['note', .7, .75], ['note', .7, 1], ['shatter', .5, .7, .08]], hit: [['note', .3, .7], ['squelch', .5, .8]] },
   mark(s, x, z, r, lead = .76) {
     const S = 4.3, D = lead + 1.0, bx = x - 2.4, bz = z - 2.4, up = (t) => ease(clamp(t / (lead * .75))), down = (t) => clamp((t - lead * .78) / (lead * .22)) ** 2; for (const e of [1, -1]) { const at = (k, t, o = 0) => { const h = up(t), g = down(t), q = Math.max(0, t - lead); k.x = bx + e * (1.5 + h * 1.2 - g * .7) * .92 + g * .9; k.z = bz - e * (1.5 + h * 1.2 - g * .7) * .92 + g * .9; k.y = lerp(.2, 3.5, h) - g * 2.0 + Math.sin(t * 34) * .05 * h * (1 - g) + q * q * 3; k.yaw = CAM - e * .22; k.pitch = -.30 + g * .75; k.roll = -e * (.42 - g * .30) + o; };
       s.form('leadhand', x, 1, z, S, { p: 2, ...kid(.78), life: e > 0 ? D : lead * .97, in: .22, how: 'grow', out: e > 0 ? .4 : .02, bye: 'fade', tick: (k, u, dt, t) => { at(k, t); k.s = [S * e, S, S]; } }); if (e < 0) s.form('closedhand', x, 1, z, S, { p: 2, ...kid(.78), wait: lead * .95, life: D - lead * .95, in: .03, out: .4, bye: 'burn', tick: (k, u, dt, t) => { at(k, t + lead * .95); k.s = [S * e, S, S]; } });

@@ -1,4 +1,4 @@
-# The three critics
+# The critics: three for every model, five for every hero's motion
 
 Every model in Velscour 2 is judged by three veterans who do not see each other's notes. A model ships when **all three** give it **8 or more**
 and say APPROVE. **Nothing that fails is thrown away: it is fixed and shown again until it passes** (the owner: "DONT REMOVE IT, FIX IT TIL IT WORKS", "NO JANKY LOOKING MODELS ALLOWED").
@@ -9,6 +9,8 @@ Scores are recorded as given: nobody rounds up, nobody argues a critic down.
 | 1 | **The Character Artist** | sculpting and texturing heroes and monsters for dark action RPGs | Is it grimdark, is it Velscour, is it *designed*? Silhouette, anatomy, value and colour grouping, material truth, horror. Seams, stretched or smeared texture, blobs where there should be fingers, melted faces, holes, floating bits. |
 | 2 | **The Creature Animator** | animating people, beasts and bosses by hand and from capture | Weight, balance, anticipation, follow-through, arcs, spacing. Do the feet stay where they are put? Does the hip lead? Do joints bend the way they can? Does cloth hang and lag? Is a wolf a wolf? Is each attack readable, and unlike the others? Pops, slides, hyperextension, candy-wrapped wrists, skin torn between limbs. |
 | 3 | **The Technical Art Lead** | shipping both of the above on real machines, and ten thousand hours of playing Diablo and Path of Exile | Skinning, clipping, weapon grips, texel density, noise that turns to mush at game distance, light and shadow, readability in half a second from the game camera on a phone. Does it stand out from the other foes of its land? Do I want to hit it? |
+| 4 | **The Human Physiologist** (heroes' motion only) | sports medicine beside fighters, throwers and stunt people | Could a healthy body do this, at this speed, with this weight, without being hurt? Shoulder in its socket, collar bone rising with the arm, elbow, wrist, back, neck, hip, knee: every picture, not a sample. |
+| 5 | **The Weapon Master** (heroes' motion only) | teaching armed close combat | Is it held where such a weapon is held, carried so that it guards, swung from the ground up, edge first, stopped and brought back like something with weight? Does the shield cover? |
 
 ## What they are shown
 
@@ -41,3 +43,5 @@ Models may be taken from the sister games (`bm`, `velscourtactics`), but never a
 2. **Line-up.** The critics are shown it *standing between our own Meshy models* under the game's light, at arm's length and from the game camera.
 3. **The question each critic answers first:** "Which of these came from somewhere else?" If they can pick it out, it is a REJECT, whatever its score.
 4. Then the usual rule: three times 8 or more and three times APPROVE. Only then does it go into the game's data.
+
+**Heroes' motion, since 29 December 2026** (the owner: "Lets add ANOTHER critic, this one specializes in human physiology", "another critic who's a hand to hand combat weapon specialist", "3 times more frames of animations at 16 different angles"): all five look at every picture of `threes()` in `tools/review/blend.py` (84 moments and more, sixteen sides each). Before they are called `node tools/tests/human.mjs <hero>` says 0.

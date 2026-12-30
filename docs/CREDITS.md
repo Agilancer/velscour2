@@ -1,0 +1,13 @@
+# Whose recordings the heroes move by
+
+The heroes' motion since 29 December 2026 is cut from three collections the owner gave. What the game carries is only what was fitted to our own skeletons (`assets/motion/*.bin`); the collections themselves are never in the repository.
+
+| Collection | By | Licence | Where it is used |
+|---|---|---|---|
+| Universal Animation Library 1 and 2 | Quaternius, <https://quaternius.itch.io> | CC0 1.0 (no credit asked; given gladly) | every hero |
+| Open Motion Project | ACCAD, The Ohio State University, <https://accad.osu.edu/research/motion-lab/mocap-system-and-data> | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | the Barbarian: `k-taunt`, `k-taunt-one`, `k-victory-one` and `k-victory-two` (in his cries and his cheers) |
+| The 100STYLE Dataset | Ian Mason, Sebastian Starke, Taku Komura (2022), <https://www.ianxmason.com/100style/> | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | nobody yet |
+
+**Changed by us:** cut, retimed, fitted to other bodies, and on some moves an arm, the back or the head set differently (each is said in `src/anim/own/<class>*.js` above the move).
+
+A hero who takes a clip of ACCAD's or of 100STYLE's is entered here in the same commit. Which file is by whom stands in the `by` field that `tools/motion/kine_read.py` writes.

@@ -123,14 +123,15 @@ async function read(url, maxTex, aniso, crease, prop, plain) {
   const g = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, n))), bin = 20 + n + 8;
   const view = (i) => { const v = g.bufferViews[i]; return [bin + (v.byteOffset || 0), v.byteLength, v.byteStride]; };
   const prim = g.meshes[0].primitives[0], geo = new THREE.BufferGeometry(), A = prim.attributes, H = g.extensions?.[NAME], box = g.accessors[A.POSITION], m = g.materials[0], tex = {};
+  const thing = g.skins && g.nodes[g.skins[0].joints[0]].name === 'grip', stiff = thing && !g.nodes[0].extras?.moves;          // a weapon has a skeleton of its own (tools/forge/bones.py); where nothing of it moves, nobody needs to unfold who hangs on what: all of it hangs on the grip
   // Keep large structures sharp. Small props occupy only a few dozen phone pixels.
   if (prop && maxTex <= 512 && Math.max(...box.max.map((v, i) => v - box.min[i])) < 2.5) maxTex = Math.min(maxTex, 256);
   const few = maxTex && maxTex <= 512, cap = { base: maxTex, normal: few ? maxTex / crease : maxTex, orm: few ? maxTex / 2 : maxTex, emissive: maxTex / 2 };
   const ti = { base: m.pbrMetallicRoughness.baseColorTexture, normal: m.normalTexture, orm: m.occlusionTexture, emissive: m.emissiveTexture };
-  const folded = H ? unfold(H, new Uint8Array(buf, ...view(H.bufferView)), box.count, 'JOINTS_0' in A) : null, face = Promise.resolve(folded).then((R) => (w, h) => faceOf(g, A, R, w, h), () => null);          // the face is found in the corners, so the paint of a figure waits for them
+  const folded = H ? unfold(H, new Uint8Array(buf, ...view(H.bufferView)), box.count, 'JOINTS_0' in A && !stiff) : null, face = Promise.resolve(folded).then((R) => (w, h) => faceOf(g, A, R, w, h), () => null);          // the face is found in the corners, so the paint of a figure waits for them
   const [unfolded, ...results] = await Promise.allSettled([folded, ...Object.keys(ti).filter((k) => ti[k]).map(async (k) => {
     const im = g.images[g.textures[ti[k].index].extensions.EXT_texture_webp.source], [o, len] = view(im.bufferView);
-    const blob = new Blob([new Uint8Array(buf, o, len)], { type: im.mimeType }), make = k === 'base' && g.skins ? async () => finer(await bitmap(blob, cap[k]), await face) : () => bitmap(blob, cap[k]), pic = await make(), srgb = k === 'base' || k === 'emissive';
+    const blob = new Blob([new Uint8Array(buf, o, len)], { type: im.mimeType }), make = k === 'base' && g.skins && !thing ? async () => finer(await bitmap(blob, cap[k]), await face) : () => bitmap(blob, cap[k]), pic = await make(), srgb = k === 'base' || k === 'emissive';
     tex[k] = (!plain && GPU.on && await GPU.squeeze(pic, srgb, aniso, make, m.alphaMode === 'MASK' && k === 'base', k === 'normal')) || texture(pic, srgb, aniso);
   })]);
   const failed = [unfolded, ...results].find((r) => r.status === 'rejected');
@@ -151,20 +152,24 @@ async function read(url, maxTex, aniso, crease, prop, plain) {
     return new THREE.BufferAttribute(new T(buf, o, a.count * k).slice(), k, !!a.normalized);
   };
   const NAMES = { POSITION: 'position', NORMAL: 'normal', TANGENT: 'tangent', TEXCOORD_0: 'uv', JOINTS_0: 'skinIndex', WEIGHTS_0: 'skinWeight', _REGION: 'region', _SLOT: 'slot', _AO: 'ao' };
-  for (const k in A) geo.setAttribute(NAMES[k], wide(attr(A[k], k)));
+  for (const k in A) if (!stiff || !/^(JOINTS|WEIGHTS)_0$/.test(k)) geo.setAttribute(NAMES[k], wide(attr(A[k], k)));
   const turn = flips[url.slice(at, -4)]; if (turn && turn[0] === buf.byteLength && geo.attributes.tangent) { const t = geo.attributes.tangent.array, f = (a, n) => { for (let i = a * 4 + 3, e = (a + n) * 4; i < e; i += 4) t[i] = -t[i]; }; if (turn.length < 2) f(0, t.length / 4); else for (let i = 1; i < turn.length; i += 2) f(turn[i], turn[i + 1]); }
   geo.setIndex(attr(prim.indices, 'indices'));
   const cut = cuts[url.slice(at, -4)]; if (cut && cut[0] === buf.byteLength) { const I = geo.index.array, S = new Set(), key = (a, b, c) => (a < b && a < c ? a * 4294967296 + b * 65536 + c : b < c ? b * 4294967296 + c * 65536 + a : c * 4294967296 + a * 65536 + b); for (let i = 1; i < cut.length; i += 3) S.add(key(cut[i], cut[i + 1], cut[i + 2])); for (let i = 0; i < I.length; i += 3) if (S.has(key(I[i], I[i + 1], I[i + 2]))) I[i + 1] = I[i + 2] = I[i]; }
   geo.boundingBox = new THREE.Box3(new THREE.Vector3(...box.min), new THREE.Vector3(...box.max)); geo.boundingSphere = geo.boundingBox.getBoundingSphere(new THREE.Sphere());
-  const bones = [], points = {}, extras = g.nodes[0].extras || {};
-  if (g.skins) {
+  const bones = [], points = {}, extras = g.nodes[0].extras || {}; let joints = null, marks = null;
+  if (thing) {          // not `bones`: a weapon is drawn as the plain thing it is, wherever it lies. joints: every one with its place in the model; marks: grip, tip, butt, grip2 by name
+    const J = g.skins[0].joints, up = new Map(); g.nodes.forEach((nd, i) => (nd.children || []).forEach((c) => up.set(c, i))); marks = {};
+    const turn = g.nodes[J[0]].rotation, place = (n) => { const at = new THREE.Vector3(...g.nodes[n].translation); if (n !== J[0]) { if (turn) at.applyQuaternion(new THREE.Quaternion(...turn)); at.add(place(up.get(n))); } return at; };
+    joints = J.map((n) => ({ name: g.nodes[n].name, parent: J.indexOf(up.get(n)), at: place(n).toArray() })); for (const q of joints) if (/^(grip2?|tip|butt)$/.test(q.name)) marks[q.name] = q.at; if (turn) marks.turn = turn;
+  } else if (g.skins) {
     const J = g.skins[0].joints, at = new Map(J.map((j, i) => [j, i])), parent = new Map();
     g.nodes.forEach((nd, i) => (nd.children || []).forEach((c) => parent.set(c, i)));
     for (const j of J) bones.push({ name: g.nodes[j].name, parent: at.has(parent.get(j)) ? at.get(parent.get(j)) : -1, pos: g.nodes[j].translation });
     g.nodes.forEach((nd, i) => { if (nd.name && nd.name[0] === '@') points[nd.name.slice(1)] = { bone: at.get(parent.get(i)), pos: nd.translation }; });
   }
   if (extras.cuts) ankles(bones, geo, extras.whole || [0, geo.index.count]);          // a suit of a hero
-  return { url, geo, bones, points, tex, extras, cutout: m.alphaMode === 'MASK', open: /\*$/.test(g.asset?.generator || ''), height: extras.height || 1.8 };
+  return { url, geo, bones, points, ...(thing && { joints, marks, moves: extras.moves || null }), tex, extras, cutout: m.alphaMode === 'MASK', open: /\*$/.test(g.asset?.generator || ''), height: extras.height || 1.8 };
 }
 
 /** Bones where the leg is. The figures stood with their boots side by side, but their ankles were laid in up to 13 cm one before the other: whoever stepped evenly with his bones showed one long step and one short one, and whoever stepped evenly with his boots sank with every other step (round 28 of the critics; tools/tests/limp.mjs). Half the difference comes out of each ankle, half of that out of each knee. What both ankles have in common is how a foot is made, and stays. */

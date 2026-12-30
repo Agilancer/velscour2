@@ -10,9 +10,9 @@ ${shy ? '  let d = textureLoad(tDepth, vec2i(fc), 0); let z = uP.z * uP.w / ((uP
 
 /** What belongs to one patch (its colour, its body's reach, its picture) is read from the material while it is drawn, so that all patches of a kind share one shader. From the material that draws, not from the body's: shaders are built a moment later, and by then the body has its own material back. */
 const own = (name, type) => materialReference('uniforms.' + name + '.value', type), KINDS = new Map();
-function kind(U, shy, cut, ms) {
-  const key = `${shy}${cut}${ms}`; let k = KINDS.get(key); if (k) return k; const up = { ...tex('tUp', U.tUp), uUp: node(U.uUp) }, F = own('uFoot', 'vec3'), o = mix(modelWorldMatrix.mul(vec4(0, 0, 0, 1)).xz, F.xy, F.z), h = upOf({ ...up, p: o }), e = mat3(cameraViewMatrix).mul(vec3(0, 1, 0));
-  const lift = () => modelViewMatrix.mul(positionLocal).xyz.add(e.mul(h.x.add(positionWorld.xz.sub(o).clamp(-1.2, 1.2).dot(h.yz))));
+function kind(U, shy, cut, ms, far) {
+  const key = `${shy}${cut}${ms}${far}`; let k = KINDS.get(key); if (k) return k; const up = { ...tex('tUp', U.tUp), uUp: node(U.uUp) }, F = own('uFoot', 'vec3'), o = mix(modelWorldMatrix.mul(vec4(0, 0, 0, 1)).xz, F.xy, F.z), h = upOf({ ...up, p: o }), e = mat3(cameraViewMatrix).mul(vec3(0, 1, 0));
+  const lift = () => modelViewMatrix.mul(positionLocal).xyz.add(e.mul(h.x.add((far ? positionWorld.xz.sub(o) : positionWorld.xz.sub(o).clamp(-1.2, 1.2)).dot(h.yz))));
   // Always-visible silhouettes need no scene depth, body bounds or
   // interpolated view depth. Keep these only for the occluded-only mode.
   const args = { uC: own('uC', 'vec3') };
@@ -26,4 +26,4 @@ function kind(U, shy, cut, ms) {
   }
   k = { lift, frag: FS(shy, cut, ms)(args) }; KINDS.set(key, k); return k;
 }
-export function outline(U, shy, cut, ms) { const m = new T.NodeMaterial(), k = kind(U, shy, cut, ms); m.name = 'outline'; m.side = T.DoubleSide; m.uniforms = U; m.setupPositionView = k.lift; m.fragmentNode = k.frag; return m; }
+export function outline(U, shy, cut, ms, far = false) { const m = new T.NodeMaterial(), k = kind(U, shy, cut, ms, far); m.name = 'outline'; m.side = T.DoubleSide; m.uniforms = U; m.setupPositionView = k.lift; m.fragmentNode = k.frag; return m; }

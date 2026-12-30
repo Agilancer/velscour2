@@ -772,7 +772,8 @@ export class Rig {
     }
     if (w > .02) {
       const bk = id.spine ?? id.hips, dx = wp[id.chest * 3] - wp[bk * 3], dz = wp[id.chest * 3 + 2] - wp[bk * 3 + 2], tipped = Math.hypot(dx, dz) / (Math.hypot(dx, wp[id.chest * 3 + 1] - wp[bk * 3 + 1], dz) || 1);          // a back that is still upright has no side to be laid on: it is laid down by as much as he has tipped over, and altogether only once he is down (it was bent 76 degrees sideways halfway through the fall: human.mjs)
-      lie(id.spine !== undefined ? 'spine' : 'hips', 'chest', .13, w * Math.max(sstep(.3, .8, tipped), sstep(.75, 1, w))); lie('neck', 'head', .10 + (this.layers.at(-1)?.c.pillow || 0) * w, w); this.cheek(w, dt); for (const s of 'LR') { const kn = wp[id['shin' + s] * 3 + 1], P = this.prop ||= {}; if (P[s] === undefined && w > .8) P[s] = kn > .34 * sz; lie('thigh' + s, 'shin' + s, (P[s] ?? kn > .34 * sz) ? .30 : .07, w); lie('shin' + s, 'foot' + s, .06, w); this.loll(s, w, dt, sz); lie('arm' + s, 'fore' + s, .05, w * .9); lie('fore' + s, 'hand' + s, .04, w); }
+      const down = Math.max(sstep(.3, .8, tipped), sstep(.75, 1, w)); lie(id.spine !== undefined ? 'spine' : 'hips', 'chest', .13, w * down); lie('neck', 'head', .10 + (this.layers.at(-1)?.c.pillow || 0) * w, w * down * down);           // and the skull after the back: laid down while the breast still stood it was bent 132 degrees back over his own collar
+      this.cheek(w * down, dt); for (const s of 'LR') { const kn = wp[id['shin' + s] * 3 + 1], P = this.prop ||= {}; if (P[s] === undefined && w > .8) P[s] = kn > .34 * sz; lie('thigh' + s, 'shin' + s, (P[s] ?? kn > .34 * sz) ? .30 : .07, w); lie('shin' + s, 'foot' + s, .06, w); this.loll(s, w, dt, sz); lie('arm' + s, 'fore' + s, .05, w * .9); lie('fore' + s, 'hand' + s, .04, w); }
     }
   }
 

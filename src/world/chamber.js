@@ -9,11 +9,11 @@ import { CANDLES, Wicks, wicks } from './wicks.js';
 
 export const AT = { x: -160, z: -160 };
 /** Light for people: a warm key high on the camera's left, dusk from above, hardly any mist. */
-const MOOD = { moon: '#ffdcb4', moonK: 5, dir: null, sky: '#5a5f78', ground: '#4a2a1c', hemi: 1.25, env: 1.15, fog: [.020, .013, .016], low: [.07, .02, .010], mist: .5, thick: .05, deep: .05, far: 34, exp: 1.42, back: '#070304', wet: .25, tint: [1.05, 1, .94], shade: [.95, .97, 1.06], rim: [.16, .18, .30], con: 1.08 };
+const MOOD = { moon: '#ffdcb4', moonK: 6.4, dir: null, sky: '#5a5f78', ground: '#4a2a1c', hemi: 1.45, env: 1.25, fog: [.020, .013, .016], low: [.07, .02, .010], mist: .5, thick: .05, deep: .05, far: 34, exp: 1.42, back: '#070304', wet: .25, tint: [1.05, 1, .94], shade: [.95, .97, 1.06], rim: [.19, .22, .36], con: 1.08 };
 const FIRE = { c: [1, .46, .16], flick: .22, soft: .7 }, WAX = { c: [1, .62, .28], flick: .16, soft: .7 };
 // what stands there: model, across, away from the eye (minus), turned, how large, how high, its light [height, power, reach, kind]
 const SET = [
-  ['', -.5, 2.7, 0, 1, 0, [1.25, 9, 5.5, { c: [1, .74, .48], halo: 0 }]],                          // for faces under a brim: nobody sees where it comes from
+  ['', -.5, 2.7, 0, 1, 0, [1.05, 17, 6, { c: [1, .78, .56], halo: 0 }]],                          // for faces under a brim: nobody sees where it comes from
   ['t_wall_rose', 0, -6.0, 0, 1.12, -.34, [3.0, 8, 8, { c: [1, .15, .07], soft: .4, flick: .04 }]], ['t_wall_niche', -4.1, -4.5, .55, 1.0, -.34], ['t_wall_niche', 4.1, -4.5, -.55, 1.0, -.34], ['t_wall_arcade', -7.0, -1.8, 1.08, 1.0, -.34], ['t_wall_arcade', 7.0, -1.8, -1.08, 1.0, -.34],
   ['t_column_skulls', -2.35, -4.55, 0, .92, -.34], ['t_column_skulls', 2.35, -4.55, 0, .92, -.34], ['t_saint_statue', -4.1, -3.0, .75, .95, -.34], ['t_weeper_statue', 4.1, -3.0, -.75, .95, -.34],
   ['t_candelabra', -2.25, -1.75, .2, 1, -.34, [1.5, 15, 6, WAX]], ['t_candelabra', 2.25, -1.75, -.4, 1, -.34, [1.5, 15, 6, WAX]], ['t_skull_candles', -2.0, .15, .7, 1.0, -.34, [.4, 7, 4, WAX]], ['t_candle_floor', 2.05, .1, 0, 1.2, -.34, [.2, 6, 4, WAX]], ['t_candle_floor', -3.0, -.9, 2, 1.3, -.34], ['t_skull_candles', 3.0, -.7, -.9, 1.1, -.34, [.4, 7, 4, WAX]], ['t_candle_floor', -1.25, -2.55, 1, 1.2, -.34], ['t_candle_floor', 1.3, -2.5, 3, 1.2, -.34],
@@ -54,7 +54,7 @@ export class Chamber {
         this.lights.push(st.lights.add({
           x: AT.x + across * c + front * s, z: AT.z - across * s + front * c,
           y: y + l[0], p: l[1], r: l[2], ...l[3],
-          ...(face ? { y: 1.95, p: 12, c: [1, .86, .72] } : {})
+          ...(face ? { y: 1.75, p: 19, r: 6.5, c: [1, .86, .72] } : {})
         }));
       }
     }

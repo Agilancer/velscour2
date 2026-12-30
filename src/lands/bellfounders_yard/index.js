@@ -3,7 +3,7 @@ import { bellyard } from './kit.js'; import { YARD } from './foes.js'; import { 
 export const land = {
   kit: bellyard, foes: YARD, who: YARD_WHO, die: YARD_DIE, is: YARD_IS, falls: YARD_FALLS, own: YARD_OWN, beasts: YARD_BEASTS, deeds: yardStrikes, only: Yard, voices,
   // a green night: the moon comes through copper smoke, and everything it does not reach is brown and soot
-  mood: { moon: '#b9d6c8', moonK: 3.7, dir: [-.42, .84, -.22], sky: '#5c8784', ground: '#3c4038', hemi: 2.5, env: 1.1, fog: [.016, .032, .029], low: [.018, .043, .035], mist: 1.2, thick: .08, deep: .07, far: 31, exp: 1.58, back: '#030807', wet: .36, tint: [1.03, 1.0, .97], shade: [.87, 1.02, 1.02], sat: 1.02, con: 1.12, rim: [.14, .42, .38] },
+  mood: { moon: '#b9d6c8', moonK: 3.7, dir: [-.42, .84, -.22], sky: '#5c8784', ground: '#3c4038', hemi: 2.5, env: 1.1, fog: [.016, .032, .029], low: [.018, .043, .035], mist: 1.2, thick: .08, deep: .07, far: 31, exp: 1.8, back: '#030807', wet: .36, tint: [1.03, 1.0, .97], shade: [.87, 1.02, 1.02], sat: 1.02, con: 1.12, rim: [.14, .42, .38] },
   air: { greensoot: { n: 210, v: [.25, .85, -.15], sway: .7, s: [.010, .030], how: 2, c: [.95, .72, .30], a: .8, add: 1, high: 7 } },
   // ---- what breaks here, and what lies about (data/brittle.js)
   brittle: {

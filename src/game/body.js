@@ -199,7 +199,7 @@ export class Wardrobe {                                                       //
   give(b) { if (b.disposed) return; this.out.delete(b); b.root.away = false; b.root.removeFromParent(); (this.free[b.name] ||= []).push(b); }
   /** A hero in full dress. gear: {helm: item...}; items name a class and a suit. */
   async hero(cls, gear = {}) {
-    const { SUITS } = await import('../data/items.js'), own = `${cls}_${SUITS[cls][0]}`, K = KIT_HANDS[cls], names = [own]; for (const s in gear) if (gear[s]?.suit) names.push(`${gear[s].cls}_${gear[s].suit}`); await Promise.all([this.fetch(names, true), need([...setsOf(HEROES[cls]), ...setsFor(cls)])]); const b = new Body(own, this.ready[own], HEROES[cls], { lod: this.stage.Q.lod ? 1 : 0, outfit: true }); b.cls = cls; b.u.uRimK.value = 2.1; await this.dress(b, gear); return b;
+    const { SUITS } = await import('../data/items.js'), own = `${cls}_${SUITS[cls][0]}`, K = KIT_HANDS[cls], names = [own]; for (const s in gear) if (gear[s]?.suit) names.push(`${gear[s].cls}_${gear[s].suit}`); const was = ASSETS.tex; ASSETS.tex = was ? Math.max(was, this.stage.phone ? 1024 : 2048) : 0; const got = this.fetch(names, true); ASSETS.tex = was; await Promise.all([got, need([...setsOf(HEROES[cls]), ...setsFor(cls)])]);          /* the hero is the one body that is looked at from near by (hall, bag, conversations): his paint is read at its full size, a phone at 1024 */ const b = new Body(own, this.ready[own], HEROES[cls], { lod: this.stage.Q.lod ? 1 : 0, outfit: true }); b.cls = cls; b.u.uRimK.value = 2.1; await this.dress(b, gear); return b;
   }
   async dress(b, gear) {
     b.redress = true;

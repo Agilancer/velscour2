@@ -16,6 +16,11 @@ const pass = (name, frag, uniforms, defs = '') => GPU.on ? GPU.pass(name, unifor
 const NL = 14;
 /** Where the picture has one sample a pixel (phones), the grade smooths its edges itself and draws the rest this much crisper. */
 export const SHARP = .55;
+/** The house's own grade, the same in every place and for both renderers; a mood's numbers are multiplied by it. The owner, 29 December 2026: "washed out, especially the characters", "bright on bright". Measured
+ *  on frozen pictures: what lay over the heroes was the glow and the haze of the lamps (beside a shrine the darkest tenth of a hero stood at 28 of 100, without them at 7), and then the exposure lifted all of it.
+ *  glow: how much of the bloom is laid over the picture (was .34); haze: the share of the light a lamp leaves in the air before it (was 1); exp: times the mood's exposure; con: added to the mood's contrast;
+ *  lift: a breath of night sky on everything that lives, so that black cloth keeps its folds in the deeper picture (stage.js, wear). */
+export const GRADE = { glow: .155, haze: .35, exp: .86, con: .12, lift: [.009, .010, .012] };
 
 export class Post {
   constructor(R, q) {
@@ -109,10 +114,10 @@ export class Post {
         float flare = smoothstep(.75, 3., max(bloom.r, max(bloom.g, bloom.b)));
         vec3 h = max(vec3(0.), m) * f.a + f.rgb + mix(halo, bloom * .62, flare) * uBloom;
         float veil = max(vl.r, max(vl.g, vl.b)) * .7 + dot(vl, vec3(.1)); h /= 1. + max(0., veil - .16) * uVeil;                     // where a whole corner of the picture burns the eye closes a little there: the fire keeps its folds and what stands in it keeps its edge
-        float vg = 1. - smoothstep(.32, 1.05, length(c * vec2(mix(1., uAsp, .35), 1.) * 1.35)) * .62; h *= vg * uExp; float mx = max(h.r, max(h.g, h.b)); if (mx > 1.5) h *= (1.5 + (1. - exp((1.5 - mx) / 4.)) * 2.4) / mx;
+        float vg = 1. - smoothstep(.32, 1.05, length(c * vec2(mix(1., uAsp, .35), 1.) * 1.35)) * .62; h *= vg * uExp * ${GRADE.exp.toFixed(3)}; float mx = max(h.r, max(h.g, h.b)); if (mx > 1.5) h *= (1.5 + (1. - exp((1.5 - mx) / 4.)) * 2.4) / mx;
         vec3 x = h; mat3 A = mat3(.59719,.07600,.02840, .35458,.90834,.13383, .04823,.01566,.83777), B = mat3(1.60475,-.10208,-.00327, -.53108,1.10813,-.07276, -.07367,-.00605,1.07602); x = A * x; x = (x * (x + .0245786) - .000090537) / (x * (.983729 * x + .4329510) + .238081); x = clamp(B * x, 0., 1.);
-        float l = dot(x, vec3(.25, .6, .15)); x = mix(vec3(l), x, uSat * (1. - uDesat)); x = mix(x * uShade, x * uTint, smoothstep(.0, .6, l)); x = mix(vec3(.18), x, uCon);
-        float toe = max(0., uCon - 1.) * .18; vec3 low = max(vec3(0.), vec3(toe) - max(x, vec3(-toe))); x = max(x, vec3(-toe)) + low * low / max(4. * toe, 1e-6);      // keep the land’s shadow colours below the old black cutoff
+        float l = dot(x, vec3(.25, .6, .15)); x = mix(vec3(l), x, uSat * (1. - uDesat)); x = mix(x * uShade, x * uTint, smoothstep(.0, .6, l)); x = mix(vec3(.18), x, uCon + ${GRADE.con.toFixed(3)});
+        float toe = max(0., uCon + ${GRADE.con.toFixed(3)} - 1.) * .18; vec3 low = max(vec3(0.), vec3(toe) - max(x, vec3(-toe))); x = max(x, vec3(-toe)) + low * low / max(4. * toe, 1e-6);      // keep the land’s shadow colours below the old black cutoff
         x = mix(x, x * vec3(1.05, .22, .18) + vec3(.16, .004, .002), min(.85, smoothstep(.10, .46, dot(c, c)) * uHurt.r * 2.));
         x = pow(clamp(x, 0., 1.), vec3(1. / 2.2)); if (uLine.x > 0.) {                                                      // the lines the player asked for (outline.js): one pixel, round the whole figure
           vec4 m = texture2D(tLine, p);
@@ -136,7 +141,7 @@ export class Post {
         vec2 grain = fract((seed.xx + seed.yz) * seed.zy);
         float g = .64 * (grain.x - .5) + .30 * (abs(2. * fract(grain.y + uTime * .5) - 1.) - .5);
         x += g * uGrain * (1. - l * .7); gl_FragColor = vec4(x * uFade, 1.); }`,
-    { tMain: { value: this.main.texture }, tFog: { value: this.fog.texture }, tBloom: { value: null }, tNoise: WORLD.tNoise, uW: { value: this.W }, uTint: { value: new THREE.Color(1.04, 1, .94) }, uShade: { value: new THREE.Color(.92, .97, 1.08) }, uHurt: { value: new THREE.Color(0, 0, 0) }, uAsp: { value: 1 }, uTime: WORLD.uTime, uExp: { value: 1 }, uBloom: { value: .34 }, tVeil: { value: null }, uVeil: { value: 1.5 }, uSat: { value: 1.12 }, uCon: { value: 1.06 }, uAb: { value: .004 }, uFade: { value: 1 }, uDesat: { value: 0 }, uGrain: { value: .035 }, uHeat: { value: new THREE.Vector2() }, uLine: { value: new THREE.Vector2() }, uFocus: { value: new THREE.Vector2() }, tLine: { value: this.lines.mask.texture }, tDepth: { value: this.main.depthTexture }, uMist: { value: new THREE.Vector4(1, 1, .1, 100) }, uPx: this.mFog.uniforms.uPx, ...(this.deep?.on ? { tDeep: { value: this.deep.out.texture }, uDeep: { value: new THREE.Vector4(1, 1, .1, 100) } } : {}), ...(this.deep?.hot ? { uHot: { value: this.deep.hot } } : {}) }, q.msaa ? '' : `#define AA ${SHARP.toFixed(2)}\n`);
+    { tMain: { value: this.main.texture }, tFog: { value: this.fog.texture }, tBloom: { value: null }, tNoise: WORLD.tNoise, uW: { value: this.W }, uTint: { value: new THREE.Color(1.04, 1, .94) }, uShade: { value: new THREE.Color(.92, .97, 1.08) }, uHurt: { value: new THREE.Color(0, 0, 0) }, uAsp: { value: 1 }, uTime: WORLD.uTime, uExp: { value: 1 }, uBloom: { value: GRADE.glow }, tVeil: { value: null }, uVeil: { value: 1.5 }, uSat: { value: 1.12 }, uCon: { value: 1.06 }, uAb: { value: .004 }, uFade: { value: 1 }, uDesat: { value: 0 }, uGrain: { value: .035 }, uHeat: { value: new THREE.Vector2() }, uLine: { value: new THREE.Vector2() }, uFocus: { value: new THREE.Vector2() }, tLine: { value: this.lines.mask.texture }, tDepth: { value: this.main.depthTexture }, uMist: { value: new THREE.Vector4(1, 1, .1, 100) }, uPx: this.mFog.uniforms.uPx, ...(this.deep?.on ? { tDeep: { value: this.deep.out.texture }, uDeep: { value: new THREE.Vector4(1, 1, .1, 100) } } : {}), ...(this.deep?.hot ? { uHot: { value: this.deep.hot } } : {}) }, q.msaa ? '' : `#define AA ${SHARP.toFixed(2)}\n`);
   }
   size(w, h) { this.w = w; this.h = h; this.main.setSize(w, h); this.lines.size(w, h); this.deep?.size(w, h); const k = this.q.fog; this.fog.setSize(Math.ceil(w / k), Math.ceil(h / k)); this.mFog.uniforms.uPx.value.set(.5 / w, .5 / h); let a = w, b = h; this.chain.forEach((t, i) => { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); t.setSize(a, b); if (i < this.up.length) this.up[i].setSize(a, b); }); this.mOut.uniforms.uAsp.value = w / h; }
   /** A ring that bends the picture: a world point, strength 0..1, how wide it grows (share of the screen height), seconds. */
@@ -179,7 +184,7 @@ export class Post {
       if (sight && !sight.sees(l.x, y, l.z, radius + .05)) continue;
       list[n] = l;
       this.L[n].set(l.x, y - (LIFT.on ? rise : 0), l.z, l.core ?? .25);
-      const e = l.now * .0042 * strength;
+      const e = l.now * .0042 * GRADE.haze * strength;
       this.C[n].set(l.c[0] * e, l.c[1] * e, l.c[2] * e, radius);
       if (++n === NL) break;
     }

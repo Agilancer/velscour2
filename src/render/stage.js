@@ -5,7 +5,7 @@ import { WORLD, surface } from './surface.js';
 import { Lights } from './lights.js';
 import { BONES, earlyBones } from './bones.js';
 import { Gore, SPLAT } from './gore.js';
-import { Post } from './post.js';
+import { Post, GRADE } from './post.js';
 import { Sight } from './sight.js';
 import { Particles, Marks, Beams, Trails, T, M, B } from './fx.js';
 import { Forms, Arcs, Sigils, Strands } from './forms.js';
@@ -110,7 +110,7 @@ export class Stage {
     return { moon: '#9db8ff', moonK: 1.5, dir: [-.45, .8, -.28], sky: '#37456a', ground: '#1a1210', hemi: .55, env: .5, fog: [.016, .02, .034], low: [.05, .012, .01], mist: 1.6, thick: .16, deep: .12, far: 26, exp: 1, tint: [1.04, 1, .94], shade: [.92, .97, 1.08], sat: 1.12, con: 1.06, back: '#05060a', rim: [.10, .14, .26], wet: .35, heat: 0, blood: [.225, .007, .005], bloodK: 1, fill: 1, lift: [0, 0, 0], ...m };
   }
   wear(M) {
-    this.moon.color.set(M.moon); this.moon.intensity = M.moonK; this.moonDir.set(...M.dir).normalize(); this.hemi.color.set(M.sky); this.hemi.groundColor.set(M.ground); this.hemi.intensity = M.hemi; this.S.background = new THREE.Color(M.back); const F = this.post.mFog.uniforms, O = this.post.mOut.uniforms; F.uFogC.value.setRGB(...M.fog); F.uLow.value.setRGB(...M.low); F.uF.value.set(M.mist, M.thick, M.deep, M.far); O.uExp.value = M.exp; O.uTint.value.setRGB(...M.tint); O.uShade.value.setRGB(...M.shade); O.uSat.value = M.sat; O.uCon.value = M.con; O.uHeat.value.x = M.heat; WORLD.uRim.value.setRGB(...M.rim); WORLD.uWet.value = M.wet; WORLD.uBloodCol.value.setRGB(...M.blood); WORLD.uBloodK.value = M.bloodK; WORLD.uLift.value.setRGB(...M.lift); WORLD.uFill.value = M.fill;
+    this.moon.color.set(M.moon); this.moon.intensity = M.moonK; this.moonDir.set(...M.dir).normalize(); this.hemi.color.set(M.sky); this.hemi.groundColor.set(M.ground); this.hemi.intensity = M.hemi; this.S.background = new THREE.Color(M.back); const F = this.post.mFog.uniforms, O = this.post.mOut.uniforms; F.uFogC.value.setRGB(...M.fog); F.uLow.value.setRGB(...M.low); F.uF.value.set(M.mist, M.thick, M.deep, M.far); O.uExp.value = M.exp; O.uTint.value.setRGB(...M.tint); O.uShade.value.setRGB(...M.shade); O.uSat.value = M.sat; O.uCon.value = M.con; O.uHeat.value.x = M.heat; WORLD.uRim.value.setRGB(...M.rim); WORLD.uWet.value = M.wet; WORLD.uBloodCol.value.setRGB(...M.blood); WORLD.uBloodK.value = M.bloodK; WORLD.uLift.value.setRGB(...M.lift.map((v, i) => v + GRADE.lift[i])); WORLD.uFill.value = M.fill;
   }
   /** What metal mirrors: a night sky with a moon, warm fires low down, dark ground. */
   sky(M) {

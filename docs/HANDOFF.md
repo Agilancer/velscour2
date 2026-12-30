@@ -521,6 +521,10 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 **`madness.js` says "the legs go 0.00 times as fast".** (30 December) Every time, with and without the work on gear and road. Not looked into.
 
+**`unique.mjs --all` fails on the owner's PC: "move too much alike: 66411".** (30 December, Node 26 on Windows) Looks, sounds, names and gestures 0; the same to the letter on `main` at `bb67ff1e`. So many at once is more likely the test than the skills. Not looked into.
+
+**Cured: a game continued in the town did not open** when Auto found something better in the bag at the gate: the line about it was said before the screen was bound to the game (`Town.shown`). `ui.js only=shop` shows it.
+
 **A test that lets a hero fight measures the fight.** (30 December) In `madness.js part=traits` the Barbarian stunned the pack for the whole nine seconds and one run in six said the pack had no trick. The hero stands still there now. Whoever writes such a test: switch Auto off for what is not about Auto, and let a failing line print what the foes were doing.
 
 **The second half of the lesson about breaking things is often late.** (30 December) `lesson.js size=390x844` says "the sweep is shown never" in about two runs of three, with and without the work of that day: it needs two whole jars in the picture and nobody near, and the test gives it 150 s of the game. Upright phones only; at 844x390 it came. Not cured: either let it come more easily (`start` in `src/live/lesson.js`) or give the test longer.

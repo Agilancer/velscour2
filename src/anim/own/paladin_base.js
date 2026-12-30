@@ -28,8 +28,8 @@ const led = (p, twist = 0) => { const c = BONE.chest * 4, back = (o, x, y, z) =>
   const a = (90 - WAY) * DEG, z = unit(n.map((v, i) => v * Math.cos(a) + f[i] * Math.sin(a))), x = [u[1] * z[2] - u[2] * z[1], u[2] * z[0] - u[0] * z[2], u[0] * z[1] - u[1] * z[0]], w = Math.sqrt(Math.max(0, 1 + x[0] + u[1] + z[2])) / 2, i = Math.sqrt(Math.max(0, 1 + x[0] - u[1] - z[2])) / 2, j = Math.sqrt(Math.max(0, 1 - x[0] + u[1] - z[2])) / 2, k = Math.sqrt(Math.max(0, 1 - x[0] - u[1] + z[2])) / 2;
   return { aL, fL, q: [Math.sign(u[2] - z[1]) * i, (Math.sign(z[0] - x[2]) || 1) * j, Math.sign(x[1] - u[0]) * k, w] }; };
 const STAND = new Float64Array(4); qEuler(STAND, 0, 5, YAW, 1);
-/** As he stands. */
-export const SHIELD = arm(STAND, 0, { r: LOOK - YAW });
+/** As he stands: the boards a hand lower and further out than his arm would carry them, or their point stands before his mouth (critics, round 9). */
+export const SHIELD = arm(STAND, 0, { r: LOOK - YAW, up: -2.8, out: .75 });
 /** As he runs: his breast leans forward, and the boards lean back by as much in it, or they would tip over; their top stays under his eyes. */
 export const RAN = arm(STAND, 0, { r: LOOK - YAW, pitch: -17 });
 /** Lays the shield over a finished deed. keys: [[second, { look: where the boards look, degrees to his left of the foe (nothing: they go with the breast, HALF), r: the same against the breast, more: so many degrees added, up, fore, out, pitch, roll, rec: 1 the arm goes as it was recorded (led), 0 it is told, between them a bit of both, twist: how many degrees a recorded forearm has turned about itself, and the boards with it (a man who leans on that hand has them flat on the floor) }]...], from one to the next softly. Without keys the recorded arm leads all the way, the boards laid on its forearm. Whatever the last key says he keeps until he goes home (the deed's own `home`), and from there arm and boards sink into the stand together, over a third of a second and more: no board snaps upright. */

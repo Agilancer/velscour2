@@ -16,6 +16,14 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 |---|---|---|
 | 8 APPROVE | 8.5 APPROVE | 7.5 REJECT, then 8.5 APPROVE |
 
+**The Lancer's war banner**, 29 December. What he wears of his Valor is no longer ten metal pennons but one cloth on a pole on his back, as in Velscour and Hollowbound: it is let out with every hit, the last few let the pointed end fall, full it burns, it stays out while the Order rides and is rolled up after. It goes down with him when he falls. `src/skills/warbanner.js`; test: `node tools/tests/banner.js`; pictures: `node tools/review/banner.js out.png show=grow`. After round 3 its points were cured by the critics' own numbers (the fall chooses its place by the true footprints of the furniture, a stronger glow, more drag on the roll, bigger sparks), measured and looked at, but not shown to them again. Not looked at: on real stairs, and on the way from one land into the next.
+
+| The banner | Artist | Animator | Technical art |
+|---|---|---|---|
+| Round 1 | [8 APPROVE](critics/lancer_banner/round1_artist.md) | [7 REJECT](critics/lancer_banner/round1_animator.md) | [8 APPROVE](critics/lancer_banner/round1_technical.md) |
+| Round 2 | [8.5 APPROVE](critics/lancer_banner/round2_artist.md) | [8.5 APPROVE](critics/lancer_banner/round2_animator.md) | [8.5 APPROVE](critics/lancer_banner/round2_technical.md) |
+| Round 3 | [9 APPROVE](critics/lancer_banner/round3_artist.md) | [8.5 APPROVE](critics/lancer_banner/round3_animator.md) | [8.5 APPROVE](critics/lancer_banner/round3_technical.md) |
+
 **Painted combat effects.** Fire, poison and bleeding move with the victim. Ice and chains bind the feet. A single sign at the shoulder shows the most urgent curse or loss of control. The Hand, finishing blow, parry, revival beats, souls, quest markers, siege controls and airship controls have new artwork.
 
 The [watchers](critics/watchers/round2/artist.md) from the first game's title follow the pointer or finger during startup. The eyes and the title share a canvas. Direct play and returning from the hall skip the intro.

@@ -10,8 +10,8 @@ The arms were told as directions (`aim`: upper arm, forearm, haft) while the bre
 ## How the figures in the owner's clips do it (measured, `tools/motion/kine_read.py list`)
 | | |
 |---|---|
-| breast turns through the swing | 130 to 230 degrees within a third of a second, the hips 90 to 190 with it, one to two pictures AHEAD of the breast; never more than 45 between the two |
-| upper arm | level to a little over it, in FRONT of the line of the shoulders until the blade has passed; it swings because the breast swings |
+| breast turns through the swing | 115 to 290 degrees within a third of a second (light-d 180, heavy-a 290, heavy-d 170, the ground pound 115), the hips 90 to 240 with it, one to two pictures AHEAD of the breast; never more than 45 between the two |
+| upper arm | level to a little over it (90 to 110; the ground pound 166), 10 to 80 degrees in FRONT of the line of the shoulders; the furthest behind in any of the clips around the hit is 10 to 35; it swings because the breast swings |
 | elbow | bent 50 to 65 in the wind-up, 5 to 25 at the hit: it opens, it is not locked |
 | blade against forearm | 25 to 60 while it trails, 80 to 90 at the hit: the wrist gives late and then stands |
 | free arm | goes the other way, back and out, as a counterweight; never hangs dead |
@@ -22,7 +22,7 @@ The arms were told as directions (`aim`: upper arm, forearm, haft) while the bre
 | shield, striking | it does not fly away: it turns WITH the breast, comes back before him as the blade has passed, and in the wind-up it is what the foe sees |
 | shield, running | before the breast, boss at the height of the heart, hardly moving; the sword arm trails behind |
 
-Two things NOT to copy: they squat (this owner's heroes stand tall: hips never under .85 of the standing height in a blow, .93 when nothing is struck), and their arm flies behind the back after the hit (70 degrees; ours stops at 32).
+Two things NOT to copy: they squat (this owner's heroes stand tall: hips never under .85 of the standing height in a blow, .93 when nothing is struck), and their free arm flies 60 to 80 degrees across and behind after the hit.
 
 ## The limits
 `src/anim/human.js` holds the numbers. `moves: { human: {} }` in a hero's file makes the rig keep to them (`trunk`, `nape`, `collar`, `elbow` in `src/anim/rig.js`): the elbow goes round to where a shoulder can bear it, the shoulder rises and comes forward with the arm, hips follow a breast that turns further than 44 degrees. **That is a net, not a way of working**: a deed that hangs in the net looks caught. `node tools/tests/human.mjs <hero>` must say 0; `only=slam v=1` shows the ranges, `at=slam` picture by picture.

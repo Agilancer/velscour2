@@ -12,6 +12,15 @@ B = 'pelvis spine_02 spine_03 neck_01 Head clavicle_l clavicle_r upperarm_l lowe
 def mat(q):
     x, y, z, w = np.moveaxis(np.asarray(q, float) / np.linalg.norm(q, axis=-1, keepdims=True), -1, 0)
     return np.stack([np.stack([1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)], -1), np.stack([2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)], -1), np.stack([2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)], -1)], -2)
+# How each bone of that mannequin lies when it stands with its arms hanging as the UAL mannequin's rest has them. The files cannot say it: whoever made them bound the skin in the FIRST PICTURE of every clip, so their bind pose is no rest at all, and read against it every clip began as an upright man looking straight ahead
+# (heavy-b, whose breast is turned by eighty degrees when it sets out, was off by those eighty all the way through). Five of the clips are in the archive as well, picture for picture: laid beside Walk_Formal_Loop and Walk_Loop the rest of each bone comes out to a degree (29 December 2026).
+TRUE = {n: np.array([float(x) for x in v.split(',')]) for n, v in (p.split('=') for p in """pelvis=-0.0167,-0.0174,-0.0003,0.9997 spine_02=-0.0272,-0.0173,0.0020,0.9995 spine_03=0.0968,-0.0162,0.0064,0.9952 neck_01=-0.0519,-0.0174,0.0015,0.9985 Head=0.0019,-0.0169,0.0042,0.9998 clavicle_l=-0.5377,-0.4541,0.5603,-0.4367 clavicle_r=0.5233,-0.4636,0.5819,0.4155 upperarm_l=0.0011,0.7184,0.0065,0.6956 upperarm_r=-0.0010,-0.6956,0.0063,0.7184 lowerarm_l=0.0059,0.7183,-0.0015,0.6957 lowerarm_r=-0.0053,-0.6956,-0.0012,0.7184 hand_l=0.0549,0.7161,0.0104,0.6958 hand_r=0.0382,-0.6971,-0.0205,0.7157 foot_l=-0.0139,0.5195,0.8544,0.0035 foot_r=-0.0146,0.5199,0.8541,0.0032""".split())}
+def turns(W, H, leg):
+    """As U.turns, against TRUE. In these files the ankle is where the game has it (its height at rest is 0 off), and the man stands five hundredths of a leg further forward."""
+    q = np.stack([U.quat(np.einsum('nij,kj->nik', W[b], mat(TRUE[b]))) for b in TRUE], 1)
+    for i in range(1, len(q)): q[i][(q[i] * q[i - 1]).sum(1) < 0] *= -1
+    back = np.array([0, 0, -.055]); mid = (H['thigh_l'] + H['thigh_r']) / 2 / leg; hips = mid - np.einsum('nij,j->ni', mat(q[:, 0]), np.array([0, U.REST[3, 1] - U.REST[0, 1], U.REST[3, 2]]))
+    return q, np.stack([hips] + [H[f] / leg for f in U.FOOT_BONES], 1) + back, np.stack([W[a][:, :, 2] for a, _, _ in U.LEG_BONES], 1)
 def short(f):
     n = os.path.basename(f)[:-4].lower(); n = n.replace('_inplace_mixamo', '').replace('_mixamo', '')
     for a, b in (('long attack combo sword_-_aerial_combo_sword_-_aerial_slash_a_14', 'row-air'), ('sword + shield _-_dash_slash_sword_-_heavy_combo_24', 'row-shield'), ('2 handed sword_-_dash_slash_sword_-_heavy_combo_5', 'row-two'), ('sword_-_dash_slash_sword_-_heavy_combo_5', 'row-one'), ('idle_-_with_a_shield', 'shield-idle'), ('run_-_sprint_with_a_shield', 'shield-sprint'), ('recovery_-_after_', 'after-'), ('_slash_', '-'), ('sword_-_', ''), ('action_-_', ''), ('move_-_', ''), ('hit_-_', 'hit-')): n = n.replace(a, b)
@@ -39,9 +48,9 @@ def read(f):
             if i in par: M, t = W[par[i]] @ M, H[par[i]] + np.einsum('nij,nj->ni', W[par[i]], t)
             W[i], H[i] = M, t
         return W, H
-    W, H = pose(True); id = {(x.get('name') or '').replace(P, ''): i for i, x in enumerate(N)}; sk = j['skins'][0]; ib = glb.get(j, b, sk['inverseBindMatrices']).reshape(-1, 4, 4).transpose(0, 2, 1); bind = {i: np.linalg.inv(m) for i, m in zip(sk['joints'], ib)}          # the rest is the pose the skin was bound in, not the pose the nodes happen to stand in
-    rest = {o: U.unit(bind[id[a]][:3, :3].T).T for a, o in zip(A, B)}; head = {o: bind[id[a]][:3, 3] for a, o in zip(A, B)}
-    q, p, k, leg = U.turns(rest, head, {o: W[id[a]] for a, o in zip(A, B)}, {o: H[id[a]] for a, o in zip(A, B)})
+    W, H = pose(True); id = {(x.get('name') or '').replace(P, ''): i for i, x in enumerate(N)}; sk = j['skins'][0]; ib = glb.get(j, b, sk['inverseBindMatrices']).reshape(-1, 4, 4).transpose(0, 2, 1); bind = {i: np.linalg.inv(m) for i, m in zip(sk['joints'], ib)}          # only how long the bones are is taken from the pose the skin was bound in: see TRUE
+    head = {o: bind[id[a]][:3, 3] for a, o in zip(A, B)}
+    leg = np.mean([np.linalg.norm(head[b] - head[a]) + np.linalg.norm(head[c] - head[b]) for a, b, c in U.LEG_BONES]); q, p, k = turns({o: W[id[a]] for a, o in zip(A, B)}, {o: H[id[a]] for a, o in zip(A, B)}, leg)
     d = dict(q=q.astype('f4'), p=p.astype('f4'), k=k.astype('f4'), rest=U.REST.astype('f4'), fps=np.float32(30), leg=np.float32(leg), by=j['asset'].get('copyright', '')[:200], man=np.array([head['upperarm_l'][0], np.linalg.norm(head['lowerarm_l'] - head['upperarm_l']), np.linalg.norm(head['hand_l'] - head['lowerarm_l'])], 'f4'))
     for h, name in (('RightHand', 'sword'), ('LeftForeArm', 'shield')):
         g = next((c for c in N[id[h]].get('children', []) if not N[c].get('name') and N[c].get('children')), None)

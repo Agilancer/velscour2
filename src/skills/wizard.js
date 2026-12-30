@@ -1,7 +1,6 @@
 // The Wizard's book. The cartographer of fire: maps set alight, lines of equal height, brass dividers and mapping pins, furnaces and crucibles, icebergs under the waterline,
 // weather charts, branching discharges, burning glasses. See kit.js for the words.
-import { K, P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
-import { read } from './gestures.js';
+import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { discharge, sparks, spare } from './discharge.js';
 /** A sign on the floor. One wider than three metres that stays has its bright moment and then cools, so that the fight on top of it can be seen. */
 const seal = (s, x, z, r, o = {}) => { const q = s.sigil(x, z, r, o), m = Math.max(...q.c); if (r > 1.5 && m > .40 && !(q.life && q.life <= 1)) { const c = q.c, p = Math.min(1, 1.2 / m), e = .38 / m; q.c = mul(c, p); s.during(.6, (dt, t) => { q.c = mul(c, lerp(p, e, ease(clamp(t / .55)))); }); } return q; };
@@ -60,7 +59,6 @@ export const signature = {
 const SUN = -.92, SU = [Math.SQRT1_2, 0, -Math.SQRT1_2], SV = [Math.SQRT1_2 * Math.sin(SUN), Math.cos(SUN), Math.SQRT1_2 * Math.sin(SUN)], SN = [Math.SQRT1_2 * Math.cos(SUN), -Math.sin(SUN), Math.SQRT1_2 * Math.cos(SUN)];
 export const ultimate = {
   pal: [furn, melt, noon, coal], snd: { cast: [['~tone', .5, 41, 82, .76, 'sawtooth'], ['~hiss', .7, 200, 4200, .76, 1], ['choir', .4, .6], ['bell', .3, .35]], land: [['fire_boom', 1.4, .45], ['slam', 1.2, .4], ['thunder', .7, .5, .06], ['~hiss', .8, 3000, 90, 2.2, .7, .05], ['gate', .4, .5, .7]] },
-  clip: read('uplift+crown@.70'),
   mark(s, x, z, r, lead) {
     const S = 5.1, Y = (t) => lerp(.6, 3.5, ease(clamp(t / (lead * .55)))), siz = (t) => S * (t < lead * .86 ? .25 + .75 * ease(clamp(t / (lead * .5))) : 1 - .62 * clamp((t - lead * .86) / (lead * .14))); seal(s, x, z, r * 1.05, { p: 3, rings: 0, fill: 'pool', life: lead + .1, in: lead * .8, how: 'fade', c: [.02, .012, .01], d: [.006, .004, .004], a: .85 }); seal(s, x, z, r, { n: 12, st: 5, rings: 3, spokes: 12, band: 'eyes', life: lead + .06, in: lead * .7, how: 'close', spin: .8, c: mul(furn.c, .5) });
     s.form('mapsun', x, 1, z, S, { mat: 'metal', c: mul(furn.c, .8), d: [.70, .40, .12], yaw: CAM, pitch: SUN, life: lead, in: .10, how: 'grow', out: 0, tick: (k, u, dt, t) => { k.y = Y(t); k.s = siz(t); k.roll = Math.sin(t * 3) * .10 + (t > lead * .8 ? Math.sin(t * 95) * .03 : 0); k.c = mul(furn.c, .6 + u * u * 4); } }); for (const e of [1, -1]) s.form('orb', x, 1, z, .3, { p: 1, mat: 'plasma', c: mul(noon.c, 2), wait: lead * .42, life: lead * .58, in: .12, how: 'pop', out: 0, tick: (k, u, dt, t) => { const T0 = t + lead * .42, q = siz(T0), y = Y(T0); k.x = x + (SU[0] * e * .10 + SV[0] * .050 + SN[0] * .115) * q; k.y = y + (SV[1] * .050 + SN[1] * .115) * q; k.z = z + (SU[2] * e * .10 + SV[2] * .050 + SN[2] * .115) * q; k.s = [q * .085, q * .085 * clamp(t / .16), q * .085]; } });

@@ -9,7 +9,7 @@ import { Heavens } from '../world/heavens.js';
 import { put, back, beam, ACTS, BOATS, FLAG, DOCKS, GAP, HB, LEN, X0, Z0 } from '../world/skyship.js';
 import { RECKONER } from '../data/skytales.js';
 import { CREATURES } from '../anim/creatures.js';
-import { HEROES } from '../anim/heroes.js';
+import { PLAIN } from '../anim/folk.js';
 import { SCALE, FLAGMEN, dress, shed, piece } from './pirates.js';
 import { SPLAT } from '../render/gore.js';
 import { T, M, B } from '../render/fx.js';
@@ -267,7 +267,7 @@ export class Flight {
   }
 }
 const q0 = (b) => (b.men.length ? .35 : 0);
-const GUEST = { ...CREATURES.casket_hand, moves: { ...HEROES.monk.moves, idle: ['plain/idle', 'plain/idle2'], keep: null, rest: .8, fidget: .5 } };
+const GUEST = { ...CREATURES.casket_hand, moves: { ...PLAIN, idle: ['plain/idle', 'plain/idle2'], keep: null, rest: .8, fidget: .5 } };
 /** Links, hanging as they please between her rail and ours. */
 const chain = (S) => { const n = 17, P = (i) => { const k = i / n; return [0, .55 * k - Math.sin(k * Math.PI) * .42, -3.7 * k]; }; for (let i = 0; i < n; i++) { const p = P(i), q = P(i + 1), m = [0, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2], f = i % 2, L = .16; S.bar(Array.from({ length: 9 }, (_, j) => { const a = j / 8 * TAU, u = Math.cos(a) * L, v = Math.sin(a) * .085; return f ? [v, m[1] - u * (p[1] - q[1]) / .3 * .5, m[2] + u] : [0, m[1] + v - u * (p[1] - q[1]) / .3 * .5, m[2] + u]; }), .030, IRONS, 5, 2); } for (const z of [0]) for (const x of [-.13, 0, .13]) S.bar([[x, .10, z], [x * 1.6, .05, z + .22], [x * 2, -.18, z + .30], [x * 2, -.34, z + .20]], .035, IRONS, 5, 2); return S; };
 const IRONS = [2, 1.2, .8, .6, .10, .095, .095], ICE = [2, 1.2, .25, .12, .42, .62, .82], OAKEN = [0, 1.8, 0, .9, .52, .38, .26];

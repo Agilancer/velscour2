@@ -19,7 +19,7 @@ A fresh machine: `bash tools/setup.sh`. **At the end of every piece of work brin
 
 ## Ten rules nobody breaks
 
-1. **Three critics on every model.** All three give 8 or more and APPROVE, on record in `docs/critics/`. What fails is fixed until it passes, never quietly dropped.
+1. **Three critics on every model, five on every hero's motion** (a physiologist and a weapon master besides: the owner, 29 December 2026). All of them give 8 or more and APPROVE, on record in `docs/critics/`. What fails is fixed until it passes, never quietly dropped.
 2. **The first game is the source.** Every class, foe, townsperson, area and scenario starts from its Velscour version.
 3. **No two skills share an effect, an animation or a sound.** `node tools/tests/unique.mjs --all` must say 0.
 4. **Everything solid is a real 3D model.** No billboard characters, no flat props, no placeholder boxes in a finished area.
@@ -52,6 +52,7 @@ node tools/tests/home.mjs                         # after every blow and sign: n
 node tools/tests/door.mjs                         # no weapon goes through the shield on the other arm; the cure: node tools/motion/ward.mjs <class>; where the shield is held while he strikes: node tools/motion/cover.mjs <class> (before him) or flank.mjs <class> deeds=... (out to the side), before ward.mjs
 node tools/tests/forearm.mjs paladin; node tools/tests/glide.mjs paladin     # both his arms and his knees lie behind his shield; no boot is pushed over the floor inside a deed (skills=1: skills too)
 node tools/tests/pace.mjs                         # does anybody patter? how long a round of two steps takes and how long one step is; the cure: STEPS in bearing.js, then upright.mjs
+node tools/tests/surge.mjs                        # is anybody drawn fore and aft while he walks, runs or charges? The cure: belt() in tools/motion/pack.py, which reads the speed of a clip recorded on the spot
 node tools/tests/stance.mjs                       # does he stand, walk and run as wide as a man does, each knee over its boot? The cure: moves.track in his file
 node tools/tests/ankles.mjs paladin; node tools/tests/seams.mjs paladin; node tools/tests/weight.mjs paladin     # no ankle folds and no boot trembles; one blow flows out of the other; nothing falls faster than things fall, no weapon is snatched home
 node tools/tests/limp.mjs; node tools/tests/jerk.mjs part=1/2; node tools/tests/flinch.mjs; node tools/tests/struck.mjs; node tools/tests/covered.mjs     # both steps equally long and equally high (after a change of a walk or run: node tools/motion/balance.mjs); nobody jumps from one picture to the next; whoever is hit gives and keeps his weapon still; a shield stays before its man and never before his face
@@ -61,7 +62,9 @@ node tools/review/hilts.mjs out kinds=sword side=1  # where the hand is on every
 node tools/tests/arrives.mjs                      # at the instant of the hit the weapon is before him and points at the foe; whoever leans on a staff has its foot on the floor; skills=1: every skill that strikes too
 node tools/tests/locktop.mjs                      # is a pistol the right way up when it speaks: lock on top, guard below
 node tools/tests/whole.mjs                        # one number that is not a number and a hero is gone from the picture: every deed of all twenty, half a minute
+node tools/tests/human.mjs barbarian              # could a man do that: shoulder, elbow, back, neck, hip and knee of every deed against what a body can do; only=slam v=1, at=slam; the limits: src/anim/human.js
 node tools/tests/shiver.mjs                       # no weapon goes to and fro from picture to picture
+node tools/tests/inside.mjs; node tools/tests/wrists.mjs; node tools/tests/hafts.mjs     # no weapon goes through its own man, his other arm least of all; the wrist is straight; the haft lies across a closed fist (and look: node tools/review/palms.js); whips.mjs, elbows.mjs, faces.mjs, twins.mjs: flickers, wrung elbows, frozen pictures, deeds that look alike
 node tools/tests/stowed.mjs                       # at peace: weapon on the hip and shield on the back go through neither man, cloak nor leg, in every suit
 node tools/tests/anew.mjs                         # who of the twenty is new from zero, and what the others still lean on
 node tools/tests/edges.mjs skills=1               # the Barbarian's axes: straight ahead, edges plumb, the edge first in every blow; after changing his blows: write=1, twice

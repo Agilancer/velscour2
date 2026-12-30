@@ -1,7 +1,7 @@
 // The three servants that walk like men and are none: the skeleton that rattles, the golem that has to carry itself, the guardian that has all the time there is.
 // What they do is recorded motion (motion.js, cuts.js) on the ordinary rig (rig.js); what makes each of them itself is laid over it here from frame to frame.
 import { Rig } from './rig.js';
-import { FOLK } from './heroes.js';
+import { FOLK } from './folk.js';
 import { CREATURES } from './creatures.js';
 import { cut, splice, take, reel, fall, DEATHS, SMALL } from './cuts.js';
 

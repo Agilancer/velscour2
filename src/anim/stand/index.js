@@ -1,22 +1,2 @@
 // The stands of the heroes, one file each: { armed, peace }. How they are written: ../stand.js; the rules behind them: docs/style/posing.md.
-import arcane_sorcerer from './arcane_sorcerer.js';
-import barbarian from './barbarian.js';
-import bard from './bard.js';
-import boomerang_knight from './boomerang_knight.js';
-import carrion_witch from './carrion_witch.js';
-import death_knight from './death_knight.js';
-import dragon_knight from './dragon_knight.js';
-import dragoon from './dragoon.js';
-import gunner from './gunner.js';
-import lancer from './lancer.js';
-import monk from './monk.js';
-import necromancer from './necromancer.js';
-import ninja from './ninja.js';
-import paladin from './paladin.js';
-import rogue from './rogue.js';
-import slime_lord from './slime_lord.js';
-import totem_master from './totem_master.js';
-import vampire from './vampire.js';
-import wizard from './wizard.js';
-import ranger from './ranger.js';
-export const STANDS = { arcane_sorcerer, barbarian, bard, boomerang_knight, carrion_witch, death_knight, dragon_knight, dragoon, gunner, lancer, monk, necromancer, ninja, paladin, rogue, slime_lord, totem_master, vampire, wizard, ranger };
+export const STANDS = {};

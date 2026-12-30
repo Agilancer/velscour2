@@ -169,8 +169,9 @@ const FRAG_OUT = /* glsl */`
 #endif
 `;
 
+/** `far`: the slope under his feet counts for the whole length of what he holds. A body is only followed for 1.2 m, and a lance of 2.5 m that was cut off there too broke by the angle of the stair, half a metre at its point; straight on, it stays straight and in both his hands. */
 /** `up` for what somebody holds: it goes up with the ground under his feet, not with the ground under his hand; at the edge of a stair the two are not the same, and the thing would leave the fist. uFoot (its owner keeps it, game/body.js): where he stands, and 1 while he holds it. */
-export const HELD = { up: 'mix(uo.xz, uFoot.xy, uFoot.z)', vertHead: 'uniform vec3 uFoot;', gpu: { up: (t, at) => { const f = t.reference('material.userData.u.uFoot.value', 'vec3'); return t.mix(t.modelWorldMatrix.mul(at.inst.mul(t.vec4(0, 0, 0, 1))).xz, f.xy, f.z); } } };
+export const HELD = { far: true, up: 'mix(uo.xz, uFoot.xy, uFoot.z)', vertHead: 'uniform vec3 uFoot;', gpu: { up: (t, at) => { const f = t.reference('material.userData.u.uFoot.value', 'vec3'); return t.mix(t.modelWorldMatrix.mul(at.inst.mul(t.vec4(0, 0, 0, 1))).xz, f.xy, f.z); } } };
 /** opts: grid (lights per cell / 4, default 1), gore, wounds, fade, ground, ao (vertex shade), glow (emissive strength), flesh, wrap */
 export function surface(mat, opts = {}) {
   const o = { grid: surface.gridTex, gore: false, wounds: false, fade: false, ground: false, ao: false, flesh: false, wrap: false, ...opts }, own = {};
@@ -211,7 +212,7 @@ export function surface(mat, opts = {}) {
         #ifdef USE_INSTANCING
           uo = instanceMatrix * uo;
         #endif
-        uo = modelMatrix * uo; ${o.up === 'own' ? 'vUp = up.x + dot(up.yz, vW.xz - uo.xz);' : `vec2 uf = ${o.up || 'uo.xz'}; vec4 uh = upOf(uf); vUp = uh.x + dot(clamp(vW.xz - uf, -1.2, 1.2), uh.yz);`} }
+        uo = modelMatrix * uo; ${o.up === 'own' ? 'vUp = up.x + dot(up.yz, vW.xz - uo.xz);' : `vec2 uf = ${o.up || 'uo.xz'}; vec4 uh = upOf(uf); vUp = uh.x + dot(${o.far ? 'vW.xz - uf' : 'clamp(vW.xz - uf, -1.2, 1.2)'}, uh.yz);`} }
         mvPosition.xyz += mat3(viewMatrix) * vec3(0., vUp, 0.); gl_Position = projectionMatrix * mvPosition; }
       #ifdef SLIME
         vRd = (vW + vec3(0., vUp, 0.) - cameraPosition) * mat3(modelMatrix);

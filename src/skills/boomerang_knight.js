@@ -2,7 +2,7 @@
 // sashes in the wind, coins with an edge filed on them, and whatever the dust devils have picked up on the way here. See kit.js for the words.
 import { spare } from './discharge.js';
 import * as THREE from 'three';
-import { P, T, K, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
+import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { voiced } from './noise.js';
 
 export const models = [];
@@ -157,7 +157,6 @@ export default voiced({
   'Wind Slash': {
     pal: [mint, dust], trail: false, fast: 15,
     // wound up low behind the left knee, then one long cut from there up over the right shoulder, and he stays there to look after it
-    clip: K(.80, [[.10, 'step'], [.25, 'hit']], [[.13, { chest: [22, 62, 0], spine: [12, 22, 0], hips: [4, 16, 0], aR: [.10, -.86, .50], fR: [.62, -.72, .10], hR: [.70, -.60, -.38], aL: [.52, -.60, -.60], fL: [.30, -.50, -.80], hL: [0, -.2, -.9], root: [-.03, -.30, -.12], kL: [.05, 0, .46], kR: [.05, 0, -.46], head: [-10, -48, 0] }, 'o'], [.20, { chest: [12, 6, 0], spine: [6, 2, 0], hips: [0, 0, 0], aR: [-.30, -.20, .92], fR: [-.40, .10, .90], hR: [-.30, .36, .88], aL: [.66, -.50, -.40], fL: [.70, -.50, -.40], root: [0, -.20, .12], kL: [.05, 0, .50], kR: [.05, 0, -.40], head: [-4, -6, 0] }, 'i'], [.27, { chest: [-16, -48, 0], spine: [-8, -18, 0], hips: [-4, -10, 0], aR: [-.80, .56, .06], fR: [-.56, .82, -.10], hR: [-.30, .90, -.30], aL: [.84, -.30, .30], fL: [.80, -.10, .56], root: [.02, -.10, .24], kL: [.05, 0, .50], kR: [.05, 0, -.44], head: [6, 34, 0] }, 'o'], [.56, { chest: [-18, -54, 0], spine: [-8, -20, 0], hips: [-4, -12, 0], aR: [-.82, .58, -.04], fR: [-.60, .78, -.18], hR: [-.36, .86, -.36], aL: [.84, -.34, .28], fL: [.80, -.16, .54], root: [.02, -.11, .25], kL: [.05, 0, .50], kR: [.05, 0, -.44], head: [6, 38, 0] }]]),
     snd: { cast: [['wind', .55, 2.0], ['~hiss', .6, 1500, 4200, .16, 1.4]], hit: [['whoosh', .4, 1.9], ['slash', .3, 1.2]] },
     shot(s, q) {
       const m = (s.turn | 0) % 2 ? -1 : 1, yaw = Math.atan2(q.vx, q.vz), Q = new THREE.Quaternion(), lx = Math.cos(yaw), lz = -Math.sin(yaw), W = 1.15; piece(s, 2.5, { life: 0, in: .07, how: 'grow', out: .12 }, (t) => ({ x: q.x, y: q.y, z: q.z, q: skim(yaw, m * .52, 0, Q), k: 1 + t * .35 }), [['airblade', { mat: 'smoke', c: mul(mint.c, .34), d: [.13, .19, .175], sz: [1, 1, .4] }], ['airrib', { mat: 'holo', c: mul(mint.c, 1.3), d: mint.d }], ['airrib', { mat: 'holo', c: mul(mint.c, .5), d: mint.d, at: [0, .09, .05], sz: [1.12, 1.05, 1] }], ['airrib', { mat: 'holo', c: mul(steel.c, .35), d: mint.d, at: [0, -.13, -.05], sz: [.86, .92, 1] }]], () => q.gone);

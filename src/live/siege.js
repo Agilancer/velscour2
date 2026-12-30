@@ -9,7 +9,7 @@ import { put, back, open, rise, HU, DV, GATE, THICK, WALK, BARS, DRUM } from '..
 import { widen } from '../world/train.js';
 import { CELL } from '../world/gen.js';
 import { CREATURES } from '../anim/creatures.js';
-import { HEROES, FOLK } from '../anim/heroes.js';
+import { FOLK, PLAIN } from '../anim/folk.js';
 import { need, setsOf } from '../anim/motion.js';
 import { dress, shed, enlist, COATS, SCALE, NEEDS } from './company.js';
 import { T, M, B } from '../render/fx.js';
@@ -31,7 +31,7 @@ const HANDS = {
   cheer: { dur: 1.2, loop: true, fade: .3, keys: [[0, { chest: [-6, 0, 0], head: [-16, 0, 0], ...BOTH([.42, .86, .2], [.06, .96, .1]), root: [0, 0, 0] }], [.6, { chest: [-2, 0, 0], ...BOTH([.52, .60, .4], [-.1, .9, .3]), root: [0, -.05, 0] }], [1.2, { chest: [-6, 0, 0], ...BOTH([.42, .86, .2], [.06, .96, .1]), root: [0, 0, 0] }]] },
   weep: { dur: 3, loop: true, fade: .4, keys: [[0, { chest: [18, 0, 0], head: [26, 6, 0], ...BOTH([.30, -.40, .86], [-.62, .70, -.1]) }], [1.5, { chest: [22, 0, 0], head: [30, -6, 0] }], [3, { chest: [18, 0, 0], head: [26, 6, 0] }]] },
 };
-const MANNER = (i) => ({ ...FOLK, moves: { ...HEROES.monk.moves, idle: [['plain/idle', 'plain/idle2'], ['plain/idle3', 'plain/idleb'], ['axe/unarmed-idle', 'axe/unarmed-idle-looking2']][i % 3], keep: null, rest: .8, fidget: .4 }, clips: { ...FOLK.clips, ...HANDS } });
+const MANNER = (i) => ({ ...FOLK, moves: { ...PLAIN, idle: [['plain/idle', 'plain/idle2'], ['plain/idle3', 'plain/idleb'], ['axe/unarmed-idle', 'axe/unarmed-idle-looking2']][i % 3], keep: null, rest: .8, fidget: .4 }, clips: { ...FOLK.clips, ...HANDS } });
 /** Who of the first game's market still lives here. job: wall (throws from the walk), hands (mends the gate), home (stands before the chapel). */
 const PEOPLE = [['folk_halvard', 'wall', -7.7], ['folk_greta', 'wall', 7.7], ['folk_dain', 'hands', -1.0], ['folk_bess', 'hands', 1.1], ['folk_rowan', 'wall', -12.2], ['folk_marta', 'home', 1.5], ['folk_odo', 'home', -1.4], ['folk_pip', 'home', .2]];
 /** The twin of what sunder() writes into a body's shader, for WebGPU: node hooks on the same materials. The place is moved after three has moved the bones, as there; the shadow opens with it (three hands the shadow pass the same place).

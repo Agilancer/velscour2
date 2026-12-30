@@ -29,7 +29,7 @@ async function aim(b) {
     tick(b, 30);
     b.peace(false);
     tick(b, 65);
-    const arrow = () => b.hands.R.children.find((m) => m.visible && m.material?.vertexColors);
+    const arrow = () => { let a; b.hands.R.traverse((m) => { if (m.visible && m.material?.vertexColors) a = m; }); return a; };
     for (const name of ['swing1', 'swing2', 'swing3', 'swing4']) {
       const shot = b.rig.play(name), label = [suit, model, name].join(' ');
       const release = shot.c.ev.find(([, event]) => event === 'cast')[0];

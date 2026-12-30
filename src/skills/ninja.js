@@ -2,7 +2,7 @@
 import { discharge } from './discharge.js';
 // charms nailed to things that should not move, and old small spirits that come when the hands say the right word. One red in every picture, never two. See kit.js for the words.
 import * as THREE from 'three';
-import { P, T, K, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
+import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { voiced } from './noise.js';
 
 export const models = [];
@@ -81,7 +81,6 @@ export default voiced({
   // for one breath the rain stands still. Then every drop of it is two
   'Iaido': {
     pal: [moon, red], trail: false,
-    clip: K(.92, [[.06, 'step'], [.31, 'hit']], [[.10, { chest: [26, 44, 0], spine: [10, 14, 0], hips: [6, 12, 0], aR: [-.42, -.80, .44], fR: [-.90, -.18, .30], hR: [-.30, -.20, -.93], aL: [.36, -.80, -.30], fL: [-.30, -.30, .85], hL: [0, -.2, .9], root: [-.02, -.34, -.10], kL: [.05, 0, -.42], kR: [.05, 0, .40], head: [-18, -30, 0] }], [.27, { chest: [30, 50, 0], spine: [12, 16, 0], hips: [6, 14, 0], aR: [-.48, -.80, .36], fR: [-.92, -.20, .22], hR: [-.24, -.22, -.95], aL: [.36, -.82, -.34], fL: [-.30, -.34, .85], root: [-.02, -.38, -.14], kL: [.05, 0, -.44], kR: [.05, 0, .42], head: [-20, -34, 0] }, 'l'], [.33, { chest: [16, -52, 0], spine: [6, -18, 0], hips: [2, -12, 0], aR: [.92, -.06, .30], fR: [.96, .06, .22], hR: [.86, .10, -.42], aL: [.42, -.60, -.62], fL: [.20, -.30, -.85], root: [.04, -.30, .30], kL: [.05, 0, -.50], kR: [.05, 0, .54], head: [-8, 40, 0] }, 'i'], [.66, { chest: [14, -54, 0], spine: [6, -18, 0], hips: [2, -12, 0], aR: [.92, -.10, .28], fR: [.96, .02, .20], hR: [.84, -.04, -.46], aL: [.42, -.60, -.62], fL: [.20, -.30, -.85], root: [.04, -.31, .31], kL: [.05, 0, -.50], kR: [.05, 0, .54], head: [-8, 42, 0] }]]),
     snd: { wind: [['~tone', .10, 1900, 1900, .30, 'sine']], cast: [['~hiss', .9, 7000, 11000, .05, 6], ['anvil', .16, 2.4], ['drip', .4, 1.4, .34], ['drip', .35, 1.7, .42], ['drip', .3, 1.2, .50]], hit: [['slash', .8, 2.0, .12]] },
     rain(s, dx, dz, l) {
       const c = s.c, R = s.halted = { t: 0, on: true }; for (let i = 0; i < 20; i++) { const d = .9 + (i + rnd(.1, .9)) / 20 * (l - 1), e = rnd(-1.15, 1.15) * (.5 + d / l), y = rnd(.5, 2.3), X = c.x + dx * d + dz * e, Z = c.z + dz * d - dx * e, size = rnd(.60, .95), w = rnd(.02, .12), m = rnd(-.5, .5);

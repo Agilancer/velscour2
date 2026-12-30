@@ -287,6 +287,8 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 **28 December, painted effects.** `src/game/afflictions.js` reads the active timers and stamps the artwork into the existing particle batch. LAN appends one visual bit mask per pose. Keep the bit order stable. `assets/ui/vigil.webp` supplies the interactive cues. The Elder Hearth and the ending fetch their textures only for those scenes.
 
+**The Lancer's war banner, 29 December.** `src/skills/warbanner.js` is the whole of it: a cloth of 9 by 15 points that falls by its own weight, a roll at its lower edge, a pole in a socket at the chest bone. `BANNER` holds its measures. `signature.worn` in `skills/lancer.js` tells it how far to be out; `run.fallen` is asked for by `hero.js` when he is dead, so that it goes down with him. Where it falls is chosen by `side`: the floor map knows a pew only as a disc about its middle, so `around` asks the pieces themselves (`herd.box`, `herd.list`), and `HIS` keeps it off the place where he falls himself. What else belongs to a hero and stands beside him in the world gets into his outline through `root.userData.also` (`render/outline.js`). The cloth is painted by `tools/forge/warbanner.py`: colour, relief, and what burns when it is full (`_e`: thread and stone only). After a change: `node tools/tests/banner.js`, with `gpu=webgpu` too, and the sheets of `tools/review/banner.js` (grow, turn, run, stop, blow, fire, die).
+
 **Watchers.** The first module in `index.html` starts the eyes on the logo canvas while the game imports. In `src/ui/front.js` the title loads in parallel with the home. It takes over the renderer after the eyes fade. Keep both readiness checks and the direct entry bypass. Run `node tools/tests/watchers.js` for both loading orders, pointer input, rotation, disposal and fallback.
 
 **28 December, tablets.** Auto now scales the capped backing size, measures active play and can recover full resolution. WebGPU batches bloom and shares skeleton data for lamp shadows. Both renderers reuse lighting data and skip depth work on permanent outlines. See [the tablet checks](MOBILE_RENDERING.md#tablet-and-phone-changes).
@@ -484,6 +486,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**The Lancer's banner** (29 December) has not been looked at on real stairs or on the way from one land into the next, and no phone has given a number for it (here: within the budget of `perf.js class=lancer q=mid`). Left of the critics' wishes (all "should", [round 3](critics/lancer_banner/round3_artist.md)): pole and crossbar are one flat grey and thin, they want half as much again and wood or browned iron with a light and a dark side; the lower half of the full cloth is more brown than navy, probably from the gold lamp at its hem. Of twelve falls measured, two laid a part of the cloth (9 and 26 %) into low rubble or a heap of books.
+
 **A smaller picture was slower on the iPhone, twice of three times** (half as wide while playing: 37 and 45 a second against 52 to 60, then 58). Held still the smaller picture is cheaper, as it must be. Not understood: the card's clock under a light load, or how Safari lays a small canvas over a large screen, are guesses. Until it is, do not trust `MobileResolution` to help there, and measure before lowering a budget.
 
 **Sixty at high on the owner's iPhone is not reached** (10.5). **In a fight the script alone took 10 ms on average and 68 to 92 at worst there**; here the same fight is 5.5 and 35, the rigs first (`solve`, `dangle`, `update` in `anim/rig.js`). Nobody has looked for the worst ones on the phone: the overlay names their length, not their cause.
@@ -667,6 +671,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 2. Read the three rows at the tiny picture against the same three at full size (twelve rows about what in a body costs have all said no) and build what the paper's table says for it. Put the old way beside the new as a row of `?bench`, so that one screenshot says whether it helped, and take it out again if it did not (as was done with the discard).
 3. Then the script in a fight: `?frames` gives its worst. Find it before guessing; a `?bench` table by part of the world's step would be the tool, as the second table was for the picture.
 4. WebGPU on phones comes last. What a second model proposed for it (phone budgets for lamps, shadows and the passes behind the scene; one encoder for those passes) is sound and unmeasured; its first point, the discard, is disproved.
+
+**29 December, the Lancer's banner.** Done and approved. The animation rebuild on its own branch gives him other moves: when it is merged, film the banner again (`tools/review/banner.js`, run, blow and die first), because the pole hangs on his chest bone.
 
 **Homunculus, 28 December.** The first free upgrade uses the quest dialogue queue. The final gesture and skip share one guarded grant. Check `tools/tests/conversations.mjs` after changing the shop, quest queue or dialogue audio.
 

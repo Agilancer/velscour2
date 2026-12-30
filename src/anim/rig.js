@@ -436,6 +436,7 @@ export class Rig {
       if (sj >= 0) this.dangle(this.spr[sj], i, p, dt, st, cy, sy, sc, ft);
       if (p < 0) for (let c = 0; c < 4; c++) wq[q + c] = lq[q + c]; else qMul(wq, q, wq, p * 4, lq, q);
     }
+    if (this.def.moves?.shrug && !this.def.quad) { this.shrug('L'); this.shrug('R'); }
     this.warded = this.def.moves?.ward ? this.ward() : false;
     if (this.holds) for (const h of this.holds) if (h.pull) this.draw(h, dt);
     if (this.fists && this.def.moves?.heft) { this.heft('R', dt); this.heft('L', dt); }
@@ -541,6 +542,12 @@ export class Rig {
     bend(a, one(up), one(E1)); bend(e, one(sub(H, E)), one(H1)); for (let i = 0; i < 4; i++) wq[j * 4 + i] = keep[i]; qInvMul(lq, j * 4, wq, par[j] * 4, wq, j * 4); this.follow(j);
     const z = look(), d2 = Math.hypot(z[0], z[1], z[2]), lever = z[3], want = lever > .12 * sz ? Math.min(.75, Math.max(0, R - d2) / lever) * k : 0; h.q = (h.q || 0) + (want - (h.q || 0)) * (1 - Math.exp(-(want > (h.q || 0) ? 60 : 16) * dt)); if (h.q < .002) return;          // what the arm cannot give the wrist does
     const u = [T[0], T[1], T[2]], x = [u[1] * N[2] - u[2] * N[1], u[2] * N[0] - u[0] * N[2], u[0] * N[1] - u[1] * N[0]], xl = Math.hypot(...x); if (xl < .05) return; const sn = Math.sin(h.q / 2) / xl; T[20] = x[0] * sn; T[21] = x[1] * sn; T[22] = x[2] * sn; T[23] = Math.cos(h.q / 2); for (let i = 0; i < 4; i++) T[24 + i] = wq[j * 4 + i]; qMul(wq, j * 4, T, 20, T, 24); qInvMul(lq, j * 4, wq, par[j] * 4, wq, j * 4); this.follow(j);
+  }
+  /** Nobody lifts an arm out of the shoulder joint alone: from the level on the collar bone goes up with it, `moves: { shrug: 24 }` degrees when the arm stands upright, less what the pose has already. The arm keeps its direction; without this the skin between a level shoulder and an upright arm is drawn to a stick. */
+  shrug(s) {
+    const { wp, wq, lq, rp, par, id } = this, c = id['clav' + s], a = id['arm' + s], f = id['fore' + s], ch = this.chestI; if (c === undefined || a === undefined || f === undefined || ch === undefined || par[a] !== c) return;
+    const u = unit([0, 1, 2].map((i) => wp[f * 3 + i] - wp[a * 3 + i])); qRot(T, 0, wq, ch * 4, 0, 1, 0); const up = [T[0], T[1], T[2]], e = sstep(.10, .85, dot(u, up)); if (e < .01) return; const d = unit([0, 1, 2].map((i) => wp[a * 3 + i] - wp[c * 3 + i])), r = unit([rp[a * 3], rp[a * 3 + 1], rp[a * 3 + 2]]), add = this.def.moves.shrug * DEG * e - Math.max(0, Math.asin(clamp(dot(d, up), -1, 1)) - Math.asin(clamp(r[1], -1, 1))); if (add < .01) return;
+    const x = cross(d, up), l = Math.hypot(...x); if (l < .1) return; const sn = Math.sin(add / 2) / l; T[20] = x[0] * sn; T[21] = x[1] * sn; T[22] = x[2] * sn; T[23] = Math.cos(add / 2); for (let i = 0; i < 4; i++) { T[24 + i] = wq[c * 4 + i]; T[28 + i] = wq[a * 4 + i]; } qMul(wq, c * 4, T, 20, T, 24); qInvMul(lq, c * 4, wq, par[c] * 4, wq, c * 4); qInvMul(lq, a * 4, wq, c * 4, T, 28); this.follow(c);
   }
   /** The wrist has had its say and what is held still passes too near the head: then the whole arm goes aside from the shoulder, elbow, wrist and weapon as they are. */
   aside(h) {

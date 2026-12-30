@@ -280,6 +280,18 @@ Check what comes back: read the diff, run the tests, open the pictures. Then com
 
 **The three critics** (`character-artist`, `creature-animator`, `technical-art-lead`, ready in `.claude/agents`) judge pictures only and never see each other's notes. How a round is held, word for word: [`briefs/critics.md`](briefs/critics.md); scale and rules: [`critics/BRIEF.md`](critics/BRIEF.md); verdicts so far: `critics/round2`, `critics/round3`.
 
+### The Barbarian, stopped in the middle (29 December 2026, evening)
+
+The owner looked at him in the before/after viewer (`node tools/review/compare.mjs hero=barbarian rev=72cba254 port=8131`) and ordered, before anything else:
+
+1. **Shoulders.** Almost every swing looks as if he dislocates them, `slam` worst. He may bend only as a human does. Next step: a test that measures every joint of every deed against human limits (the numbers stand in `.claude/agents/human-physiologist.md`), old version beside new; then the rig keeps to them (`shrug` in `src/anim/rig.js` only lifts the collar bone, nothing limits the upper arm); then every deed again.
+2. **The second swing was much better before** (`git show 72cba254:src/anim/own/barbarian.js`, `swing2`, a level cut with the whole trunk in it): build the new one after it.
+3. **Five critics** from now on: `human-physiologist` and `weapon-master` join the three. All five look at all pictures.
+4. **Three times the frames, from 16 angles**: 28 moments so far (`sixteen()` in `tools/review/blend.py`), at least 84 from now on.
+5. Then the whole round again from the start.
+
+Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's boot (`loll` in `rig.js`), seat before back, no weapon under a skull (`shove` in `body.js`). Still open from it: left haft over his mouth in `swing2`, Howl and Taunt alike, Grim Ward, Earthquake and Leap Attack alike, one leg in the air after Boulder Toss and Double Throw, the zigzag at the start of `swing5`, `guard` crosses only from in front.
+
 ## 10. Where everything stands
 
 **29 December, all hero motion from zero** (`claude/ual-rebuild`). `tools/motion/ual_read.py` reads the two packs, `fit.py` lays a clip on a hero, `pack.py` writes `assets/motion/<set>.bin`; the deeds of a hero are written in `src/anim/own/<class>.js` with `kit.js` and `deeds.js`. The law for whoever holds a haft, in the owner's own drawing: it lies square across the forearm (72 to 90 degrees) in a closed fist, the wrist straight, the heavy head hangs and trails, the edge leads. `heft` in `rig.js` keeps it; `wrists.mjs`, `hafts.mjs` and `edges.mjs` measure it; `tools/review/palms.js` shows it, and only the picture is proof. The boots of whoever dies now push aside what he dropped (`shove` in `src/game/body.js`, `bootTip` in `rig.js`).

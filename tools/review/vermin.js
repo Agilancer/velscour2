@@ -1,5 +1,5 @@
 // Pictures of what crosses (src/live/species.js): node tools/review/vermin.js <out.png|out.webp> [cell 300] [ids] [moment 1.2]
-// With `dark` as the fifth word: the outlines alone, one even bone on nothing (assets/ui/vermin_dark.webp, for what was not caught yet): node tools/review/vermin.js assets/ui/vermin_dark.webp 160 '' 1.2 dark
+// With `dark` as the fifth word: the outlines alone, one even bone on nothing (assets/ui/vermin_dark.webp, for what was not caught yet): node tools/review/vermin.js assets/ui/vermin_dark.webp 160 -- 1.2 dark
 // The sheet of the vermin book (assets/ui/vermin.webp, six in a row) is made with: node tools/review/vermin.js assets/ui/vermin.webp 160
 const { open } = require('../tests/lib'), fs = require('fs'), [, , out = 'vermin.png', cell = 300, ids0 = '', at = 1.2, dark = ''] = process.argv, ids = ids0 === '--' ? '' : ids0;
 (async () => {

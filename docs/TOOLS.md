@@ -193,7 +193,7 @@ looks/<name>.jpg: four sides, the face, the game camera, phone size.   moves/<na
 
 ```text
 How the critters move, for the critics: each crosses past the hero in the game itself, one row to a kind: eight pictures from the game's own camera, near, a tenth of a second apart (every: another step), then the ninth as large as a phone shows it.
-node tools/review/critterfilm.js <out.png> <ids, comma> [every .10] [cell 200] [gpu=webgl]
+node tools/review/critterfilm.js <out.png> <ids, comma> [every .10] [cell 200] [area forsaken_wilds] [gpu=webgl]
 ```
 
 ### `tools/review/deeds.js`
@@ -556,6 +556,7 @@ Every screen of the interface at all four sizes, two browsers at a time, and wha
 
 ```text
 Pictures of what crosses (src/live/species.js): node tools/review/vermin.js <out.png|out.webp> [cell 300] [ids] [moment 1.2]
+With `dark` as the fifth word: the outlines alone, one even bone on nothing (assets/ui/vermin_dark.webp, for what was not caught yet): node tools/review/vermin.js assets/ui/vermin_dark.webp 160 -- 1.2 dark
 The sheet of the vermin book (assets/ui/vermin.webp, six in a row) is made with: node tools/review/vermin.js assets/ui/vermin.webp 160
 ```
 

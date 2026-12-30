@@ -16,6 +16,8 @@
   .stick { --s: calc(var(--u) * 2.12); bottom: calc(var(--orb) + 31px + var(--sb)); } .walk { left: 2px; } .strike { right: 2px; } .strike s { inset: -14px -14px 0 0; }
   .sticks .flask, .sticks .auto { bottom: calc(var(--u) * 3.66 + 7px); } .sticks .madb { left: calc(50% - var(--m) / 2); right: auto; bottom: calc(var(--u) * 3.91 + 25px); } .sticks .flask { left: calc(50% - var(--u) * 1.34 - 23px); } .sticks .auto { right: calc(50% - var(--u) * 1.34 - 27px); }
   .sticks .feed { bottom: calc(var(--u) * 5.22 + 6px + var(--sb)); } .sticks:has(.vhint span) .feed { bottom: calc(var(--u) * 5.22 + 88px + var(--sb)); } .sticks .vask { bottom: calc(var(--u) * 5.12 + 42px + var(--sb)); } .sticks .vhint { bottom: calc(var(--u) * 5.2 + 28px + var(--sb)); }
+  /* while a line of help stands under it, one plate with its name and no more: two of them lie on the hero */
+  .sticks:has(.vhint span) .got:nth-last-child(n + 2), .sticks:has(.vhint span) .got small { display: none; } .sticks:has(.vhint span) .got { max-width: min(78vw, 300px); min-height: 0; height: 32px; box-sizing: border-box; padding-block: 3px; } .sticks:has(.vhint span) .got .ic { width: 22px; height: 22px; } .sticks .vhint { z-index: 3; } .sticks:has(.vhint span) .got > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   [data-by=pad] .flask { left: 13px; } [data-by=pad] .auto { right: 13px; }
 }
 @media (orientation: portrait) and (max-height: 720px) { .sticks .feed, .sticks:has(.vhint span) .feed { bottom: auto; } .sticks .vask.doors { bottom: calc(var(--u) * 5.12 + 20px + var(--sb)); } .sticks:has(.vask.doors.in) .tl, .sticks:has(.vask.doors.in) .feed { visibility: hidden; } }
@@ -43,6 +45,7 @@
 /* orders in a siege and on the airship: they stand on the left as soon as a thumb is on the right, and the cross of a controller gives them */
 .ordered.seals:not(.lined) .feed, .ordered.seals:not(.lined) .streak { left: calc(66px + var(--sl)); } .ordered.lined .streak { top: 98px; left: calc(174px + var(--sl)); } @media (orientation: portrait) { .ordered .got:nth-last-child(n + 2) { display: none; } } @media (orientation: portrait) { .ordered .streak { left: calc(66px + var(--sl)); } } [data-by=pad] .ordered .btns :is([data-b=dl], [data-b=du], [data-b=dr]) { display: none; }
 /* what is called out stays clear of the orders on the left and of the buttons on the right */
+@media (orientation: landscape) and (max-height: 520px) { #ui:not(.thumbs):not(.asking):not(.bossed) .call { left: calc(274px + var(--sl)); right: calc(318px + var(--sr)); padding: 0; font-size: 22px; text-wrap: balance; } #ui:not(.thumbs):not(.asking):not(.bossed) .call .big { font-size: 46px; } }
 @media (orientation: landscape) and (max-height: 520px) { .thumbs.asking .worked { display: none; } .ordered .buffs { top: 41px; } .ordered.lined .gauge span { display: none; } .ordered.lined .buffs { left: calc(8px + var(--sl)); top: 58px; } .ordered.lined .feed { top: calc(140px + var(--st)); bottom: auto; } .ordered.sticks:not(.thumbs):not(.lined):has(.vhint span) .feed { bottom: calc(var(--u) * 4.7 + 72px + var(--sb)); } .ordered .call, .thumbs .call { left: calc(92px + var(--sl)); right: calc(206px + var(--sr)); padding: 0; text-wrap: balance; } [data-by=pad] .feed { bottom: calc(var(--orb) + 30px + var(--sb)); } }
 /* a finger that lands on a card may go on walking */
 .vask button { touch-action: none; }
@@ -75,4 +78,4 @@ samp:is([data-b=dl], [data-b=dr], [data-b=du], [data-b=dd]) { --b: 0deg; } samp:
 .holds .pick button svg { display: block; width: 46px; height: 24px; margin: 1px auto 2px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .holds .pick button svg .f { fill: currentColor; stroke: none; }
 @media (prefers-reduced-motion: reduce) { .knob, .held:not(.stick), .stick { transition: none; } }
 /* while the hand shows how things break (live/lesson.js) nothing else is written over the picture */
-.teaching .feed, .teaching .call, .teaching .vhint, .teaching .streak, .teaching .dare { visibility: hidden; }
+.teaching .feed, .teaching .worked, .teaching .buffs, .teaching .call, .teaching .vhint, .teaching .streak, .teaching .dare { visibility: hidden; } .teaching .fire { opacity: .25; }

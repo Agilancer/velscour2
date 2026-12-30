@@ -1,0 +1,29 @@
+// The Lancer's war banner, in the running game: it grows with Valor and never shrinks before it is spent, stays full while the Order rides, rolls up after; nothing goes through his head or the floor;
+// it goes with him over stairs, into another suit, into death and back; a conversation hides it; going to another land leaves nothing of it behind.   node tools/tests/banner.js [gpu=webgpu]
+const { open } = require('./lib.js'), gpu = process.argv.find((s) => s.startsWith('gpu='))?.slice(4);
+(async () => {
+  const o = await open({ viewport: { width: 200, height: 160 }, dpr: 1 }), P = o.page, t0 = Date.now(); await P.goto(`${o.url}?go&whole&class=lancer&seed=3&q=low&lvl=12${gpu ? '&gpu=' + gpu : ''}`); await P.waitForFunction('window.READY || window.FAILED', null, { timeout: 90000 }); await P.waitForFunction(() => APP.G.live, null, { timeout: 40000 });
+  const R = await P.evaluate(async () => {
+    APP.hold = true; const G = APP.G, st = G.stage, bad = [], say = [], ok = (c, t) => { (c ? say : bad).push(t); }, wait = (ms) => new Promise((r) => setTimeout(r, ms)), quiet = () => { G.live = false; for (const f of G.foes.slice()) { if (f.lamp) st.lights.remove(f.lamp); G.wardrobe.give(f.body); } G.foes.length = 0; };
+    quiet(); let H = G.hero; H.hpMax = H.hp = 1e9; const home = { x: H.x, z: H.z }, go = (sec, n) => { for (let t = 0; t < sec; t += 1 / 60) { G.stop = 0; if (n !== undefined) H.sig.n = n; G.update(1 / 60); st.age(1 / 60); } };
+    const found = () => st.S.children.filter((m) => m.isMesh && m.userData.held && m.geometry.boundingSphere?.radius === 1.7), cloth = () => found()[0], own = () => H.body.root.userData.also || [];
+    go(.1, 0); for (let i = 0; i < 60 && !cloth(); i++) { await wait(100); go(.05, 0); } if (!cloth()) return { bad: ['there is no banner at all'], say };
+    const M = () => { const m = cloth(), p = m.geometry.attributes.position, C = 9, N = 15; let low = 9, top = -9, nan = 0; for (let i = 0; i < C * N; i++) { const y = p.getY(i); if (!Number.isFinite(y)) nan++; low = Math.min(low, y); top = Math.max(top, y); } return { len: top - low, low, top, nan, m, p }; };
+    const L = []; for (let n = 0; n <= 20; n++) { go(n ? .5 : 2, n); L.push(M().len); } ok(L.every((l, i) => !i || l > L[i - 1] - .05) && L[20] > L[0] * 3.5, `it grows with every Valor: ${[0, 5, 10, 15, 20].map((i) => L[i].toFixed(2)).join(' ')} m`);
+    let near = 9, floor = 9, nan = 0; const h = st.aim.clone(); for (let i = 0; i < 240; i++) { H.yaw += .05; if (i % 60 === 0) H.x = home.x + (i % 120 ? .8 : 0); go(1 / 60, 20); const q = M(); H.body.at('head', h); nan += q.nan; for (let k = 9; k < 135; k++) { const y = q.p.getY(k); floor = Math.min(floor, y); if (y < h.y + .2) near = Math.min(near, Math.hypot(q.p.getX(k) + q.m.position.x - h.x, q.p.getZ(k) + q.m.position.z - h.z)); } } H.x = home.x; H.z = home.z;
+    ok(near > .12, `turning and jumping about, no cloth in his head: nearest ${near === 9 ? 'none beside it' : near.toFixed(2) + ' m'}`); ok(floor > .03, `none in the floor: lowest ${floor.toFixed(2)} m`); ok(!nan, 'every point is a number');
+    ok(own().length === 3 && own()[0] === cloth(), 'cloth, pole and harness are outlined with him'); const uf = cloth().material.userData.u.uFoot.value, hf = H.body.u.uFoot.value; go(.1, 20); ok(Math.hypot(uf.x - hf.x, uf.y - hf.y) < .1, 'it stands on the ground under his feet');
+    // it is spent: full while they ride, rolled up after. Nobody is near before it is measured, or he spends it by himself
+    go(1.5, 20); const full = M().len; const p = G.nav.free(H.x + 3, H.z), f = G.spawn(G.packs[0].mix.of[0][0], p.x, p.z, 1, { asleep: false }); f.think = () => {}; f.beat = () => {}; f.hp = f.hpMax = 1e9;  H.sig.n = 0; H.S.go(H, G, f); go(.8); const ride = M().len; f.hp = 0; f.dead = true; G.foes.length = 0; H.sig.n = 0; go(3, 0); const after = M().len; ok(ride > full * .8 && after < full * .4, `spent: ${full.toFixed(2)} m, while they ride ${ride.toFixed(2)}, after ${after.toFixed(2)}`);
+    // a conversation hides what he wears: the key every book's things have
+    const K = H.wornShow.own.map((x) => x[1]).filter((k) => 's' in k), S0 = K.map((k) => k.s); K.forEach((k) => { k.s = 0; }); go(.1, 10); ok(!found().some((m) => m.visible), 'hidden in a conversation'); K.forEach((k, i) => { k.s = S0[i]; }); go(.1, 10); ok(found().every((m) => m.visible), 'and back after it');
+    // he dies, and gets up
+    go(1, 14); const up = M().top; H.dead = true; H.hp = 0; G.fallen(1, 0); go(4); const d = M(); ok(d.top < .8 && d.low > .02, `he falls and it lies with him: ${up.toFixed(2)} m high, then ${d.top.toFixed(2)}`); G.revive(); H.hpMax = H.hp = 1e9; H.busy = 0; go(3, 14); ok(M().top > up - .5, `he gets up and it stands: ${M().top.toFixed(2)} m`);
+    // another suit: another body may be under it
+    const old = H.body, sv = H.save, b = await G.wardrobe.hero(sv.cls, sv.gear); old.root.removeFromParent(); H.body = b; st.S.add(b.root); go(.5, 14); ok(own()[0] === cloth() && !old.root.userData.also, 'another body: it goes over to him'); old.dispose();
+    // gone from here: nothing left
+    const lights = st.lights.all.size; const show = H.wornShow; show.end(0); H.wornShow = null; ok(!found().length && !H.body.root.userData.also && st.lights.all.size < lights, 'ended: no mesh, no outline and no lamp is left'); go(.2, 5); for (let i = 0; i < 40 && !cloth(); i++) { await wait(50); go(.05, 5); } ok(found().length === 1, `begun again: ${found().length} banner`);
+    return { bad, say };
+  });
+  for (const s of R.say) console.log('ok   ', s); for (const s of R.bad) console.log('WRONG', s); console.log(R.bad.length || o.errors.length ? `FAILED: ${R.bad.length}, page errors ${o.errors.length}` : 'ok', ((Date.now() - t0) / 1000).toFixed(0) + 's'); await o.close(); process.exit(R.bad.length || o.errors.length ? 1 : 0);
+})().catch((e) => { console.log('FAILED', String(e.stack || e).slice(0, 900)); process.exit(1); });

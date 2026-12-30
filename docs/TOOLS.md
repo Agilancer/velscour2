@@ -115,6 +115,15 @@ The bag with a hero of level 30 and seventeen things in it: every state in one v
 item: something better from a suit is tried on.  worn: the weapon in the hand.  near: the glass, close to the hero.  Overlaps and small targets: tools/review/ui.js only=bag
 ```
 
+### `tools/review/banner.js`
+
+```text
+The Lancer's war banner as it grows, in the real game: one sheet of moments, each at full size.
+  node tools/review/banner.js <out.png> [show=grow|turn|run|fire|let|blow|stop|die] [n=20] [size=390x844] [zoom=1.5] [near=1: only he and his banner, three times as many pixels] [gpu=webgpu] [q=high]
+  grow: Valor 0, 5, 10, 15, 20 of 20, standing · turn, run: n of 20, standing and running, from sixteen sides · fire: the signature from full to rolled up
+  in time: let: five more Valor at once, every .08 s · blow: full, standing, every .1 s · stop: he runs and stands still, every .1 s · die: he falls, every .25 s
+```
+
 ### `tools/review/bare.mjs`
 
 ```text
@@ -682,6 +691,13 @@ All twenty at once, three browsers side by side: sh tools/tests/bal.sh [mins] [s
 ```text
 Lets heroes play the whole area alone, as fast as the clock allows, and says how it went.
   node tools/tests/balance.js classes=paladin,ranger mins=12 seed=3 lvl=1
+```
+
+### `tools/tests/banner.js`
+
+```text
+The Lancer's war banner, in the running game: it grows with Valor and never shrinks before it is spent, stays full while the Order rides, rolls up after; nothing goes through his head or the floor;
+it goes with him over stairs, into another suit, into death and back; a conversation hides it; going to another land leaves nothing of it behind.   node tools/tests/banner.js [gpu=webgpu]
 ```
 
 ### `tools/tests/bench.js`
@@ -2381,6 +2397,14 @@ The last hand for things that are held or hung (assets/models/w_*.glb): paint by
 How a hero looks in the game itself, as near as one likes: NODE_PATH=$(npm root -g) node tools/forge/touchview.js <out.jpg> <class> [shots]
 shots: names from the list below (front,side,back,face,bust,game ...) or yaw:tall:bone:up:pitch (0:.15:head:.03:.05 is a face, very near); PX=640 size, COLS=4
 a shot with @clip:share looks at a moment of a deed: bust@cast:.5,bust@hurt:.3,bust@die:.9
+```
+
+### `tools/forge/warbanner.py`
+
+```text
+Paints the Lancer's war banner (src/skills/warbanner.js): the Order's gilt V and its ruby on navy wool, as the first game drew it, but as cloth: smooth outlines out of
+the pixels, thread, weave, grime, old blood, moth holes and a frayed hem. Lit flat; the game does the shading. Nothing is generated or bought: only this drawing is read.
+  python tools/forge/warbanner.py <banner_skin_source.webp of the first game: assets/source/classes/lancer/banner/> [out folder, assets/tex] [a big picture to look at]
 ```
 
 ## Making: sculpted from numbers (`tools/forge/models`)

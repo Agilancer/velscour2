@@ -4,6 +4,8 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
+**The picture is no longer washed out** (29 December). Less than half of the glow, a third of the lamp haze, exposure times .86, more contrast, and everybody's paint a little lighter and much sharper, the face most ([the light](style/light_and_colour.md), [the paint](FORGE.md)). Looked at by its maker, not by the critics, and on the branch where the heroes are being made anew, which has the same light and paint: all 95 places that can be entered on the desktop (WebGPU, high) and upright on a phone (WebGL2, mid), 15 of them on a phone lying down, four at low; the hall with all twenty heroes in three sizes, the bag, the town, the viewer. On `main` itself: four places and eight heroes in the hall. Twelve dark places have more light of their own. **Not looked at: a real phone, and the pictures in `docs/look`, which still show the old look.**
+
 **[The phone: where it stands](MOBILE_RENDERING.md#where-it-stands-read-this-first)** (29 December). **Sixty at high on the owner's iPhone 17 Pro Max is not reached:** WebGL2 high makes 48 to 60 pictures a second when the phone is cool and 22 to 29 in a long fight; WebGPU makes 13 to 29 and is off every rung of a phone. Measured on the phone itself (`?bench`, `?frames`): a picture costs the card 6 to 9 ms and the bodies are most of it; script is 4 ms calm, 10 in a fight. Done and staying: one sample a pixel with smoothed and sharpened edges, budgets by pixels, a ladder that climbs from mid to high by itself, code fetched anew on every visit. Tried, measured and wrong: fewer pixels, WebKit's indirect draws, the interface, a shader that may discard. Seven guesses about the bodies were measured there and none was it (sides, triangles, wounds, detail, lamps, hidden surfaces, shadow). **Built on what they said, not yet measured there: no skeleton's bones are written in the middle of the scene any more (`render/bones.js`). Next: the owner's `?bench` screenshot, `bones written late` against `as it plays`.** One phone, one browser, one day: nothing else has given a number.
 
 **[Online Multiplayer](ONLINE.md)** supports username and password accounts, browser password managers, optional 30-day sign-in, a separate online roster for solo and eight-player co-op, optional encrypted offline backups and public or private desktop-hosted parties. The game stays on GitHub Pages. IONOS handles accounts, matchmaking and relay traffic. The [release checklist](online/TESTING.md) separates automated tests from the physical-device checks still needed.
@@ -13,6 +15,14 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 | Character art | Motion | Technical art |
 |---|---|---|
 | 8 APPROVE | 8.5 APPROVE | 7.5 REJECT, then 8.5 APPROVE |
+
+**The Lancer's war banner**, 29 December. What he wears of his Valor is no longer ten metal pennons but one cloth on a pole on his back, as in Velscour and Hollowbound: it is let out with every hit, the last few let the pointed end fall, full it burns, it stays out while the Order rides and is rolled up after. It goes down with him when he falls. `src/skills/warbanner.js`; test: `node tools/tests/banner.js`; pictures: `node tools/review/banner.js out.png show=grow`. After round 3 its points were cured by the critics' own numbers (the fall chooses its place by the true footprints of the furniture, a stronger glow, more drag on the roll, bigger sparks), measured and looked at, but not shown to them again. Not looked at: on real stairs, and on the way from one land into the next.
+
+| The banner | Artist | Animator | Technical art |
+|---|---|---|---|
+| Round 1 | [8 APPROVE](critics/lancer_banner/round1_artist.md) | [7 REJECT](critics/lancer_banner/round1_animator.md) | [8 APPROVE](critics/lancer_banner/round1_technical.md) |
+| Round 2 | [8.5 APPROVE](critics/lancer_banner/round2_artist.md) | [8.5 APPROVE](critics/lancer_banner/round2_animator.md) | [8.5 APPROVE](critics/lancer_banner/round2_technical.md) |
+| Round 3 | [9 APPROVE](critics/lancer_banner/round3_artist.md) | [8.5 APPROVE](critics/lancer_banner/round3_animator.md) | [8.5 APPROVE](critics/lancer_banner/round3_technical.md) |
 
 **Painted combat effects.** Fire, poison and bleeding move with the victim. Ice and chains bind the feet. A single sign at the shoulder shows the most urgent curse or loss of control. The Hand, finishing blow, parry, revival beats, souls, quest markers, siege controls and airship controls have new artwork.
 

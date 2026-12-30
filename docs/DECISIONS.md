@@ -34,6 +34,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **O** Stairs and height differences in every land, the finished ones too (27 December 2026; three pictures of another game were an inspiration for the stairs, not for the look). **S** The game goes on thinking on a flat floor and only the picture is lifted (`render/lift.js`): not one skill, foe or blow had to be touched, and nothing can fall through a stair. The land always rises away from the eye.
 - **S** No build step, no framework, three.js in the repository: any session can change anything within a minute and the owner can host it anywhere.
 - **S** One light grid instead of the renderer's lights: a hundred lamps cost what five did.
+- **O** Deep blacks and strong colour, never bright on bright; the heroes most of all. **S** So one grade lies over all moods (`GRADE` in `src/render/post.js`), in the shaders and not in the moods: rules, sieges and a restored picture write a mood's exposure again and would lose it or apply it twice.
 - **S** One blood map over the whole floor instead of decals: it never runs out.
 - **S** Skill looks are words of a small language (`src/skills/kit.js`), so that 720 of them can be written, measured and told apart.
 - **S** Only what is seen is drawn, only what is near is animated; the far levels of a model are made by us, not by the engine.

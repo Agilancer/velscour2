@@ -90,6 +90,13 @@ two degrees of a normal; which triangle belongs to which level, bone, region and
 - For Blender or any other program: `$PY tools/forge/pack.py --plain <model> <out.glb>`.
 - **The pictures of new models**: in a recipe `sheet=256 | 384 | 512 | 768 | 1024` and `press=(colour, creases, roughness)`; for a whole call `bake.py ... --sheet 512 --press 82,60,60`. 82, 60, 60 is the rule now: creases at 60 weigh half of what they do at 82, and side by side nobody can tell.
 
+## The paint pass: lighter and sharper, as it is read
+
+No model file is changed for this. `finer()` in `src/core/glb.js` goes once over the colour sheet of everybody who has bones (heroes in every suit, townspeople, keepers, foes, beasts) while the model is read: the dark and middle tones are lifted (`FINE.lift`, .92, a curve on the lightness: white stays white, a colour stays the colour it was; it was .84 until the evening of 29 December 2026, when the owner found everybody washed out), every dot is drawn a little crisper against its four neighbours (`FINE.sharp`), and the dots of the face more (`FINE.face`). `faceOf()` finds the face in the corners themselves: every triangle that hangs on the bone `head` and lies in the front half of it, drawn onto the sheet. Paint with holes cut into it (alpha under 255 anywhere) is left as it is. `?paint=0` in the address shows everybody as they lie on the disk.
+- **Sharpening is no detail.** On a sheet that was shrunk to a quarter the face is sixty dots across, and sharpening it gave speckles. What gave the Paladin his face back was reading his own suit at its full 2048 (`Wardrobe.hero` in `src/game/body.js`; a phone reads 1024): before, every body was shrunk to 1024 or 512 before it was drawn, whatever lay on the disk. People of the town are read at 1024, 768 and 384 for high, mid and low (`src/live/folk.js`; it was 1024, 512, 256).
+- The numbers were set by looking at faces from arm's length (`node tools/review/bench.mjs <out> paladin rows=front`). More than about .8 on the face draws noise; a lift under .8 washes out blood and gilding.
+- `paint.py` and the bands in `docs/look/bands.json` measure what lies on the disk, not what this pass makes of it.
+
 ## Faces are not thinned
 
 Phones, medium quality and every shadow draw a coarser figure. Thinned like a coat, a cheek becomes one flat triangle: the Ranger had a dark wedge from her eye to her chin, and a collar whose inside came through its outside. Near by she was sound; look at the level the phone draws.

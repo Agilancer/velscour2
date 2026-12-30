@@ -186,3 +186,26 @@ def sixteen(V, out, only=None, w=330, h=430, cols=6):
         if only and not (only[0] <= i < only[1]): continue
         fn = '%02d_%s.jpg' % (i, ''.join(c if c.isalnum() else '_' for c in name)); _shots(V, os.path.join(out, fn), around(V, m, f, lying=m.startswith('die')), cols, w, h); index[fn] = dict(w=w, h=h, cols=cols, title='%s   %s %.2f s' % (V['D']['hero'], name, f / V['moves'][m]['fps']), tiles=SIDES)
     json.dump(index, open(p, 'w')); print(len(L), 'moments'); return L
+def many(V, blows=None, each=9):
+    """The owner's order of 29 December 2026, three times the frames: 84 moments and more of one hero, dealt in threes, [(title, [(move, picture, words) x 3]) ...]. A blow has `each` of them: closer together around the hit (from .20 s before it to .16 s after), the rest over wind-up and way home."""
+    M = V['moves']; at = lambda m, t: max(0, min(M[m]['n'] - 1, round(t * M[m]['fps']))); L = []; ev = lambda m: next((e[0] for e in M[m]['ev'] if e[1] in ('hit', 'cast', 'throw', 'roar')), M[m]['n'] / M[m]['fps'] * .45)
+    def spread(m, n):
+        h = ev(m); end = (M[m]['n'] - 1) / M[m]['fps']; k = max(3, n - 4); near = [h - .20 + .36 * i / (k - 1) for i in range(k)]; near[min(range(k), key=lambda i: abs(near[i] - h))] = h; far = [h * .25, h * .5, h + (end - h) * .5, h + (end - h) * .8] if n > 6 else [h * .4, h + (end - h) * .5]; F = sorted({at(m, t) for t in near[:n - len(far)] + far if t > 0})
+        while len(F) < n and len(F) < M[m]['n']: g = max(range(len(F) - 1), key=lambda i: F[i + 1] - F[i]); F.insert(g + 1, (F[g] + F[g + 1]) // 2)
+        return [(m, f, '%s  %.2f s%s' % (m, f / M[m]['fps'], '  HIT' if f == at(m, h) else '')) for f in F]
+    L += [('stand', 0, 'stands, armed'), ('stand', M['stand']['n'] // 2, 'stands, the weight over')] + ([('peace', 0, 'at peace')] if 'peace' in M else [])
+    for w in ('walk', 'run'):
+        if w in M: n = M[w]['n']; L += [(w, n * i // 6, '%s, %d of 6' % (w, i + 1)) for i in range(6)]
+    S = blows or sorted(k for k in M if k.startswith('swing'))
+    for s in S: L += spread(s, each)
+    for s, n in (('slam', 9), ('guard', 3), ('hurt', 3), ('die', 6), ('signature', 6), ('sign signature', 6), ('great', 6), ('sign great', 6)):
+        if s in M: L += spread(s, n) if not s.startswith('die') else [(s, (M[s]['n'] - 1) * (i + 1) // n, '%s  %.2f s' % (s, (M[s]['n'] - 1) * (i + 1) / n / M[s]['fps'])) for i in range(n)]
+    return [L[i:i + 3] for i in range(0, len(L), 3)]
+def threes(V, out, only=None, w=220, h=290):
+    """many() as sheets: three moments on each, eighteen tiles a moment in two rows of nine (SIDES says which is which); only=(0, 8): these sheets and no others."""
+    if not any(o.name.startswith('tiles') for o in V['sc'].objects): _tiles(V)
+    os.makedirs(out, exist_ok=True); L = many(V); p = os.path.join(out, 'sixteen.json'); index = json.load(open(p)) if os.path.exists(p) else {}
+    for i, G in enumerate(L):
+        if only and not (only[0] <= i < only[1]): continue
+        fn = '%02d_%s.jpg' % (i, ''.join(c if c.isalnum() else '_' for c in G[0][0])); _shots(V, os.path.join(out, fn), [s for m, f, _ in G for s in around(V, m, f, lying=m.startswith('die') and f > V['moves'][m]['n'] * .5)], 9, w, h); index[fn] = dict(w=w, h=h, cols=9, title='%s   %s' % (V['D']['hero'], '   |   '.join(x[2] for x in G)), tiles=[(x[2] + ': ' if j == 0 else '') + s for x in G for j, s in enumerate(SIDES)])
+    json.dump(index, open(p, 'w')); print(len(L), 'sheets,', sum(len(G) for G in L), 'moments'); return L

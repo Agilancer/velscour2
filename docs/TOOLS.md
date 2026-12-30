@@ -878,6 +878,7 @@ What the dying let go: does it lie flat on the floor, clear of the body, and nea
   node tools/tests/fallen.mjs [heroes]        up: how much higher one end lies than the other (a lance lies on its guard: .12 of the length); air: from its surface to the body, seen from above (less than nothing: it lies under or in him); far: from its middle to his hips (1.9 m, a long one half its length and a metre)
        jump: the furthest a thing goes in one picture after it is let go, metres (more than .25: something else still moves it)
        head: crown, how steeply it points down (-.3 and less: it is in the earth); face, how steeply the face looks down (-.6 and less: he has none); snap, the fastest turn in one picture, degrees
+       boot: the fastest a boot turns against its shin in one picture once he has lain for .4 s, degrees (more than 4: a dead man's foot stirs; it whipped to and fro by 38 before 29 December 2026)
        seen: how much of his head the player sees from the game camera (fifty degrees up) when it looks at him from the side of his feet, and on the average of eight sides; under a third from the feet or under a half on the average: the breast arches over it, or a hood lies on it (worst=1 names the worst side too)
 ```
 
@@ -1101,12 +1102,20 @@ Why the hero dies: plays a place alone and prints, for every death, the last sec
   timeout 80 node tools/tests/how.js class=wizard seed=5 lvl=12 area=infernal_forge wall=50
 ```
 
+### `tools/tests/human.mjs`
+
+```text
+Could a man do that without a surgeon? Every joint of every deed, blow, skill and sign, sixty times a second, against what a human shoulder, elbow, wrist, back, neck, hip and knee can do (the numbers: .claude/agents/human-physiologist.md). The owner, 29 December 2026: the swings looked "like he dislocates his shoulders".
+  node tools/tests/human.mjs <heroes> [v=1: every joint of every deed] [only=swing1,slam] [at=slam: each joint picture by picture] [skills=0]        a deed fails when a joint stands more than 4 degrees beyond its limit for longer than .05 s; a jump of half a second into limits (dead, thrown about) is told by the word `limp` and only counts for back, elbow and knee
+The arm is told as doctors tell it, seen from the breast: `lift` 0 hangs, 90 level, 180 upright; `behind` how far it points behind the line of the shoulders; `across` how far over the middle of the breast; `roll` how the upper arm is turned about itself (0 = the bent forearm looks ahead when the arm hangs, + inwards, - outwards). `blade`: above the level the shoulder blade and the collar bone rise with it, one degree in five at least, or the joint is out of its socket.
+```
+
 ### `tools/tests/inside.mjs`
 
 ```text
 Does what a hero holds run through his own body? The haft as a line from end to end against the bones as rounded sticks: the arm that holds it, trunk, head, thighs. Every clip he has (getting up and dying too), every skill and sign and the way home after it, standing, walking and running, 60 pictures a second, no browser, a quarter of a minute for all twenty.
   node tools/tests/inside.mjs [heroes] [v=1: all of them, not the worst five] [at=.05: how many seconds are allowed]          the shield on the other arm: door.mjs
-The other arm is taken as thick as it is with its cuff, from the shoulder to the hand, and the weapon there with its blade or head, not only the haft: until the critics' second round on the Barbarian (December 2026) an axe went through his elbow in two blows and nobody was told.
+The other arm is taken as thick as it is with its cuff, from the shoulder to the hand, and the weapon there with its blade or head, not only the haft: until the critics' second round on the Barbarian (December 2026) an axe went through his elbow in two blows and nobody was told. In the third round it was his hip: the thigh was taken half as thick as it is, and the fist was not looked at.
 Not judged: what is no longer in the hand. The dying let go of it (where it falls: fallen.mjs), a throw sends it off (`gone`), and whoever puts it away has it on his hip.
 ```
 
@@ -2929,6 +2938,17 @@ The numbers a foe should keep to: docs/style/animation.md and the table in docs/
 
 ```text
 frame.mjs <hero>...: the line of measures that deeds() wants of a hero (cm, h, z, J), taken from the skeleton; the first thing to run before writing own/<hero>.js
+```
+
+### `tools/motion/kine_read.py`
+
+```text
+The owner's own folder of clips (`Rigging Animation Library/Custom Kine`: 98 GLBs, a mannequin on Mixamo's bones, thirty pictures a second) into the turns any body of ours can do. Numpy only, a few seconds, no Blender.
+   python -I tools/motion/kine_read.py read  <folder of GLBs> <folder for npz>       every clip as <name>.npz (short names: heavy-a, light-c, shield-idle ..)
+   python -I tools/motion/kine_read.py list  <folder of npz>                          name, length, top speed of the point of the blade and when, whose work it is
+   python -I tools/motion/kine_read.py deal  <folder of npz> <hero> <folder> name=clip[,from,to][,mirror] ...      hands clips to one hero as <Hero>_Pack__<name>.npz; then fit.py and pack.py as ever
+The GLBs and the npz never go into the repository. What each file says of its maker is kept in `by` (Quaternius CC0; ACCAD, CC BY 3.0; 100STYLE, CC BY 4.0: these two must be named in docs/CREDITS where a clip of theirs is used).
+Beside what ual_read.py writes (q, p, k, rest, fps, man, leg) it knows what the figure HOLDS, picture by picture, in the game's axes and metres: `tip`, `grip`, `edge` of the sword (blade direction grip -> tip; `edge` the way its cutting edge looks) and `boss`, `face` of the shield (its middle, and the way it looks).
 ```
 
 ### `tools/motion/mages.mjs`

@@ -17,6 +17,7 @@ import { respire, stir } from './stir.js';
 import { build, gone, bootWay } from './stand.js';
 import { sample, blend, move, perform, memory, turn, BONE, P as MP, KN, SIZE, REST } from './motion.js';
 import { qSet, qMul, qInvMul, qEuler, qArc, qPart, qRot, qBasis, EASE, clamp, lerp, sstep, wob, TAU, DEG } from '../core/math.js';
+const BARE = /^(hurt|drink)/;          // what needs no weapon leaves it where it hangs: struck or drinking at peace he does it with free hands and draws afterwards (body.js, `fetch`); both axes were in his hands within a tenth of a second before, through his back and in front of his face
 
 const EUL = 0, DIR = 1, LOWER = new Set(['root', 'kL', 'kR', 'hips']);
 const T = new Float64Array(64), MA = new Float64Array(SIZE), MB = new Float64Array(SIZE), MC = new Float64Array(SIZE);                       // scratch
@@ -183,7 +184,7 @@ export class Rig {
   /** A clip of its own, learnt the first time it is used. */
   learn(name, clip) { return (this.clips[name] ||= compile(clip, this)); }
   play(name, { speed = 1, fade = .09, hold = false, at = 0, loop } = {}) {
-    const c = this.clips[name]; if (!c) return null; if (this.easy && c.turns === undefined) this.change(false); this.stop(fade * 1.6);
+    const c = this.clips[name]; if (!c) return null; if (this.easy && c.turns === undefined && !BARE.test(name)) this.change(false); this.stop(fade * 1.6);
     const L = { c, name, t: at, w: 0, speed, fade: c.fade ?? fade, out: null, hold: hold || c.hold, loop: loop ?? c.loop, e: 0 }; this.layers.push(L); return L;
   }
   /** One of several clips of a kind: hurt, hurt2, hurt3. */

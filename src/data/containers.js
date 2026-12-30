@@ -41,6 +41,7 @@ export function move(from, to, kind, item, amount) {
     const i = from.bag.indexOf(item);
     if (i < 0 || to.bag.includes(item) || !fits(to, kind)) return false;
     from.bag.splice(i, 1);
+    delete item.over; // laid there by hand: Auto leaves it alone (hero.js, unload)
     to.bag.push(item);
   }
   return true;

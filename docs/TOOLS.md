@@ -1151,6 +1151,13 @@ The way home: after a blow, a gesture or a sign the body goes back into its stan
   Cure: the fifth value of poise() in own/<class>.js, the seconds in which the stand comes back (Monk .36), or let the blow go home in the arms of the stand.
 ```
 
+### `tools/tests/hops.mjs`
+
+```text
+Does the point of a weapon jump in one single picture? What its far end travels in a sixtieth of a second, seen from his hips, against the three pictures before and the three after: more than 14 cm and more than two and a half times its neighbours is a hop that no hand made. whips.mjs sees arms that flicker and jerk.mjs the whole man; a lance of three metres hops by a foot when the wrist jumps by eight degrees, and neither saw it (30 December 2026). No browser, about fifteen seconds a hero.
+  node tools/tests/hops.mjs [heroes: nobody named = all twenty] [only="Jump,slam"]
+```
+
 ### `tools/tests/how.js`
 
 ```text
@@ -1508,6 +1515,14 @@ Rides a place from end to end alone, as fast as the machine can: cars, banners, 
 Is every weapon stiff? A weapon never bends, stretches or skews, whatever the hand does; nor does any part that hangs on one. node tools/tests/rigid.mjs [heroes] [v=1] [all=1: with every weapon that has parts that move, not only with his first]
   measured without a browser, sixty pictures a second, every deed, walk and run: each thing in either hand is a stiff body, so its three axes stay square to each other (skew, degrees) and as long as they were (stretch, per cent).
   A hand bone that is scaled unevenly and turned skews what it holds: that is what looks like a lance that bends. Also said, and no fault by itself: how far a weapon turns inside the closed fist (pivot).
+```
+
+### `tools/tests/road.mjs`
+
+```text
+The road and what a hero wears on it, on paper: one land after the other and never a leap in level, no place locked for good to anybody (heroes from before the road was put in order
+among them), every place on every Night near the level of the hero who enters it, and on Auto what is better is put on where it was found.
+  node tools/tests/road.mjs
 ```
 
 ### `tools/tests/room.js`

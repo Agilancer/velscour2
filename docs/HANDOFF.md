@@ -463,6 +463,8 @@ Can be walked and fought through; state, traps and next steps in [`briefs/train_
 All have skeletons, recorded or written motion, two attacks and two deaths of their own. **Round 1 on the first 22** (Temple, Gallows Road, Weeping Orchard; [artist](critics/foes/round1_artist.md) 2 of 22, [technical lead](critics/foes/round1_techart.md) 6, [animator](critics/foes/round1_animator.md) 0). The worst fault of all three lists was ours, not the sculptor's: the far levels were torn (crowns to stumps, hair to shards, on a phone up to 29% of the skin gone). **Cured for 133 models** with `resheet.py` (still over 2% at the phone's level: Turret 4.4, Wicker Porter 2.5, Inward Crown 2.3, Bell Acolyte 2.2, and 26 things, worst the flowers with 16); the 22 are to be judged again on new sheets. What stays open from round 1: blood as soft clouds, camouflage in the orchard, no face from above. **The paint of the ten of the first land is done** (`foepaint.py`, 27 December, no critic yet), that of the other twelve is next ([`briefs/foes_paint.md`](briefs/foes_paint.md)); **Motion: gone over for all 81 upright foes** (`src/anim/own_foes.js`, one block a foe): closed fists with the weapon in the palm, a hurt from each side and a rise of their own, blows that land on the victim, faces that look up and at him, chests that go where the feet go. The last retakes of the Briar Knight and the Cinder Widow were not looked at. No critic has seen any of it; the table is in [`briefs/foes_motion.md`](briefs/foes_motion.md). Then the other 57 (sittings three to five). Then suits (180, never judged), pets and servants, weapons round 2 (17 of 188 passed the first), props and walls, spells.
 
 ### 10.5 The engine
+**29 December, the grade.** `GRADE` in `src/render/post.js` lies over every mood, in both renderers: `glow`, `haze`, `exp`, `con`, `lift`. Tune the whole game there and one place in its mood. It stands in the shaders on purpose (`rule.js` and `siege.js` write `uExp` themselves). The two shaders are twins: a change in one belongs in `gpu/post.js` as well.
+
 **29 December, the phone: sixty at high is not reached, and the next step is known.** Everything in one place, with every number, every wrong turn and what to do for each answer the phone may give: [where it stands](MOBILE_RENDERING.md#where-it-stands-read-this-first). In short:
 
 - The owner's iPhone 17 Pro Max makes 48 to 60 pictures a second at WebGL2 high when cool, 22 to 29 in a long fight or warm. WebGPU makes 13 to 29 there and is off every rung of a phone (`RUNGS`, `render/gpu.js`).
@@ -505,6 +507,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 **Equipment and crafting, 28 December.** Equip Best is manual. Bag → Forge and Bag → Chests share the inventory panel. The full sheet opens from the three statistics beneath the hero. The container limits and boss sources are in SYSTEMS.md.
 
 ## 11. The list of known faults
+
+**`docs/look` shows the look from before 29 December** (paler, more glow). Take the pictures anew once the owner has seen the new grade on a phone.
 
 **On `claude/ual-rebuild` nineteen heroes share one plain base**, so `unique.mjs --all` fails there by the thousand until each has motion of his or her own. `glide.mjs barbarian skills=1` names Whirlwind: the test does not carry him along while he turns, the game does.
 
@@ -690,6 +694,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**29 December, washed out.** The owner: "washed out, especially the characters", "bright on bright", "the player models more than anything"; then "Put the fix in / All three changes, tuned by eye, then checked in every area, the hall and phone sizes". Done (10.5, [`style/light_and_colour.md`](style/light_and_colour.md)). Earlier the same day they had found the paint "too dark in game"; half of that lift stays. Next: the owner's eyes on a real phone, then new pictures for `docs/look`. For whoever photographs guardians under WebGPU: wait a second and draw again before the picture, or the large models are not there yet and only their shadows are.
 
 **29 December, delete every hero animation and start over.** The owner's word, with decisions: the clips of the Universal Animation Library and new handwork, nothing else; five women (Ranger, Rogue, Dragon Knight, Carrion Witch, Boomerang Knight) fitted through the female mannequin, each with a bearing of her own; the Barbarian first, then stop and show him; the rest in batches of five. Verdicts: `docs/critics/ual_overhaul/`. To see him before and after: `node tools/review/compare.mjs hero=barbarian rev=72cba254 port=8131`. **Trap:** never unpack a finished deed (`{ ...told(...), fade: .1 }`): its arms are worked out on first play and are lost; put the setting among the deed's own options. `syntax.mjs` finds it.
 

@@ -41,24 +41,30 @@ One sentence before any number. Then a mood in `src/world/moods.js`:
 | Place | The idea | moon | sky / ground | exp | far |
 |---|---|---|---|---|---|
 | temple | moonlight falls in through the broken roof; candles hold the rooms; red glass where it is wrong | `#b7c8ff` 2.3 | `#56679a` / `#3a241c` | 1.45 | 29 |
-| gallows | storm light on wet leaves; the only warm thing is a lamp, and it is not for you | `#c3d2ea` 3.6 | `#5d7288` / `#2a231a` | 1.5 | 27 |
-| orchard | the last hour of a rotten summer | `#ffb070` 4.9 | `#6c6f86` / `#3a2c1c` | 1.6 | 30 |
+| gallows | storm light on wet leaves; the only warm thing is a lamp, and it is not for you | `#c3d2ea` 3.6 | `#5d7288` / `#2a231a` | 1.75 | 27 |
+| orchard | the last hour of a rotten summer | `#ffb070` 4.9 | `#6c6f86` / `#3a2c1c` | 1.9 | 30 |
 | barrow | a wedding nobody came to, under a grey-green moon; warm light only at the laid table | `#bfe0c8` 4.4 | `#66806f` / `#2c3222` | 1.6 | 30 |
 | wilds | the last low moon over dead straw: long amber light, blue shadows, and every lamp stands beside something that went wrong | `#ffe2a2` 4.9 | `#7a80a8` / `#463a2c` | 1.6 | 34 |
 | crowfield | a harvest moon low behind the corn, light the colour of straw, slate shadows in every furrow; blood dark on pale stubble (`blood`, `bloodK`), black coats lifted (`lift`) | `#ffb488` 4.7 | `#9a9698` / `#4a4044` | 1.6 | 34 |
 | charnel | dust, tallow and bone: brown dark with small warm lights | `#d8ceb8` 1.9 | `#665c50` / `#2c2016` | 1.5 | 27 |
-| catacombs | corpse light: green flames on wet stone | `#8fd8c8` 1.7 | `#2f5a56` / `#1a1a12` | 1.55 | 26 |
-| necropolis | a moon much too near: hard silver, long shadows | `#cfe0ff` 3.8 | `#5670b4` / `#222838` | 1.3 | 30 |
+| catacombs | corpse light: green flames on wet stone | `#8fd8c8` 1.7 | `#2f5a56` / `#1a1a12` | 1.85 | 26 |
+| necropolis | a moon much too near: hard silver, long shadows | `#cfe0ff` 3.8 | `#5670b4` / `#222838` | 1.42 | 30 |
 | cathedral | red and violet glass on white marble, gold leaf on all of it | `#ffd9b0` 2.0 | `#6a4a78` / `#3a2018` | 1.35 | 30 |
 | hollow (town) | the one warm place: a cold blue dusk that stops at every window | `#a9c4ff` 2.7 | `#566bac` / `#3a2c22` | 1.5 | 34 |
 | fungal | light that grows | `#7fe8d8` 1.5 | `#2a5f74` / `#33183a` | 1.55 | 26 |
 | express | a cold clear night torn open at 24 metres a second; everything warm is behind glass | `#c2d2f4` 3.2 | `#5c6d90` / `#3a2c20` | 1.4 | 34 |
-| forge | lit from below by the work | `#8fa6e8` 2.6 | `#4a5a8a` / `#7a2608` | 1.45 | 27 |
+| forge | lit from below by the work | `#8fa6e8` 2.6 | `#4a5a8a` / `#7a2608` | 1.58 | 27 |
 | frozen | no smell, no sound, and every colour gone to blue | `#d6ecff` 2.7 | `#5a86b8` / `#263648` | 1.15 | 28 |
 
 They look like this: [`../look/lands_portrait.jpg`](../look/lands_portrait.jpg). **A new place must be told from all of them at a glance**: another main hue, or another direction of light, or another contrast. Two of the three.
 
-Bounds that held so far: `moonK` 1.5 to 4.9, `hemi` 1.3 to 2.6, `exp` 1.15 to 1.6, `far` 26 to 34, `thick` .07 to .15, `sat` 1.0 to 1.22, `con` 1.08 to 1.12; `fog` is a very dark version of the place's hue (no channel over .11), `low` (the mist on the floor) is coloured by its blood; `tint` warms the lights, `shade` cools the shadows (or the reverse, on purpose).
+Bounds that held so far: `moonK` 1.5 to 4.9, `hemi` 1.3 to 2.6, `exp` 1.15 to 1.6 (up to 2.05 in the darkest places, see below), `far` 26 to 34, `thick` .07 to .15, `sat` 1.0 to 1.22, `con` 1.08 to 1.12; `fog` is a very dark version of the place's hue (no channel over .11), `low` (the mist on the floor) is coloured by its blood; `tint` warms the lights, `shade` cools the shadows (or the reverse, on purpose).
+
+**The house's own grade lies over every mood** (`GRADE` in `src/render/post.js`, the same for both renderers; 29 December 2026, after the owner's "washed out, especially the characters", "bright on bright"): `glow` .155, how much of the bloom is laid over the picture (was .34); `haze` .35, the share of a lamp's light that hangs in the air before it (was 1); `exp` .86, times the mood's exposure; `con` +.12, on top of the mood's contrast; `lift`, a breath of night sky on whatever lives. Write a mood as before; what the eye sees is `exp` x .86.
+
+- **What washed the heroes out was air, not paint.** Glow and lamp haze are added on top of everything, so black turns grey, and the exposure then lifts the grey. Beside a shrine the darkest twentieth of the Wizard stood at .28; it stands at .09 now. If somebody looks pale, look first at what glows near them.
+- **Too dark is not the cure either.** Where the middle of the picture (the floor, half of all dots darker) falls under about .10 in lightness, a phone in daylight shows black. Twelve places have more `exp` for that reason: gallows, orchard, catacombs, motte, necropolis, forge, barracks, bellfounders_yard, stiltwick, altar_beneath, trial_glades, mire_mother_hunt.
+- **The hall and the bag** have a light of their own (`MOOD` and the first lamp of `SET` in `src/world/chamber.js`): the room is dark, the hero is lit.
 
 ## The thirteen lands, built and to come
 

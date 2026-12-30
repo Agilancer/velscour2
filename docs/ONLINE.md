@@ -8,7 +8,9 @@
 
 | From the title screen | Heroes you can use | Where progress goes |
 | --- | --- | --- |
-| **New Game** or **Continue** | Your offline roster | This browser and device |
+| **New Game** | Your offline roster | This browser and device |
+| **Continue**, last played offline | Your offline roster | This browser and device |
+| **Continue**, last played online | Your online roster (it asks for your password if you are signed out) | Your Velscour account |
 | **Local Network Multiplayer** | Your offline roster | This browser and device |
 | **Online Multiplayer → Play solo online** | Your online roster | Your Velscour account |
 | **Online Multiplayer → Host a game** or **Join** | The same online roster as solo online play | Your Velscour account |

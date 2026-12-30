@@ -11,7 +11,7 @@ const seat=n=>index(n) && n<LIMIT;
 const text=s=>typeof s==='string' && s.length<=128;
 const bounded=n=>Number.isFinite(n) && Math.abs(n)<=4096;
 const list=(a,limit)=>Array.isArray(a) && a.length<=limit;
-const pose=p=>list(p,20) && p.length>=11 && p.slice(0,11).every(int) &&
+const pose=p=>list(p,24) && p.length>=11 && p.slice(0,11).every(int) &&
   Math.abs(p[1])<=409600 && Math.abs(p[2])<=409600 && p[10]>=0 && p[10]<=10000;
 function event(e) {
   if (!list(e,6)) return false;
@@ -28,7 +28,7 @@ function frame(m) {
   m.events=m.events.filter(event);
   m.shots=m.shots.filter(v=>list(v,4) && v.length===4 && v.slice(0,3).every(int) && text(v[3]));
   return index(m.epoch) && list(m.players,LIMIT) && m.players.every(p=>pose(p) && seat(p[0]) &&
-    p.slice(11,15).every(Number.isFinite) && list(p[15],12) && p[15].every(Number.isFinite) && index(p[17])) &&
+    p.slice(11,15).every(Number.isFinite) && list(p[15],12) && p[15].every(Number.isFinite) && index(p[17]) && (p[19]===undefined || (index(p[19]) && p[19]<=100 && index(p[20]) && p[20]<=1000))) &&
     list(m.foes,512) && m.foes.every(f=>pose(f) && index(f[0]) && text(f[11]) && text(f[14]) && int(f[15])) &&
     (!s || (list(s.broken,4096) && s.broken.every(index) && list(s.opened,4096) && s.opened.every(index) &&
       (!s.portal || (list(s.portal,2) && s.portal.length===2 && s.portal.every(bounded)))));

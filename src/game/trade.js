@@ -8,7 +8,6 @@ import { SHARD, RELICS } from '../data/relics.js';
 import { BY } from '../data/tree.js';
 import { sayStat } from '../data/power.js';
 import { PLACES, WAY, HOME, fallen, onward, beyond, been, open } from '../data/places.js';
-import { LAWS, LAW, pays, lawsOf } from '../data/nights.js';
 import { CLASS_SKILLS } from '../data/skills.js';
 import { GROUP } from '../data/power.js';
 import { gain } from './sheet.js';
@@ -43,8 +42,6 @@ export function leaving(s) {
   const H = hollow(s), d = H.deed; if (d && !d.done && PLACES[d.id] && open(s, d.id)) return d.id; const i = PLACES[s.at]?.town ? WAY.indexOf(s.at) : -1; let to = H.left ? (H.won ? onward(H.left) : H.left) : WAY.filter((id) => open(s, id)).pop() || WAY[0];
   if (i >= 0 && WAY.indexOf(to) <= i && WAY.indexOf(H.left) < i) to = onward(s.at); if (PLACES[to].town && fallen(s)[to]) to = beyond(to); return to;          // out of a town on the road one goes on, not back; and nobody has to go through the same town twice
 }
-/** The Laws of a place with the one that was agreed to on top, if this is the place it was agreed for. */
-export const agreed = (s, id, n) => { const d = s.hollow?.deed; return d && d.id === id && d.n === (fallen(s)[id] || 0) && d.law ? [...new Set([...lawsOf(id, n).map((l) => l.id), d.law])] : null; };
 
 // ------------------------------------------------------------------------------------------- Garrick and Stevie: things to wear
 const stockOf = (s, who) => { const H = hollow(s), k = who + H.seed; if (stockOf.k !== k + s.cls) { stockOf.k = k + s.cls; stockOf.all = {}; } return (stockOf.all[who] ||= (who === 'weapons' ? ['weapon', 'weapon', 'offhand', 'offhand', 'ring', 'amulet'] : [...ARMOUR, 'chest', 'helm'].slice(0, 8)).map((slot, i) => { const r = rng(H.seed + i * 977 + (who === 'weapons' ? 5 : 50021)), it = makeItem(r, { cls: s.cls, lvl: Math.max(1, (H.lvl ??= s.lvl)), slot, rarity: r.weighted([0, 1, 2, 3, 4], (q) => [0, 40, 40, s.lvl >= 3 ? 18 : 0, s.lvl >= 12 ? 3 : 0][q]) }); it.lot = who + i; return it; })); };
@@ -117,12 +114,11 @@ export function risk(s, slot, r = rng((Math.random() * 1e9) | 0)) { if (!fits(s,
 export const verdict = (q) => ['Worth a shot, eh?', 'At least you get to keep the sack.', 'That\'s decent. I\'ve sold worse.', 'Oh, nice! Let me have a look.', 'I\'d have kept that one myself.', 'Shit. There goes my retirement.', 'Get out of my shop. Same time tomorrow?'][q] || '';
 
 // ------------------------------------------------------------------------------------------- Captain Vane: paid to go where it is worse
-/** Three contracts: a place that is open, perhaps a Law to walk under, and what it pays once its guardian lies down. */
+/** Three contracts: a place that is open, and what it pays once its guardian lies down. The two that are out of the way pay more. */
 export function deeds(s) {
   const H = hollow(s), r = rng(H.seed + 5), far = WAY.filter((id) => !PLACES[id].town && open(s, id)), to = leaving({ ...s, hollow: { ...H, deed: null } }), next = PLACES[to].town ? beyond(to) : to, last = far.slice(-4), L = [next, ...r.shuffle(last.filter((id) => id !== next))].slice(0, 3); while (L.length < 3) L.push(next);
-  return L.map((id, i) => { const law = i === 0 ? null : r.pick(LAWS.filter((l) => l.from <= 2 + s.lvl / 12)), k = i === 0 ? .22 : .42; return { id, n: fallen(s)[id] || 0, law: law?.id || null, pay: cost(Math.min(s.lvl, PLACES[id].level + 3 * (fallen(s)[id] || 0) + 6), k), item: i > 0 ? 3 : 2 }; });
+  return L.map((id, i) => { const k = i === 0 ? .22 : .36; return { id, n: fallen(s)[id] || 0, pay: cost(Math.min(s.lvl, PLACES[id].level + 3 * (fallen(s)[id] || 0) + 6), k), item: i > 0 ? 3 : 2 }; });
 }
-export const lawOf = (d) => (d.law ? LAW[d.law] : null), lawPays = (d) => (d.law ? pays(LAW[d.law].pay) : '');
 export function sign(s, d) { if (owed(s)) return false; hollow(s).deed = { ...d }; return true; }
 /** Has it been done since? Then it is paid, once. */
 export const owed = (s) => { const d = hollow(s).deed; return d && (fallen(s)[d.id] || 0) > d.n ? d : null; };
@@ -132,11 +128,11 @@ export function collect(s, r = rng((Math.random() * 1e9) | 0)) { const d = owed(
 /** Each takes something that is not gold. once: only one a visit. */
 export const BARGAINS = [
   { id: 'blood', name: 'Blood, on account', line: 'Hold out your arm. You\'ll feel a bit weak on the next trip.', takes: () => '15% of your life, for the next place', gives: () => '14% more damage there', can: () => '', go: (s) => boon(s, 'bargain', { id: 'blood', name: 'Blood, on account', text: 'lifeP-15 more.dmg+14' }) && { boon: true } },
-  { id: 'horn', name: 'A horn, sawn off', line: 'Hold still. I\'d hate to take an ear off.', takes: () => '40 of the crown of horns', gives: () => 'a whole shard: two amounts', can: (s, G) => ((G?.v ?? s.vigil?.horns ?? 0) < 40 ? 'Nothing is growing on you yet. Kill more.' : ''), go: (s, G, r) => { if (G) { G.v -= 40; G.vig.s.horns = G.v; } const q = shard(r, s.cls, 2); s.shards.push(q); return { shard: q }; } },
+  { id: 'horn', name: 'A horn, sawn off', line: 'Hold still. I\'d hate to take an ear off.', takes: () => '40% of your Madness', gives: () => 'a whole shard: two amounts', can: (s, h) => ((h?.madness ?? s.vigil?.madness ?? 0) < 40 ? 'You are far too sane for this. Come back madder.' : ''), go: (s, h, r) => { if (h?.madness) h.madness -= 40; if (s.vigil) s.vigil.madness = Math.max(0, (s.vigil.madness || 0) - 40); const q = shard(r, s.cls, 2); s.shards.push(q); return { shard: q }; } },
   { id: 'years', name: 'Something you learnt', line: 'Think of the street you grew up on. One last time.', takes: (s) => (s.lvl >= TOP ? '4 scars' : 'a quarter of a level of experience'), gives: () => 'a legend with something wrong with it', can: (s) => (!fits(s, 'bag') ? 'Free a bag slot first.' : s.lvl < 5 ? 'You have not learnt anything worth taking. Come back at level 5.' : s.lvl >= TOP ? (s.scars < 4 ? 'You need 4 scars.' : '') : s.xp < xpFor(s.lvl) * .25 ? 'You have only just learnt it. Bring a quarter of a level.' : ''), go: (s, G, r) => {
     if (s.lvl >= TOP) s.scars -= 4; else s.xp -= Math.round(xpFor(s.lvl) * .25); let it = null; for (let i = 0; i < 40 && !it?.power; i++) it = makeItem(r, { cls: s.cls, lvl: s.lvl, rarity: 4 }); const bad = r.pick(['res', 'speed', 'find', 'life'].filter((k) => it.stats[k] === undefined)); it.stats[bad] = -amount(bad, 1, it.lvl, it.q); it.name = 'Wrong ' + it.name.replace(/^\S+ /, ''); it.wrong = bad; return { it }; } },
 ];
-export function bargain(s, b, horns, r = rng((Math.random() * 1e9) | 0)) { const H = hollow(s); if (H.gone['deal.' + b.id] || b.can(s, horns)) return null; H.gone['deal.' + b.id] = 1; return b.go(s, horns, r); }
+export function bargain(s, b, hero, r = rng((Math.random() * 1e9) | 0)) { const H = hollow(s); if (H.gone['deal.' + b.id] || b.can(s, hero)) return null; H.gone['deal.' + b.id] = 1; return b.go(s, hero, r); }
 
 // ------------------------------------------------------------------------------------------- a hero alone
 /** The first evening of a new hero: no gold, no name. Three people see to it that they get as far as the temple, and want nothing for it. */
@@ -183,7 +179,7 @@ export function errands(s, H, hero, own = null) {
   if (enough(s, 'join') && joins(s).length) add('gems', 48, () => { const q = join(s, joins(s)[0]); return q ? `Joined three shards into one ${q.name}. ${say('I recognise one of those voices.', 'He got a bit weepy at the end.', 'Now they can all complain at once.')}` : 'Couldn\'t get my shards to join.'; }, { snd: 'chime' });
   if (s.flasks < 7) add('alchemist', 34 + (7 - s.flasks) * 4, () => { let n = 0; while (s.flasks < MOST_FLASKS && flaskCost(s) < s.gold * .2 && flask(s)) n++; if (rich() > .8 && !has(s, 'brew')) { const b = brews(s)[0]; if (brew(s, b)) { G.refresh(); return `${n ? `${n === 1 ? 'One flask' : n + ' flasks'} and` : 'Only'} the ${b.name.replace(/^The /, '')}. ${say('It tried to climb out.', 'I had to peel it first.', 'She made me promise to skip the label.')}`; } } return n ? `${n === 1 ? 'One flask' : n + ' flasks'}. ${say('Red, like the stuff I\'m losing.', 'Still warm from the pot.', 'She gave me a wink. I hate when she does that.')}` : 'I could afford a sniff.'; }, { snd: 'potion' });
   if (s.shards.length && wounds(s).some((w) => !w.it)) add('socket', 50, () => { const n = fill(s); G.refresh(); return n ? say('Got the shard in. Now I know what that strap was for.', 'He set it while I bit down on a stick.', 'It\'s in. I didn\'t scream till he was done.') : 'Couldn\'t get a shard to fit.'; }, { snd: 'squelch' }); else if (rich() > 1.4 && wounds(s).some((w) => !w.it)) add('gems', 32, () => { const q = shards(s).sort((a, b) => b.r - a.r)[0]; return q && buyShard(s, q) ? `A ${q.name}. I didn't ask where it came from.` : 'I put the stone back when it started crying.'; }, { snd: 'chime' });
-  if (rich() > 1.1 && !has(s, 'song')) add('chorus', 26, () => { const b = songs(s)[0]; song(s, b); G.refresh(); return `${b.name}. ${say('I\'ll hum it while I swing.', 'How the hell do I get that out of my head?', 'Something down the well sang along.')}`; }, { snd: 'chime', secs: 8 }); if (rich() > 3) add('gamble', 24, () => { const it = risk(s, 'weapon'); if (!it) return 'He put the sack away when he saw my purse.'; G.take(it); return it.q > 2 ? `${it.name}! Hell of a find for a blind bet!` : 'Got a weapon out of it. I liked the sack better.'; });
+  if (rich() > 1.1 && !has(s, 'song')) add('chorus', 26, () => { const b = songs(s)[0]; song(s, b); G.refresh(); return `${b.name}. ${say('I\'ll hum it while I swing.', 'How the hell do I get that out of my head?', 'Something down the well sang along.')}`; }, { snd: 'chime', secs: 8 }); if (rich() > 3) add('gamble', 24, () => { const it = risk(s, 'weapon'); if (!it) return 'He put the sack away when he saw my purse.'; G.take(it); return it.q > 2 ? `${it.name}! Hell of a thing to find in a sack!` : 'Got a weapon out of it. I liked the sack better.'; });
   if (!L.some((q) => q.who === 'chorus') && L.length < 3) add('chorus', 10, () => 'I stayed for a verse. Might learn the words.', { secs: 8, snd: null }); if (L.length < 2 && !L.some((q) => q.who === 'upgrade')) add('upgrade', 5, () => 'I asked about the Light. Turns out he had all day.', { snd: 'metal' });
   const ROAD = ['upgrade', 'chorus', 'armor', 'gamble', 'socket', 'gems', 'weapons', 'captain', 'alchemist', 'enchant', 'infernal'], top = (own ? L.filter((q) => own.keepers[q.who] && q.w > 10) : L).sort((a, b) => b.w - a.w).slice(0, STOPS); for (const q of top) { q.does ||= DOES[q.who]; q.secs ??= top.length > 3 ? 4.4 : 5.6; } if (purse > s.gold * 1.8) ROAD.splice(ROAD.indexOf('captain') - 1, 0, ROAD.shift()); /* first what is worn is settled and the bag is money, then there is something to hammer and something to pay with */ return own ? told(s, H, own, top) : top.sort((a, b) => ROAD.indexOf(a.who) - ROAD.indexOf(b.who));
 }

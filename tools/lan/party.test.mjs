@@ -12,7 +12,7 @@ const packet={type:'input',seq:1,epoch:11,x:1,z:1,auto:true,fire:false,aim:null,
 test('Accept only finite controls and local hosts',()=>{
   for (const host of ['8.8.8.8','172.33.4.5','192.168.1.444','192.168.1.1/example','http://user@localhost']) assert.throws(()=>address(host));
   assert.equal(address('http://192.168.7.2:8787/'),'192.168.7.2');
-  for (const bad of [{x:Infinity},{z:-2},{cast:8},{target:1.2},{aim:[0,'0']},{to:[0,NaN]}]) assert.equal(input({...packet,...bad}),null);
+  for (const bad of [{x:Infinity},{z:-2},{cast:9},{target:1.2},{aim:[0,'0']},{to:[0,NaN]}]) assert.equal(input({...packet,...bad}),null);
   assert.equal(input({...packet,id:3,hp:123}).hp,undefined);
 });
 function socket(port) {

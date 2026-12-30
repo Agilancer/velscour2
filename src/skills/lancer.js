@@ -4,6 +4,7 @@ import { discharge } from './discharge.js';
 import * as THREE from 'three';
 import { P, K as G, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { voiced } from './noise.js';
+import { warbanner } from './warbanner.js';
 
 export const models = ['light_lance', 'gate_lance'];
 const white = P('#fff3d0', 1.7, '#8a6424'), noon = P('#ffd25a', 1.9, '#8a4806'), electrum = P('#e9e39a', 1.3, '#5c5418'), slate = P('#aebccd', .9, '#1a2029'), storm = P('#9cc8ff', 1.7, '#12305e'), ruin = P('#8f62ff', 1.3, '#12081f'), violet = P('#e09aff', 1.5, '#3c1258'), rust = P('#e8884a', 1.2, '#2c1409'), gore = P('#ff3424', 1.2, '#3a0604'), dawn = P('#ffa98c', 1.5, '#6c2416'), moss = P('#b7d982', 1.0, '#1f2b12'), azure = P('#6fb0e8', 1.1, '#0e2742'), rose = P('#ff8fae', 1.2, '#5a1226'), verdi = P('#86dcc0', 1.1, '#12382f'), tallow = P('#ffcf8a', 1.4, '#6a3a10');
@@ -419,9 +420,13 @@ export default voiced({
 /** Nobody of the order has a horse any more. They ride what they have: five carved tombs come up out of the floor behind him and plough through the room, the stone knights sitting up on them with the lance down, the lion still at their feet and the candles still burning. */
 export const signature = voiced({
   pal: [noon, azure], snd: { land: [['stone', 1.3, .45], ['slam', .9, .5, .04], ['stone', 1, .6, .14], ['~hiss', 1.0, 170, 520, 1.15, .7], ['stone', 1, .5, .32], ['~tone', .26, 196, 197, .30, 'sawtooth', .02], ['~tone', .30, 294, 292, .80, 'sawtooth', .26], ['stone', .9, .55, .55], ['slam', .8, .42, 1.02]], hit: [['slam', .5, .8], ['bone', .6, .7], ['gib', .4, .8]] },
+  /** The Order's war banner on a pole on his back: it is let out by a hand's breadth with every bit of Valor, and when it is all out it burns, and they come. */
   worn(s) {
-    const c = s.c, v = s.hand('R').clone(), L = [], N = 10; for (let i = 0; i < N; i++) { const o = (i % 2 ? 1 : -1) * ((i >> 1) + .5), a = o * .24, e = { up: 0, on: 0 }, q = new THREE.Quaternion(), tick = (k, u, dt, t) => { e.up += ((e.on ? 1 : 0) - e.up) * Math.min(1, dt * 9); const p = c.body.at('chest', v), S = Math.sin(c.yaw), C = Math.cos(c.yaw), l = Math.sin(a) * .40, f = -.24; k.x = p.x + C * l + S * f; k.z = p.z - S * l + C * f; k.y = p.y + .06 - (1 - e.up) * .5; k.s = (1.02 - Math.abs(o) * .05) * e.up + .001; k.q = q.setFromEuler(EU.set(-.24 + Math.sin(s.G.t * 2.4 + i) * .04, c.yaw, -a, 'YXZ')); }; s.form('valorpennon', c.x, -9, c.z, .7, { mat: 'metal', d: [[.30, .035, .028], [.40, .35, .26], [.045, .075, .19]][i % 3], c: mul(noon.c, .07), life: 0, in: .05, tick }); L.push(e); }
-    const l = s.lamp(c.x, 1.9, c.z, 0, 3); let was = 0; return (dt, t, n) => { const m = Math.floor(n / 2); l.x = c.x; l.z = c.z; l.p = m * .5; L.forEach((e, i) => { e.on = i < m; }); if (m > was) { const p = c.body.at('chest', v); motes(s, p.x, p.y + .5, p.z, 6); } was = m; };
+    const c = s.c, B = warbanner(s), l = s.lamp(c.x, 2.6, c.z, 0, 3.4), v = new THREE.Vector3(); let was = 0, ride = 0, e = 0; const gilt = (p, k) => s.bits(T.glow, p.x, p.y, p.z, k, { c: mul(noon.c, 1.3), v: [.2, .6], up: 1.3, s: [.028, .045], st: .05, life: [.35, .7] }), run = (dt, t, n, need) => {
+      if (n < was && was >= need) ride = 1.25; ride = Math.max(0, ride - dt); const full = n >= need || ride > 0, f = ride > 0 ? 1 : n / need; B.step(dt, f, full); l.x = c.x; l.z = c.z; l.p += ((full ? 1.5 : f * 1.0) - l.p) * Math.min(1, dt * 8);
+      if (n > was) for (let i = 0; i < 3; i++) { const p = B.hem((i + .5) / 3, v); gilt(p, 1); }      // it glints where it is let out
+      if (full && (e -= dt) < 0) { e = .17; gilt(rnd(0, 1) < .6 ? B.hem(rnd(0, 1), v) : B.at(rnd(0, 1) < .5 ? 0 : 1, rnd(.45, 1), v), 1); } was = n;      // off its edges, never over the V
+    }; run.fallen = (dt) => { l.p *= Math.exp(-3 * dt); was = ride = 0; B.step(dt); }; return run;      // it goes down with him, as far out as it was
   },
   /** Five of them in a wedge from behind him, dir a, over dur seconds at v metres a second. */
   ride(s, x, z, a, v = 15, dur = 1.15) {

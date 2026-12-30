@@ -10,12 +10,14 @@ const TRIAL = process.env.TRIAL ? { 'src/lands/bring.js': "\nimport { LANDS as T
 exports.ROOT = ROOT;
 exports.OUT = path.join(__dirname, 'out');
 fs.mkdirSync(exports.OUT, { recursive: true });
+/** Ports a browser will not open, whoever listens there: another one is taken. */
+const SHUT = new Set([1719, 1720, 1723, 2049, 3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080]);
 exports.serve = () => new Promise((ok) => {
   const s = http.createServer((q, r) => {
     const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); const p = f.endsWith(path.sep) || !path.extname(f) ? path.join(f, 'index.html') : f;
     if (!p.startsWith(ROOT)) { r.writeHead(403); return r.end(); }
     fs.readFile(p, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPE[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }); const more = TRIAL[path.relative(ROOT, p).replaceAll('\\', '/')]; r.end(e ? '' : more ? d + more : d); });
-  }).listen(0, () => ok({ url: `http://localhost:${s.address().port}/`, close: () => s.close() }));
+  }), open = () => s.listen(0, () => (SHUT.has(s.address().port) ? s.close(open) : ok({ url: `http://localhost:${s.address().port}/`, close: () => s.close() }))); open();
 });
 exports.open = async (opts = {}) => {
   const srv = await exports.serve();

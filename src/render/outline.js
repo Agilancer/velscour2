@@ -118,7 +118,7 @@ export class Outline {
     this.depth.value = depth; this.px.z = C.near; this.px.w = C.far;
     const a = R.getClearAlpha();
     try {
-      for (let i = 0; i < L.length; i += 3) L[i].traverseVisible((o) => {
+      for (let i = 0; i < L.length; i += 3) { const take = (o) => {
         const M = o.material;
         if (!o.isMesh || !M?.userData?.u || o.userData.noLine) return;
         const g = o.geometry;
@@ -126,7 +126,7 @@ export class Outline {
         K.push(o, M);
         o.material = this.mat(L[i], L[i + 2], i / 3, L[i + 1], o.isSkinnedMesh, g.boundingSphere, M.alphaTest > 0 ? M.map : null, o.userData.held ? M.userData.u.uFoot : undefined);
         ch.push(o);
-      });
+      }; L[i].traverseVisible(take); for (const o of L[i].userData.also || []) if (o.visible) take(o); }      // also: what is his and stands beside him in the world (the Lancer's banner): one figure, one line
       if (!ch.length) return (this.on = false);
       R.setRenderTarget(this.mask); R.setClearAlpha(0);
       if (!R.autoClear) R.clear();

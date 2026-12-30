@@ -19,7 +19,7 @@ export function input(m) {
   if (!Number.isSafeInteger(seq) || seq < 1 || !Number.isSafeInteger(epoch) ||
       !axis(x) || !axis(z) || typeof fire !== 'boolean' || typeof auto !== 'boolean' ||
       (aim !== null && !pair(aim)) || (to !== null && !pair(to)) ||
-      !Number.isSafeInteger(target) || !Number.isInteger(cast) || cast < -1 || cast > 7) return null;
+      !Number.isSafeInteger(target) || !Number.isInteger(cast) || cast < -1 || cast > 8) return null;
   const n = Math.max(1, Math.hypot(x,z)), d = aim && Math.hypot(...aim);
   return { type:'input', seq, epoch, x:x/n, z:z/n, fire, auto, to, target, cast, aim:d ? [aim[0]/d,aim[1]/d] : null };
 }

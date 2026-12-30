@@ -8,10 +8,10 @@ armour counts against the *foe's* level (`guardOf`). So an ordinary fight lasts 
 Foes' life grows by `temper` on top, so that early fights are short and late ones are not. A champion has 4.6 times the life of its kind (2.6 when three come together).
 Check: `node tools/tests/scale.mjs` (curves), `tools/tests/balance.js` / `bal.sh` (real play).
 
-## Nights and Laws (`src/data/nights.js`, `src/game/laws.js`)
-A place walked again is its next **Night**: foes a few levels up (`night()` in scale.js) and, from the second on, one or more **Laws**, each a thing everybody there does ("One of Them Sings: while the singer stands, the others barely feel you").
-Sixteen Laws, sixteen different answers from the player; never only a bigger number. A Law pays in find, gold and experience (`payOf`). Which Laws go together is `lawful`. Its guardian has learnt something too (`BOSS`).
-A new Law: a line in LAWS, its work in laws.js, `not` for what it must not meet, then watch it with `?go&area=<id>&night=<n>&laws=<id>.<id>`.
+## Nights, traits and ambushes (`src/data/nights.js`, `src/game/laws.js`, `src/game/traits.js`, `src/live/arrivals.js`)
+A place walked again is its next **Night**: foes a few levels up (`night()` in scale.js), more packs with a trait, more ambushes, and a guardian who has learnt something (`BOSS`: great blows that land twice from the third Night, a court, a floor that turns, a second life, fire). Nobody chooses modifiers and nothing is rolled for: the Laws that did that were taken out on 29 December 2026 because the owner does not want a roguelite.
+**Traits**, from the first game: one pack in six at first, never more than half (`odds`), is *Hunting*, *Hulking*, *Hexfire*, *Phasing* or *Burrowing*. The name is said once, the pack is tinted, and each one is met differently. Not below level 4, not with champions.
+**Ambushes**, from the first game: a stretch of the way where they come out of the ground. A new trait or a new way of arriving: a line in the table and its work beside it.
 
 ## The Duel (`game.js` `duel()`)
 Against a guardian: half as much again for whoever dares to stand within 2.3 m, and it **hardens** against a skill that lands again and again (fades in seconds), so a rotation beats one button. `DUEL` in scale.js evens out the classes.
@@ -27,14 +27,15 @@ What there is to do for somebody who only watches. Nothing is needed, nothing is
 A small thing every ten or twenty seconds, a choice every minute, something odd now and then, never on the clock (`beat()` is never twice the same).
 | | |
 |---|---|
-| Vermin (`vermin.js`, `species.js`) | 24 gilded, waxen, burning, bookish animals cross the picture; a tap catches one; a book remembers and pays for good |
+| Madness (`madness.js`, `horns.js`) | from the first game. It fills for as long as a hero fights (`FEEDS`); full, a button burns, and only a hand presses it. Then half a minute of being out of one's mind: every blow worth two, twice as fast on the legs, horns out of the skull, and one of twelve things that move in under them, always the same one for a class |
+| Critters (`vermin.js`, `species.js`, `made.js`, `coats.js`) | 42 gilded, waxen, burning, bookish animals and things cross the picture, alone, in herds, and all at once when a guardian rises (`stampede`); a tap catches one; a book remembers and pays for good |
+| Three deeds (`deeds.js`) | three small goals to a place, each paid the moment it is done. Nothing is staked, nothing is lost |
+| The Treasure Imp, Velscour's dare (`happenings.js`) | an imp with a sack who runs, jeers and sheds gold until he is felled or gone; so many dead in 45 seconds, because Velscour says it cannot be done. Losing costs nothing |
 | Souls, the last blow, the parry, the stopped heart, the one that got away (`fight.js`) | in the fight itself |
-| Horns (`horns.js`) | twelve want to come in; one grows out of the hero's head and does as it does for a while |
-| Black candles, the chest that chews (`rites.js`) | things that stand and wait |
+| Black candles, the cursed chest (`rites.js`) | things that stand and wait. A cursed chest calls three waves, then opens |
 | The Unseen Hand (`hand.js`) | every 24 dead pay for one grab, three at most; press on an enemy, drag it through the others, let it fly. Heavy ones hang low, guardians are slapped. Left alone with three, it helps itself |
-| The Bookmaker (`wager.js`) | stands before a fight and offers two bets on how it will go (ten kinds); every fifth bet won pays a thing instead of gold |
-| The Reckoning (`reckoning.js`) | nine small debts to a place, paid in rows |
-How often they ask is an option (often, seldom, never). Check: `node tools/tests/vigil.js`.
+| Things that break (`wreck.js`, `lesson.js`) | a tap breaks a jar, a crate, a tombstone; a held finger sweeps through all of them; three in a row are a rampage and feed Madness. The first quiet moment in a land shows it once, with a hand and a ring on a real jar; glints mark what breaks |
+How often they ask is an option (often, seldom, never). Check: `node tools/tests/vigil.js`, `madness.js`, `critters.js`, `lesson.js`.
 
 ## Quests (`src/quest/`, `src/data/quests/`)
 Fourteen books, one a land and one for the main story *Let It Be Me*; how a quest is written down: [`QUESTS.md`](QUESTS.md). The save keeps `tales`: what is open and at which step, what is done and how one chose, flags, names on the tablecloth, letters, how many places have been finished since.

@@ -115,6 +115,15 @@ The bag with a hero of level 30 and seventeen things in it: every state in one v
 item: something better from a suit is tried on.  worn: the weapon in the hand.  near: the glass, close to the hero.  Overlaps and small targets: tools/review/ui.js only=bag
 ```
 
+### `tools/review/banner.js`
+
+```text
+The Lancer's war banner as it grows, in the real game: one sheet of moments, each at full size.
+  node tools/review/banner.js <out.png> [show=grow|turn|run|fire|let|blow|stop|die] [n=20] [size=390x844] [zoom=1.5] [near=1: only he and his banner, three times as many pixels] [gpu=webgpu] [q=high]
+  grow: Valor 0, 5, 10, 15, 20 of 20, standing · turn, run: n of 20, standing and running, from sixteen sides · fire: the signature from full to rolled up
+  in time: let: five more Valor at once, every .08 s · blow: full, standing, every .1 s · stop: he runs and stands still, every .1 s · die: he falls, every .25 s
+```
+
 ### `tools/review/bare.mjs`
 
 ```text
@@ -208,10 +217,17 @@ Cuts the sheets of judge.js for the critics, who look at one thing at a time.   
 looks/<name>.jpg: four sides, the face, the game camera, phone size.   moves/<name>.jpg: walk, run, every deed in eight moments.   How a round is held: docs/briefs/critics.md
 ```
 
-### `tools/review/debts.js`
+### `tools/review/critterfilm.js`
 
 ```text
-The book: every name a debt can have, put on a card and measured (lines, off the iron, off the count), and pictures of the pages Vermin and Grudges, which ui.js does not open.   node tools/review/debts.js <outdir> [sizes=844x390,390x664,390x844,1280x720]   (half a minute a size)
+How the critters move, for the critics: each crosses past the hero in the game itself, one row to a kind: eight pictures from the game's own camera, near, a tenth of a second apart (every: another step), then the ninth as large as a phone shows it.
+node tools/review/critterfilm.js <out.png> <ids, comma> [every .10] [cell 200] [area forsaken_wilds] [gpu=webgl]
+```
+
+### `tools/review/deeds.js`
+
+```text
+The book: every name a deed can have, put on a card and measured (lines, off the iron, off the count), and pictures of the pages Critters and Grudges, which ui.js does not open.   node tools/review/deeds.js <outdir> [sizes=844x390,390x664,390x844,1280x720]   (half a minute a size)
 ```
 
 ### `tools/review/drive.js`
@@ -295,7 +311,7 @@ Where does the hand hold it? Every weapon of every hero in his own fist, close b
 ### `tools/review/horns.js`
 
 ```text
-The twelve who want to come in, on a hero's head: node tools/review/horns.js <out.png> [class] [zoom .3] [cell 300] [seconds after .9] [ids]
+What Madness puts on a hero's head, one pair to a kind of hero (src/live/horns.js): node tools/review/horns.js <out.png> [class] [zoom .3] [cell 300] [seconds after .9] [ids]
 ```
 
 ### `tools/review/icons.html`
@@ -578,7 +594,7 @@ The same moment of the game drawn by both renderers, WebGL2 and WebGPU, as two p
 Every screen of the interface at one size, and what lies wrong on it.   node tools/review/ui.js <outdir> size=390x844 [only=fight,bag,skills] [class=paladin] [lvl=30] [dpr=1] [hands=thumbs] [notch=1]
 hands: sticks (as a phone begins), tap (a finger on the floor and the foe), thumbs (the skills round the thumbs, lying down), pad, pad.ps, pad.ni (a controller, and whose). notch: the safe margins of a phone with a bite out of its glass
 The four sizes: 390x844, 390x664 (a small phone, or a browser with its bars), 844x390, 1280x720
-fight, ask (a question put to the player), stagger (the guardian about to break, and broken), row (three debts settled in a row), level (Velscour speaks when the hero rises), boss, bag, skills, tree, map, options, book, doors (after a guardian), long (the longest name and the longest promise there are: nothing may jump), shop, dead, hall, name (somebody new is given one), title
+fight, ask (a question put to the player), stagger (the guardian about to break, and broken), row (two of three deeds done), level (Velscour speaks when the hero rises), boss, bag, skills, tree, map, options, book, doors (after a guardian), long (the longest name and the longest promise there are: nothing may jump), shop, dead, hall, name (somebody new is given one), title
 ```
 
 ### `tools/review/ui_all.sh`
@@ -591,7 +607,8 @@ Every screen of the interface at all four sizes, two browsers at a time, and wha
 
 ```text
 Pictures of what crosses (src/live/species.js): node tools/review/vermin.js <out.png|out.webp> [cell 300] [ids] [moment 1.2]
-The sheet of the vermin book (assets/ui/vermin.webp, 6 by 4) is made with: node tools/review/vermin.js assets/ui/vermin.webp 160
+With `dark` as the fifth word: the outlines alone, one even bone on nothing (assets/ui/vermin_dark.webp, for what was not caught yet): node tools/review/vermin.js assets/ui/vermin_dark.webp 160 -- 1.2 dark
+The sheet of the vermin book (assets/ui/vermin.webp, six in a row) is made with: node tools/review/vermin.js assets/ui/vermin.webp 160
 ```
 
 ### `tools/review/viewer.html`
@@ -652,6 +669,13 @@ each is told .6 s before; whoever has one has the clip for it. Foes: every deed 
 
 ```text
 node tools/tests/afflictions.mjs — exercise the same packed instance buffer as combat.
+```
+
+### `tools/tests/again.js`
+
+```text
+Continue goes back to where one played last (src/ui/last.js): online heroes for whoever was online, this device's for everybody else; signed out it asks for the login, without a net it offers the heroes of this device.
+The account service is played by this file: nothing leaves the machine. node tools/tests/again.js [part=last|net] [size=390x844] [shots=<folder>] [gpu=webgl]
 ```
 
 ### `tools/tests/alone.js`
@@ -719,6 +743,13 @@ All twenty at once, three browsers side by side: sh tools/tests/bal.sh [mins] [s
 ```text
 Lets heroes play the whole area alone, as fast as the clock allows, and says how it went.
   node tools/tests/balance.js classes=paladin,ranger mins=12 seed=3 lvl=1
+```
+
+### `tools/tests/banner.js`
+
+```text
+The Lancer's war banner, in the running game: it grows with Valor and never shrinks before it is spent, stays full while the Order rides, rolls up after; nothing goes through his head or the floor;
+it goes with him over stairs, into another suit, into death and back; a conversation hides it; going to another land leaves nothing of it behind.   node tools/tests/banner.js [gpu=webgpu]
 ```
 
 ### `tools/tests/bench.js`
@@ -812,6 +843,13 @@ Compare one build with another, one `off=` with another, at the same size. passe
 Is the shield where a shield belongs when he strikes? Every blow, deed and skill of whoever carries one: the middle of the shield behind his hips, or its face turned to the rear, in the instants from .06 s before to .20 s after each hit.
   node tools/tests/covered.mjs [paladin ...] [v=1: every deed, the worst first] [whole=.2: whose face is behind the board for more than .2 s at any time of the deed, only named, no fault] [trace=swing7: where the shield is, picture by picture]      without a browser, about 15 s for all four
 face: seen from where the game's camera stands (35 degrees to his left, 52 up) or from the critics' sheets (24 up), the board lies before his head for more than .08 s round a hit: a body without a head. behind: the middle of the shield further than 12 cm behind the hips; rear: its face looks more than 115 degrees away from the foe. Either for more than .08 s is a fault: his line of docs/briefs/weapons_in_hand.md says the shield stays between him and the foe. Deeds in which it is meant to go there: MEANT.
+```
+
+### `tools/tests/critters.js`
+
+```text
+The critters (src/live/vermin.js, species.js, made.js): every kind comes, crosses, is caught, gives something and is in the book; rats run out of a broken crate and away from a guardian who rises; small copies of a mad hero;
+enough of them are seen in a walk; the Treasure Imp and Velscour's dare (part=old, happenings.js). node tools/tests/critters.js [part=kinds|herds|seen|old] [third=1/3] [class=paladin] [area=forsaken_wilds] [shots=<folder>] [gpu=webgl]
 ```
 
 ### `tools/tests/cull.js`
@@ -1190,6 +1228,13 @@ Does he stand when he has struck? Every blow, skill and sign from the hit on: ho
   node tools/tests/landed.mjs [heroes] [v=1: every fault] [deed="great,swing3": a table of these, every .04 s: left and right sole, weapon, height of the hips, all in cm]          no browser, a few seconds a hero
 ```
 
+### `tools/tests/lesson.js`
+
+```text
+Is the breaking of things explained (src/live/lesson.js)? A new hero, the first quiet moment: a ring and a hand on something that breaks, the hero on Auto waits for it, a real tap breaks it; then the sweep, with a real finger drawn over the rest; after that it is never shown again. Nobody who does nothing is held up for long.
+node tools/tests/lesson.js [size=390x844] [by=touch|keys] [area=forsaken_wilds] [class=paladin] [shots=<folder>] [gpu=webgl]
+```
+
 ### `tools/tests/lib.js`
 
 ```text
@@ -1242,6 +1287,13 @@ The graphics card is taken away in the middle of a fight, on WebGPU: does the ga
 Is every recording of the pack as loud as the sound it takes over from? The game was mixed with instruments and samples; a recording that is three times as loud would tear that mix.
   node tools/tests/loud.js            FAILS for every one that is more than 5 dB off (what a gain cannot cure without clipping is only told)      part=1/3: a third of them      write: sets the gains in src/data/sounds.js
 Measured as ears weigh it (K-weighting), the loudest fifth of a second; the airs over their whole length. A name nobody had before is measured against what stands in for it (ALIAS), else against a blow.
+```
+
+### `tools/tests/madness.js`
+
+```text
+Madness and what else came back from the first Velscour: does it fill, is it let out only by a hand, is a blow worth two and are the legs twice as fast, does it end; do ambushes arrive in all four ways and
+die like anybody else; does a cursed chest hold for three waves and then pay; has every trait of a pack its trick.   node tools/tests/madness.js part=mad|ways|curse|traits gpu=webgl   shots=<folder>: pictures
 ```
 
 ### `tools/tests/mobile.js`
@@ -2476,6 +2528,14 @@ shots: names from the list below (front,side,back,face,bust,game ...) or yaw:tal
 a shot with @clip:share looks at a moment of a deed: bust@cast:.5,bust@hurt:.3,bust@die:.9
 ```
 
+### `tools/forge/warbanner.py`
+
+```text
+Paints the Lancer's war banner (src/skills/warbanner.js): the Order's gilt V and its ruby on navy wool, as the first game drew it, but as cloth: smooth outlines out of
+the pixels, thread, weave, grime, old blood, moth holes and a frayed hem. Lit flat; the game does the shading. Nothing is generated or bought: only this drawing is read.
+  python tools/forge/warbanner.py <banner_skin_source.webp of the first game: assets/source/classes/lancer/banner/> [out folder, assets/tex] [a big picture to look at]
+```
+
 ## Making: sculpted from numbers (`tools/forge/models`)
 
 ### `tools/forge/models/common.py`
@@ -3359,7 +3419,7 @@ The page that is opened by tools/ui/signs.js.
 ### `tools/ui/signs.js`
 
 ```text
-The pictures on cards (demons, bets, debts, prizes), photographed from the game's own models: node tools/ui/signs.js   → assets/ui/signs.webp, eight across; which is where: tools/ui/signs.mjs, src/ui/icons.js
+The pictures on cards (horns, deeds, prizes), photographed from the game's own models: node tools/ui/signs.js   → assets/ui/signs.webp, eight across; which is where: tools/ui/signs.mjs, src/ui/icons.js
 ```
 
 ### `tools/ui/signs.mjs`

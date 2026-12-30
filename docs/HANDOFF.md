@@ -490,6 +490,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**Branch `claude/madness` is not merged yet** (29 December). Main is merged into it, the owner wants it pushed, opened as a PR and merged once it is done. What is missing: (1) the critics' second round on what round 1 rejected ([artist](critics/madness/round1_artist.md), [animator](critics/madness/round1_animator.md), [tech art](critics/madness/round1_techart.md)) and on the new fire; it was called and stopped before a verdict, so nothing rejected in round 1 is approved yet. (2) The browser tests after the merge: critters, madness, again, vigil, smash, hands, panels, first, town. Passed after the merge: `lesson.js` at all three sizes, unique, wreck, chest, world, scale, builds, tree, taunts, syntax, style. (3) STATUS, sections 10 and 14 here (the fire: `src/ui/fire.js`, `burn()` and `breathe()` in `src/live/vermin.js`), `python tools/index.py`.
+
 **Auto in the town leaves too early with a full bag** (`node tools/tests/alone.js part=button`: 0 of three better things put on, 12 things unsold, no flasks bought, the hero leaves for nowhere). Found on 29 December; the same four faults were there before the work of that day, tried on an untouched copy. Not cured.
 
 **Not tested on 29 December, for want of the means:** `online-solo.js` (needs PHP), `tools/lan/party.test.mjs` (needs the package `ws`), Madness and critters on a real phone (the pictures of that day come from a PC, most of them WebGPU; the candles and the gauge were looked at in both). The guests of a party see no critters and have no Madness: the Vigil runs only on the host.

@@ -3,12 +3,13 @@
 // far it stays off the cloth it lies on (less than 0: it is pressed into feathers or a coat), what carries it ('chest' unless it
 // says 'hips', for what is stuck in the belt), and how far aslant it may lie. How far out it hangs, arms.js measures on the suit.
 // Two things that cross lie on each other: keep them apart, or the outer one stands off. over: the left one goes on first.
+// near: how far a thing swings out on its way between hand and back, for one that hangs as the hand brings it and has nothing to go round.
 // R and L refer to inventory slots. The Ranger grips her main weapon with her left hand.
 export const MOUNTS = {
   ranger: { R: [.09, -.13, -36, -.02] },
   wizard: { R: [-.145, -.09, 15, .004], L: [.14, -.26, -6, -.015], pole: true },
   necromancer: { R: [-.12, -.13, 24, .004], L: [.11, -.34, 0, -.01, 'hips'] },
-  barbarian: { R: [-.078, -.14, 35, .004], L: [.078, -.14, -35, .002], twin: true },
+  barbarian: { R: [-.078, -.14, 215, .004], L: [.078, -.14, -215, .002], twin: true, near: .05 },          // grips up behind his shoulders, heads down his back: so the archive puts a weapon away and takes it up, and so no axe turns over on its way from the hand
   dragoon: { R: [-.07, -.02, 6, .004], pole: true },
   totem_master: { R: [-.10, -.105, 14, -.012], L: [.15, -.26, 0, -.01], pole: true },
   death_knight: { R: [0, -.16, -145, .004], blade: true },

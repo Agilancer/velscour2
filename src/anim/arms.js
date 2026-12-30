@@ -229,8 +229,8 @@ function mounts(o, rig, hold, profile) {
           const dir = s === 'L' || rig.def.left === 'bow' ? 1 : -1;
           // The hand-to-mount lerp below multiplies the offset by k as well.
           const wide = profile.pole || profile.blade || profile.goblet;
-          const reach = profile.lute ? .55 : profile.belt ? .12 : profile.crescents ? .39 : wide ? .47 : .34;
-          const lift = profile.lute ? -.14 : profile.belt || profile.crescents ? .02 : .16;
+          const reach = profile.near ?? (profile.lute ? .55 : profile.belt ? .12 : profile.crescents ? .39 : wide ? .47 : .34);
+          const lift = profile.near !== undefined ? .02 : profile.lute ? -.14 : profile.belt || profile.crescents ? .02 : .16;
           pos.set(dir * reach, lift, 0).transformDirection(chest.matrixWorld).multiplyScalar(reach * arc / k);
           target.elements[12] += pos.x; target.elements[13] += pos.y; target.elements[14] += pos.z;
         }

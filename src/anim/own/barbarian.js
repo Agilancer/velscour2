@@ -12,9 +12,9 @@ export default edged({
   gait: { walk: 1.6, stride: 1.56, runStride: 6.6, armSwing: 0, step: 1.16, leap: .68, lean: 1, runLean: 3, twist: .25, weave: .02, bob: .3, breath: 1.25, breathe: 1.25 },
   moves: {
     shrug: 24, human: {}, hips: .155, bound: { rise: .4, tall: .13, give: 2, walk: 14, stay: .3, land: .6 },
-    idle: [m('idle')], walk: { f: m('walk'), l: m('walk-left'), r: m('walk-right') }, run: { f: m('run'), l: m('run-left'), r: m('run-right') },
+    idle: [m('idle')], walk: { f: m('walk'), l: m('walk-left'), r: m('walk-right') }, run: { f: m('run'), b: m('k-run-back'), l: m('run-left'), r: m('run-right') },
     keep: { arms: [1, .45, .25], fores: [1, .62, .62], hands: [1, 1, 1], spine: [0, 0, .25], chest: [0, 0, .35] }, edge: true, heft: { w: 36, z: .62, sag: .10, low: [72, 72], high: 104, lean: [.12, .12], side: [.26, .24] }, ahead: [0, .9, .92], track: { stand: .15, walk: .10, run: .06, side: .20, toes: 26 }, gaze: { by: .8, most: 52, quick: 22 }, lunge: [.58, .40],
   },
   clips: { ...clips, ...rest }, skills: { ...rage, ...skills, ...blood }, signs,
-  peace: { stance: { ...LOOSE, ...fist(38, 38) }, gait: { carry: null }, poise: poise(12, { root: [.11, 0, .01], hips: [-2, -5, 5], chest: [-6, 5, -5], head: [2, -4, 2] }, { root: [.03, 0, -.01], hips: [-2, -1, 1], chest: [-6, 1, -1], head: [2, 9, -2] }), moves: { idle: [m('idle')], walk: { f: m('walk'), l: m('walk-left'), r: m('walk-right') }, run: { f: m('run'), l: m('run-left'), r: m('run-right') }, keep: { arms: [.7, 0, 0], fores: [.7, 0, 0], hands: [.7, 0, 0] } } },
+  peace: { stance: { ...LOOSE, ...fist(38, 38) }, gait: { carry: null }, poise: poise(12, { root: [.11, 0, .01], hips: [-2, -5, 5], chest: [-6, 5, -5], head: [2, -4, 2] }, { root: [.03, 0, -.01], hips: [-2, -1, 1], chest: [-6, 1, -1], head: [2, 9, -2] }), moves: { idle: [m('idle')], walk: { f: m('walk'), l: m('walk-left'), r: m('walk-right') }, run: { f: m('run'), b: m('k-run-back'), l: m('run-left'), r: m('run-right') }, keep: { arms: [.7, 0, 0], fores: [.7, 0, 0], hands: [.7, 0, 0] } } },
 }, EDGE);

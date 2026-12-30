@@ -50,7 +50,7 @@ export const deeds = (T, k) => {
   /** Written by hand, told by the floor; the left hand is off the hilt unless it says on: 1. n: on the floor, a: off it. */
   const n = (dur, ev, keys, { on, ...o } = {}) => mine(N(dur, ev, [...high(S, keys), [D(dur - .05), HOME], [dur, HOME]], { flat: true, out: .26, ...off(dur, on), ...o })), a = (dur, ev, keys, { on, ...o } = {}) => mine(A(dur, ev, [...high(S, keys), [D(dur - .05), HOME], [dur, HOME]], { depth: 1, out: .26, ...off(dur, on), ...o }));
   /** The body out of a recording, the arms told, both by the floor: legs, hips and back do what somebody really did, hands and blades do what they mean. */
-  const u = (dur, mo, at, ev, keys, { on, ...o } = {}) => mine(LIMBS(dur, [mo, at], ev, [...keys, ...stays(keys, D(dur - .34)), [D(dur - .05), HOME]], { both: true, open: true, depth: .2, out: .26, home: D(dur - .36), ...off(dur, on), ...o }));
+  const u = (dur, mo, at, ev, keys, { on, ...o } = {}) => mine(LIMBS(dur, [mo, at], ev, o.loop ? keys : [...keys, ...stays(keys, D(dur - .34)), [D(dur - .05), HOME]], { both: true, open: true, depth: .2, out: .26, home: o.loop ? undefined : D(dur - .36), ...off(dur, on), ...o }));
   return { S, HOME, LIMBS, cut, reels, n, a, u, stance: stand(S, true) };
 };
 /** He flies: until second t his boots are where the recording or the pose has them, then they stand where they came down, and step home one after the other before the deed ends (dur: how long it is). */

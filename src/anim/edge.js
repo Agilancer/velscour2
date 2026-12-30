@@ -19,7 +19,7 @@ export const edges = (rig, root, hold) => {
     on(dt) { const w = W(), c0 = C(); let fx = 2 * (w[c0] * w[c0 + 2] + w[c0 + 1] * w[c0 + 3]), fz = 1 - 2 * (w[c0] * w[c0] + w[c0 + 1] * w[c0 + 1]); const fl = Math.hypot(fx, fz) || 1; fx /= fl; fz /= fl;
       for (const o of A) { const m = o.m; if (rig.away?.[o.s] > .5 || rig.fell) { o.a *= Math.exp(-12 * dt); } else {
       m.updateWorldMatrix(true, false); m.getWorldQuaternion(q); h.copy(UP).applyQuaternion(q); let k = 15 + 34 * (rig.run || 0) * (rig.moveW || 0); lying(h, fx, fz, e).applyQuaternion(q2.copy(q).invert()); let want = wrap(Math.atan2(e.x, e.z) - o.at);
-      const Y = rig.layers[rig.layers.length - 1], L = Y && Y.out === null && Y.c.rolls?.[o.s]; if (L) { want = along(L, Y.c.loop ? Y.t % Y.c.dur : Y.t); k = 40 + 200 * ease(Y.t / .10); }
+      const Y = rig.layers[rig.layers.length - 1], L = Y && Y.out === null && Y.c.rolls?.[o.s]; if (L) { want = along(L, Y.c.loop ? Y.t % Y.c.dur : Y.t); k = 40 + 200 * ease(Y.t / .10); } else if (Y && Y.out === null) k = Math.max(k, 28);
       o.a = wrap(o.a + wrap(want - o.a) * (1 - Math.exp(-k * dt))); }
       o.q.copy(m.quaternion); o.p.copy(m.position); o.done = true; m.userData.roll = o.a; const mid = m.userData.mid || t.set(0, 0, 0), c = e.copy(mid).applyQuaternion(m.quaternion).add(m.position); m.quaternion.multiply(q2.setFromAxisAngle(UP, o.a)); m.position.copy(c).sub(t.copy(mid).applyQuaternion(m.quaternion)); } } };
 };

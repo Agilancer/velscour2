@@ -599,7 +599,8 @@ export class Rig {
       if (pass || !first) break;
       if (!this.swivel(s, U, dt)) break; U = rot(b, A.h);
     }
-    const a = unit(sub(at(b), at(e))), D1 = rot(b, A.f), sk = 1 - sstep(0, .3, Math.hypot(...cross(U, a))), N = cross(U, a).map((x, i) => x - cross(D1, a)[i] * sk), nl = Math.hypot(...N); if (nl < .01) { set(b); return; } for (let c = 0; c < 3; c++) N[c] /= nl;
+    const a = unit(sub(at(b), at(e))), M = this.def.moves?.heft && this.hefts?.[s]; if (M?.d) { const lo = lerp(this.def.moves.heft.low[0], this.def.moves.heft.low[1], M.k) * DEG, th = Math.acos(clamp(dot(U, a), -1, 1)), x = cross(a, U), l = Math.hypot(...x); if (th < lo && l > .02) { by(b, x.map((v) => v / l), lo - th); U = rot(b, A.h); } }          // the elbow has moved, and with it the forearm: the haft still lies across it
+    const D1 = rot(b, A.f), sk = 1 - sstep(0, .3, Math.hypot(...cross(U, a))), N = cross(U, a).map((x, i) => x - cross(D1, a)[i] * sk), nl = Math.hypot(...N); if (nl < .01) { set(b); return; } for (let c = 0; c < 3; c++) N[c] /= nl;
     let dev = C.th - Math.acos(clamp(dot(U, a), -1, 1)); const sg = Math.sign(dev) || 1, m = sg > 0 ? 0 : 1; dev = Math.abs(dev); const HF = this.def.moves?.heft, L0 = this.fists.lean?.[s] ? (HF?.lean || LEAN)[m] : 0, W0 = (HF?.side || SIDE)[m], lean = Math.min(dev * L0 / (L0 + W0), L0), w = Math.min(dev - lean, W0); let left = dev - lean - w;
     if (left > .002) { const go = Math.min(left * .7, MOVE), k = keep(); by(e, N, sg * go); set(e); back(k); left -= go; }
     if (left > .002) by(b, N, -sg * left);                                     // what is still missing the weapon itself gives way

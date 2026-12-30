@@ -140,22 +140,6 @@ The game's own motion, carried into Blender: node plays a hero's stand, walk, ru
   then in Blender: exec(open('tools/review/blend.py').read()); see its head
 ```
 
-### `tools/review/blend.mjs`
-
-```text
-The game's own motion, carried into Blender: node plays a hero's stand, walk, run, every clip, skill and sign on the game's rig and writes down where every bone and every held thing is, thirty times a second. tools/review/blend.py lays that on his model in Blender, where it can be turned and looked at from sixteen sides. The models hold no animation themselves (it is all worked out in src/anim), so this is the only way to see a blow in Blender.
-  node tools/review/blend.mjs <outdir> <hero>... [moves=stand,peace,walk,run,swing1 | all] [skills=1: every skill and both signs too] [fps=30] [rev=<commit>: with src/anim, src/skills and src/data as they were then, for a Before]   -> <outdir>/<hero>.json (+ _before with rev=)
-  then in Blender: exec(open('tools/review/blend.py').read()); see its head
-```
-
-### `tools/review/blend.mjs`
-
-```text
-The game's own motion, carried into Blender: node plays a hero's stand, walk, run, every clip, skill and sign on the game's rig and writes down where every bone and every held thing is, thirty times a second. tools/review/blend.py lays that on his model in Blender, where it can be turned and looked at from sixteen sides. The models hold no animation themselves (it is all worked out in src/anim), so this is the only way to see a blow in Blender.
-  node tools/review/blend.mjs <outdir> <hero>... [moves=stand,peace,walk,run,swing1 | all] [skills=1: every skill and both signs too] [fps=30] [rev=<commit>: with src/anim, src/skills and src/data as they were then, for a Before]   -> <outdir>/<hero>.json (+ _before with rev=)
-  then in Blender: exec(open('tools/review/blend.py').read()); see its head
-```
-
 ### `tools/review/blend.py`
 
 ```text
@@ -398,6 +382,13 @@ Before and after, side by side: the sheets of tools/review/judge.js, many in one
     NODE_PATH=$(npm root -g) node tools/review/judge.js <before> <name>... rows=stand,cam      once with the old models in place, once more into <after> with the new ones
     python3 tools/review/pairs.py out.jpg <before>[,<after>] <name>... [wide=1000] [cols=1]    needs Pillow (. tools/meshy/env.sh; $PY has it); a second or two
 One folder: only what lies in it. cols=2 puts two rows of names beside each other. Sheets of rows=stand,cam are 1760 by 828; of longer ones the lower part is left out.
+```
+
+### `tools/review/palms.js`
+
+```text
+Both hands from near by, in the very pose he stands, walks and strikes in: is what he holds IN his fist? The owner's own viewer (armoury.html), its lamps and its paint, one row a hand and a moment, six sides. A test can say that there is hand on every side of a haft; only a picture says that it is held.
+  node tools/review/palms.js <outdir> <hero> [moves=stand,walk,run,swing1@.35,Grim_Ward@.7: a move or a skill by its name, and the moment to stop it at; a name he does not know is an error] [hands=R,L] [tall=.42: metres that one picture shows] [cell=300] [weapon=pit_axe] [suit=pitborn] [sides=0,60,120,180,240,300: degrees he is walked round] [pitch=.15]
 ```
 
 ### `tools/review/photos.js`
@@ -1055,7 +1046,7 @@ A guardian who fills up again whenever he is nearly dead: how long each round ta
 
 ```text
 Is the haft IN the fist? Every hero with every weapon of the class, both hands: the hand is cut across the haft; round the haft there must be hand on nearly every side. No browser, some seconds.
-  node tools/tests/hafts.mjs [heroes] [v=1: say them all]        open: the widest gap in the ring of palm and fingers, degrees (90 is a thumb's breadth; 150 and more: it lies beside the fist). LETS GO: in a two-handed blow the second hand is more than 10 cm off the haft for more than three pictures, in two of six tries (each begins at another moment of his breath)
+  node tools/tests/hafts.mjs [heroes] [v=1: say them all] [air=1.2]        air: how far palm and fingers are from what they hold, on the average round it, in cm: a fist that stands round a haft like a ring round a pencil does not hold it, and there is hand on every side of it all the same. aslant: how far it lies out of the line of the knuckles (at most skew=25): at 38 the owner saw a man whose fingers were bent round nothing. open: the widest gap in the ring of palm and fingers, degrees (90 is a thumb's breadth; 150 and more: it lies beside the fist). LETS GO: in a two-handed blow the second hand is more than 10 cm off the haft for more than three pictures, in two of six tries (each begins at another moment of his breath)
 ```
 
 ### `tools/tests/hands.js`

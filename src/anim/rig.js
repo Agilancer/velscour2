@@ -811,6 +811,8 @@ export class Rig {
   }
 
   /** World position of a bone's origin (after update). */
+  /** The point of a boot, in the world: `foot` is the ankle, and the toes are a hand and a half before it. */
+  bootTip(foot, v = new THREE.Vector3()) { const i = this.id[foot], s = this.st, c = Math.cos(s.yaw), n = Math.sin(s.yaw), l = .2 * (this.tall || 1.8) / 1.8 * s.scale; qRot(T, 0, this.wq, i * 4, 0, 0, l); const x = T[0], y = T[1], z = T[2]; this.at(foot, v); v.x += x * c + z * n; v.y += y; v.z += z * c - x * n; return v; }
   at(name, v = new THREE.Vector3()) { const i = (this.id[name] ?? 0) * 3, s = this.st, c = Math.cos(s.yaw), n = Math.sin(s.yaw), x = this.wp[i] * s.scale, z = this.wp[i + 2] * s.scale; return v.set(s.x + x * c + z * n, s.y + this.wp[i + 1] * s.scale, s.z + z * c - x * n); }
 }
 

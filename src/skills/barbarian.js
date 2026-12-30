@@ -194,15 +194,26 @@ export default voiced({
     },
     hit(s, u, h) { silt(s, h.x, h.z, 4, { v: [1, 2] }); s.chips(h.x, h.y, h.z, 5, { up: 1.8 }); },
   },
-  // the grindstone is wheeled out, he lays both axes to it, and they stay hot
+  // two grindstones on one axle are wheeled out, he lays one axe after the other to them, and they stay hot
   'Battle Command': {
     pal: [forge, slate], snd: { wind: [['crate', .5, .6], ['gate', .3, 1.6, .1]], cast: [['~hiss', .55, 5200, 6800, 1.0, 3], ['~tone', .16, 840, 910, 1.0, 'sawtooth'], ['ricochet', .3, 1.4, .9]] },
-    wind(s) { const c = s.c, [x, z] = s.ahead(1.15), w = c.yaw; s.gx = x; s.gz = z; s.form('trestle', x, 0, z, 1.45, { mat: 'bone', d: [.34, .21, .12], c: [.15, .08, .03], yaw: w, life: 2.1, in: .16, how: 'rise', out: .4, bye: 'rise' }); s.form('whetstone', x, 1.36, z, 1.5, { mat: 'stone', d: [.27, .245, .215], c: [.16, .07, .03], yaw: w, life: 2.1, in: .16, how: 'rise', out: .4, bye: 'rise', tick: (k, u, dt, t) => { k.pitch = (k.pitch || 0) - dt * Math.min(24, 6 + t * 50); } }); silt(s, x, z, 9, { flat: true, v: [1, 3] }); },
+    // where the edges come to lie: the right axe .43 m to his left and 1.57 high, the left one .50 m to his right and 1.79 high, both .93 m before him. Two stones of 55 cm on one axle, 1.45 high and 1.42 m before him, have their rims there
+    wind(s) {
+      const c = s.c, w = c.yaw, [x, z] = s.ahead(1.42), o = { yaw: w, life: 2.1, in: .16, how: 'rise', out: .4, bye: 'rise' }; s.form('trestle', x, 0, z, 1.56, { mat: 'bone', d: [.34, .21, .12], c: [.15, .08, .03], ...o });
+      for (const m of [1, -1]) { const [X, Z] = s.ahead(1.42, m * .47); s.form('whetstone', X, 1.45, Z, 1.1, { mat: 'stone', d: [.27, .245, .215], c: [.16, .07, .03], ...o, yaw: m > 0 ? w : w + Math.PI, tick: (k, u, dt, t) => { k.pitch = (k.pitch || 0) - m * dt * Math.min(24, 6 + t * 50); } }); } silt(s, x, z, 11, { flat: true, v: [1, 3] });
+    },
     bless(s) {
-      const c = s.c, [fx, fz] = fwd(s), X = (s.gx ?? c.x) - fx * .35, Z = (s.gz ?? c.z) - fz * .35, Y = 2.02; s.lamp(X + fx * .9, 2.6, Z + fz * .9, 6, 4.6, 1.15, { flick: .5 }); s.quake(.12); { const K0 = .76, ox = s.gx ?? c.x, oz = s.gz ?? c.z; for (const m of [1, -1]) { s.strand('light', .055, (u, t) => { const a = HALF + .5 - u * 4.2; return [ox + fz * m * .17 + fx * Math.cos(a) * K0 * -1, 1.36 + Math.sin(a) * K0, oz - fx * m * .17 + fz * Math.cos(a) * K0 * -1]; }, { life: 1.25, draw: .12, out: .5, flow: 20, c: mul(forge.c, .7) }); } } for (const m of [1, -1]) for (let i = 0; i < 3; i++) s.strand('light', .035, (u, t) => { const q = rnd(-.06, .06), d = u * (1.9 + i * .7), a = .9 - i * .28; return [X + fz * m * .16 + fx * d * a + fz * m * u * (.4 + i * .3) + q * u, Math.max(.05, Y + d * 1.1 - u * u * (1.5 + i * 1.3)), Z - fx * m * .16 + fz * d * a - fx * m * u * (.4 + i * .3) + q * u]; }, { life: 1.05, draw: .06, out: .2, flow: 14, c: mul(forge.c, .8) });
-      s.during(1.05, () => { for (const m of [1, -1]) s.bits(T.spark, X + fz * m * .16, Y, Z - fx * m * .16, 5, { dir: [fx * .9 + fz * m * .45, 1.15, fz * .9 - fx * m * .45], cone: .32, v: [5, 11], g: 13, land: 3, s: [.02, .05], st: .12, life: [.7, 1.3], c: pick([forge.c, [2.6, 1.6, .6]]) }); });
-      const l = s.lamp(c.x, 1.2, c.z, 0, 3.4); let e = 0; const heat = (w, t) => { const v = s.tip(w); s.one(T.glow, v.x, v.y - .05, v.z, { s: .34, s1: .18, a: .5 * clamp(t * 2 - 1), life: .06, c: mul(forge.c, .8) }); if (Math.random() < .45) s.bits(T.spark, v.x, v.y, v.z, 1, { v: [.3, 1.6], g: 9, land: 3, s: [.02, .04], life: [.5, 1], st: .08 }); return v; };
-      return (dt, t) => { if (t < .5) return; if ((e += dt) > .035) { e = 0; heat('L', t); const v = heat('R', t); l.x = v.x; l.y = v.y; l.z = v.z; l.p = 6 + Math.sin(t * 13) * 1.2; } };
+      // [left +1 or right -1, how high, when the edge lies on it: seconds after the first touch]
+      const [fx, fz] = fwd(s), at = s.ahead(1.42), K0 = .55; s.lamp(...(([x, z]) => [x, 2.6, z])(s.ahead(1.15)), 6, 4.6, 1.15, { flick: .5 }); s.quake(.12);
+      for (const [m, Y, when] of [[1, 1.57, [[0, .14], [.66, .80]]], [-1, 1.79, [[.26, .46]]]]) {
+        const [X, Z] = s.ahead(.93, m * .46), [ox, oz] = s.ahead(1.42, m * .47); when.forEach(([a, b], n) => s.after(a, () => {
+          if (!n) s.strand('light', .055, (u, t) => { const q = HALF + .5 - u * 4.2; return [ox - fx * Math.cos(q) * K0, 1.45 + Math.sin(q) * K0, oz - fz * Math.cos(q) * K0]; }, { life: 1.0, draw: .12, out: .5, flow: 20, c: mul(forge.c, .7) });
+          for (let i = 0; i < 3; i++) s.strand('light', .035, (u, t) => { const q = rnd(-.06, .06), d = u * (1.9 + i * .7), r = .9 - i * .28, l = m * u * (.4 + i * .3); return [X + fx * d * r + fz * l + q * u, Math.max(.05, Y + d * 1.1 - u * u * (1.5 + i * 1.3)), Z + fz * d * r - fx * l + q * u]; }, { life: .62, draw: .06, out: .2, flow: 14, c: mul(forge.c, .8) });
+          s.during(b - a, () => s.bits(T.spark, X, Y, Z, 7, { dir: [fx * .9 + fz * m * .45, 1.15, fz * .9 - fx * m * .45], cone: .32, v: [5, 11], g: 13, land: 3, s: [.02, .05], st: .12, life: [.7, 1.3], c: pick([forge.c, [2.6, 1.6, .6]]) }));
+        }));
+      }
+      const l = s.lamp(at[0], 1.2, at[1], 0, 3.4); let e = 0; const heat = (w, t) => { const v = s.tip(w); s.one(T.glow, v.x, v.y - .05, v.z, { s: .34, s1: .18, a: .5 * clamp(t * 3), life: .06, c: mul(forge.c, .8) }); if (Math.random() < .45) s.bits(T.spark, v.x, v.y, v.z, 1, { v: [.3, 1.6], g: 9, land: 3, s: [.02, .04], life: [.5, 1], st: .08 }); return v; };
+      return (dt, t) => { if (t < .14 || (e += dt) < .035) return; e = 0; if (t > .46) heat('L', t - .46); const v = heat('R', t - .14); l.x = v.x; l.y = v.y; l.z = v.z; l.p = 6 + Math.sin(t * 13) * 1.2; };
     },
   },
   // a stake goes in, and what is nailed to it is still looking about

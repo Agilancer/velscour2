@@ -6,6 +6,8 @@ export const m = (n) => (n[0] === '~' ? '~barbarian/' + n.slice(1) : 'barbarian/
 export const R = (aR, fR, hR) => ({ aR, fR, hR }), L = (aL, fL, hL) => ({ aL, fL, hL });
 export const HANG = { ...R([.54, -.83, -.10], [.20, -.98, .04], [.05, -.36, .93]), ...L([.48, -.87, -.05], [.20, -.98, .09], [.05, -.32, .95]) };          // the arms are pulled straight by what they carry, the heads hang ahead of his knees
 export const RUN = { ...R([.42, -.89, -.18], [.14, -.94, .32], [.04, -.24, .97]), ...L([.42, -.89, -.18], [.14, -.94, .32], [.04, -.24, .97]) };
+/** On the way home an axe goes by outside of the knee, not through the thigh: where arm, forearm and haft of s ('L' or 'R') point as they pass it, `out` wider than they hang, `up` with the forearm raised, `tip` with the head of the axe raised; for `via` of act(): [[how far along the way home, past('L')]]. Found by tools/motion/free.mjs, proved by tools/tests/flesh.mjs. */
+export const past = (s, out = .2, up = 0, tip = 0) => ({ ['a' + s]: [.50 + out, -.85, -.08 - .1 * up], ['f' + s]: [.20 + out, -.98 + .7 * up, .08 + up], ['h' + s]: [.05 + out / 2, -.34 + .3 * up + tip, .94] });
 export const LOOSE = { ...R([.34, -.93, -.10], [.20, -.90, .38], [.06, -.86, .50]), ...L([.34, -.93, -.10], [.20, -.90, .38], [.06, -.86, .50]) };
 
 // ---- How a deed is written. act(recording, [[second of the deed, second of the recording, another recording from here on, where the last one had got to, how long they melt] ...], events, more) keeps the whole man as he was recorded, arms and all: every blow that is a blow.

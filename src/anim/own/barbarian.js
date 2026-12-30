@@ -1,9 +1,9 @@
 // The Barbarian, made from nothing on 29 December 2026 out of the Universal Animation Library (assets/motion/barbarian.bin; tools/motion/ual_read.py deals it). His legs, hips and back are the archive's everywhere; the axes are his own.
 // Who he is: the heaviest man of the twenty, and he knows it. He stands tall with his chest open and his weight on the front leg, the axes hang from straight arms because they are heavy, and nothing about him hurries until he strikes.
 // How he fights: an axe in each fist, by turns. The arm that has just struck is the guard while the other one comes; the hip of the striking side goes first, then the shoulder, then the fist, and the head of the axe last of all. No blow stops dead: it runs through, and the next is thrown out of where it ends.
-// In four files: this one (how he stands and goes), barbarian_blows.js, barbarian_skills.js, and what both are made with, barbarian_base.js.
+// In seven files: this one (how he stands and goes), barbarian_blows.js and barbarian_rest.js (what everybody can do), barbarian_rage.js, barbarian_skills.js (Earth and his signs) and barbarian_blood.js (what only he can), and what all are made with, barbarian_base.js.
 import { poise, fist } from './kit.js'; import { edged } from '../edge.js'; import EDGE from './barbarian_edge.js';
-import { m, HANG, RUN, LOOSE } from './barbarian_base.js'; import { clips } from './barbarian_blows.js'; import { skills, signs } from './barbarian_skills.js';
+import { m, HANG, RUN, LOOSE } from './barbarian_base.js'; import { clips } from './barbarian_blows.js'; import { rest } from './barbarian_rest.js'; import { skills, signs } from './barbarian_skills.js'; import { rage } from './barbarian_rage.js'; import { blood } from './barbarian_blood.js';
 
 export default edged({
   soft: .34, stance: { ...HANG, ...fist(76, 76) }, runPose: RUN,
@@ -13,8 +13,8 @@ export default edged({
   moves: {
     shrug: 24, human: {}, hips: .155, bound: { rise: .4, tall: .13, give: 2, walk: 14, stay: .3, land: .6 },
     idle: [m('idle')], walk: { f: m('walk'), l: m('walk-left'), r: m('walk-right') }, run: { f: m('run'), l: m('run-left'), r: m('run-right') },
-    keep: { arms: [1, .45, .25], fores: [1, .62, .62], hands: [1, 1, 1], spine: [0, 0, .25], chest: [0, 0, .35] }, edge: true, heft: { w: 36, z: .62, sag: .10, low: [72, 72], high: 104, lean: [.12, .12], side: [.26, .24] }, ahead: [0, .9, .92], track: { stand: .15, walk: .10, run: .06, side: .20, toes: 26 }, lunge: [.58, .40],
+    keep: { arms: [1, .45, .25], fores: [1, .62, .62], hands: [1, 1, 1], spine: [0, 0, .25], chest: [0, 0, .35] }, edge: true, heft: { w: 36, z: .62, sag: .10, low: [72, 72], high: 104, lean: [.12, .12], side: [.26, .24] }, ahead: [0, .9, .92], track: { stand: .15, walk: .10, run: .06, side: .20, toes: 26 }, gaze: { by: .8, most: 52, quick: 22 }, lunge: [.58, .40],
   },
-  clips, skills, signs,
+  clips: { ...clips, ...rest }, skills: { ...rage, ...skills, ...blood }, signs,
   peace: { stance: { ...LOOSE, ...fist(38, 38) }, gait: { carry: null }, poise: poise(12, { root: [.11, 0, .01], hips: [-2, -5, 5], chest: [-6, 5, -5], head: [2, -4, 2] }, { root: [.03, 0, -.01], hips: [-2, -1, 1], chest: [-6, 1, -1], head: [2, 9, -2] }), moves: { idle: [m('idle')], walk: { f: m('walk'), l: m('walk-left'), r: m('walk-right') }, run: { f: m('run'), l: m('run-left'), r: m('run-right') }, keep: { arms: [.7, 0, 0], fores: [.7, 0, 0], hands: [.7, 0, 0] } } },
 }, EDGE);

@@ -1,5 +1,5 @@
 // The Barbarian: what his blows and his skills are made with: where his axes hang, the arms that are told more than once, and the words act, told, wince, ends. Who he is: barbarian.js.
-import { D, O3, fist } from './kit.js'; import { deeds } from './deeds.js';
+import { D, O3, fist } from './kit.js'; import { deeds } from './deeds.js'; import { qEuler, qMul } from '../../core/math.js';
 
 export const m = (n) => (n[0] === '~' ? '~barbarian/' + n.slice(1) : 'barbarian/' + n);          // '~': the same in a mirror, his left hand does what the archive's right one did
 /** Upper arm, forearm, haft: [outwards, up, forwards] of a breast that looks ahead. */
@@ -14,6 +14,9 @@ export const T = { on: 'L', over: .72, boots: { L: [17, 17, 12], R: [20, -15, 26
 const made = deeds(T, { cm: 1.272e-2, h: [0, .02], z: [-.001, .001], two: true, J: { hips: [0, 1.303, .02], L: { h: [.173, 1.182, .02], f: [.327, .217, -.001] }, R: { h: [-.174, 1.181, .02], f: [-.322, .207, .001] } } });
 export const cut = made.cut, reels = made.reels, u = made.u;
 export const named = (at) => at.map(([t, v, to, ...r]) => (to ? [t, v, m(to), ...r] : [t, v])), act = (n, at, ev, o) => cut(m(n), named(at), ev, { depth: .42, tail: .28, ...o }), told = (dur, n, at, ev, keys, o) => u(dur, m(n), at, ev, keys, { depth: .42, ...o });
+/** Whoever strikes downwards folds at the hips, not in the back: [[second, degrees by which the hips tip forwards with the breast] ...], as `f` of act(). */
+export const hinge = (keys) => (m, t) => { let i = 0; while (i < keys.length - 1 && t >= keys[i + 1][0]) i++; const a = keys[i], b = keys[i + 1], u = b ? Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))) : 0, d = a[1] + (b ? (b[1] - a[1]) * u * u * (3 - 2 * u) : 0); if (!d) return; qEuler(HQ, 0, d, 0, 0); qMul(HQ, 4, HQ, 0, m, 0); for (let k = 0; k < 4; k++) m[k] = HQ[4 + k]; };
+const HQ = new Float64Array(8);
 /** Struck: where the recording is at first, at the worst of it and at the end; how much further he is thrown (trunk in degrees, hips in leg lengths). Fast into it, slow out. */
 export const wince = (n, [a, b, c], by, hips) => ({ ...reels(m(n), [[0, a], [.07, b], [.17, b + (c - b) * .15], [.48, c]], [], { up: [[0, O3], [.07, by, hips], [.17, by.map((v) => v * .85), hips], [.48, O3]] }), fade: .035, home: .19, most: 1 });
 /** How he dies: a recording on a clock of its own, `ground` the second his back is down, `face`: how far his head has fallen to one side by then, in degrees. */
@@ -34,6 +37,8 @@ export const TRAIL = LG([.62, -.66, -.42], [.52, -.80, -.30], [.6, .2, 1], 80);
 export const ASIDE = LG([.74, -.60, -.30], [.62, -.78, -.06], [1, .15, .25], 80);
 /** From here on the arms are the recording's again. */
 export const REC = { aR: null, fR: null, hR: null, aL: null, fL: null, hL: null };
+/** The right one alone. */
+export const RECR = { aR: null, fR: null, hR: null };
 /** The left one alone. */
 export const RECL = { aL: null, fL: null, hL: null };
 export const LOW = both([.42, -.88, .20], [.12, -.70, .70], UP, 58), WIDE = both([.92, -.24, -.06], [.86, .30, .16], [-.2, 1, 0], 70), HIGH = both([.62, .70, .30], [.06, .82, .56], BK, 56), COCK = both([.50, .82, .16], [-.10, .56, -.82], [0, -1, -.3], 84), OVER = both([.40, .54, .74], [-.08, .60, .80], BK, 78), DOWN = both([.24, -.38, .88], [-.12, -.50, .85], UP, 58), SPREAD = both([.50, -.84, .20], [.50, -.02, .86], [1, .02, -.2], 86);

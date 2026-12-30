@@ -1151,6 +1151,13 @@ The way home: after a blow, a gesture or a sign the body goes back into its stan
   Cure: the fifth value of poise() in own/<class>.js, the seconds in which the stand comes back (Monk .36), or let the blow go home in the arms of the stand.
 ```
 
+### `tools/tests/hops.mjs`
+
+```text
+Does the point of a weapon jump in one single picture? What its far end travels in a sixtieth of a second, seen from his hips, against the three pictures before and the three after: more than 14 cm and more than two and a half times its neighbours is a hop that no hand made. whips.mjs sees arms that flicker and jerk.mjs the whole man; a lance of three metres hops by a foot when the wrist jumps by eight degrees, and neither saw it (30 December 2026). No browser, about fifteen seconds a hero.
+  node tools/tests/hops.mjs [heroes: nobody named = all twenty] [only="Jump,slam"]
+```
+
 ### `tools/tests/how.js`
 
 ```text

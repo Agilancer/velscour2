@@ -16,7 +16,7 @@ export const lay = town({
 export const land = {
   lay, only: Knocking,
   // fog that has come up to look over the rail; what light there is hangs in glass
-  mood: { moon: '#c9cfa8', moonK: 2.5, dir: [-.50, .74, .30], sky: '#66707a', ground: '#2e2a26', hemi: 2.7, env: 1.1, fog: [.030, .037, .036], low: [.056, .066, .060], mist: 1.5, thick: .09, deep: .07, far: 33, exp: 1.55, back: '#05080a', wet: .74, tint: [1.05, 1.0, .92], shade: [.90, 1.0, 1.06], sat: 1.04, con: 1.09, rim: [.16, .22, .22] },
+  mood: { moon: '#c9cfa8', moonK: 2.5, dir: [-.50, .74, .30], sky: '#66707a', ground: '#2e2a26', hemi: 2.7, env: 1.1, fog: [.030, .037, .036], low: [.056, .066, .060], mist: 1.5, thick: .09, deep: .07, far: 33, exp: 1.7, back: '#05080a', wet: .74, tint: [1.05, 1.0, .92], shade: [.90, 1.0, 1.06], sat: 1.04, con: 1.09, rim: [.16, .22, .22] },
   air: { stiltdrip: { n: 130, v: [.35, -.10, .2], sway: .8, s: [.008, .022], how: 2, c: [.70, .74, .66], a: .5, add: 0, high: 6 } },
   brittle: { v_stilt_creel: ['wood', 11, .42, .7, { goods: 'nails', top: 0 }], v_stilt_crate: ['wood', 11, .48, .62, { goods: 'nails', top: 1 }] },
   sounds: () => ({ stiltknock: (A, c, o, t, s = 1) => { for (const [f, v, d] of [[74, .8, .26], [131, .34, .15], [208, .16, .08]]) A.tone(o, t, d, f / s, f * .72 / s, 'sine', v, .002); A.hiss(o, t, .05, 900 / s, 320, 2, 'bandpass', .5, .001); A.hiss(o, t + .05, .3, 240, 120, 1.2, 'lowpass', .18, .02); } }),

@@ -3,6 +3,7 @@ import { down, up } from './bloom.js';
 import * as T from 'three/webgpu';
 import { wgslFn, uv, vec4, positionGeometry, screenCoordinate } from 'three/tsl';
 import { LIB, upOf, node, tex, plain } from './lib.js';
+import { GRADE } from '../post.js';
 
 const NL = 14;
 /** What is stored in the depth picture at p (v counted upward, as everywhere in these passes). */
@@ -108,10 +109,10 @@ const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} $
   let flare = ss(.75, 3., max(bloom.r, max(bloom.g, bloom.b)));
   var h = m1 * f.a + f.rgb + mix(halo, bloom * .62, flare) * uBloom;
   let veil = max(vl.r, max(vl.g, vl.b)) * .7 + dot(vl, vec3f(.1)); h /= 1. + max(0., veil - .16) * uVeil;
-  let vg = 1. - ss(.32, 1.05, length(c * vec2f(mix(1., uAsp, .35), 1.) * 1.35)) * .62; h *= vg * uExp; let mx = max(h.r, max(h.g, h.b)); if (mx > 1.5) { h *= (1.5 + (1. - exp((1.5 - mx) / 4.)) * 2.4) / mx; }
+  let vg = 1. - ss(.32, 1.05, length(c * vec2f(mix(1., uAsp, .35), 1.) * 1.35)) * .62; h *= vg * uExp * ${GRADE.exp.toFixed(3)}; let mx = max(h.r, max(h.g, h.b)); if (mx > 1.5) { h *= (1.5 + (1. - exp((1.5 - mx) / 4.)) * 2.4) / mx; }
   var x = h; let A = mat3x3f(.59719, .07600, .02840, .35458, .90834, .13383, .04823, .01566, .83777); let B = mat3x3f(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602); x = A * x; x = (x * (x + .0245786) - .000090537) / (x * (.983729 * x + .4329510) + .238081); x = clamp(B * x, vec3f(0.), vec3f(1.));
-  let l = dot(x, vec3f(.25, .6, .15)); x = mix(vec3f(l), x, uSat * (1. - uDesat)); x = mix(x * uShade, x * uTint, ss(.0, .6, l)); x = mix(vec3f(.18), x, uCon);
-        let toe = max(0., uCon - 1.) * .18; let low = max(vec3f(0.), vec3f(toe) - max(x, vec3f(-toe))); x = max(x, vec3f(-toe)) + low * low / max(4. * toe, 1e-6);      // keep the land’s shadow colours below the old black cutoff
+  let l = dot(x, vec3f(.25, .6, .15)); x = mix(vec3f(l), x, uSat * (1. - uDesat)); x = mix(x * uShade, x * uTint, ss(.0, .6, l)); x = mix(vec3f(.18), x, uCon + ${GRADE.con.toFixed(3)});
+        let toe = max(0., uCon + ${GRADE.con.toFixed(3)} - 1.) * .18; let low = max(vec3f(0.), vec3f(toe) - max(x, vec3f(-toe))); x = max(x, vec3f(-toe)) + low * low / max(4. * toe, 1e-6);      // keep the land’s shadow colours below the old black cutoff
         x = mix(x, x * vec3f(1.05, .22, .18) + vec3f(.16, .004, .002), min(.85, ss(.10, .46, dot(c, c)) * uHurt.r * 2.));
   x = pow(clamp(x, vec3f(0.), vec3f(1.)), vec3f(1. / 2.2)); if (uLine.x > 0.) {
     let m4 = rt(tLine, tLine_s, p);

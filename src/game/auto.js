@@ -1,47 +1,55 @@
 // What a hero has in mind whom nobody steers. How they fight is in hero.js, where they walk in game.js and live/folk.js, what they trade in trade.js; here is what holds it together:
 // which place comes next, what the page says they are about, and the hand on the collar when they stand about for no reason.
 import { PLACES, HOME, WAY, onward, open, fallen } from '../data/places.js';
-import { all, tales, MOST } from '../quest/ledger.js';
+import { all, tales, offers, atOf, inOrder, resting, held, asking, TRIES } from '../quest/ledger.js';
 import { leaving, hollow } from './trade.js';
 
 const hyp = Math.hypot;
 // ------------------------------------------------------------------------------------------- where to
-/** Decide once for both the town gate and the guardian's doors. A reachable promise
-    beats an empty road. Age the oldest step at each destination so neither a new
-    chapter nor a crowd of new offers can keep an old errand waiting forever. */
+/** Decide once for both the town gate and the guardian's doors (the owner's word: every
+    quest there is, in order, side quests before the main story):
+    1. a side quest from the journal, the one taken first before the others;
+    2. a place where somebody has a side quest to give;
+    3. the road, as long as a side quest waits behind it or for more guardians;
+    4. the main story; 5. the road.
+    What came to nothing rests for a while, so that nothing keeps the others waiting forever.
+    By hand the promise the player follows comes first, and nobody is sent after offers. */
 export function bound(s, from = s.at) {
-  const H = hollow(s), t = tales(s), town = PLACES[from]?.town, D = fallen(s);
+  const H = hollow(s), t = tales(s), town = PLACES[from]?.town, D = fallen(s), waits = held(s);
   const next = town ? leaving({ ...s, hollow: { ...H, deed: null } }) : PLACES[from] && !PLACES[from].lair ? onward(from) : leaving(s);
   const V = {}, at = (id) => (V[id] ||= { id, v: 0, q: null, n: 0, top: 0 });
   at(next).v = 1.6;
   let locked = false;
-  for (const { q, o, at: id } of all(s)) {
-    if (!id || !PLACES[id] || PLACES[id].lair || (town && id === from)) continue;
-    if (!open(s, id)) { locked = true; continue; }
-    // A failed visit gets a short rest, even if the next stop is a shop.
-    // Count whole clears, not frames, and forget the delay on progress.
-    const age = Math.max(0, t.n - (o.tried ?? o.at ?? 0));
-    if (o.tried != null && age < Math.min(MOST + 1, 1 + (o.went || 1))) continue;
-    const P = at(id), k = 4 + age + (q.long ? 2 : 0) + (q.id === t.track ? 1 : 0);
+  inOrder(s).forEach(({ q, o, at: id }, i) => {
+    if (!id || !PLACES[id] || PLACES[id].lair || (town && id === from)) return;
+    if (!open(s, id)) { locked = true; return; }
+    if (resting(s, o)) return;
+    const P = at(id), k = !s.auto && q.id === t.track ? 2000 : q.long ? Math.min(90, 4 + Math.max(0, t.n - (o.at ?? 0))) : 1000 - i * .1;
     P.n++;
     if (k > P.top) { P.top = k; P.q = q; }
-    P.v = P.top + Math.min(.5, (P.n - 1) * .1) + (id === next ? .25 : 0);
-  }
-  // After a detour, return to the first uncleared stop instead of replaying
-  // every intervening Night. It must already be open on this save.
-  if (locked) {
-    const road = WAY.find((id) => !D[id] && open(s, id));
-    if (road && road !== from) at(road).v = Math.max(at(road).v, 3);
+    P.v = Math.max(P.v, P.top + (q.long && id === next ? .25 : 0));
+  });
+  if (s.auto) asking(s).forEach((q, i) => {
+    const id = atOf(q), o = t.sought?.[q.id];
+    if (id === from || o?.went >= TRIES || resting(s, o)) return;
+    const P = at(id);
+    P.ask ||= q; P.v = Math.max(P.v, q.long ? 3.5 : 800 - i * .1);
+  });
+  // The first uncleared stop, instead of replaying every intervening Night. It must already be open on this save.
+  if (locked || (s.auto && waits)) {
+    const road = WAY.find((id) => !D[id] && open(s, id) && id !== from) || (s.auto && waits ? next : null);
+    if (road) at(road).v = Math.max(at(road).v, s.auto && waits ? 500 : 3);
   }
   const d = H.deed;
   if (d && !d.done && PLACES[d.id] && open(s, d.id) && (D[d.id] || 0) <= d.n) at(d.id).v = Math.max(at(d.id).v, 2);
   const L = Object.values(V).sort((a, b) => b.v - a.v);
   return { to: L[0], by: V, else: L.find((o) => o.id !== next && o.id !== from && o.id !== HOME) || null };
 }
-/** Only the current step is being tried. A wait is advanced by the next guardian. */
+/** Only the current step is being tried. A wait is advanced by the next guardian. Whoever asks here is counted too: an offer that cannot be reached must not call the hero back again and again; after three visits it is only taken in passing. */
 export function came(s, place) {
-  const t = tales(s);
-  for (const w of all(s)) if (w.at === place.id) { w.o.went = (w.o.went || 0) + 1; w.o.tried = t.n; }
+  const t = tales(s), tick = (o) => { o.went = (o.went || 0) + 1; o.tried = t.n; };
+  for (const w of all(s)) if (w.at === place.id) tick(w.o);
+  if (s.auto) for (const q of offers(s, place.id)) tick((t.sought ||= {})[q.id] ||= {});
 }
 
 // ------------------------------------------------------------------------------------------- the one who watches
@@ -53,10 +61,10 @@ export class Mind {
   begin() { Object.assign(this, { still: 0, slow: 0, wait: 0, was: 0, ax: 1e9, az: 1e9, sum: '', timer: undefined, walkedAt: undefined, lookT: 0, next: '', nextT: 0 }); }
   /** Auto has been pressed: whatever the hand had begun is let go, and the hero sets about it now, not in five seconds. */
   wake() {
-    const G = this.G, h = G.hero, I = G.input; Object.assign(I, { to: null, foe: null, fire: false }); h.manual = h.grip = 0; h.pauseT = 0; if (G.town) { G.town.idle = 0; G.town.goTo = null; } this.begin(); if (h.save.autoSkills && h.save.pts > 0) { h.spend(); h.loadout(); h.refresh(); }
+    const G = this.G, h = G.hero, I = G.input; Object.assign(I, { to: null, foe: null, fire: false }); h.manual = h.grip = 0; h.pauseT = 0; if (G.town) { G.town.idle = 0; G.town.goTo = null; G.town.outfit(); } this.begin(); if (h.save.autoSkills && h.save.pts > 0) { h.spend(); h.loadout(); h.refresh(); }
   }
   /** Is somebody striking, speaking or asking just now? Then standing still is no idleness. */
-  busy() { const G = this.G, h = G.hero, T = G.town; return h.dead || !!G.pose || !!G.loot?.collecting || !!G.vigil.now || !!G.quests?.talk || !!T?.stop?.here || (!!h.tgt && !h.tgt.dead) || h.busy > 0 || (h.breath > 0 && h.breath < 7) || h.pauseT > 0 || (!!G.wayside?.cur && this.slow < SCENE) || G.foes.some((f) => !f.dead && !f.asleep && hyp(f.x - h.x, f.z - h.z) < 9); }
+  busy() { const G = this.G, h = G.hero, T = G.town; return h.dead || !!G.pose || !!G.wreck?.lesson?.holds /* it is shown how things break, and the hero waits for the finger */ || !!G.loot?.collecting || !!G.vigil.now || !!G.quests?.talk || !!T?.stop?.here || (!!h.tgt && !h.tgt.dead) || h.busy > 0 || (h.breath > 0 && h.breath < 7) || h.pauseT > 0 || (!!G.wayside?.cur && this.slow < SCENE) || G.foes.some((f) => !f.dead && !f.asleep && hyp(f.x - h.x, f.z - h.z) < 9); }
   update(dt) {
     const G = this.G, h = G.hero, s = h?.save; if (!s || !G.live) return; this.say(dt); if (!s.auto || h.manual > 0 || h.grip > 0) { this.still = this.slow = 0; return; }
     if ((this.lookT -= dt) > 0) return; const d = .5 - this.lookT; this.lookT = .5; const own = !G.over && (G.train || G.siege || G.ship || G.lair);          // a train, a wall, a ship and a lair have a clock of their own until they are won

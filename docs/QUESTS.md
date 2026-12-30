@@ -111,7 +111,7 @@ What an option of `choose` brings along (steps, end, hour, book) takes the place
 
 On a return to Herrington Hollow and when visiting the other towns, the first live update after the books arrive takes every playable local offer whose conditions are met. Advancing a quest checks again for newly available work. This includes more than one request from the same person. The journal keeps existing progress. Abandoning a quest leaves it off the list for the rest of the visit.
 
-Auto still goes to the people who asked and hears their stories before starting local steps. By hand, one may head straight to the work. A visit with many offers can take longer. The first walk through the Hollow and a single-quest preview still show the original offer cards. On the road the limit of nine open side quests and Auto's limit of four new side quests per visit still apply.
+Auto still goes to the people who asked and hears their stories before starting local steps. By hand, one may head straight to the work. A visit with many offers can take longer. The first walk through the Hollow and a single-quest preview still show the original offer cards; on Auto the first walk takes all of them too, after the blessing, the contract and the flasks. On the road the limit of nine open side quests applies by hand only: Auto takes every quest there is, works through the side quests in the order they were taken, and leaves the main story until none is left ([SYSTEMS.md](SYSTEMS.md), "Where to next").
 
 ### What the game makes of numbers
 

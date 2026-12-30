@@ -3,7 +3,7 @@
 // One voice at a time: while Velscour speaks or a card of the Vigil stands, everybody here waits; while somebody here speaks, the Vigil asks nothing.
 import { BOOK, fetchBooks } from './books.js';
 import { came } from '../game/auto.js';
-import { tales, offers, take, drop, now, all, count, advance, finish, passed, nameOf, speakerName, fill, meets, stepsOf, atOf, placeOf } from './ledger.js';
+import { tales, offers, take, drop, now, all, count, advance, finish, passed, held, nameOf, speakerName, fill, meets, stepsOf, atOf, placeOf } from './ledger.js';
 import { Actor, Thing } from './actors.js';
 import { DO } from './steps.js';
 import { FOES } from '../data/foes.js';
@@ -18,7 +18,7 @@ const hyp = Math.hypot, rnd = (a, b) => a + (b - a) * Math.random(), list = (v) 
 const lineOf = (l, who) => (typeof l === 'string' ? { who, say: l } : Array.isArray(l) ? { who: l[0], say: l[1], act: l[2] } : { who, ...l });
 const CALM = 12, EARS = 3.0, SLIPS = 8;
 export class Quests {
-  constructor(G) { this.G = G; this.at = G.place.id; this.people = new Map(); this.retries = new WeakMap(); this.things = []; this.live = []; this.asks = []; this.words = []; this.talk = null; this.late = []; this.visits = []; this.busyAt = -9; this.used = []; this.calm = true; this.t = 0; this.far = !!(G.place.train || G.place.siege || G.place.ship); this.took = 0; this.no = new Set(); }
+  constructor(G) { this.G = G; this.at = G.place.id; this.people = new Map(); this.retries = new WeakMap(); this.things = []; this.live = []; this.asks = []; this.words = []; this.talk = null; this.late = []; this.visits = []; this.busyAt = -9; this.used = []; this.calm = true; this.t = 0; this.far = !!(G.place.train || G.place.siege || G.place.ship); this.no = new Set(); }
   get s() { return this.G.hero.save; }
   /** The books come while the hero already walks; then everybody is where they should be. */
   async begin() { await fetchBooks(); if (this.gone) return this; this.host(); return this; }
@@ -122,9 +122,9 @@ export class Quests {
     const H = this.live.find(H => H.id === id);
     if (H) { H.off = true; this.shut(H); }
   }
-  /** Away from a return visit, show a small selection with accept/decline cards. */
+  /** Away from a return visit, show a small selection with accept/decline cards. On Auto whoever found no room comes forward as soon as somebody has been answered (more): nobody is left out, and a phone never has to draw nine of them at once. */
   offer() {
-    const s = this.s, by = new Set(), T = this.G.town, L = this.G.onlyQuest ? [BOOK.Q[this.G.onlyQuest]].filter((q) => q && atOf(q) === this.at && !tales(s).open[q.id] && !tales(s).done[q.id]) : offers(s, this.at), most = T ? 6 : this.far ? 1 : 4, long = L.filter((q) => q.long), rest = L.filter((q) => !q.long).map((q) => [Math.random(), q]).sort((a, b) => a[0] - b[0]).map((e) => e[1]);
+    const s = this.s, by = new Set(), T = this.G.town, L = this.G.onlyQuest ? [BOOK.Q[this.G.onlyQuest]].filter((q) => q && atOf(q) === this.at && !tales(s).open[q.id] && !tales(s).done[q.id]) : offers(s, this.at), most = T ? 6 : this.far && !s.auto ? 1 : 4, long = L.filter((q) => q.long), rest = L.filter((q) => !q.long).map((q) => [Math.random(), q]).sort((a, b) => a[0] - b[0]).map((e) => e[1]);
     const road = !T && !this.far && this.G.route?.length > 2, sat = road && L.some((q) => typeof q.by === 'string' && this.people.has(q.by)) ? 1 : 0;
     for (const q of [...long, ...rest]) { if (this.asks.length >= most) break; if (this.no.has(q.id)) continue; const k = typeof q.by === 'string' ? q.by : q.id; if (by.has(k)) continue; by.add(k); const a = { q, long: q.long }; if (typeof q.by === 'string') { const k = sat + this.asks.filter((b) => b.p && !b.sat).length; if (this.people.has(q.by)) { a.p = this.person(q.by); a.sat = true; } else a.p = this.person(q.by, k && road ? this.spot('ahead', { n: 3, k: Math.min(k, 2) }) : this.spot('gate')); /* on a road only one asks at the gate, and whoever sits at the fire there is that one: the others stand along the way, or a hero on their own would turn round for them */ } else { const b = q.by; a.t = this.thing(b.thing, this.spot(b.where || 'side', { open: true }), { as: 'read' }); } this.asks.push(a); }
   }
@@ -157,11 +157,11 @@ export class Quests {
   /** All of it is behind one: paid at once, whatever comes between; the last words from whoever is here to say them, and by the Carrier from everybody else. */
   end(w, L, o, H) {
     const G = this.G, h = G.hero, s = this.s, q = w.q, F = finish(s, q.id, w.o.proud || 0); if (!F) return; h.gain(F.xp); let it = null; if (F.thing) { it = makeItem(G.rnd, { cls: s.cls, lvl: s.lvl, slot: F.thing.slot, min: q.long ? 4 : 3 }); it.name = F.thing.name; it.tale = F.thing.text; it.kept = true; const on = h.take(it); G.hud?.got?.(it, on); }
-    const E = F.end.map((l) => lineOf(l, this.giver(q))), here = F.home || E.every((l) => l.who === 'it' || l.who === 'hero' || this.stands(l.who)); if (here) L.push(...E); else if (E.length) tales(s).post.push(q.id); this.save(); if (!this.G.town) this.took = Math.max(0, this.took - 1);
+    const E = F.end.map((l) => lineOf(l, this.giver(q))), here = F.home || E.every((l) => l.who === 'it' || l.who === 'hero' || this.stands(l.who)); if (here) L.push(...E); else if (E.length) tales(s).post.push(q.id); this.save(); 
     this.tell(L, { hold: o.hold || F.home, eaves: o.eaves, id: q.id, done: () => { if (H) this.shut(H); if (this.gone) return; this.paidAt = G.t; G.sound('level', h.x, h.z, .5, 1.25); G.hud?.paid?.(F, it); G.hud?.dirty?.(); this.since9(q); if (!this.far && (q.long || G.town)) { this.asks = this.asks.filter((a) => !a.off); this.more(); } } });
   }
-  /** What has become possible by it: the next chapter, at once and here if it begins here. */
-  more() { if (this.returning) { this.hubDue = true; return; } const L = offers(this.s, this.at).filter((q) => !this.no.has(q.id) && !this.asks.some((a) => a.q.id === q.id && !a.off) && (q.long || typeof q.by === 'string' && this.lastBy === q.by)); for (const q of L.slice(0, 1)) this.asks.push(typeof q.by === 'string' ? { q, long: q.long, p: this.person(q.by, this.spot(this.G.town || this.far ? 'gate' : 'ahead')) } : { q, long: q.long, t: this.thing(q.by.thing, this.spot(q.by.where || 'side'), { as: 'read' }) }); }
+  /** What has become possible by it: the next chapter, at once and here if it begins here. On Auto everything that can be had here, four at a time and one from each. */
+  more() { if (this.returning) { this.hubDue = true; return; } const auto = this.s.auto, up = this.asks.filter((a) => !a.off), by = new Set(), L = offers(this.s, this.at).filter((q) => !this.no.has(q.id) && !up.some((a) => a.q.id === q.id || (auto && typeof q.by === 'string' && a.q.by === q.by)) && (auto || q.long || typeof q.by === 'string' && this.lastBy === q.by) && !(auto && typeof q.by === 'string' && (by.has(q.by) || !by.add(q.by)))); for (const q of L.slice(0, auto ? Math.max(0, 4 - up.length) : 1)) this.asks.push(typeof q.by === 'string' ? { q, long: q.long, p: this.person(q.by, this.spot(this.G.town || this.far ? 'gate' : 'ahead')) } : { q, long: q.long, t: this.thing(q.by.thing, this.spot(q.by.where || 'side'), { as: 'read' }) }); }
   stands(id) { const p = this.body(id), h = this.G.hero; return !!p && hyp(p.x - h.x, p.z - h.z) < 14; }
   /** By return of post. */
   mail(id) { const q = BOOK.Q[id], d = tales(this.s).done[id]; if (!q || !d) return; let e = q.end; const L = stepsOf({ ...q, home: false }, null); let k = 0; for (const c of L) if (c.do === 'choose') { const o = c.opts[d.p?.[k++]]; if (o?.end) e = o.end; } this.say(list(e).map((l) => lineOf(l, this.giver(q))), { mail: true }); }
@@ -215,7 +215,7 @@ export class Quests {
       this.say(lines, { ...scene, done: () => this.open(q.id) });
       return;
     }
-    this.say(lines, { ...scene, sec: s.auto ? 7 : 11, opts: [{ name: (q.yes || 'I will see to it').replace(/\.$/, ''), place: P ? far : undefined, line: q.steps[0].do === 'wait' ? 'Finish other areas first' : (P || this.G.place).name, usual: true }, { name: (q.no || 'Not today').replace(/\.$/, ''), line: 'Decide later' }], pick: (i) => { a.off = true; if (i) { this.no.add(q.id); return; } if (tales(s).open[q.id] || (!this.G.onlyQuest && !offers(s, this.at).includes(q))) return; take(s, q); this.took++; this.tookT = this.G.t; this.save(); this.G.sound('chime', this.G.hero.x, this.G.hero.z, .6, .8); this.G.hud?.sworn?.(q); this.open(q.id); } });
+    this.say(lines, { ...scene, sec: s.auto ? 7 : 11, opts: [{ name: (q.yes || 'I will see to it').replace(/\.$/, ''), place: P ? far : undefined, line: q.steps[0].do === 'wait' ? 'Finish other areas first' : (P || this.G.place).name, usual: true }, { name: (q.no || 'Not today').replace(/\.$/, ''), line: 'Decide later' }], pick: (i) => { a.off = true; if (i) { this.no.add(q.id); return; } if (tales(s).open[q.id] || (!this.G.onlyQuest && !offers(s, this.at).includes(q))) return; take(s, q); this.save(); this.G.sound('chime', this.G.hero.x, this.G.hero.z, .6, .8); this.G.hud?.sworn?.(q); this.open(q.id); } });
   }
   /** Everything a hand could be laid on just now. */
   *goals() { for (const v of this.visits) if (!v.off) yield { v, g: this.before(v.p), p: v.p }; for (const a of this.asks) if (!a.off && !a.on) yield { a, g: a.p ? this.before(a.p) : a.t, long: a.long, p: a.p }; for (const H of this.live) { if (H.off) continue; const L = H.goals?.() || [H.goal?.(this.G.hero)]; for (const g of L) if (g) yield { H, g, long: H.w.q.long, p: g.of }; } }
@@ -234,23 +234,21 @@ export class Quests {
     const until = this.retries.get(g);
     return until != null && (until > this.G.t || this.G.portal?.ask === false);
   }
-  /** The same decision at the portal and on the road. An offer may wait.
-      A visit can be the only way to open the next step of an accepted quest. */
+  /** The same decision at the portal and on the road (the owner's word): whoever has something to give is
+      heard, side quests are worked through in the order they were taken, and the main story waits until
+      none is left. A visit can be the only way to open the next step of an accepted quest. */
   destination(h) {
-    const G = this.G;
-    let best = null, rank = Infinity, distance = Infinity;
+    const G = this.G, row = Object.keys(tales(h.save).open);
+    let best = null, rank = Infinity, distance = Infinity, waits;
     for (const c of this.goals()) {
       const { g, H, a } = c;
       if (this.blocked(g) || (g !== this.g && !this.due(g, h))) continue;
-      if (a && !a.taken) {
-        if (G.portal?.ask === false) continue; // the guardian's doors have already been offered
-        if (G.town && !G.onlyQuest && (!c.long || this.took)) continue;
-        if (!G.town && !c.long && (this.took >= 4 || (this.took && G.t - this.tookT < 25))) continue;
-        if (!c.long && !G.town && g !== this.g && hyp(g.x - h.x, g.z - h.z) > (G.over ? 40 : 15)) continue;
-      }
+      if (a && !a.taken && G.portal?.ask === false) continue; // the guardian's doors have already been offered
       if ((H?.w.e.do === 'order' || H?.w.e.do === 'rota') && g !== H.goal()) continue;
-      // Finish a vigil in place. Do not step into a lair while another local task is within reach.
-      const priority = H?.stay && H.on ? 0 : a ? 3 : H?.w.e.do === 'lair' ? 2 : 1;
+      // Finish a vigil in place, whoever's it is. Do not step into a lair while another local task is within reach.
+      const on = H?.stay && H.on, turn = Math.max(0, row.indexOf(H?.id ?? a?.q.id)) / 1e3;
+      if (H && c.long && !on && !G.onlyQuest && (waits ??= held(h.save))) continue;
+      const priority = on ? 0 : c.v ? 1 : a ? (a.taken ? 4 + turn + (c.long ? .5 : 0) : 5) : (H.w.e.do === 'lair' ? 3 : 2) + (c.long ? 4 : 0) + turn;
       const d = hyp(g.x - h.x, g.z - h.z) - (g === this.g ? 3 : 0) + (g.now ? 25 : 0);
       if (priority < rank || (priority === rank && d < distance)) { best = c; rank = priority; distance = d; }
     }
@@ -302,8 +300,9 @@ export class Quests {
     // A lamp circle sometimes has no unlit target while its timer is still running.
     if (this.live.some((H) => !H.off && (H.won || H.drops || (H === this.duel && H.out) || (H.on && H.w.e.do === 'rota')))) return true;
     const c = this.destination(h);
-    // An unaccepted offer elsewhere in the dungeon cannot lock a guardian's portal.
-    return !!c && (!c.a || !!G.town);
+    // An offer holds the portal too: whoever asks here is heard before the hero leaves. One that cannot
+    // be reached is let go after two tries (defer), and none is made once the doors stand open.
+    return !!c;
   }
 
   // ------------------------------------------------------------------------------------------- every frame
@@ -316,7 +315,7 @@ export class Quests {
       this.waitingForAuto = false;
       for (const a of this.asks) if (a.taken && !a.off) this.open(a.q.id);
     }
-    this.t += dt; if (this.took && this.talk?.hold) this.tookT = G.t; /* the road between two stories begins when the talking ends */ if ((this.look9 = (this.look9 || 0) - dt) < 0) { this.look9 = .2; if (G.town && !this.called9) { this.called9 = true; for (const c of this.goals()) if (c.p) G.town.hurry(c.p); } const N = G.foes.filter((f) => !f.asleep && !f.dead && hyp(f.x - h.x, f.z - h.z) < CALM); this.hid = N.some((f) => hyp(f.x - h.x, f.z - h.z) < 2.5 || G.nav.clear(f.x, f.z, h.x, h.z)) ? 0 : (this.hid ?? 9) + .2; this.calm = !(G.boss && !G.boss.dead) && (!N.length || this.hid > 4); }       // whoever is awake behind a wall and does not come in four seconds is not coming
+    this.t += dt; if (this.s.auto && !G.onlyQuest && G.portal?.ask !== false && (this.moreT = (this.moreT ?? 2) - dt) < 0) { this.moreT = 2; if (this.returning) this.collectHub(); else this.more(); } /* a level, a word given or a guardian fallen may have brought somebody new: on Auto they are seen as they appear */ if ((this.look9 = (this.look9 || 0) - dt) < 0) { this.look9 = .2; if (G.town && !this.called9) { this.called9 = true; for (const c of this.goals()) if (c.p) G.town.hurry(c.p); } const N = G.foes.filter((f) => !f.asleep && !f.dead && hyp(f.x - h.x, f.z - h.z) < CALM); this.hid = N.some((f) => hyp(f.x - h.x, f.z - h.z) < 2.5 || G.nav.clear(f.x, f.z, h.x, h.z)) ? 0 : (this.hid ?? 9) + .2; this.calm = !(G.boss && !G.boss.dead) && (!N.length || this.hid > 4); }       // whoever is awake behind a wall and does not come in four seconds is not coming
     for (const p of this.people.values()) p.update(dt); for (const t of this.things) t.update(dt); for (const H of this.live.slice()) if (!H.off) H.update?.(dt); if (G.town && this.talk) G.town.hush = Math.max(G.town.hush || 0, 2.5);
     this.rough = this.calm ? 0 : (this.rough || 0) + real;
     const T = this.talk, V = G.vigil, still = !!V.now || !!G.hud?.lord?.on || h.dead || (!!T?.hold && this.rough > .7 && this.rough < 25); if (still !== this.still) { if (still && T) G.audio?.hushLine?.(T); this.still = still; G.hud?.hold9?.(still); } if (T && !still && !this.held) {
@@ -337,7 +336,7 @@ export class Quests {
   /** Whoever lives here has something new to say since one did something for them. */
   anew(p, L) { const h = this.G.hero, d = hyp(p.x - h.x, p.z - h.z); if (d > 4.2) { p.near9 = false; return; } if (p.near9 || this.talk || !this.calm || this.G.t - (this.paidAt ?? -99) < 7 || p.shopping || (p.greet9 || 0) > this.t || this.asks.some((a) => a.p === p && !a.off)) return; p.near9 = true; p.greet9 = this.t + 45; const l = L[(p.told = ((p.told ?? -1) + 1) % L.length)]; if (l) this.G.town.say(p, typeof l === 'string' ? l : Array.isArray(l) ? l[1] : l.say, undefined, true); p.greet = 20; }
   /** Another hero has been chosen in the hall while this place stood. */
-  reset() { this.waitingForAuto = this.hubDue = false; this.called9 = false; this.g = this.aimed = null; this.walkedAt = undefined; this.retries = new WeakMap(); this.t = 0; this.paidAt = null; this.busyAt = -9; const G = this.G, was = this.people; this.clear(); this.gone = false; void was; this.used = []; this.asks = []; this.late = []; this.visits = []; this.took = 0; this.slipped = 0; this.since = null; this.duel = null; this.no.clear(); this.talk = null; this.words = []; this.live = []; if (BOOK.ready) this.host(); void G; }
+  reset() { this.waitingForAuto = this.hubDue = false; this.called9 = false; this.g = this.aimed = null; this.walkedAt = undefined; this.retries = new WeakMap(); this.t = 0; this.paidAt = null; this.busyAt = -9; const G = this.G, was = this.people; this.clear(); this.gone = false; void was; this.used = []; this.asks = []; this.late = []; this.visits = []; this.slipped = 0; this.since = null; this.duel = null; this.no.clear(); this.talk = null; this.words = []; this.live = []; if (BOOK.ready) this.host(); void G; }
   get eye() { if (this.view) return this.G.stage.w > this.G.stage.h ? .8 : 1.02; const T = this.talk; return T?.hold && !T.departed && !T.eaves && this.calm ? .74 : T?.eaves && !T.departed ? .88 : 1; }
   /** The picture leans towards whoever is speaking. */
   look(st) { if (this.view) { const v = this.view, y = st.yaw, k = st.w > st.h ? 1.7 : .8; st.aim.x += (v.x + Math.sin(y) * k - st.aim.x) * .9; st.aim.z += (v.z + Math.cos(y) * k - st.aim.z) * .9; return; } const T = this.talk; if (!T?.hold || T.departed || !this.calm) return; const h = this.G.hero, p = [...T.cast].map((k) => this.who(k)).find((v) => v && v !== h); if (p && hyp(p.x - h.x, p.z - h.z) < 11) { const d = hyp(p.x - h.x, p.z - h.z) || 1, k = Math.min(T.eaves ? .6 : .45, (st.w < st.h ? 1.25 : 3.4) / d); /* on a tall screen there are three metres to either side: whoever leans further loses both */ st.aim.x += (h.x + (p.x - h.x) * k - st.aim.x) * .9; st.aim.z += (h.z + (p.z - h.z) * k - st.aim.z) * .9; } }

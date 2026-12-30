@@ -1,7 +1,7 @@
 // What a hero has promised, how far it is, and what it came to. Only numbers and names, all of it in save.tales; nothing here knows of pictures, so a test can live through every quest in a second (tools/tests/quests.mjs).
 // Everything holds through death, a portal and a closed window: a step counts from the moment it is done, not from the moment somebody has finished speaking about it.
 import { BOOK } from './books.js';
-import { PLACES, fallen } from '../data/places.js';
+import { PLACES, WAY, fallen, open } from '../data/places.js';
 import { xpFor, xpUnit } from '../data/scale.js';
 import { cost } from '../game/trade.js';
 
@@ -26,14 +26,24 @@ export const past = (t, id) => { const q = BOOK.Q[id]; return !!t.done[id] || !q
 /** Is what it asks for true of this hero? */
 export function meets(s, n = {}) { const t = tales(s), F = fallen(s); return (s.lvl || 1) >= (n.lvl || 0) && list(n.done).every((k) => t.done[k]) && list(n.after).every((k) => past(t, k)) && list(n.flag).every((k) => t.flag[k]) && !list(n.not).some((k) => t.flag[k] || t.done[k]) && list(n.felled).every((k) => (F[k] || 0) > 0) && (n.names || 0) <= t.names.length; }
 export const isOpen = (s, id) => !!tales(s).open[id], isDone = (s, id) => !!tales(s).done[id];
-/** What can be had here now, the long line first. */
-export function offers(s, area) { const t = tales(s), full = !PLACES[area]?.town && Object.keys(t.open).filter((k) => BOOK.Q[k] && !BOOK.Q[k].long).length >= MOST; return Object.values(BOOK.Q).filter((q) => atOf(q) === area && !t.open[q.id] && !t.done[q.id] && (q.long || !full) && playable(q) && meets(s, q.need)).sort((a, b) => (b.long ? 1 : 0) - (a.long ? 1 : 0)); }
+/** What can be had here now, the long line first. On Auto there is no limit: every quest there is gets taken (the owner's word). */
+export function offers(s, area) { const t = tales(s), full = !s.auto && !PLACES[area]?.town && Object.keys(t.open).filter((k) => BOOK.Q[k] && !BOOK.Q[k].long).length >= MOST; return Object.values(BOOK.Q).filter((q) => atOf(q) === area && !t.open[q.id] && !t.done[q.id] && (q.long || !full) && playable(q) && meets(s, q.need)).sort((a, b) => (b.long ? 1 : 0) - (a.long ? 1 : 0)); }
 
 // ------------------------------------------------------------------------------------------- the course of it
-export function take(s, q) { const t = tales(s); t.open[q.id] = { i: 0, n: 0, at: t.n }; t.track ||= q.id; if (q.long) t.track = q.id; return t.open[q.id]; }
+export function take(s, q) { const t = tales(s); if (t.sought) delete t.sought[q.id]; t.open[q.id] = { i: 0, n: 0, at: t.n }; t.track ||= q.id; if (q.long) t.track = q.id; return t.open[q.id]; }
 /** The step a quest is at: { q, o, L, i, e (the step), at (where) }, or nothing. */
 export function now(s, id) { const q = BOOK.Q[id], o = tales(s).open[id]; if (!q || !o) return null; const L = stepsOf(q, o), e = L[o.i]; return e ? { q, o, L, i: o.i, e, at: e.do === 'wait' ? null : placeOf(q, L, o.i) } : null; }
 export const all = (s) => Object.keys(tales(s).open).map((id) => now(s, id)).filter(Boolean);
+// ------------------------------------------------------------------------------------------- what comes first, when nobody steers
+/** The order everything is worked through in: side quests first, as they were taken, then the main story (the owner's word). */
+export function inOrder(s) { const L = all(s); return [...L.filter((w) => !w.q.long), ...L.filter((w) => w.q.long)]; }
+/** A visit that came to nothing gets a short rest, even if the next stop is a shop. Whole clears are counted, not frames; the next tally or step forgets it. */
+export const resting = (s, o) => !!o && o.tried != null && Math.max(0, tales(s).n - o.tried) < Math.min(MOST + 1, 1 + (o.went || 1));
+/** Does the main story wait? As long as there is a side quest left to do: here, elsewhere, behind the next stretch of road, or after some more guardians. Only one that three visits running came to nothing on holds nobody up. */
+export const TRIES = 3;
+export const held = (s) => all(s).some((w) => !w.q.long && !(w.o.went >= TRIES) && (w.e.do === 'wait' || (PLACES[w.at] && !PLACES[w.at].lair)));
+/** Everything nobody has taken yet in the places that can be reached, the side quests first and then as the road runs. */
+export function asking(s) { const t = tales(s), k = (q) => (q.long ? 1e3 : 0) + WAY.indexOf(atOf(q)); return Object.values(BOOK.Q).filter((q) => !t.open[q.id] && !t.done[q.id] && PLACES[atOf(q)] && !PLACES[atOf(q)].lair && open(s, atOf(q)) && playable(q) && meets(s, q.need)).sort((a, b) => k(a) - k(b)); }
 export const need = (e) => (e.do === 'follow' ? e.signs.length : e.do === 'order' ? e.things.length : e.do === 'wait' ? e.places || 1 : e.n || 1);
 /** One more of whatever it counts. True: that was the last. */
 export function count(s, id, by = 1) { const w = now(s, id); if (!w) return false; w.o.n = Math.min(need(w.e), w.o.n + by); delete w.o.went; delete w.o.tried; return w.o.n >= need(w.e); }

@@ -1,13 +1,15 @@
 // node tools/tests/autoplay.mjs
 // Route every playable book in mixed logs. Simulate the fights and interactions
 // only after reaching their area. active.js also runs the real game loop.
+// Then whole lives from the first morning on: every offer taken as it appears, side quests
+// in the order they were taken, the main story only when none is left, and nothing jams.
 import './three.mjs';
 import assert from 'node:assert/strict';
 const { PLACES, WAY, HOME, open, fallen } = await import('../../src/data/places.js');
 const { fetchBooks, BOOK } = await import('../../src/quest/books.js');
-const { take, passed, all, playable, advance, finish, tales, count, now, MOST } = await import('../../src/quest/ledger.js');
+const { take, passed, all, playable, advance, finish, tales, count, now, offers, held, resting, meets, MOST, TRIES } = await import('../../src/quest/ledger.js');
 const { bound, came, Mind } = await import('../../src/game/auto.js');
-const { passing, arrived } = await import('../../src/game/trade.js');
+const { passing, arrived, homeward } = await import('../../src/game/trade.js');
 const { Town } = await import('../../src/live/folk.js');
 const { Vigil } = await import('../../src/live/vigil.js');
 const { Game } = await import('../../src/game/game.js');
@@ -19,6 +21,8 @@ await fetchBooks();
 function save(...ids) {
   const s = { cls: 'paladin', lvl: 14, at: HOME, auto: true, kills: 20, bag: [], gold: 0, flasks: 5, done: {}, hollow: { visits: 1, runs: 0 } };
   for (const id of ids) take(s, BOOK.Q[id]);
+  // Only the log given is being tried here: nobody else has anything to offer.
+  tales(s).sought = Object.fromEntries(Object.keys(BOOK.Q).filter((id) => !ids.includes(id)).map((id) => [id, { went: TRIES, tried: 0 }]));
   return s;
 }
 function choose(s) {
@@ -120,9 +124,14 @@ console.log(books.length, 'playable quests,', total, 'answers,', steps, 'steps,'
   Q.live.push({ w: { e: { do: 'rota' } }, stay: true, on: true, goals: () => [] });
   tick(); assert.equal(asked + used, 0);
   Q.live.length = 0;
-  Q.asks.push({ t: g, long: true });
+  // Whoever asks here is heard before the doors open; once they stand open, nobody calls the hero back.
+  const ask = { q: BOOK.Q.h_well, t: g };
+  Q.asks.push(ask);
   assert.ok(Q.destination(G.hero)?.a);
-  tick(); tick(); assert.equal(Q.destination(G.hero), null); assert.equal(asked, 1); assert.equal(used, 1);
+  tick(); assert.equal(asked + used, 0, 'left without hearing an offer');
+  ask.off = true; tick();
+  Q.asks.push({ q: BOOK.Q.h_well, t: g });
+  tick(); assert.equal(Q.destination(G.hero), null); assert.equal(asked, 1); assert.equal(used, 1);
 }
 
 // An inaccessible goal must yield to the next one. A timed vigil must not.
@@ -247,8 +256,8 @@ console.log('ok: one lair prompt, held input, automatic answer');
   const G = Object.assign(Object.create(Game.prototype), {
     place, hero: h, live: true, t: 0, leg: 0, foes: [], needs: () => [],
     A: { boss: { cx: 10, cz: 10 }, props: [], kit: {} },
-    nav: { free: (x, z) => ({ x, z }) }, loot: { want: noop }, wreck: { urge: noop },
-    vigil: { asks: [], hushed: noop, emit: noop }, after: noop, slowmo: noop, stage: { quake: noop },
+    nav: { free: (x, z) => ({ x, z }) }, loot: { want: noop }, wreck: { urge: noop, lesson: {} },
+    vigil: { asks: [], hushed: noop, emit: noop, curse: {} }, after: noop, slowmo: noop, stage: { quake: noop },
     wardrobe: { has: () => ready, fetch: async () => {
       if (++fetched === 1) throw Error('interrupted download');
       await new Promise((resolve) => { finishLoad = resolve; });
@@ -282,3 +291,59 @@ console.log('ok: slow and failed guardian loads, displaced guardian');
   assert.ok(step.z < 0, 'path was truncated to the previous map');
 }
 console.log('ok: portal travel from a smaller map');
+
+// In one place: the promise taken first, then the next, then whoever still asks, and the main
+// story not at all while a side quest is open anywhere.
+{
+  const s = save('h_well', 'h_boots', 'l_buckles'), h = { save: s, x: 0, z: 0 };
+  const G = { place: PLACES[HOME], town: { all: [] }, hero: h, t: 0, live: true, foes: [], vigil: {} };
+  const Q = new Quests(G); Q.ready = true;
+  const H = (id, x) => ({ id, w: now(s, id), goal: () => H.at[id] ||= { x, z: 0 } }); H.at = {};
+  const story = H('l_buckles', 1), second = H('h_boots', 2), first = H('h_well', 9), ask = { q: BOOK.Q.h_pot, t: { x: .5, z: 0 } };
+  Q.live = [story, second, first]; Q.asks = [ask];
+  const next = () => { const c = Q.destination(h); return c?.H?.id || (c?.a && 'offer') || null; };
+  assert.equal(next(), 'h_well', 'not the promise that was taken first');
+  first.off = true; delete tales(s).open.h_well; assert.equal(next(), 'h_boots');
+  second.off = true; assert.equal(next(), 'offer');
+  ask.off = true; assert.equal(next(), null, 'the main story ran ahead of a side quest');
+  tales(s).open.h_boots.went = TRIES; assert.equal(next(), 'l_buckles', 'a hopeless side quest holds up the story');
+  delete tales(s).open.h_boots.went; delete tales(s).open.h_boots; assert.equal(next(), 'l_buckles');
+}
+console.log('ok: in one place, side quests in the order they were taken, then offers, then the story');
+
+// Whole lives. fail: how often a visit comes to nothing. never: side quests nobody can ever do.
+function life({ fail = 0, never = [], seed = 1 } = {}) {
+  let r = seed; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  const s = { cls: 'paladin', lvl: 1, at: HOME, auto: true, kills: 1, bag: [], gold: 0, flasks: 7, done: {}, hollow: { visits: 1, runs: 0 } };
+  // What can begin at all: some quests wait for lands that nobody has built.
+  const able = new Set(); for (let n = -1; n !== able.size;) { n = able.size; for (const q of books) if ([q.need?.done || []].flat().every((k) => able.has(k)) && [q.need?.felled || []].flat().every((k) => PLACES[k])) able.add(q.id); }
+  let to = HOME, back, clears = 0, last = 0, done0 = 0;
+  while (clears < 400) {
+    s.at = to; const p = PLACES[to]; passing(s, p, fallen(s)[to] || 0); came(s, p); if (p.town) arrived(s, to); s.gold = 0; s.flasks = 7;
+    const grab = () => { for (let L; (L = offers(s, to)).length;) for (const q of L) take(s, q); };
+    const step = (w) => {
+      if (w.q.long) assert.ok(!held(s), `${w.q.id} ran ahead of a side quest`);
+      if (advance(s, w.q.id).end) finish(s, w.q.id);
+    };
+    if (p.lair) { for (const w of all(s)) if (w.e.do === 'lair' && w.e.lair === to) step(w); to = back; continue; }
+    grab();
+    const miss = new Set(all(s).filter((w) => never.includes(w.q.id) || rnd() < fail).map((w) => w.q.id));
+    const can = (lair) => all(s).filter((w) => w.at === to && (w.e.do === 'lair') === lair && !miss.has(w.q.id) && !(w.q.long && held(s))).sort((a, b) => !!a.q.long - !!b.q.long)[0];
+    const work = () => { for (let w; (w = can(false));) { step(w); grab(); } };
+    work();
+    if (!p.town) { s.done[to] = (s.done[to] || 0) + 1; clears++; s.lvl = Math.min(100, Math.max(s.lvl, Math.round(p.lvl || 1)) + clears % 2); for (const id of passed(s)) if (advance(s, id).end) finish(s, id); grab(); work(); }
+    const arch = can(true); if (arch) { back = to; to = arch.e.lair; continue; }
+    assert.deepEqual(offers(s, to).map((q) => q.id), [], 'left somebody standing in ' + to);
+    // Of the side quests that can be got on with elsewhere, the first in the book is the next, unless the hero has to go home first (pay to fetch, a full bag).
+    const first = all(s).find((w) => !w.q.long && w.at && w.at !== (p.town ? to : '') && !PLACES[w.at].lair && open(s, w.at) && !resting(s, w.o));
+    const home = !p.town && homeward(s); to = choose(s); if (first && !home) assert.equal(to, first.at, `${first.q.id} was taken first`);
+    const n = Object.keys(tales(s).done).length; if (n > done0) { done0 = n; last = clears; }
+    if (books.every((q) => tales(s).done[q.id] || never.includes(q.id) || (!tales(s).open[q.id] && !meets({ ...s, lvl: 100 }, q.need)))) break;
+  }
+  const D = tales(s).done, lost = [...able].filter((id) => !D[id] && !never.includes(id) && (tales(s).open[id] || meets({ ...s, lvl: 100 }, BOOK.Q[id].need)));
+  assert.deepEqual(lost, [], 'never done');
+  return `${Object.keys(D).length} of ${books.length} quests after ${last} areas, ${books.filter((q) => q.long && D[q.id]).length} of them the story`;
+}
+console.log('ok: a life:', life());
+console.log('ok: one visit in four comes to nothing:', life({ fail: .25, seed: 5 }));
+console.log('ok: three side quests that nobody can do:', life({ never: ['h_pot', 'v_list', 's_parasol'] }));

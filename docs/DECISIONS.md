@@ -109,6 +109,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **O** No quest sends anybody nine miles to kill one man and walk back. What cannot end on the spot ends by post.
 - **S** The deed before the words. Round one of the critics refused about four in ten, and nearly always for one reason: it was read out and not played. Since then every quest has something that can go wrong in the player's hands.
 - **S** Every choice decides itself after eleven seconds, with the answer this hero would give; taking part pays a quarter more and is never needed. The game plays itself, stories too.
+- **S** On Auto the side quests come before the main story, in the order they were taken, and none is passed by (the owner, 30 December 2026). They are the army anyhow: whoever comes to the end has everybody's hours on the tablecloth.
 - **S** Quests for lands that are not built yet lie finished in their books. They open by themselves on the day the place can be walked (`playable` in `src/quest/ledger.js`). Whoever builds a land finds its quests waiting.
 - **S** Whoever has a name fights by one rule of their own, and says it when they rise.
 - **S** The hero is *you*, says little, never jokes and has no sex: twenty heroes speak the same lines.

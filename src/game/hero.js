@@ -45,7 +45,7 @@ export class Hero extends Unit {
   spend() { spendOn(this.save); } loadout() { slotsFor(this.save); }
   learn(k) { if (!this.can(k)) return false; const s = this.save; s.pts--; s.ranks[k.id] = (s.ranks[k.id] || 0) + 1; if (s.ranks[k.id] === 1) { if (k.m.free && !s.basic) s.basic = k.id; else if (!k.m.free) { const i = s.slots.indexOf(null); if (i >= 0) s.slots[i] = k.id; } } this.G.hud?.dirty(); return true; }
   gain(xp) { const s = this.save; s.xp += Math.round(xp * this.o.xp); if (s.lvl >= TOP) { while (s.xp >= scarFor(s.scars)) { s.xp -= scarFor(s.scars); s.scars++; this.recalc(); this.G.scar?.(s.scars); } return; } let up = false; while (s.lvl < TOP && s.xp >= xpFor(s.lvl)) { s.xp -= xpFor(s.lvl); s.lvl++; s.pts += 1 + (s.lvl % 2 === 0 ? 1 : 0); up = true; } if (up) { if (s.autoSkills) { this.spend(); this.loadout(); } if (s.autoNails) drive(s); this.pow.read(); this.recalc(); this.hp = this.hpMax; this.mp = this.mpMax; this.G.levelUp(); } }
-  /** Gear changes only on a player's command, including during Auto. */
+  /** What is found goes into the bag. It is put on by the player, or on Auto in a town (live/folk.js, outfit). */
   take(it) {
     // Loot.take checks room before collecting world drops. Direct gifts
     // (including unique quest rewards) have no world drop to come back to.
@@ -57,6 +57,15 @@ export class Hero extends Unit {
   }
   /** By what share this would make the hero better. */
   better(it) { return gain(this.save, this.C, it, this.pow.P, buildOf(this.save)?.suits); }
+  /** Everything in the bag that is better goes on; again, until nothing is: one thing may make another worse. What was worn before goes into the bag. Gives back what is on now and was not. */
+  wearBest() {
+    const s = this.save, on = new Set();
+    for (let i = 0; i < 24; i++) {
+      let b = null, v = .01; for (const it of s.bag) { const g = this.better(it); if (g > v) { v = g; b = it; } }
+      if (!b) break; const old = s.gear[b.slot]; this.wear(b); if (old && old.id > 9) s.bag.push(old); on.add(b);
+    }
+    return [...on].filter((it) => s.gear[it.slot] === it);
+  }
   stash(it) {
     const s = this.save;
     if (fits(s, 'bag')) { s.bag.push(it); return 'bag'; }

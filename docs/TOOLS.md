@@ -679,6 +679,8 @@ For every blow the best picture within `win` seconds of its hit counts: the stri
 node tools/tests/autoplay.mjs
 Route every playable book in mixed logs. Simulate the fights and interactions
 only after reaching their area. active.js also runs the real game loop.
+Then whole lives from the first morning on: every offer taken as it appears, side quests
+in the order they were taken, the main story only when none is left, and nothing jams.
 ```
 
 ### `tools/tests/bal.sh`

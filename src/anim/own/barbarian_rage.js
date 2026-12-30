@@ -1,6 +1,7 @@
 // The Barbarian: his book of Rage. Who he is and how he fights: barbarian.js; the arms told more than once: barbarian_base.js; Earth and his two signs: barbarian_skills.js.
 import { O3 } from './kit.js'; import { act, m, narrow, necked, reels } from './barbarian_base.js'; import { also, lend, nods, swings } from './lend.js';
 
+// Unfinished: his two axes go through each other in Battle Command, Call of the Ancients, Howl and Executioner; no critics' round has seen this state of the book.
 export const rage = {
   // ================ Rage
   // k-light-a, Light Attack of the owner's Custom Kine, three times on end: right axe, left axe (the clip in a mirror), right axe, each from over the shoulder down across him. Where one blow ends the breast is wound up for the next and the other axe already hangs behind him: that is why it runs without a rest

@@ -25,6 +25,7 @@ HERO = dict(                                                                    
     (LEFT, dict(back=(90, 1), gaze=90, lift=0)),
     (r'impact|^hit', dict(back=(14, .6), gaze=24)),
     (r'^(walk|run)-free', dict(back=(3, .2), gaze=3, lift=.5, clear=(.45, .45))),                                            # at peace: both hands free
+    (r'^run-(shield|left|right)', dict(back=(6, .25), gaze=4, lift=.3, calm=.5, turn=(22, 0))),                             # the owner's sprint behind a shield (Custom Kine): recorded with the breast turned right away from the foe; half of that is enough, and the face is seen
     (r'^run', dict(back=(6, .25), gaze=4, lift=.3, calm=.18, turn=(-26, 0))),
     (r'^walk', dict(back=(2, .2), gaze=4, lift=.7, calm=.3, turn=(-26, 0))),
     (r'^idle-shield', dict(back=(2, .3), gaze=6, lift=.75, turn=(9, 0))),

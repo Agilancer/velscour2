@@ -132,6 +132,23 @@ def bent(V, N, W, bn, at, kin, tips, pose, aim, pole={}):
     M = np.stack([R[b] for b in bn]); O = np.stack([at[b] for b in bn]); T = np.stack([new[b] for b in bn]); L = np.einsum('vb,bij->vij', W, M); out = np.einsum('vij,vj->vi', L, V) + W @ (T - np.einsum('bij,bj->bi', M, O)); n = np.einsum('vij,vj->vi', L, N); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9; return out, n, new, {b: new[b] + R[b] @ (t - at[b]) for b, t in tips.items()}
 
 
+def planted4(V, W, bn, at, tips):
+    """Four feet, four heights: each leg is made longer or shorter from the hip down until its own sole lies where the lowest one does."""
+    lo = {}; V = V.copy(); at, tips = dict(at), dict(tips)
+    for top, L in (('arm', ('arm', 'fore', 'hand', 'paw')), ('thigh', ('thigh', 'shin', 'hock', 'foot'))):
+        for q in 'LR':
+            e = L[-1] + q; m = W[:, bn.index(e)] > .5
+            if m.sum() > 5: lo[e] = (float(np.quantile(V[m, 1], .01)), top + q, [b + q for b in L])
+    y = min(v[0] for v in lo.values())
+    for e, (h, top, L) in lo.items():
+        d = y - h
+        if abs(d) < .004: continue
+        w = np.clip(W[:, [bn.index(b) for b in L]].sum(1), 0, 1); a = at[top][1]; k = lambda Y: np.clip((a - Y) / (a - h - .10 * (a - h)), 0, 1); V[:, 1] += d * w * k(V[:, 1])
+        for b in L: at[b] = at[b] + [0, d * float(k(at[b][1])), 0]
+        tips[e] = tips[e] + [0, d, 0]; print(f'  {e}: set down by {-d:.3f} m')
+    return V, at, tips
+
+
 def hang(V, N, m, wrist, way):
     """A thing on a chain is no part of the arm: however the hand was turned, it hangs from it straight down (or the way the book says)."""
     P = V[m]; g = P[np.linalg.norm(P - wrist, axis=1).argmin()]; d = P.mean(0) - g; R = onto(d, way); V[m] = (P - g) @ R.T + g; N[m] = N[m] @ R.T
@@ -350,6 +367,7 @@ def shaped(V, N, W, bn, at, kin, tips, S):
 def make(name, r=None):
     from bodies import BODIES
     r = r or BODIES[name]; d = dict(np.load(os.path.join(RAW, r.get('from', name), 'low.npz'))); V, N, UV, F = d['V'].astype(float), d['N'].astype(float), d['UV'].astype(float), d['F']; d.setdefault('own', np.zeros(len(V), int)); S = d['base'].shape[0]; V, N = yaw(V, r['turn']), yaw(N, r['turn']); d['norm'] = yaw(d['norm'].astype(float).reshape(-1, 3), r['turn']).reshape(S, S, 3)
+    V0 = V.copy()
     for (x0, x1), (y0, y1), (z0, z1), to, *ax in r.get('press', ()): ax = ax[0] if ax else 1; m = (V > (x0, y0, z0)).all(1) & (V < (x1, y1, z1)).all(1); V[m, ax] = to + (V[m, ax] - to) * .08          # what a beast need not show
     Sh = sheets(d, S, V, N, UV, F); two = r['kind'] == 'man'; many = r['kind'] == 'crawler'; bird = r['kind'] == 'flyer'; bn, at, kin, tips, W, spec = hold(name, V, F[(own := d['own'])[F[:, 0]] == 0], lambda Fl: crawl(r['crawler'], V) if many else fly(r['flyer'], V) if bird else (man if two else quad)(r[r['kind']] if two else easy(r['quad'], V, F), Fl)); th = r.get('things', ())
     for i, t in enumerate(th): W[own == i + 1] = grown(V, F, W, own, i + 1, t['bone'] == 'root') if t['bone'] in ('root', 'skin') else np.eye(len(bn))[bn.index(t['bone'])]
@@ -357,7 +375,7 @@ def make(name, r=None):
     if r.get('drape'): W = drape(V, F, W, bn, at, r)
     if 'chains' in r: W = chained(V, W, bn, at, kin, tips, own, r['chains'])
     if 'apart' in r: W, F = apart(V, F, W, bn, at, tips, own, r['apart'])
-    aim = {**(even(bn, at, kin, tips, r.get('swing', 1.)) if not two and not many and not bird and r.get('even', 1) else {}), **(planted(r['crawler'], at, tips) if many else {}), **r.get('aim', {})}; V, N, at, tips = bent(V, N, W, bn, at, kin, tips, r.get('pose', {}), aim, {t['bone']: yaw(np.array([t.get('grip', t['along'])], float), r['turn'])[0] for t in th if t['bone'][:4] == 'hand'}); [hang(V, N, own == i + 1, at[t['bone']], t['hang']) for i, t in enumerate(th) if 'hang' in t]; V, N, at, tips = shaped(V, N, W, bn, at, kin, tips, r['shape']) if 'shape' in r else (V, N, at, tips); feet = [b for b in at if (b[:3] == 'leg' and b[-1] == 'c' and int(b[3:-1]) > 2 * r['crawler'].get('carry', 0) if many else b[:-1] in ('foot', 'paw'))]; c = at['hips'] - np.array([0, *r['aloft']]) if bird else np.array([at['hips'][0], V[:, 1].min(), np.mean([at[b][2] for b in feet])]); V -= c; at = {b: p - c for b, p in at.items()}; tips = {b: p - c for b, p in tips.items()}; ex = {}; kind = np.zeros(len(V))
+    aim = {**(even(bn, at, kin, tips, r.get('swing', 1.)) if not two and not many and not bird and r.get('even', 1) else {}), **(planted(r['crawler'], at, tips) if many else {}), **r.get('aim', {})}; V, N, at, tips = bent(V, N, W, bn, at, kin, tips, r.get('pose', {}), aim, {t['bone']: yaw(np.array([t.get('grip', t['along'])], float), r['turn'])[0] for t in th if t['bone'][:4] == 'hand'}); [hang(V, N, own == i + 1, at[t['bone']], t['hang']) for i, t in enumerate(th) if 'hang' in t]; V, N, at, tips = shaped(V, N, W, bn, at, kin, tips, r['shape']) if 'shape' in r else (V, N, at, tips); V, at, tips = planted4(V, W, bn, at, tips) if r['kind'] == 'quad' and r.get('plant', 1) else (V, at, tips); feet = [b for b in at if (b[:3] == 'leg' and b[-1] == 'c' and int(b[3:-1]) > 2 * r['crawler'].get('carry', 0) if many else b[:-1] in ('foot', 'paw'))]; c = at['hips'] - np.array([0, *r['aloft']]) if bird else np.array([at['hips'][0], V[:, 1].min(), np.mean([at[b][2] for b in feet])]); V -= c; at = {b: p - c for b, p in at.items()}; tips = {b: p - c for b, p in tips.items()}; ex = {}; kind = np.zeros(len(V))
     if two:
         s = at['neck'][1] / 1.5; more = [b for b in bn if b[:3] == 'hng']; full = list(I.PLAN) + more; w = np.zeros((len(V), len(full))); w[:, [full.index(b) for b in bn]] = W; W, bn, kin = w, full, {**I.PLANTREE, **{b: kin[b] for b in more}}; m = own == 0; w = W[m]; I.fingers(V[m], bn, at, w); W[m] = w; keep = W[own > 0].copy(); cl = np.zeros(len(V))
         if r.get('skirt', 1): g = gown(V, F, at, r) & (W[:, [bn.index(b) for b in more]].sum(1) < .5) & ~limb(V, at, tips, r['limb'] if 'limb' in r else None); was = W.copy(); cl, _ = I.skirt(V, bn, at, W, s, F, free=g); leg = ~g & (V[:, 1] < at['hips'][1]); W[leg] = was[leg]; cl[leg] = 0; print(f'  skirt: {g.mean() * 100:.0f} % of the corners')
@@ -378,7 +396,7 @@ def make(name, r=None):
         ex = dict(**(dict(made=made) if made else {}), cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
     else: k = r.get('size', 1.); V = V * k; at = {b: p * k for b, p in at.items()}; tips = {b: p * k for b, p in tips.items()}; s = r.get('s', 1.) * k; pts = {}; ex = dict(rig=r['kind'], tips={b: [round(float(x), 5) for x in tips[b] - at[b]] for b in tips})
     if r.get('ease', 1) and not many and not bird: W, F = relax(V, F, W, bn, at, kin, own, r['kind'], **(r['ease'] if isinstance(r.get('ease'), dict) else {}))
-    W[W < .015] = 0; W /= W.sum(1, keepdims=True); p = dict(r.get('paint', {})); own = p.pop('own', .6); p = {'look': 'own', 'true': own, 'sat': .95, 'hue': ((1, 1, 1), 0.), 'cloud': .12, 'grit': .5, 'blood': .3, **p}; A = {'chest': at.get('chest', at['hips']), **at}; T, ao = coat(V, N, UV, F, W, kind, bn, A, s, Sh[:3], p, S)
+    W[W < .015] = 0; W /= W.sum(1, keepdims=True); p = dict(r.get('paint', {})); own = p.pop('own', .6); p = {'look': 'own', 'true': own, 'sat': .95, 'hue': ((1, 1, 1), 0.), 'cloud': .12, 'grit': .5, 'blood': .3, **p}; p.update({k: r[k] for k in ('touch',) if k in r}, V0=V0, own_v=d['own'].astype(float)); A = {'chest': at.get('chest', at['hips']), **at}; T, ao = coat(V, N, UV, F, W, kind, bn, A, s, Sh[:3], p, S)
     F, L = I.lods(V, F, r.get('far', (.45, .20)), I.faces(V, N, W[:, bn.index('head')], at['head'], s) if two else None); low = {b: region(b) for b in bn}; low.update({b: region(r['chains'][b[3:-1]]['on']) for b in bn if b[:3] == 'hng' and b[3:-1] in r.get('chains', {})})
     I.write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(r.get('height', V[:, 1].max())), 3), parents={b: kin[b] for b in bn}, ao=ao, lods=L, regions_of=low, told=1, **ex); return f'{name}: {[l[1] // 3 for l in L]} triangles, {len(V)} corners, {len(bn)} bones, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {Sh[3] * 100:.1f} % of the sheet missed by the rays'
 

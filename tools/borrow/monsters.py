@@ -24,6 +24,11 @@ step = lambda a, lo, hi: (lambda t: t * t * (3 - 2 * t))(np.clip((a - lo) / (hi 
 PAIR = ('arm', 'fore', 'hand', 'thigh', 'shin', 'foot', 'clav'); NEXT = dict(hips='spine', spine='chest', chest='neck', neck='head', **{a + s: b + s for s in 'LR' for a, b in (('clav', 'arm'), ('arm', 'fore'), ('fore', 'hand'), ('thigh', 'shin'), ('shin', 'foot'))})
 
 
+def strapped(R, elbow, wrist, half, off, along, up, s):
+    """('strap', how far off the arm, how far along it (0 elbow, 1 wrist), how far up): a shield or a door on a forearm. It is turned as it was told, and then so much further that the arm lies flat behind it and not through it; its long side stands across the arm."""
+    e = (wrist - elbow) / np.linalg.norm(wrist - elbow); n = R @ np.array([0, 0, 1.]); n -= e * (n @ e); n /= np.linalg.norm(n); y = np.cross(n, e); y = y if y[1] > 0 or abs(y[1]) < .2 and y[2] > 0 else -y; Q = np.stack([np.cross(y, n), y, n], 1)
+    return Q, tuple((elbow + (wrist - elbow) * along + n * off * s + y * (up * s - half) - elbow) / s)
+
 def built(V, bn, at, W, r, k):
     """Another body out of the same one: every bone thicker, thinner, longer or shorter, and all that hangs on it moves along."""
     B = {}
@@ -90,7 +95,9 @@ def gather(name, r):
         if loose and part is None:                                             # what comes off when he falls is one thing: no ring or nail that hangs in the air beside it
             v, g = tied(v, g)
         if not held: v = v - (v.min(0) + v.max(0)) / 2 * [1, 0, 1] - [0, v[:, 1].min(), 0]
-        z = size / np.ptp(v, 0).max(); R = turn(trn); slide = 0 if isinstance(pos, str) or not isinstance(pos[0], str) else pos[1]; pos = 'grip' if slide else pos; v = (v * z - [0, slide, 0]) @ R.T + (at['hand' + bone[-1]] * .3 + at['fing' + bone[-1]] * .7 if pos == 'grip' else at[bone] + np.array(pos) * s); n = n @ R.T
+        z = size / np.ptp(v, 0).max(); R = turn(trn); strap = pos[1:] if isinstance(pos, tuple) and pos[0] == 'strap' else None
+        if strap: R, pos = strapped(R, at['fore' + bone[-1]], at['hand' + bone[-1]], np.ptp(v[:, 1]) * z / 2, *strap, s)
+        slide = 0 if isinstance(pos, str) or not isinstance(pos[0], str) else pos[1]; pos = 'grip' if slide else pos; v = (v * z - [0, slide, 0]) @ R.T + (at['hand' + bone[-1]] * .3 + at['fing' + bone[-1]] * .7 if pos == 'grip' else at[bone] + np.array(pos) * s); n = n @ R.T
         if f not in seen:
             x, y = cells[len(seen)]; seen[f] = (x, y); P = paper(q, 256)
             for A, b in zip(sheets, P): A[y:y + 256, x:x + 256] = b

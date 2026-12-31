@@ -17,7 +17,7 @@ The running page of one job. Whoever goes on with it reads this first, and write
 | 1. Bodies from the Tripo Studio | 46 | yes | rounds 34 to 36: 8 approved by all three. The 16 with two legs and 14 of the beasts have been cured since and wait for their second look (rounds 43 and 44) | judge them; then the 8 beasts named below |
 | 2. The walking dead | 41 | yes | rounds 37 to 41: **21 approved by all three**, 20 sent back. Those 20 have been cured once more and wait for round 45 | judge the 20 |
 | 3. Variants on bodies of group 1 | 9 | no, recipes stand in `tools/tripo/bodies.py` (`like=`) | not judged | after group 1, because they share its bodies |
-| 4a. The war bands (`bm`: goblins, kobolds, goat-men) | 17 | yes, `src/lands/war_bands`, bodies `tools/borrow/bandbook.py` | round 42 | cure what it finds |
+| 4a. The war bands (`bm`: goblins, kobolds, goat-men) | 17 | yes, `src/lands/war_bands`, bodies `tools/borrow/bandbook.py` | round 42: 3 approved by all three (burner, standard, nightram), 14 sent back and cured the same day: shields on the right side of the arm, blows with the hand that holds the weapon, teeth that lie on the neck | judge the 14 again |
 | 4b. The household (`bm`: the court) | 21 | yes, `src/lands/household`, bodies `tools/borrow/housebook.py` | not judged | sheets, then a round |
 | 4c. The rest of `bm` | about 110 | no | not judged | see below |
 | 5. The rest of `velscourtactics` | about 85, to be counted | no | not judged | after group 4 |
@@ -27,6 +27,8 @@ The running page of one job. Whoever goes on with it reads this first, and write
 **What is still open on the twenty dead** (cured, not looked at again): abbess (bars between the shins), buoyed (rope, hand), dryking (fingers round the haft: not touched), icicle (ice without a picture now), leechmother (skirt when she lies), lid, lurker, smelter (new words), noose (rope hangs), nurse (cap, colours), open (face), potter (heads smaller), purser (hat, trouser leg), shroud (hem, splinters), slagback (hand on the pick: not touched), stoker (boot), tallow (flames), webbed (silk lies on the skin), wednesday (mushrooms), wife (veil, roses).
 
 **Beasts of group 1 that are not ready:** wisp_toad (tongue not seen in his deed), chitin_emperor (stays a dome when he dies), azimuth_mantis (does not lie on its side), grate_gnawer (tail stands up in rise and fall), hunt_calf (elbow over the back, sinks when it rises), cure_cow (barrel in the floor when it rises), court_hound (eye hollows lost in the veil), trial_alpha (pale; glow of the eyes not looked at from afar). Sisters that share a body and were not built again: gulch_jackal, ebb_jackal, lapis_ear, trial_wolf, erg_king, khep_khepra, abbey_mule, char_hen (erg_king and khep_khepra fail with "the sheet is too small").
+
+**Known at the root, not cured:** the word `stab` in `src/anim/quickfolk.js` is dealt a punch of the left hand, `bash` one of the right hand although the shield is on the left, `stomp` counts before the boot is down. The bands and the household say it in full instead (`'hopb+~jab@.42'`, `'thump+~hook@.54'`, `'thump+quake@.8'`); whoever changes the words themselves must look at everybody who uses them again (round 42, animator).
 
 ## Guests: how people without a land get into the game
 

@@ -93,6 +93,16 @@ def stump(V, F, W, bn, at, off, s):
 def noise1(p): return np.sin(p[:, 0] * 31.7 + 1.3) * .5 + np.sin(p[:, 1] * 43.1 + p[:, 0] * 17.) * .5
 
 
+def strung(parts, C, w, out, mid, x0, y0, S_, s, o):
+    """(..., 0, 'teeth') behind a rope of lash: teeth of all sizes hang from the front half of it, each on the skin where the rope lies."""
+    g = np.random.default_rng(3); f_ = np.flatnonzero(C[:, 2] > C[:, 2].min() + .42 * np.ptp(C[:, 2])); path = f_[np.argsort(C[f_, 0])]; far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C[path], axis=0), axis=1))]
+    for d in np.arange(.012 * s, far[-1], .021 * s):
+        i = path[np.searchsorted(far, d)]; l = s * (.030 + .042 * g.random() * (1.4 if g.random() > .7 else .7)); r = s * .0085; down = np.array([(g.random() - .5) * .3, -1, 0]) + out[i] * .25; down /= np.linalg.norm(down); a = np.cross(down, out[i]); a /= np.linalg.norm(a); b = np.cross(down, a); X, Nn = [], []
+        for h, k in ((0, .8), (.45, 1), (1, .1)): X += [C[i] + out[i] * r * .8 + down * l * h + (a * np.cos(q) + b * np.sin(q)) * r * k for q in np.arange(5) / 5 * 2 * np.pi]; Nn += [a * np.cos(q) + b * np.sin(q) for q in np.arange(5) / 5 * 2 * np.pi]
+        X = np.array(X); f = np.array([t for h in (0, 5) for q in range(5) for t in ((h + q, h + (q + 1) % 5, h + 5 + (q + 1) % 5), (h + q, h + 5 + (q + 1) % 5, h + 5 + q))]); fn = np.cross(X[f[:, 1]] - X[f[:, 0]], X[f[:, 2]] - X[f[:, 0]]); f = f if np.einsum('ij,ij->i', fn, np.array(Nn)[f[:, 0]]).sum() > 0 else f[:, ::-1]
+        parts.append((X, np.array(Nn), np.stack([(x0 + 214 + 36 * g.random(15)) / S_, (y0 + 6 + 36 * g.random(15)) / S_], 1), f + o, np.repeat(w[i:i + 1], 15, 0), np.ones(15))); o += 15
+    return o
+
 def lashed(V, N, UV, F, W, kind, bn, at, s, sheets, r):
     """lash = [(bone, how far above it, tilt fore and aft, tilt to the side)]: ropes round him and what he carries, laid where a real one would lie: over whatever stands out furthest in that plane. Where it goes from his body onto the load it is torn, so that each keeps his own end when the load comes off."""
     from scipy.spatial import ConvexHull, cKDTree
@@ -100,11 +110,13 @@ def lashed(V, N, UV, F, W, kind, bn, at, s, sheets, r):
     S_ = len(sheets[0]); n0 = len({a[0].lstrip('^') for a in r.get('add', ())}); x0, y0 = [(768, 0), (768, 256), (768, 512), (768, 768), (0, 768), (256, 768), (512, 768)][n0]; yy, xx = np.mgrid[:256, :256] / 256.; tw = .5 + .5 * np.sin((yy * 9 + xx * 3) * 2 * np.pi); g = np.random.default_rng(5); f_ = g.random((256, 256)) * .16 + .84
     tw = .5 + .5 * np.sin((xx * 1.5 + yy * 22 + .25 * np.sin(xx * 6)) * 2 * np.pi) if silk else tw; sheets[0][y0:y0 + 256, x0:x0 + 256] = (np.array([.66, .68, .69] if silk else [.30, .235, .145]) * ((.93 + .07 * tw) if silk else (.38 + .62 * tw))[..., None] * f_[..., None]); sheets[1][y0:y0 + 256, x0:x0 + 256] = (1., .62 if silk else .93, 0); sheets[2][y0:y0 + 256, x0:x0 + 256] = (.5, .5, 1)
     arm = [i for i, b in enumerate(bn) if b[:-1] in ('arm', 'fore', 'hand', 'fing', 'tip', 'thumb') and b[-1] in 'LR']; ld = bn.index('load') if 'load' in bn else None; t = V[F]; k = np.array([[a, b, 1 - a - b] for a in np.arange(.1, 1, .2) for b in np.arange(.1, 1 - a, .2)] + [[1, 0, 0], [0, 1, 0], [0, 0, 1]]); P = np.einsum('kc,fcd->fkd', k, t).reshape(-1, 3); w = np.einsum('kc,fcd->fkd', k, W[F]).reshape(-1, W.shape[1]); ok = w[:, arm].sum(1) < .35; P, w = P[ok], w[ok]; L_ = w[:, ld] > .5 if ld is not None else np.zeros(len(P), bool); parts = [(V, N, UV, F, W, kind)]; o = len(V)
+    if any(len(q) > 5 for q in r['lash']): sheets[0][y0:y0 + 48, x0 + 208:x0 + 256] = np.array([.66, .59, .44]) * f_[:48, :48, None]
     for b, up, fa, sd, *wide in r['lash']:
-        wide = wide[0] * s if wide else 0
-        n = about(fa) @ np.array([np.sin(np.radians(sd)), np.cos(np.radians(sd)), 0]); c = at[b] + np.array([0, up * s, 0]); m = np.abs((P - c) @ n) < .02 * s; u = np.cross(n, [0, 0, 1.]); u /= np.linalg.norm(u); v = np.cross(n, u); q = np.stack([(P[m] - c) @ u, (P[m] - c) @ v], 1); h = q[ConvexHull(q).vertices]; h = np.concatenate([h, h[:1]]); e = np.r_[0, np.cumsum(np.linalg.norm(np.diff(h, axis=0), axis=1))]; K = 34 if silk else 56; z = np.linspace(0, e[-1], K + 1)[:-1]; ring = np.stack([np.interp(z, e, h[:, i]) for i in (0, 1)], 1); T = cKDTree(q); mid = q.mean(0); rad = .006 * s if wide else .017 * s; d, j = T.query(ring)
+        beads = len(wide) > 1; wide = wide[0] * s if wide else 0
+        n = about(fa) @ np.array([np.sin(np.radians(sd)), np.cos(np.radians(sd)), 0]); c = at[b] + np.array([0, up * s, 0]); m = np.abs((P - c) @ n) < .02 * s; u = np.cross(n, [0, 0, 1.]); u /= np.linalg.norm(u); v = np.cross(n, u); q = np.stack([(P[m] - c) @ u, (P[m] - c) @ v], 1); h = q[ConvexHull(q).vertices]; h = np.concatenate([h, h[:1]]); e = np.r_[0, np.cumsum(np.linalg.norm(np.diff(h, axis=0), axis=1))]; K = 34 if silk else 56; z = np.linspace(0, e[-1], K + 1)[:-1]; ring = np.stack([np.interp(z, e, h[:, i]) for i in (0, 1)], 1); T = cKDTree(q); mid = q.mean(0); rad = .006 * s if wide or beads else .017 * s; d, j = T.query(ring)
         if silk: ring = .15 * ring + .85 * q[j]; ring = sum(np.roll(ring, i, 0) for i in range(-2, 3)) / 5          # silk lies on the skin, into every hollow; a rope is drawn tight across them
         out = ring - mid; out /= np.linalg.norm(out, axis=1, keepdims=True); ring = ring + out * rad * .5; on = L_[m][j]; wb = w[m][j].copy(); C = c + ring[:, :1] * u + ring[:, 1:] * v
+        if beads: o = strung(parts, C, wb, out[:, :1] * u + out[:, 1:] * v, mid[0], x0, y0, S_, s, o)
         for kk in range(3): wb[~on] = (wb[~on] + 0) if kk else wb[~on]
         if on.any() and not on.all(): i0 = next(i for i in range(K) if on[i] != on[i - 1]); order = np.roll(np.arange(K), -i0); runs = np.split(order, np.flatnonzero(np.diff(on[order].astype(int))) + 1); shut = False
         else: runs, shut = [np.r_[np.arange(K), 0]], True

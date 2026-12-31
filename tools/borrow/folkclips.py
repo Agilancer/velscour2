@@ -9,7 +9,7 @@ import sys, os, json, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'motion')); import rokoko as R
 
 # what is taken: clips in which somebody stands and says something with his hands, or passes the time
-TAKE = 'greet greet_2 greet_4 wave_2 agree nod laugh laugh_2 complain complain_2 rant frustrated frustrated_2 clap cheer sob depressed talk look_around fold_arms relax wait sing_1 sing_3 afraid scared scared_2 dance_5'.split()
+TAKE = 'greet greet_2 wave_2 agree nod laugh laugh_2 complain complain_2 rant frustrated frustrated_2 clap cheer sob depressed talk look_around fold_arms relax wait sing_1 sing_3 afraid scared scared_2 dance_5'.split()
 MAP = dict(hips='Hips', spine='Spine1', chest='Spine2', neck='Neck', head='Head', clav='*Shoulder', arm='*Arm', fore='*ForeArm', hand='*Hand', mid='*HandMiddle1', thigh='*UpLeg', shin='*Leg', foot='*Foot', sides=['Left', 'Right'])
 mul, rot, qn = R.mul, R.rot, R.qn
 

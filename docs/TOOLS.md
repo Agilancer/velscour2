@@ -1181,20 +1181,6 @@ Every hand can play: two thumbs on the sticks, a finger that taps, a controller,
 Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. feel: the first moment after a hand comes or goes (the blow waits for its direction, a short press is one blow, Auto waits for a new hold, a card is taken when the finger lifts, a held skill comes again), and the hero is never behind the controls. tap: the floor and the foe. pad: title, hall, town, fight, questions. menus: the panels, the map, an unknown controller, and how one changes hands. reach: from the first thing in each panel the cross must lead to every other thing in it.
 ```
 
-### `tools/tests/hands.js`
-
-```text
-Every hand can play: two thumbs on the sticks, a finger that taps, a controller, in the fight and in every panel.   node tools/tests/hands.js [part=glass|feel|tap|pad|menus|reach] [shots=<dir>]
-Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. feel: the first moment after a hand comes or goes (the blow waits for its direction, a short press is one blow, Auto waits for a new hold, a card is taken when the finger lifts, a held skill comes again), and the hero is never behind the controls. tap: the floor and the foe. pad: title, hall, town, fight, questions. menus: the panels, the map, an unknown controller, and how one changes hands. reach: from the first thing in each panel the cross must lead to every other thing in it.
-```
-
-### `tools/tests/hands.js`
-
-```text
-Every hand can play: two thumbs on the sticks, a finger that taps, a controller, in the fight and in every panel.   node tools/tests/hands.js [part=glass|feel|tap|pad|menus|reach] [shots=<dir>]
-Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. feel: the first moment after a hand comes or goes (the blow waits for its direction, a short press is one blow, Auto waits for a new hold, a card is taken when the finger lifts, a held skill comes again), and the hero is never behind the controls. tap: the floor and the foe. pad: title, hall, town, fight, questions. menus: the panels, the map, an unknown controller, and how one changes hands. reach: from the first thing in each panel the cross must lead to every other thing in it.
-```
-
 ### `tools/tests/heard.js`
 
 ```text
@@ -1385,6 +1371,14 @@ Measured as ears weigh it (K-weighting), the loudest fifth of a second; the airs
 ```text
 Madness and what else came back from the first Velscour: does it fill, is it let out only by a hand, is a blow worth two and are the legs twice as fast, does it end; do ambushes arrive in all four ways and
 die like anybody else; does a cursed chest hold for three waves and then pay; has every trait of a pack its trick.   node tools/tests/madness.js part=mad|ways|curse|traits gpu=webgl   shots=<folder>: pictures
+```
+
+### `tools/tests/manner.mjs`
+
+```text
+What the critics saw and no number did (round 33): people who tread on the spot while they talk, a greeting with a straight arm and a flat hand, a hand meant for the ear that lies on the mouth. Every gesture of everybody in Herrington Hollow, and of Homunculus, from the first picture to the last.
+  node tools/tests/manner.mjs [npc_gems folk_bess ...] [part=1/3] [v=1]      without a browser, half a minute for all
+A fault: a boot that is lifted more than 5.5 cm (a heel that comes down once when the weight goes over is 4 to 5), or wanders more than 14 cm from its place, in a gesture that does not need the legs (LEGS in anim/manners.js); an arm all but straight (under 35 degrees at the elbow) held out between level and steep for more than .4 s, one arm alone (what was called a salute lasted .7) (the first half second is still the work before it: Percy has a hand at his door); a fingertip that should be at the ear and is not on its own side of the head.
 ```
 
 ### `tools/tests/mobile.js`

@@ -76,7 +76,7 @@ function seat(r, s, o) {
 }
 /** Tells one rig what seat() found: where the weapon looks now, and the closed fingers under every clip there is. */
 function close(r) {
-  r.fists = true; for (const s in r.def.fist || {}) { const c = seat(r, s, r.def.fist[s]), sg = s === 'L' ? 1 : -1; if (!c) continue; for (const [b, v] of [['fing', c.fing], ['tip', c.tip]]) { const i = r.ci[b + s]; if (i !== undefined) r.base.set(v, i * 3); } if (c.held > 20 && r.armR[s] && !r.def.fist[s].stay) { r.armR[s].h = c.way.slice(); if (!r.def.stance?.['h' + s]) r.base.set([c.way[0] * sg, c.way[1], c.way[2]], r.ci['h' + s] * 3); } }
+  r.fists = true; for (const s in r.def.fist || {}) { const c = seat(r, s, r.def.fist[s]), sg = s === 'L' ? 1 : -1; if (!c) continue; for (const [b, v] of [['fing', c.fing], ['tip', c.tip]]) { const i = r.ci[b + s]; if (i !== undefined && v) r.base.set(v, i * 3); } if (c.held > 20 && r.armR[s] && !r.def.fist[s].stay) { r.armR[s].h = c.way.slice(); if (!r.def.stance?.['h' + s]) r.base.set([c.way[0] * sg, c.way[1], c.way[2]], r.ci['h' + s] * 3); } }
 }
 const S0 = new Float64Array(12);
 /** At the moment of the blow the barrel, the spike, the blade is the longer forearm: the hand is turned after everything else is posed (rig.js asks its `holds` for their weight there; ours does the work and weighs nothing).

@@ -552,6 +552,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**`sounds.js` and `loud.js part=paper` name faults that are older than the new monsters** (31 December, measured on `main` at fb75d66). `sounds.js`: `boss_roar`, `shot` and `fire` are called in `src` and cannot be heard; "Cannot set property currentTime" in `src/audio/audio.js` line 164, which the test's own stand-in for `Audio` causes; and "recordings heard" comes out differently from run to run on a busy machine. `loud.js`: `SHELVES.interface.wager` is .38 and should be .71, though the wager itself is gone from the game. The 58 ambiences are stored at a lower rate since the same day (40 to 22 MB, the same length, loudness within .06 dB) and changed nothing in either test.
+
 **`unique.mjs --all` fails, and did so before the new monsters** (31 December). It says "move too much alike: 66411", every pair at 0.000, on `main` at f0ebfbf just as on this branch: the measure of the heroes' motion reads nothing, so it compares nothing with nothing. Looks (0 alike), gestures (0 of 862) and sounds are still measured. Whoever mends it looks at how the test plays a skill since the heroes' motion lies in `src/anim/own/`. Until then rule 3 is not proved for motion.
 
 **77 of 87 new bodies are not approved** (31 December): the list and the reasons are in [MONSTERS.md](MONSTERS.md) and `docs/critics/round34` to `round39`.

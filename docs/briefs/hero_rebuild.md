@@ -23,6 +23,7 @@ Read first, in this order: the ten rules in `CLAUDE.md`; [`human_swings.md`](hum
 14. **Body and face in clay**, also of heroes who were finished before: `bench.mjs <out> <hero> rows=clay z=1`, `rows=grips`, and once with `lod=1`. Everything shaped properly, eyes and mouth in the form and not only in the paint. Before the critics, not after.
 15. **No weapon jumps on the way home**: `hops.mjs` 0 and `flesh.mjs` 0. The cure: `node tools/motion/free.mjs <hero> "<deed>" hop=1`; where two recordings are joined, another length of the join.
 16. **Papers with every step, a pull request with every hero**: the row in the table of `HANDOFF.md` 10 is brought up to date as soon as something about a hero has changed.
+17. **The blade meets the foe** (the owner's fifteen notes on the Barbarian, [`kiln_notes`](kiln_notes/README.md)): `bites.mjs <hero>` 0, for every axe, hammer and mace. An edge that leads the swing is not enough.
 
 ## What a hero is made of
 `src/anim/own/<hero>.js` (stand, walk, run, peace), `_blows.js` (every name under `clips` in [`ual_need.json`](ual_need.json) plus `swing4`, `swing5`, `guard2`, `die2`, `hurt2`, `hurt3` where they are missing), one file for each of the four skill books, `_base.js` for what they share; `assets/motion/<set>.bin`, the set's name in small letters without underscore. All 36 skills and both signs have a deed of their own. One line for him in `src/anim/own/all.js`.

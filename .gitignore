@@ -6,3 +6,5 @@ __pycache__/
 *.nbc
 .DS_Store
 node_modules
+kiln-studio/
+.kiln-studio/

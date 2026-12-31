@@ -1143,6 +1143,14 @@ Is the haft IN the fist? Every hero with every weapon of the class, both hands: 
   node tools/tests/hafts.mjs [heroes] [v=1: say them all] [air=1.2]        air: how far palm and fingers are from what they hold, on the average round it, in cm: a fist that stands round a haft like a ring round a pencil does not hold it, and there is hand on every side of it all the same. aslant: how far it lies out of the line of the knuckles (at most skew=25): at 38 the owner saw a man whose fingers were bent round nothing. open: the widest gap in the ring of palm and fingers, degrees (90 is a thumb's breadth; 150 and more: it lies beside the fist). LETS GO: in a two-handed blow the second hand is more than 10 cm off the haft for more than three pictures, in two of six tries (each begins at another moment of his breath)
 ```
 
+### `tools/tests/hammers.js`
+
+```text
+The Paladin's storm of hammers, thrown without a pause for eight seconds, once for each thing it can be turned into (src/data/mods.js, src/game/hammers.js):
+how often he throws, how many hammers fly, what it does to one foe and to six, that lightning ends in him, that patches burn and go out, that nothing is left behind. With pictures.
+  node tools/tests/hammers.js [part=none,fire,bolt,ice,big,walk] [pics=dir] [t=.6,1.4,2.6,4,6] [cell=480x420] [zoom=.8] [walk=1: he walks while he throws] [q=mid]
+```
+
 ### `tools/tests/hands.js`
 
 ```text

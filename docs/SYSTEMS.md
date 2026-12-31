@@ -81,6 +81,20 @@ about 45 to 60 seconds with three or four keepers and 67 with five, up to three 
 `src/data/tree.js` (nodes and what they do), `tree_at.js` (where), `src/ui/godtree.js` (the picture: a dead god, pinned), `src/data/relics.js` (60 relics that change how a skill works), `src/data/builds.js` (80 builds, four per class,
 each with the way through the tree, the skills and the gear that make it). Auto-play spends points along the chosen build. Check: `tools/tests/tree.mjs`, `builds.mjs`.
 
+## What a skill can be turned into (`src/data/mods.js`)
+
+One modification at a time, chosen on the skill's card, kept in `save.mods[skill]` (`''`: none on purpose). It costs nothing and opens by the hero's level. `tune()` in `src/game/sheet.js` lays it over the skill, so rank, nails, relics, echoes and guests in a party know it without being told. So far one skill has any: the Paladin's **Blessed Hammer**, which is a storm since 31 December (`chant` in its mods; `src/game/hammers.js`): no wait, next to no mana, three small hammers a throw, about 2.3 throws a second, never more than 42 in the air. A foe is struck by one throw every .45 s at most.
+
+| Modification | Level | What it does | Lives |
+|---|---|---|---|
+| Burnt Offering | 3 | the floor burns where hammers pass; however many patches a foe stands in, he burns once | 2.6 s, 24 patches at most |
+| Called Home | 6 | lightning runs from a hammer into the Paladin, every .13 s, and hurts all in its way | the usual one until somebody chooses |
+| Cold Iron | 10 | slows, freezes 12 hits in 100, bursts at the end | |
+| One Great Sorrow | 14 | one great hammer in place of three, and a blow round each hit | |
+| Walking Bells | 18 | the hammers go where he goes, closer and longer, a little softer | |
+
+On Auto he throws three times at least between any two other skills and walks into the middle of them. Held down (finger, controller, number key) it goes on by itself. "Choose for me" always gives a `chant` a place. A second skill gets its own by a line in `MODS` and whatever its look and its rule make of `k.mod`. Test: `tools/tests/hammers.js`.
+
 ## Bodies (`src/anim/`)
 `heroes.js` puts a hero together: COMMON < style < school < **OWN** (`own/<class>.js`: what this class does that nobody else does; add there first).
 `rig.js` does what no clip needs to know: feet stay, cloth hangs, both hands stay on a great sword (`hold`), the palm turns up under what hovers (`offer`), a haft does not cross the face (`clearFace`), the dead sink until the floor holds them (`falling`, `limp`).

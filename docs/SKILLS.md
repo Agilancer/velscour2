@@ -65,7 +65,7 @@ What makes it good:
 |---|---|
 | melee | `blow` (every stroke), `mark` + `land` if the skill has `exp` or `fx` smash |
 | proj | `shot`, `move`, `die`, `wall`, `turn` (ricochet), `caught` (returns), `land` if `exp` or thrown |
-| orbit | `mote`, `die` |
+| orbit | `mote`, `die`; a storm (`chant` in the mods, `src/game/hammers.js`) also `field` (a burning patch), `link` (from a hammer to its thrower), `land` (a heavy one has struck); which modification it is: `s.k.mod?.id` |
 | beam | `beam` -> tick; `from` where it starts |
 | chain | `link` |
 | aoe, strike, rain, nova, corpse | `mark` (for `lead` seconds), `land`; rain and strike have `over` / `beat`; `field` for lasting ones (`dur`) |

@@ -2,6 +2,9 @@
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { discharge, sparks, spare } from './discharge.js';
 const gold = P('#ffc45a', 2.6, '#7a3206', .9), pale = P('#fff0cc', 2.4, '#8a6a34', .8), ruby = P('#ff4a30', 2.4, '#5a0608', .9), blue = P('#6a9cff', 2.2, '#0c1c5c', 1), iron = P('#ffb060', 1.6, '#4a443e', .9), brass = P('#ffd890', 1.8, '#a06a22', .9), ember = P('#ff8a2c', 3, '#7a1404', .9), dawn = P('#ff9a7a', 2.4, '#7a1e4c', .8), black = P('#ffb648', 2.8, '#120a06', 1), frost = P('#a8dcff', 2.2, '#17406e', 1), storm = P('#a8b8ff', 3, '#20247c', 1), marble = P('#ffe6b0', 2, '#8c8276', 1), crimson = P('#ff5040', 1.7, '#8a0c10', 1), wax = P('#ffdf9a', 2.4, '#b89a68', .8);
+// The storm of hammers, turned: its light, what the hammers are made of, what falls from them (data/mods.js)
+const volt = P('#8fb4ff', 2.8, '#1a2a8c', 1), TINT = { fire: ember, bolt: volt, ice: frost, big: iron, walk: pale }, DUST = { fire: T.ember, bolt: T.spark, ice: T.ice, big: T.spark, walk: T.cross };
+const MADE = { none: { mat: 'metal', k: 1.5, d: [.40, .20, .045] }, fire: { mat: 'molten', k: 1.8 }, bolt: { mat: 'metal', k: 1.6, d: [.10, .12, .24] }, ice: { mat: 'ice', k: 1 }, big: { mat: 'metal', k: .9, d: [.15, .115, .095] }, walk: { mat: 'bone', k: 1.1, d: [.86, .80, .64], shape: 'stormbell' } };
 const steel = P('#ffe2ac', 2.2, '#9a9aa6', 1), HALF = Math.PI / 2;
 export const models = ['t_angel_statue', 'worldend_hammer', 'judgement_mace', 'saint_sword', 'executioner', 'gate_shield', 'cathedral_shield', 'sun_mace'];
 
@@ -94,15 +97,54 @@ export default {
     die(s, q) { s.G.stage.lights.remove(q.lamp); for (let i = 0; i < 5; i++) s.form('shard', q.x, q.y, q.z, rnd(.14, .28), { p: i % 3, mat: 'glass', v: [q.vx * .12 + rnd(-2, 2), rnd(1, 3.4), q.vz * .12 + rnd(-2, 2)], g: 12, spin: [9, 5, 3], life: .6, land: .04, in: 0 }); },
     hit(s, u, h) { gild(s, h.x, h.y, h.z, 1.1, s.c.yaw + .76); },
   },
-  // hammers of light wheel outwards on a spiral, runes burning in their wake
+  // a storm with him in the eye of it: small hammers, three and three and three, low at his boots and high at the rim. What they are made of and what they leave behind: data/mods.js
   'Blessed Hammer': {
-    pal: [gold, pale], snd: { cast: [['wind', .35, 1.5], ['bell', .22, 3.2]], hit: [['slam', .35, 1.8], ['bell', .18, 4]] },
-    cast(s) { s.arc('rune', { r: 1.7, w: .55, y: 2.1, from: -170, to: 170, life: .55, p: 1 }); },
-    mote(s, p) {
-      s.tail(p, 'light', .095, { up: .22, n: 15, c: pale.c });
-      p.y = 1.1; s.fly(p, 'glb:worldend_hammer', 1.75, { mat: 'holo', face: 'wheel', rate: 15, in: .1 }); s.tail(p, 'flame', .16, { p: 1, n: 12 }); const l = s.lamp(p.x, 1, p.z, 13, 4.4); let e = 0; p.tick = (dt) => { l.x = p.x; l.z = p.z; if ((e += dt) > .11) { e = 0; sparks(s, p.x, p.y, p.z, brass.c, 4, 2.1); s.sigil(p.x, p.z, .42, { p: 1, rings: 1, n: 4, band: 'none', life: .7, in: .05, spin: 2, how: 'close' }); } }; p.lamp = l; },
-    die(s, p) { s.G.stage.lights.remove(p.lamp); s.bits(T.mote, p.x, 1, p.z, 12, { v: [1, 3] }); },
-    hit(s, u, h) { s.form('star5', h.x, h.y, h.z, .55, { mat: 'holo', yaw: rnd(0, 6), pitch: .8, life: .2, to: 1.8, p: 1 }); s.bits(T.spark, h.x, h.y, h.z, 7, { v: [2, 6], g: 9, land: 3, s: [.02, .05] }); },
+    pal: [gold, pale, ember, volt, frost], snd: { cast: [['wind', .3, 1.5], ['bell', .16, 3.2]], hit: [['slam', .35, 1.8], ['bell', .18, 4]] }, speed: 1.12,
+    cast(s) {
+      const c = s.c, C = TINT[s.k.mod?.id] || gold, a0 = rnd(0, TAU);
+      // the funnel: a ribbon that climbs from his boots and opens as it climbs
+      s.strand('light', (u) => .03 + .20 * Math.sin(u * Math.PI), (u, t) => { const a = a0 + u * 4.4 + t * 9, r = .5 + u * (1.0 + t * 1.8); return [c.x + Math.cos(a) * r, .12 + u * 2.1, c.z + Math.sin(a) * r]; }, { c: mul(C.c, .26), life: .56, draw: .16, out: .34 });
+    },
+    mote(s, p, i, n) {
+      const id = s.k.mod?.id, C = TINT[id] || gold, big = id === 'big', o = MADE[id] || MADE.none, dust = DUST[id] || T.mote;
+      s.fly(p, o.shape || 'stormhammer', big ? 1.12 : .66, { mat: o.mat, c: mul(C.c, o.k), d: o.d || C.d, face: 'wheel', rate: big ? 10 : 15, in: .08, linger: .16 });      // it turns about its head: where the head is, there it strikes
+      // the ribbon begins at the head, broad, and is half as bright as the hammer. 44 are drawn at most: when the air is full of them only the first of a throw has one. Ice draws none, it leaves rime; the bells every second; lightning has jagged ones
+      if (id !== 'ice' && !(id === 'walk' && i % 2) && (!i || !(s.G.fx?.r?.all?.length > 29))) s.tail(p, id === 'fire' ? 'flame' : id === 'bolt' ? 'volt' : 'light', big ? .26 : .15, { n: big ? 11 : 6, c: mul(C.c, .34), d: C.d });
+      if (!i) { p.lamp = s.lamp(p.x, 1, p.z, big ? 10 : 9, 3.8); const m = Math.max(...C.c); p.lamp.c = C.c.map((v) => v / m); }
+      let e = rnd(0, .05), rime = rnd(0, .5); p.tick = (dt) => {
+        if (p.lamp) { p.lamp.x = p.x; p.lamp.z = p.z; } if (id === 'ice' && (rime -= dt) < 0) { rime = .62; s.sigil(p.x, p.z, rnd(.42, .62), { rings: 0, fill: 'frost', yaw: rnd(0, 6), spin: 0, life: 1.0, in: .10, how: 'grow', out: .7, c: mul(C.c, .30), d: [.05, .10, .16], a: .8 }); }
+        if ((e += dt) < .05) return; e = 0;
+        if (!big) s.one(id === 'fire' ? pick([21, 22, 23, 24]) : T.glow, p.x, p.y, p.z, { c: mul(C.c, .5), s: .34, s1: .05, a: .26, life: .16 }); if (Math.random() < .3) s.one(dust, p.x, p.y, p.z, { c: C.c, vx: p.vx * .2, vz: p.vz * .2, vy: rnd(.2, 1.2), g: 5, land: 3, s: .055, life: .6, spin: 4 });
+      };
+    },
+    die(s, p) {
+      const id = s.k.mod?.id, C = TINT[id] || gold; if (p.lamp) { s.G.stage.lights.remove(p.lamp); p.lamp = null; }
+      if (id === 'ice') { s.ring(5, (a) => s.form('crystal', p.x, p.y, p.z, rnd(.16, .34), { mat: 'ice', c: C.c, d: C.d, v: [Math.cos(a) * rnd(2, 4), rnd(1.5, 3.5), Math.sin(a) * rnd(2, 4)], g: 12, spin: [7, 5, 9], life: .7, land: .05, in: 0, out: .3 })); s.bits(T.ice, p.x, p.y, p.z, 8, { c: C.c, v: [1.5, 4.5], g: 9, land: 3, s: [.04, .10], weak: true }); if (!p.i) { s.light(p.x, 1, p.z, 16, 4, .2, { p: 4 }); s.G.sound('cold_hit', p.x, p.z, .35); } }
+      else s.bits(DUST[id] || T.mote, p.x, p.y, p.z, 5, { c: C.c, v: [.6, 2.2], weak: true });
+    },
+    // a patch of floor that has caught fire: soot, embers in the cracks of it, and tongues of fire with their roots on the floor
+    field(s, f) {
+      const w = .8 + (f.i * 7 % 5) * .11; s.sigil(f.x, f.z, f.r * 1.5 * w, { y: .03, rings: 0, fill: 'ash', yaw: rnd(0, 6), spin: 0, life: f.dur + 1.8, in: .15, out: 1.6, c: [.05, .02, .01], d: [.010, .007, .006], a: .9 });
+      s.sigil(f.x, f.z, f.r * .95 * w, { y: .04, rings: 0, fill: 'ash', yaw: rnd(0, 6), spin: 0, life: 0, in: .12, out: .7, c: ember.c, d: [.95, .30, .035] });
+      const put = (x, z, k, m) => s.form('flameTongue', x, 0, z, [k * .62, k * 1.4, k * .62], { mat: 'ember', c: mul(ember.c, .8), yaw: rnd(0, 6), life: 0, in: .16, how: 'tall', out: .34, a: .9, tick: (q, u, dt, t) => { q.s = [k * .62, k * (1.45 + .34 * Math.sin(t * 11 + f.i * 2 + m) + .14 * Math.sin(t * 23 + m * 5)), k * .62]; q.yaw += dt * 2; q.twist = Math.sin(t * 8 + m + f.i) * .7; } });
+      const F = [put(f.x + rnd(-.12, .12), f.z + rnd(-.12, .12), 1.0 * w, 0), put(f.x + rnd(.2, .34) * (f.i % 2 ? 1 : -1), f.z + rnd(-.3, .3), .66 * w, 2)], l = f.i % 4 ? null : s.lamp(f.x, .6, f.z, 10, 3.4, 0, { p: 2, flick: .3 }); if (!(f.i % 5)) s.G.sound('fire_hit', f.x, f.z, .25); let e = rnd(0, .1);
+      return (dt, t) => { const q = Math.min(1, (f.dur - t) * 1.6); if (l) l.p = 9 * q; for (const k of F) k.a = .9 * q; if ((e += dt) < .08) return; e = 0; const [X, Z] = s.spot(f.x, f.z, f.r * .7), h = rnd(.34, .66) * (.4 + .6 * q); s.one(pick([21, 22, 23, 24]), X, h * .5, Z, { p: 2, c: mul(ember.c, .7), vy: rnd(.3, .8), s: h, s1: .04, a: .8, life: rnd(.25, .45), rot: rnd(-.12, .12) }); if (Math.random() < .3) s.one(T.ember, X, .3, Z, { p: 2, vy: rnd(1, 2.2), vx: rnd(-.4, .4), s: .04, life: .8 }); };
+    },
+    // the hammer calls, and the lightning runs HOME: from its head into his breast, with a bright head of its own so that the eye sees which way
+    link(s, p, c, i) {
+      if (Array.isArray(p)) { const [x, y, z] = p, [X, Y, Z] = c; p = { x, y, z }; c = { x: X, y: Y - 1.2, z: Z }; }
+      const from = [p.x, p.y, p.z], a = () => { if (!p.gone) { from[0] = p.x; from[1] = p.y; from[2] = p.z; } return from; }, b = () => [c.x, (c.y || 0) + 1.2, c.z], run = .15, at = (v) => { const A = a(), B = b(); return [lerp(A[0], B[0], v), lerp(A[1], B[1], v) + .3 * Math.sin(v * Math.PI), lerp(A[2], B[2], v)]; };
+      discharge(s, a, b, { life: .24, width: .075, color: volt.c, core: [2.2, 2.6, 3.4], forks: 1, bend: .10, hz: 16 });
+      s.strand('light', (u) => .02 + .17 * (1 - u) ** 2, (u, t) => at(clamp(t / run - u * .30)), { life: .20, draw: 0, out: .06, c: [2.8, 3.0, 3.6] }); s.one(T.flare, from[0], from[1], from[2], { c: volt.c, s: .42, s1: .1, a: .8, life: .14 });
+      s.after(run, () => { const B = b(); s.one(T.flare, B[0], B[1], B[2], { c: [1.7, 2.0, 3.2], s: .62, s1: .12, a: .75, life: .16, rot: rnd(0, 3) }); sparks(s, B[0], B[1], B[2], volt.c, 4, 3.2); if (!(i % 3)) { s.light(B[0], 1.2, B[2], 18, 4.5, .14, { p: 3 }); s.G.sound('zap', c.x, c.z, .22); } });
+    },
+    // the great one has struck: a ring of broken floor and what stood on it
+    land(s, x, z, r) {
+      s.sigil(x, z, r * .9, { rings: 0, fill: 'ash', yaw: rnd(0, 6), spin: 0, life: 1.1, in: .04, out: .8, c: [.05, .03, .02], d: [.02, .016, .012] }); s.chips(x, .15, z, 14, { v: [2, 6] }); s.dust(x, .15, z, 4, { flat: true, r: [.2, r * .7], v: [1.5, 4], a: [.12, .28] }); s.light(x, .8, z, 20, 4, .16); s.quake(.16, x, z); s.G.sound('slam', x, z, .35);
+    },
+    hit(s, u, h) {
+      const id = s.k.mod?.id, C = TINT[id] || gold; s.one(T.flare, h.x, h.y, h.z, { c: C.c, s: .5, s1: .08, a: .8, life: .13, rot: rnd(0, 3) }); s.bits(id === 'ice' ? T.ice : T.spark, h.x, h.y, h.z, 5, { c: C.c, v: [2, 6], g: 9, land: 3, s: [.02, .05], weak: true }); s.gush(h.x, h.y, h.z, id === 'big' ? 9 : 3, { dir: [h.dx, .4, h.dz], cone: .5 });
+    },
   },
   // he kneels and drives the mace in; the floor remembers that it was a church
   'Consecration': {

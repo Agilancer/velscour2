@@ -69,6 +69,7 @@ node tools/tests/inside.mjs; node tools/tests/wrists.mjs; node tools/tests/hafts
 node tools/tests/stowed.mjs                       # at peace: weapon on the hip and shield on the back go through neither man, cloak nor leg, in every suit
 node tools/tests/anew.mjs                         # who of the twenty is new from zero, and what the others still lean on
 node tools/tests/edges.mjs skills=1               # the Barbarian's axes: straight ahead, edges plumb, the edge first in every blow; after changing his blows: write=1, twice
+node tools/tests/hammers.js part=none,fire         # the Paladin's storm of hammers and what it can be turned into (src/data/mods.js): how many fly, what each does, nothing left behind; bolt,ice and big,walk beside it; pics=<dir>
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
 python3 tools/tests/skins.py                      # every model's skeleton and weights are whole (`. tools/meshy/env.sh` first)
 node tools/tests/graces.mjs part=1/3               # the people of the Hollow go from one gesture to the next without a jerk, and whoever sits stays seated; new gestures: src/anim/manners.js, look: node tools/review/bench.mjs out npc_weapons flow=1 rows=none

@@ -145,7 +145,7 @@ export class Game {
   power(c, k, L) { const K = { c, el: c.hero && c.pow.F.has('onefire') ? 'fire' : c.hero && c.pow.F.has('onecold') ? 'cold' : k.el, d: c.hero ? c.hit(k, L) : [c.dmg, c.dmg], crit: c.crit || 5, critD: c.critD || 50, m: k.m, k }; if (c.form) K.d = K.d.map((v) => v * 1.7); return K; }
   /** Against a guardian: whoever stands in its shadow strikes half as hard again, and it hardens against a skill that lands on it again and again. Blows that cost nothing are not of that kind. */
   duel(u, H) {
-    const h = H.c?.hero ? H.c : this.hero, k = H.k, near = H.c === h && !H.by && !H.dot && h.dist(u) - h.r - u.r < 2.3 ? 1.5 : 1, id = k?.id || (H.dot || H.proc ? null : 'sig'); if (!id || k?.m?.free) return near; const o = ((u.hard ||= {})[id] ||= { n: 0, t: this.t }); o.n = Math.max(0, o.n - (this.t - o.t) * 1.6) + 1; o.t = this.t; return near / (1 + .13 * Math.max(0, o.n - (id === 'sig' ? 1.5 : 4)));
+    const h = H.c?.hero ? H.c : this.hero, k = H.k, near = H.c === h && !H.by && !H.dot && h.dist(u) - h.r - u.r < 2.3 ? 1.5 : 1, id = k?.id || (H.dot || H.proc ? null : 'sig'); if (!id || k?.m?.free || k?.m?.chant) return near; const o = ((u.hard ||= {})[id] ||= { n: 0, t: this.t }); o.n = Math.max(0, o.n - (this.t - o.t) * 1.6) + 1; o.t = this.t; return near / (1 + .13 * Math.max(0, o.n - (id === 'sig' ? 1.5 : 4)));
   }
   /** A hero who was struck a moment ago takes the next blow of the same moment less badly: ten small blows in one instant must not do what one great one may. */
   hurt(u, H, dx = 0, dz = 0) {

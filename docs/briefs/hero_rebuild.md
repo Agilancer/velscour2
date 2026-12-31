@@ -23,26 +23,29 @@ Read first, in this order: the ten rules in `CLAUDE.md`; [`human_swings.md`](hum
 14. **Body and face in clay**, also of heroes who were finished before: `bench.mjs <out> <hero> rows=clay z=1`, `rows=grips`, and once with `lod=1`. Everything shaped properly, eyes and mouth in the form and not only in the paint. Before the critics, not after.
 15. **No weapon jumps on the way home**: `hops.mjs` 0 and `flesh.mjs` 0. The cure: `node tools/motion/free.mjs <hero> "<deed>" hop=1`; where two recordings are joined, another length of the join.
 16. **Papers with every step, a pull request with every hero**: the row in the table of `HANDOFF.md` 10 is brought up to date as soon as something about a hero has changed.
-17. **The blade meets the foe** (the owner's fifteen notes on the Barbarian, [`kiln_notes`](kiln_notes/README.md)): `bites.mjs <hero>` 0, for every axe, hammer and mace. An edge that leads the swing is not enough.
+17. **The blade meets the foe** (the owner's fifteen notes on the Barbarian, [`kiln_notes`](kiln_notes/README.md)): `bites.mjs <hero>` 0, for every axe, hammer and mace. An edge that leads the swing is not enough. The law in numbers, the options `strikes` and `heed` for a single blow, `hipped` for a wrung back, and how the arm that has struck is held on the foe: [`../HEROES_HANDOFF_PROMPT.md`](../HEROES_HANDOFF_PROMPT.md), sections 7 and 8.
 
 ## What a hero is made of
 `src/anim/own/<hero>.js` (stand, walk, run, peace), `_blows.js` (every name under `clips` in [`ual_need.json`](ual_need.json) plus `swing4`, `swing5`, `guard2`, `die2`, `hurt2`, `hurt3` where they are missing), one file for each of the four skill books, `_base.js` for what they share; `assets/motion/<set>.bin`, the set's name in small letters without underscore. All 36 skills and both signs have a deed of their own. One line for him in `src/anim/own/all.js`.
 
-## Tools (`S` is the scratch folder you were told)
+## Tools
+Everything lands in `.lab/` beside the game (never in git). `. tools/motion/lab/env.sh` in every Bash call that films.
 ```bash
-python tools/motion/ual_read.py deal $S/npz <hero> $S/raw_<hero> name=Clip[,rm][,mirror] ...    # chooses M or F by itself
-python -I tools/motion/kine_read.py list $S/kine                                                # the owner's 98: length, top speed, when
-python -I tools/motion/kine_read.py deal $S/kine <hero> $S/raw_<hero> name=clip[,from,to][,mirror] ...
-python tools/motion/fit.py <hero> $S/raw_<hero> $S/fit_<hero>
-python tools/motion/steady.py $S/fit_<hero> <Hero> run run-easy yaw=.3 tuck=22 cross=18 drive=1.15
-python tools/motion/pack.py $S/fit_<hero> assets/motion
-export NODE_PATH="$(cygpath -w "$(npm root -g)")"
-bash $S/gate.sh node tools/review/bench.mjs $S/<out> <hero> rows=deeds raw=<set>/<clip> round=16 n=12     # the bare clip on the hero: look at the WHOLE clip before cutting it
-bash $S/gait.sh <hero> <name> <stand|walk|run|sideL|sideR> [peace=1]
-bash $S/striph.sh <hero> <name> <from> <to> <n> all <clip>;  bash $S/strips.sh <hero> <name> <from> <to> <n> all "<Skill>"
-bash $S/tests2.sh <hero>        # the whole suite, about four minutes; then $S/tf/<hero>.sum
+python tools/motion/ual_read.py deal .lab/npz <hero> .lab/raw_<hero> name=Clip[,rm][,mirror] ...    # chooses M or F by itself
+python -I tools/motion/kine_read.py list .lab/kine                                                # the owner's 98: length, top speed, when
+python -I tools/motion/kine_read.py deal .lab/kine <hero> .lab/raw_<hero> name=clip[,from,to][,mirror] ...
+python tools/motion/fit.py <hero> .lab/raw_<hero> .lab/fit_<hero>
+python tools/motion/steady.py .lab/fit_<hero> <Hero> run run-easy yaw=.3 tuck=22 cross=18 drive=1.15
+python tools/motion/pack.py .lab/fit_<hero> assets/motion
+bash tools/motion/lab/gate.sh node tools/review/bench.mjs .lab/<out> <hero> rows=deeds raw=<set>/<clip> round=16 n=12     # the bare clip on the hero: look at the WHOLE clip before cutting it
+bash tools/motion/lab/film.sh <hero> m_ "<deed>" <from> <to> 14      # one deed, eighteen views, on one sheet: .lab/sheets/<hero>/m_<deed>.jpg
+bash tools/motion/lab/filmall.sh <hero> k_;  bash tools/motion/lab/gaits.sh <hero>       # every deed; stand, walk and run, armed and at peace
+bash tools/motion/lab/round.sh <hero>                                # after a change of a blow: bite, edges twice, and the tests of a blade (13 seconds)
+bash tools/motion/lab/path.sh <hero> "<deed>" R .20 .40              # where head, haft and edge are from hundredth to hundredth
+bash tools/motion/lab/suite.sh <hero>                                # the whole suite, a minute; then .lab/tf/<hero>.sum
+node tools/motion/lab/eye.cjs <hero> .lab/e.jpg "swing5@.49@0,1.5,3"     # one very second, before and after, large (compare.mjs must run on 8131)
 ```
-The film scripts write four pictures; look at all four. In every Bash call that films set NODE_PATH.
+How to use them all, who stands where, and what comes next: [`../HEROES_HANDOFF_PROMPT.md`](../HEROES_HANDOFF_PROMPT.md).
 
 ## Learned the hard way
 - The hit is told when the weapon is DOWN, .02 to .03 s after the arm. Look at the end of a clip: one had been entered after its own impact.
@@ -58,7 +61,7 @@ The film scripts write four pictures; look at all four. In every Bash call that 
 - **A cry is a cry**: breast out, head back, then thrown forward. Who only stands there with his weapon across his belly was sent back.
 - `flesh.mjs` tells which hand's weapon is in him, and where. What hangs on the belt gives way to the thigh by itself (`charm` in `src/anim/arms.js`).
 - Clips by ACCAD or 100STYLE (`by` in what `kine_read.py list` says) need a line in `docs/CREDITS.md`: name them in your report. All other clips are Quaternius' (CC0), those without a maker's name too: that has been checked.
-- `python $S/tri.py <prefix> <hero> <deed> ...` lays all eighteen views of a film on one sheet. **Look at the sheet of EVERY deed before you say you are finished**, and cure what looks wrong, not only what a test counts.
+- `film.sh` lays all eighteen views on one sheet. **Look at the sheet of EVERY deed before you say you are finished**, and cure what looks wrong, not only what a test counts.
 - Prune the `.bin` at the end: only clips that are used.
 
 ## Finished means

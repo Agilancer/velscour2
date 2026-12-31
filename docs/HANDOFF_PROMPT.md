@@ -1,5 +1,7 @@
 # The message for the next account
 
+**For the twenty heroes (how they move, hold and swing, and how their bodies are shaped) there is a message of its own, newer and complete: [`HEROES_HANDOFF_PROMPT.md`](HEROES_HANDOFF_PROMPT.md).**
+
 Paste everything below the line into a new Claude Code session that has the repository `Agilancer/velscour2`. (True on 27 December 2026. Whoever hands over next brings it up to date.)
 
 ---

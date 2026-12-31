@@ -1,0 +1,125 @@
+# Round 37, the walking dead (first fourteen): the Technical Art Lead
+
+Judged on the sheets of 31 December, 05:21. (`dead_buoyed.glb` was written anew at 05:27, while I looked: my verdict is on the sheet, not on that file.)
+
+Weight, measured on all fourteen: 290 to 425 KB a file, 9,600 to 18,400 triangles near, 4,000 to 7,700 at the second level, 2,200 to 5,600 at the third, 1024 px paint, one material. Eight of them on a phone are cheap. Nothing to do there, except where a block says so.
+
+### dead_abbess: 7.5 REJECT
+Works: a hunched black column under a green veil and one arm held out with the only light: read in half a second from every side, the skirt parts and swings over both legs without a tear, the drowned face under the veil is the best of the round.
+1. [must] the lamp (`atk2` .17 to .43; `cast` .27, .46 and 1.42; `rise` .73 to 1.38): it is nailed to the fist. When the arm hangs it lies on its side like a torch, when the arm goes up it stands level on top of the hand with the flame pointing sideways. It is what she is, and the brightest thing on her. While she stands (row 1, first picture) the hand holds the edge of the roof, not the ring above it. → A bone of its own at the ring, turned back to plumb every picture (or 80% of the way, with 10 to 15 degrees of swing a quarter of a second late); the grip in the ring: `('grip', .40)` up to the middle of the ring.
+2. [should] inside of the veil (row 1 side; row 3, 6th; walk 1 to 5; run 1 and 2; from above only a scrap of it, row 4, 4th): a flat patch of light blue as large as her trunk, as bright as the lamp, where it ought to be darkest. The cloth is one sheet (2,011 open edges) and its inside takes the light of the back. → What `surface.js` does for a skin with the star (`Velscour 2 Forge*`: drawn from both sides, inside at .40, no rim) is set for none of the dead; set it for her when the file is written, look again, and if it stays blue turn the normal round for back faces.
+3. [should] a dark strip as long as a forearm hangs in the air beside her right hip (row 1 back; row 4, 4th and 5th; phone, 3rd): a loose piece of 41 triangles, 22 cm long, 11 cm away from everything else and weighted to the skirt bone `sk6a`. → Delete it, or give it to the forearm and join it to the sleeve.
+4. [should] `atk` .40 to .68: the lamp goes behind the shoulder and the elbow stands up over the head like a wing. → Elbow 30 degrees lower.
+5. [should] colour (the machine: loudest .22, her kind from .31): moss green over everything, face and veil included. → The blood on the brow and the two red bands of the veil once more on the back, at half strength; veil a step lighter and wet (roughness .4).
+
+### dead_barrowman: 8 APPROVE
+Works: half a man on two arms, seen in a quarter of a second at phone size: pale back, one shoulder red, red end. Shoulder, elbow and wrist hold through the whole crawl, the ribs are open and deep, and with 9,600 triangles he may come by the dozen.
+1. [should] the cut (row 1 back; row 3, 1st to 3rd; row 4, 4th to 6th; row 5, 3rd and 4th): a smooth red ball sits beside the waistband, not in it; daylight between the two on his right, a flat grey chip on top of the ball. → Lid flatter (height .22 to .10), pushed 5 cm in, its rim ragged and laid over the cloth; delete the chip; one vertebra standing out in the middle.
+2. [should] the rag of the waistband (row 3, 2nd and 3rd; row 4, 4th and 5th; row 5, 4th): a pale blue blade stands away from his hip, brightest line on him from behind. → Back faces darker (see the abbess), or lay it down on the skin.
+3. [should] face, near: a red smear in half the density of the chest, a white-blue scrap of hair lies across the mouth like a tooth. → Twice the room on the sheet for the face, that triangle away, wet light in one eye.
+4. [should] `dieS` from .63 s on: the near arm is under the floor and the hand lies by itself before the head. → That upper arm 8 cm higher.
+5. [should] `dieF` from .94 s on: chest and rump on the floor, the waist a hand above it, the head half in the ground. → Trunk down at the waist, head up 6 cm and on its side.
+
+### dead_bearer: 7.5 REJECT
+Works: the stone is the outline, the light spot and the threat in one, its cross is read at 120 pixels from behind; long arms and heavy hands hang right in front, the skin holds at shoulder and knee.
+1. [must] the gravestone hangs in the air (row 4, 2nd, 7th and 8th; `atk` 1.68; `atk2` .87; `cast` 1.64; `rise` 1.32 and 1.57): a hand to a forearm of empty dark between stone and shoulders, and no rope, chain or strap anywhere. From our camera it follows him like a kite. → The stone 15 to 20 cm nearer (`(0, -.42, -.27)` to about z -.12) and tilted with the back in the bend; two ropes or a chain as thick as a wrist over both shoulders and across the breast, weighted to the chest, their ends on the stone; the `load` bone may lag 5 degrees, not leave.
+2. [should] skirt behind, walk 3 to 5, run 3 to 7: between the legs it is drawn out into a board with level streaks like planks. The 24 skirt bones are there; but below the knee the cloth jumps from shin to skirt bone from one point to the next (some 350 edges, no loop between). → Blend over three loops; of the middle strip at the back two thirds to `sk` and none to the shins.
+3. [should] foot of the stone (row 1 back and side; row 4, 4th): it ends in a ragged sheet as thin as paper. → Close it: 8 cm of thickness, broken edge, wet earth.
+4. [should] colour (the machine: whole .10, his kind from .16; loudest .24, kind from .31): skin, sacking and stone are one grey. → Skin two steps darker and browner or the cloth nearly black, so that only the stone is pale; moss on the stone.
+5. [should] face (picture 4; rows 4 and 5): a pointed hood in blood red without eyes, at phone size a red thumb. → A slit with darkness in it.
+
+### dead_buoyed: 6 REJECT
+Works: a mass nobody mistakes, the cluster of barnacle cysts in the flank is disgusting and well lit, dark waistcoat against pale belly.
+1. [must] the buoy (row 1 side and back; all of rows 2 to 4; all three phone pictures): two round orange-brown halves with a cream stripe between them. It is a macaroon, at phone size a hamburger, and it is the loudest thing on him. → A buoy: a riveted iron drum or cone, red lead worn down to rust in vertical runs, a white band broken and dirty (two steps darker), weed and barnacles on the lower third, a rim of bolts, an iron eye on top; roughness .5 on the paint, .9 on the rust.
+2. [must] nothing lashes him to it (row 1 back; row 4, 3rd to 7th; `atk` .93 to 1.36; `rise` 1.54 and 1.83): it stands free in the air behind his hip or on top of his back. In `dieB` .36 to .88 it rolls over his head and forwards, away from him, while he falls backwards. → Two turns of tarred rope as thick as a wrist round belly and drum, weighted to the chest; the drum 15 cm nearer; in `dieB` it falls first and he over it.
+3. [must] right trouser leg, `atk2` .91 to 1.32: when he lifts the foot the cuff stays below and pulls a brown wing as long as the shin after it, down to the floor. The cause is in the weights: a third of all points between ankle and half shin hang on skirt bones (measured in the file of 05:27, so the new one still has it). → As with the glutton, point 2.
+4. [should] the lamp that still burns: yellow paint on four panes, no light on the drum, nothing at phone size (3rd picture: two pixels). → Emissive warm white, a weak lamp (reach 3 to 4 m) on the bone of the buoy, slow like a sea mark: on for 1 s, off for 2.
+5. [should] a black crank sticks out of the drum (row 1 front; row 4, 1st to 3rd; phone, 1st). → Away with it, or a real chain of five links that hangs.
+6. [should] walk and run: near arm bent up behind the back on every step, both hands far from the body. → Arms on the ropes: thumbs in the lashing, so he carries it.
+
+### dead_butcher: 8 APPROVE
+Works: a hill of pale fat with torn waistcoats, black boots and a long pale blade out to one side: outline, weight and threat are clear from every one of the sixteen sides; armpit, belly and knee hold in the deepest bend.
+1. [should] from the front at phone size (row 5, 1st and 5th): red blots of one size over belly, breast and arms are camouflage; head and belly become one ball. → The red into one apron from breast to knee, dark and wet (roughness .3), shoulders and arms cleaner, the hood two steps darker than the skin.
+2. [should] head from behind (row 1 back; row 2, 7th and 8th; row 3, 1st to 3rd): none to be seen, he looks beheaded. → Head 8 cm up and 6 forward, or .80 back to .88.
+3. [should] the blade, standing, walk, run, `hurt`: a metre of axe held level by the end of its haft like a torch, nobody's wrist does that. → Hand to a third of the haft, the head hanging down beside the shin.
+4. [should] `dieF` .60: the axe stands upright on top of his head, the hand is inside the skull. → Upper arm 25 degrees outwards in that key.
+5. [should] `dieB` and `dieS`: nearly the same heap, sitting. → One of them flat on the belly.
+
+### dead_caller: 7.5 REJECT
+Works: the finest cloth of the fourteen: hood, shoulder cape and robe lie in real layers, the skirt swings over the legs without a web, the skull with its two white strands is a face one remembers.
+1. [must] the bell (row 1 front; rows 2 to 5; `cast` .66 to 1.25; `dieB` and `dieS` at the end): the chain is a stiff hoop that stands up out of the fist against its own weight, the bell sticks out level or mouth up on the other side. At phone size he holds a hoop, not a bell. It is his whole deed: one stroke, and two more get up. → The hand at the end of the chain; five links of bone or two bones, plumb, with lag; the bell half as large again and hanging mouth down; in `cast` it swings once.
+2. [must] from above (row 4, all eight; row 5; all three phone pictures): hood brown, robe brown, arms brown, no face, no light; the machine: whole .14 (kind from .16), loudest .22 (from .31), surface .88 (chalky). He is the one to be killed first and he is the least noticeable of the fourteen. → A cold light in both sockets that is seen under the edge of the hood, the bell pale green bronze with an ember of the same light in its mouth and a weak lamp (reach 3 m), the hood two steps darker than the cape, a hem or stole in dull red.
+3. [should] inside of the skirt, walk 1, 7 and 8, run 1, 2 and 8: a light blue flap before the shin, brighter than the robe. → Back faces darker (see the abbess).
+4. [should] cloth: roughness .88 everywhere. → Leather of bags and belt .5, wet hem .4.
+
+### dead_cinder: 8 APPROVE
+Works: the one who shines: orange cracks draw his outline at 120 pixels on any floor, skull and long hands are still seen, skin over shoulder, hip and knee stays whole at full run and in the leap.
+1. [should] armpit, `atk` .32 and .41: with the arm up a flat glowing sail is drawn from the ribs to the elbow. → Ring of the armpit to chest and collar bone, two loops of transition; no crack painted across it.
+2. [should] all cracks equally wide and equally bright from skull to toe (rows 4 and 5): a net, the eye finds no middle. → Strongest at three places (mouth, breast, hands), feet and back at a third, a slow pulse with the breath; what he carries in him must look hotter than what is on him.
+3. [should] what glows lights its surroundings: under him, in all of rows 4 and 5, the floor is grey. → A weak ember lamp (1 .26 .04, reach 2.5 m) at the hips, off on `q=low`.
+4. [should] skin between the cracks (face; row 1 front): pale grey, a skeleton with paint rather than charcoal. → Two steps darker, broken edges alone ash grey.
+5. [should] `dieF` from 1.41 s on: rolled up over his own head, one cannot tell what lies there. → Legs out by 40 degrees.
+
+### dead_digger: 8 APPROVE
+Works: a pale crooked pick as long as his leg stands clear of the body in every picture: work, weapon and reach in one glance; the tunic follows both legs, boots stand firm, the blow `atk` .25 to .81 has a line one can read.
+1. [should] he is `dead_fork` with something else in his hand: same hair, same shoulder cape with the round brooch, same blood on the same shoulder, same torn belly, same boots. I charge it to the fork (see there); if that one stays, this one falls. → One of the two anew.
+2. [should] hair (face; rows 2 to 5): a knitted cap in the colour of the skin, with stitches; at phone size he is bald or hooded. → Strands dark and wet, albedo .05 to .08, three or four of them hanging free before the face.
+3. [should] pick, standing, walk, run, `hurt`: held level by its last hand's breadth, a metre of iron before him like a lantern. → Hand to a third (`('grip', .10)` to about .35), the head trailing beside the foot, or over the shoulder.
+4. [should] paint: more than a third of the sheet is empty (see below) and the face is soft at arm's length. → Lay it out anew.
+
+### dead_driftling: 8 APPROVE
+Works: white fur hump on a black skirt with a bald head stuck on in front: two lightnesses, one outline, read from every side in a quarter of a second; the fur stays a mass through every blow, nothing tears.
+1. [should] colour (the machine: whole .08, his kind from .16; loudest .12, kind from .31): he is a photograph in black and white. In the snow, where he lives, only the skirt is left of him. → The hollows under fur and ribs in deep blue-green ice, fingers and feet blue-black with frost, the blood about mouth and hand bright as fresh.
+2. [should] snow: from near it is a torn shirt with a hard edge (face picture; row 1 back). → A few crystals that glint (roughness .3 in spots), the edge of the hump broken by icicles of 5 to 10 cm.
+3. [should] inside of the skirt, `dieS`, walk 1 to 3, row 4, 4th and 7th: blue flap. → As with the abbess (2,707 open edges).
+4. [should] `dieB` and `dieS`: he lies on the white and shows a dark heap; nothing says who died there. → One of them on the belly, hump up.
+5. [should] size: he is called small and stands 1.75 m like the rest. → .9 in the game, if the others agree.
+
+### dead_drowner: 8 APPROVE
+Works: pale green skin, black hands, wine-red rags: three clear colours that hold at phone size and are nobody else's of these fourteen; arms and torn threads stay clean through the widest blow (`atk2` .56 to .89), the best painted of the slim ones.
+1. [should] tail of the tunic, walk, run (4th), `atk` .23: a pale mauve sail without texture, brightest patch on him. → Inside of the cloth dark, as with the abbess (2,739 open edges).
+2. [should] reeds (row 2; walk, run; `dieF` .63): a bundle as wide as a finger on one shoulder; from the side they are two horns on his skull, at phone size three pixels. → Twice as thick and half as long again, out of the back between the shoulder blades, one more bundle at the hip with a brown cattail head.
+3. [should] rags, skin and weed: fine speckle in green, yellow and red all over the back (row 4, 4th to 6th; phone, 3rd): it boils when he walks. → Contrast of the finest grain halved, wet cloth one step darker below the belt (roughness .35).
+4. [should] `rise` .10: a white curved chip lies by itself beside him; the file has two loose pieces, 14 cm long, 5 to 6 cm off the body, on `hips`. → Delete both.
+5. [should] loudest colour .30 (kind from .31), lowest edge. → Cured by fresher blood on the neck.
+
+### dead_dryking: 8 APPROVE
+Works: crown, scythe, gown: three signs, all three above the shoulders of any crowd and all three read at 120 pixels from every side; red under bone colour, linen crossed on the breast; the only one of the fourteen one would buy as a figure.
+1. [should] the hand on the scythe (row 1 front and back; row 2; walk and run): flat and open, fingers straight past the haft, which stands in the air before the palm. The bones for it are there (`fingR`, `tipR`). → Close them by 60 to 70 degrees each in every clip of his, haft into the palm.
+2. [should] the gown is a board, `dieF` 1.41 to 1.93: it stands up like a sail, half a metre high, and stays so on the corpse; the head hovers. The largest cloth of the fourteen is the only one without skirt bones (23 bones; it is shared out between both thighs): `monsters.py` takes them away when it finds less than 1.2% cloth, and it did not know his gown for cloth. → Tell the recipe that he wears one, so that `sk0` to `sk7` stay; then it falls by itself, and swings in the walk.
+3. [should] `dieB` and `dieS`, last picture: both feet in the air, in `dieB` head and breast up as well, as if he sunned himself. → Shins and brow to the floor.
+4. [should] threads of the gown (row 1 front; phone, 1st; walk): thinner than a pixel, they break into dots that float beside him. → Delete those under 1 cm, double the others.
+5. [should] crown and scythe: same bone yellow, same dullness. → Crown worn gold (metalness .8, roughness .35 on the points), black in the hollows.
+
+### dead_fork: 6.5 REJECT
+Works: the run: head low, body flat, boots far apart, no seam opens; the tunic is a good dirty brown.
+1. [must] he is `dead_digger` (all of row 1 beside all of row 1 there; phone pictures 2 and 3): same skull with the same blood in the same hair, same cape, same round brooch, same scale shirt with the same hole, same bracers, same boots, and nearly the same yellow. Only the wood differs. In one crowd they are twins; the hatchet of the next round is made from him as well. → A farmhand: a straw hat torn at the brim or a cloth round the head, bare arms, a smock in faded blue-grey or ochre linen to the knee, wooden shoes or bare feet; at the least another head, no cape, no brooch, and hue 'chalk' or 'plum' against the digger's leather.
+2. [must] the fork, which is his name and his weapon (row 1; rows 2 to 5; run; `cast`): in front four white pegs as long as a finger, flush with the belly, that point at the floor when he runs; behind a black stick of 2 to 3 cm that is thinner than two pixels and gone against the dark (row 1 front and face; row 4, 1st and 2nd; `dieS` 1.15: only its end is seen, a crumb in the air). He runs at you tines first, and no tine is ever before him. → Tines 35 to 45 cm out of the breast bone, bright worn iron, curved up so that they point ahead when the trunk is level in the run (now -60 about x: turn by 25 to 35 degrees and look); haft 5 cm thick, pale ash wood, 1.2 m, leaning back 45 degrees.
+3. [must] left shoulder (row 1 front and back, face; rows 2 to 5): a white jagged block sticks out of the cape beside the haft, most likely the other end of the piece in front (`throne_fork`). It is the lightest thing on his back and explains nothing. → Cut the front piece off inside the chest.
+4. [should] `atk2` and `cast`: the same eight pictures. → For the charge a longer lead: two steps back, then flat.
+5. [should] third level of detail 5,188 triangles where the others have 2,400. → See below.
+
+### dead_glutton: 7 REJECT
+Works: belly, split flank with its yellow lumps, small mean head: disgusting and clear from in front, warm and wet in the light; the walk with the weight on both knees looks heavy.
+1. [must] `dieF` 1.11 to 1.37 (5th and 6th picture): the body is wound into a drum. No head, no arms; coat and belly are drawn out into long smeared streaks, a grey blade of cloth stands on top. A quarter of a second and more, right where one looks. → Bend of spine and chest in those two keys down by half (no more than 35 degrees each), arms out from under the body, belly to the spine alone; `webs.mjs` on the whole clip.
+2. [must] left trouser leg, `cast` .67 and .95: a strip of cloth hangs from the raised knee, then spans like a rope from one leg to the other. The same place tears on his brother (`dead_buoyed`, `atk2`). Measured: 37% of the points between ankle and half shin and 92% of those just below the knee hang on skirt bones, with 320 edges straight from shin to skirt: the trousers are taken for a skirt, so they stay below when the leg goes up. → No `sk` weight on trousers: below the hem of the shirt everything to thigh and shin of its own side, blended over three loops at the knee; do it in the recipe of the body, and glutton and buoyed are both cured.
+3. [should] from behind (row 4, 4th to 6th; phone, 2nd and 3rd): an ochre sack of one lightness; what tells him, belly and split, is all in front. → The split run on round the flank to the spine, the back of the shirt soaked dark, skin showing in one tear.
+4. [should] cloth and skin: same yellow, same roughness. → Shirt grey and dull, skin yellow and greasy (roughness .4), slime at the mouth and on the breast with a shine.
+5. [should] `dieB` and `dieS`: the same hill on its back. → One on the side, and there the belly gives way.
+
+### dead_gnawer: 7.5 REJECT
+Works: the best gait of the fourteen: back level, hands at the ankles, long feet: a hungry dog in a man's skin, told from all the others by its outline alone; joints hold at 3.9 m/s.
+1. [must] dark scraps hang in the air beside him, mostly by the left knee (row 4, 2nd, 4th and 5th; row 5, 4th and the 3rd phone picture; `atk` .61 to 1.02; `cast` .22 and .38; `hurt` all; `rise` .21): two or three splinters as long as a hand, a forearm's length away from the skin, fixed to nothing. Found in the file: loose pieces of 23 and 33 triangles (8 and 12 cm long) weighted to `thighL` and one of 58 to `footL`: by their place, ends of the wrist straps that were given to the leg beside which the hand hung. → All three to the left hand or forearm and joined to the strap, or deleted.
+2. [should] tail of the shirt, walk 1 to 4 and 6 to 8, run 2 to 8: a white sail, the brightest and largest patch on him, and he is meant to be naked. → Cut it off below the seat, or its inside dark as with the abbess.
+3. [should] head (rows 4 and 5): dark brown on a pale back, from above the face is lost and with it the mouth. → Jaw and teeth pale and wet, blood from the chin to the breast, two small lights in the sockets.
+4. [should] skin (the machine: whole .11, his kind from .16): grey cream with brown. → Lilac at knees and elbows, black-red to above the wrists.
+
+## Across all of them
+1. **What they carry is glued on or hangs in the air.** Stone and buoy float a hand to a forearm off the back and no rope is seen; lantern and bell are stiff in the fist, level or upside down as the arm goes; pick and axe are held level by their last hand's breadth, walking and standing. → Three rules in `deadbook.py`: a load touches the back and has two straps weighted to the chest; what hangs has a bone at its ring that is turned back to plumb; `grip` for long things between .30 and .40.
+2. **Insides of cloth shine.** Abbess, drowner, driftling, gnawer, caller, king, barrowman: skirt tails and veils are single sheets (up to 2,700 open edges) and their inside is pale blue in most pictures of walk and run. → None of the dead carries the star in its generator (`Velscour 2 Forge*`) that makes `surface.js` darken the inside; set it for all whose cloth is open, then take the walks again.
+3. **Empty sheets.** Every body that carries something (abbess, bearer, buoyed, butcher, caller, digger, fork, king) has its own skin on three quarters by three quarters of the 1024 sheet and the thing on one quarter by one quarter: 38% of the paint is stretched colour nobody sees, and faces and trunks are a quarter coarser for it. → Skin on 1024 x 768 or a true packing (`resheet.py`); costs no byte in memory.
+4. **Fourteen dead, one posture and one tone.** Hunched, arms hanging, bone colour with brown and red blots of one size: seen from above fork and digger are one man, drowner, gnawer and caller differ by hue alone, and six of the fourteen are greyer than their kind. → One loud colour each that nobody else has (green bell light, red lead, fresh linen, ice blue), blood in one place instead of ten.
+5. **Stretched cloth where legs cross or bodies roll up.** Trouser legs of glutton and buoyed, back of the bearer's skirt, `dieF` of the glutton, armpit of the cinder. Glutton, buoyed and bearer have it from one cause: skirt bones pull at trousers and shins. → `I.skirt` in the recipe may only take cloth above the hem, never what lies round a shin; `webs.mjs` over deaths and deeds too.
+6. **Loose crumbs and threads thinner than a pixel.** Gnawer (straps weighted to the leg), abbess (strip on a skirt bone), drowner (two on the hips), and the king's fringe. → A sweep over all the dead: every loose piece under 60 triangles that lies more than 2 cm from the body, and is not part of a thing he carries, takes the bone of what it hung on or goes; threads under 1 cm are doubled or cut.
+7. **Third level of detail too heavy on some.** Caller 5,580, fork 5,188, digger 5,095, barrowman 3,635 (second level 4,004) against 2,200 to 2,900 for the rest; exactly these come in crowds. All were asked for .16 of the first level; on these the reducer stops at a third. → Weld or drop the small loose pieces first, then reduce again.
+8. **`dieB` and `dieS` end alike** (butcher, glutton, driftling, king), and heads or feet stay in the air. → One on the back, one on the belly; the last .3 s belong to head, feet and cloth.

@@ -6327,5 +6327,419 @@
    "id": "01a2aed3-9465-707c-b0e7-2945991cf697",
    "status": "SUCCEEDED"
   }
+ },
+ "v_wood_wolf": {
+  "tripo": {
+   "id": "01a2c9e1-131a-75cc-b38c-16bc3db1ea6f",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_char_cinderhand": {
+  "tripo": {
+   "id": "01a2c9e1-1638-7e68-b67f-a86d9b411690",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_trial_alpha": {
+  "tripo": {
+   "id": "01a2c9ef-dc56-772d-afee-0fd0239ddc70",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_tom_dog": {
+  "tripo": {
+   "id": "01a2c9ef-dfde-789e-8d18-5dae9a062fb2",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_trek_jackal": {
+  "tripo": {
+   "id": "01a2c9ef-e341-7d20-b4a6-d997999ab28d",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_wood_thornback": {
+  "tripo": {
+   "id": "01a2c9ef-e685-764e-a711-0df6dc1a0f7f",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_court_hart": {
+  "tripo": {
+   "id": "01a2c9f0-4cc8-739f-8121-5c78cfe0ce23",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_hunt_moon_eater": {
+  "tripo": {
+   "id": "01a2c9f0-4ff0-78ea-88dd-4c7ce25789e2",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_hunt_calf": {
+  "tripo": {
+   "id": "01a2c9f0-533b-77c2-bee0-050275c0c695",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_hunt_tick": {
+  "tripo": {
+   "id": "01a2c9f0-5667-7109-af09-9d10b66a91e4",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_court_hound": {
+  "tripo": {
+   "id": "01a2c9f0-cb4e-727c-859c-270119e39683",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_tom_black": {
+  "tripo": {
+   "id": "01a2c9f0-ce87-758b-8fca-3431813cefdc",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_root_mole": {
+  "tripo": {
+   "id": "01a2c9f0-d1b7-7cff-afeb-4642a1a0ca70",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_cove_crab": {
+  "tripo": {
+   "id": "01a2c9f0-d58e-7847-b30c-311c52c98150",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_hedge_lion": {
+  "tripo": {
+   "id": "01a2c9fe-5328-7352-b2e0-7c659633b856",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_hedge_minotaur": {
+  "tripo": {
+   "id": "01a2c9fe-5a38-7875-acd8-9676dd309758",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_king_hollow": {
+  "tripo": {
+   "id": "01a2c9fe-5d81-7eb5-a511-1e048390ae1c",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_moth_archbishop": {
+  "tripo": {
+   "id": "01a2c9fe-60c0-782c-a572-3617b73c1186",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_crater_scorpion": {
+  "tripo": {
+   "id": "01a2ca03-3c1e-7210-85e4-7c26a9abc1f0",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_wisp_toad": {
+  "tripo": {
+   "id": "01a2ca03-3f68-7088-a858-36b5a69f9e58",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_mire_mother": {
+  "tripo": {
+   "id": "01a2ca03-42c2-7353-9a65-0f8a4aad0f26",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_silk_duchess": {
+  "tripo": {
+   "id": "01a2ca03-45ea-70cb-879a-07910104131c",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_wood_horned": {
+  "tripo": {
+   "id": "01a2ca08-3f0d-7b86-829c-80d7472e85d6",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_court_knight": {
+  "tripo": {
+   "id": "01a2ca08-4224-7d7e-b6ee-bce6f2181f75",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_keel_marrow": {
+  "tripo": {
+   "id": "01a2ca08-4586-7b72-ba00-b98a532a38b5",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_cove_liar": {
+  "tripo": {
+   "id": "01a2ca08-48c3-7dd1-a4c3-036555ff6977",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_buoy_eater": {
+  "tripo": {
+   "id": "01a2ca0b-c73c-7c1f-8834-b11bea505d22",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_mercy_tallyman": {
+  "tripo": {
+   "id": "01a2ca0b-ca6c-7ec3-9c69-8f8aa1ad6eb9",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_resin_frill": {
+  "tripo": {
+   "id": "01a2ca0b-cd99-7c3a-afce-64534ec2b7df",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_chitin_emperor": {
+  "tripo": {
+   "id": "01a2ca0b-d0e7-7513-95f2-d97456d9201d",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_root_sexton": {
+  "tripo": {
+   "id": "01a2ca12-7721-775c-b84e-cabc75903bd3",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_heart_warden": {
+  "tripo": {
+   "id": "01a2ca12-7a7d-7b7c-a9ca-2cbc561868f4",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_heart_witch": {
+  "tripo": {
+   "id": "01a2ca12-7eae-72d7-850a-4291e2938648",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_azimuth_mantis": {
+  "tripo": {
+   "id": "01a2ca12-820c-762a-8927-366d4ce6dbf8",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_heart_hart": {
+  "tripo": {
+   "id": "01a2ca18-a47a-7628-bf59-bbf05142bd0b",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_hexen_cat": {
+  "tripo": {
+   "id": "01a2ca18-a7d1-7505-a247-8ba08c62b4d0",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_zigg_bull": {
+  "tripo": {
+   "id": "01a2ca18-ab12-71c0-a82a-9153f973151c",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_beak_crow": {
+  "tripo": {
+   "id": "01a2ca18-ae61-78ce-b9f5-ee9c05c958a8",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_redoubt_elephant": {
+  "tripo": {
+   "id": "01a2ca1d-231d-74a2-b1a9-cd33f4c8c75b",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_trek_camel": {
+  "tripo": {
+   "id": "01a2ca1d-265c-7815-b393-45a4200987fc",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_djinn_tortoise": {
+  "tripo": {
+   "id": "01a2ca1d-29db-7704-b1a7-fff3a2d60777",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_char_golem": {
+  "tripo": {
+   "id": "01a2ca1d-2d07-7b60-841c-17c552735659",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_grate_gnawer": {
+  "tripo": {
+   "id": "01a2ca29-33e5-72d6-88c9-e7f44efb64b1",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_mire_pony": {
+  "tripo": {
+   "id": "01a2ca29-3736-7542-96f3-5247975ce216",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_sluice_beaver": {
+  "tripo": {
+   "id": "01a2ca29-3a91-7bd4-b739-dba881522f19",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
+ },
+ "v_cure_cow": {
+  "tripo": {
+   "id": "01a2ca29-3dc6-7ee3-bf0a-048d1de45198",
+   "status": "SUCCEEDED",
+   "service": "tripo_studio",
+   "what": "text_to_model_v3.5_2k_pbr",
+   "tripo_credits": 50
+  }
  }
 }

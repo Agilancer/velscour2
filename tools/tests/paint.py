@@ -13,12 +13,15 @@ BOSS = 'lintel_god third_pallbearer orchard_skin bone_matron kneeling_reliquary 
 BOSS += ['mill_miller']
 # and whoever a land in src/lands says is one: a line with boss: 1, or role: 'guardian'
 BOSS += [n for f in glob.glob(os.path.join(ROOT, 'src', 'lands', '*', '*.js')) if os.path.basename(os.path.dirname(f)) != 'quick' for n in re.findall(r"(?m)^\s*([a-z][a-z0-9_]*): (?:foe\(|\{)(?=.*(?:\bboss: 1\b|role: 'guardian'))", open(f, encoding='utf8').read())]
+# a creature that belongs to one land alone is a foe like any other, not a piece of furniture: every name with a body of its own in a land's foes.js
+FOES = {n for f in glob.glob(os.path.join(ROOT, 'src', 'lands', '*', 'foes.js')) for n in re.findall(r"(?m)^\s*(v_[a-z0-9_]+): (?:foe\(|\{|[a-z]+\()", open(f, encoding='utf8').read())}
 MOST = dict(suit=26000, foe=21000, guardian=27000, beast=9000, weapon=8000, person=14000, wall=11000, prop=9000)                    # triangles nobody may go over
 
 
 def kind(n):
     if any(n.startswith(h + '_') for h in HERO): return 'suit'
     if n in BOSS: return 'guardian'
+    if n in FOES: return 'foe'
     if n.startswith('v_'): return 'wall' if '_wall' in n else 'prop'          # what belongs to one land alone
     for p, k in (('w_', 'weapon'), ('beast_', 'beast'), ('minion_', 'beast'), ('folk_', 'person'), ('npc_', 'person'), ('t_wall', 'wall'), ('t_', 'prop'), ('p_', 'prop'), ('h_', 'prop'), ('x_', 'prop'), ('house_', 'house'), ('g_', 'gib'), ('l_', 'loot')):
         if n.startswith(p): return k

@@ -79,7 +79,7 @@ const EMPTY = { 0: 'claw rake bite kick', 1: 'claw maul punch bash', 2: 'maul st
 const FALL = { back: 'B B2 B3 B4', front: 'F F2 F3 F4 F5', side: 'S S2 S3', knees: 'F4 F5 F3', slow: 'B B2 F4' }, LAST = [['sword/death2', .2, 3.6, 2.1], ['great/death2', .1, 2.55, 1.7], ['dead/dying', .1, 3.3, 1.6], ['magic/react-death-forward', .1, 3.4, 1.8], ['magic/react-death-backward', .15, 3.4, 1.9], ['beast/dying', .1, 3.4, 1.8]];
 // something long is laid out to the side while he climbs, or it would come through the floor before him
 const CLEAR = (s, q) => { const [a, f, h] = ['a' + s, 'f' + s, 'h' + s]; return [[0, { [a]: [.80, -.45, .38], [f]: [.70, -.30, .64], [h]: [.85, -.10, .50] }], [.40 * q, { [a]: [.90, -.10, .40], [f]: [.80, -.26, .54], [h]: [.90, .06, .42] }, 'o'], [.85 * q, { [a]: [.84, -.44, .30], [f]: [.76, -.42, .50], [h]: [.90, .16, .40] }], [1.35 * q, { [a]: [.60, -.72, .34], [f]: [.40, -.40, .82], [h]: [.50, .50, .70] }]]; };
-const MINE = new Set('gait idle atk atk2 atk3 R L weight feel rise hurts die skirt arms2 hangs add own seed boss walk run limp rest falls is drift steel wide flat'.split(' '));
+const MINE = new Set('gait idle atk atk2 atk3 R L weight feel rise hurts die skirt arms2 hangs add own seed boss walk run limp rest falls is drift steel wide flat lay'.split(' '));
 
 /** One of them: { who, die, is, falls, own }, each with his name in it. */
 export function folk(name, o = {}) {
@@ -100,6 +100,7 @@ export function folk(name, o = {}) {
     sway: [['chest', [about(1.4, .4), 0, about(1.2, .5)], r2(.18 + d() * .18)], ['neck', [r2(-1 - d()), about(2, .5), 0], r2(.16 + d() * .2), r2(d() * 2)]], ...(o.skirt ? { round: .085, flat: .13 } : {}), ...(Object.keys(clips).length ? { clips } : {}), ...o.own,
   };
   if (own.clips && o.own?.clips) own.clips = { ...clips, ...o.own.clips };
+  if (o.lay) own.clips = { ...own.clips, ...Object.fromEntries(Object.entries(o.lay).map(([k, v]) => [k, (W) => ({ ...(clips[k] || W[k]), ...v })])) };          // laid over one of his blows: `turn` so that it lands before him, `keys` for the arm that must stay out of its own way
   const arm2 = ['A', 'B'].map((q, n) => ({ bones: [1, 2, 3].map((i) => 'hng' + q + i), tip: [n ? -.05 : .05, -.14, .02], stiff: 9 + 6 * d(), grav: 4, drag: 3.2, wind: .5 })), hangs = [...(o.arms2 ? arm2 : []), ...(o.hangs || []).map((h) => (Array.isArray(h) ? { bones: [h[0]].flat(), tip: h[1] || [0, -.2, 0], stiff: 1.5, grav: 9.8, drag: 1.4, wind: .3, ...h[2] } : h))];
   const die = o.boss && !F && !o.falls ? pick(LAST) : Array.isArray(o.die) ? o.die : null, steel = o.steel ?? (tools.R ? 1 : 0);
   return {

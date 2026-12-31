@@ -16,7 +16,7 @@ export const FOES = foes({
   v_chitin_emperor: { name: 'The Scarab Emperor', title: 'The congregation is still in its pews', role: 'guardian', acts: ['chitin_ball', 'chitin_wings', 'chitin_burrow'], stages: [0, 1, 2], r: 1.8, voice: 'chitin_emperor', stands: 21, blow: .78 },
 }, DEEDS);
 export const moves = people({ v_chitin_duke: { gait: 'march', idle: 'proud', R: 'low', atk: 'hew', atk2: 'headlong', cast: 'headlong', weight: 2, feel: 'iron', hurts: 'heavy' } }, quick({
-  v_chitin_roller: roller({ like: 'ball', temper: 'mad', speed: 4.2, atk: 'ram', atk2: 'crush', cast: 'shake' }), v_chitin_nurse: worm({ like: 'leech', temper: 'calm', weight: 1, speed: 2.4, atk: 'strike', atk2: 'crush', cast: 'spit' }), v_chitin_emperor: crawler({ like: 'crab', temper: 'heavy', weight: 1, speed: 3.4, atk: 'stab', atk2: 'slam', cast: 'drum' }),
+  v_chitin_roller: roller({ like: 'ball', temper: 'mad', speed: 4.2, atk: 'ram', atk2: 'crush', cast: 'shake' }), v_chitin_nurse: worm({ like: 'leech', temper: 'calm', weight: 1, speed: 2.4, atk: 'strike', atk2: 'crush', cast: 'spit' }), v_chitin_emperor: crawler({ like: 'crab', temper: 'heavy', weight: 1, speed: 3.4, stride: 1.15, heave: 1.5, atk: 'stab', atk2: 'slam', cast: 'cases' }),
 }));
 export const VOICES = voices({ chitin_roller: 'insect deep dry quick wood', chitin_duke: 'insect deep hollow loud metal', chitin_nurse: 'slime deep wet slow sobbing', chitin_emperor: 'insect deep loud slow hollow bell wings' });
 export const ONLY = rule({ hunt: { kind: 'beast', of: 'sand', w: 1.7, ...DUST, says: ['There goes a chapel, and it has six legs', 'A bell rings under the ground', 'It is behind its ball. Out of the way!'] } }, { says: ['The roof opens. Those were its wings', 'It digs, and the floor is no longer one'] });

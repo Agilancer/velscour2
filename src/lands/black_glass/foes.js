@@ -18,7 +18,7 @@ export const FOES = foes({
 export const moves = people({
   v_crater_drover: { gait: 'stagger', idle: 'weary', R: 'swing', atk: 'lash', atk2: 'backhand', cast: 'throw', weight: 0, feel: 'loose', skirt: 1, hurts: 'whip', die: 'slow' },
   v_crater_guard: { gait: 'march', idle: 'guard', R: 'greatsword', atk: 'hew', atk2: 'sweep', cast: 'slam', weight: 2, feel: 'iron', skirt: 1, boss: 1, rise: 'plank', hurts: 'guard' },
-}, quick({ v_crater_scorpion: crawler({ like: 'crab', temper: 'twitchy', speed: 4.4, atk: 'stab', atk2: 'sweep', cast: 'spit' }), v_crater_tear: worm({ like: 'leech', temper: 'heavy', atk: 'crush', atk2: 'lash', cast: 'spit' }) }));
+}, quick({ v_crater_scorpion: crawler({ like: 'crab', temper: 'twitchy', speed: 4.4, atk: 'stab', atk2: 'sweep', cast: 'tailsting' }), v_crater_tear: worm({ like: 'leech', temper: 'heavy', atk: 'crush', atk2: 'lash', cast: 'spit' }) }));
 export const VOICES = voices({ crater_scorpion: 'insect high clean glass quick', crater_drover: 'man hollow dry old fire', crater_tear: 'slime low clean slow glass', crater_guard: 'giant deep hollow slow glass metal' });
 /** The tick: every twelve seconds one white ring runs outwards under the glass. It hurts nobody; it only says what time it is. */
 const tick = (R, dt) => {

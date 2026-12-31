@@ -16,7 +16,7 @@ export const FOES = foes({
   v_resin_frill: { name: 'Ambrecoil, the Amber Frill', title: 'It has waited since before there were kings', role: 'guardian', acts: ['resin_window', 'resin_rings', 'resin_shatter'], stages: [0, 1, 2], r: 1.6, voice: 'resin_frill', stands: 18, blow: .72 },
 }, DEEDS);
 export const moves = people({ v_resin_halfman: { gait: 'drag', idle: 'heavy', R: 'low', atk: 'chop', atk2: 'sweep', cast: 'whirl', weight: 2, feel: 'heavy', hurts: 'heavy', rise: 'heave' } }, quick({
-  v_resin_gnat: crawler({ like: 'spider', temper: 'twitchy', speed: 4.2, atk: 'stab', atk2: 'bite', cast: 'spit' }), v_resin_stump: rooted({ like: 'totem', temper: 'heavy', atk: 'lash', atk2: 'smash', cast: 'spore' }), v_resin_frill: quad({ like: 'lizard', temper: 'heavy', weight: 1, speed: 3.4, atk: 'bite', atk2: 'swipe', cast: 'spit' }),
+  v_resin_gnat: crawler({ like: 'spider', temper: 'twitchy', speed: 4.2, atk: 'stab', atk2: 'bite', cast: 'spit' }), v_resin_stump: rooted({ like: 'totem', temper: 'heavy', atk: 'lash', atk2: 'smash', cast: 'spore' }), v_resin_frill: quad({ like: 'lizard', temper: 'heavy', weight: 1, speed: 3.4, atk: 'bite', atk2: 'swipe', cast: 'unfurl' }),
 }));
 export const VOICES = voices({ resin_halfman: 'man deep slow wet glass', resin_gnat: 'insect high quick wings wet', resin_stump: 'wood deep wet slow', resin_frill: 'snake deep loud glass breath' });
 export const ONLY = rule({ blocks: { kind: 'thing', of: 'glass', does: 'heal', by: ['v_resin_block'], n: 6, gives: .3, once: 1, says: ['The block runs. What was in it was meant for somebody'], ...HONEY } }, { says: ['It drinks in the sun', 'The frills break'] });

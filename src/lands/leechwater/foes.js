@@ -25,7 +25,7 @@ export const moves = people({
   v_cure_leechman: { gait: 'burden', idle: 'sag', atk: 'bite', atk2: 'claw', cast: 'throw', weight: 1, feel: 'fat', skirt: 1, hurts: 'heavy', rise: 'heave', die: 'front' },
   v_cure_glassback: { gait: 'scuttle', idle: 'crouch', R: 'jar', atk: 'butt', atk2: 'backhand', cast: 'throw', weight: 1, feel: 'loose', hurts: 'stiff', die: 'knees' },
 }, quick({
-  v_cure_cow: quad({ like: 'bull', temper: 'heavy', weight: 1, atk: 'gore', atk2: 'stomp', cast: 'spit', speed: 2.6 }), v_cure_ticklord: roller({ like: 'ball', temper: 'heavy', atk: 'crush', atk2: 'ram', cast: 'shake', speed: 3.0 }),
+  v_cure_cow: quad({ like: 'bull', temper: 'heavy', weight: 1, atk: 'gore', atk2: 'stomp', cast: 'pail', speed: 2.6 }), v_cure_ticklord: roller({ like: 'ball', temper: 'heavy', atk: 'crush', atk2: 'ram', cast: 'shake', speed: 3.0 }),
   v_cure_gadfly: flyer({ like: 'wasp', temper: 'mad', atk: 'sting', atk2: 'dive', cast: 'gust', speed: 4.4 }), v_cure_crown: worm({ like: 'leech', temper: 'heavy', atk: 'strike', atk2: 'crush', cast: 'rattle', speed: 2.4, rise: 'ground' }),
 }));
 export const VOICES = voices({ cure_leechman: 'man wet hollow slow bell', cure_cow: 'beast deep hollow slow bell', cure_ticklord: 'man high dry quick wet teeth', cure_glassback: 'crone soft shrill glass breath', cure_gadfly: 'insect loud wet wings', cure_crown: 'slime deep wet loud slow breath water' });

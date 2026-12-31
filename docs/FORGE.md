@@ -59,6 +59,23 @@ No two grafts may share both their head and their haft.
 Never as it is. `recipes.py` says what was taken and what was done; `finish.py` gives it our materials, `measure.py` and `tell.py` print what still gives it away.
 The rule is in [`critics/BRIEF.md`](critics/BRIEF.md): if a critic can pick it out of a line-up, it is out. Children's bodies are never borrowed, in any state.
 
+## Bodies from the Tripo Studio
+
+`tools/tripo/`. The Studio gives a heavy, unrigged body with a skin of its own. The way into the game (raw files stay in `$TRIPO`, never in git):
+
+1. `bake.py <name>`: Blender collapses it to our number of triangles, a new sheet is laid out, colour, roughness, metal and relief are carried over by rays. What is put into its hands or on its back (`things` in `bodies.py`, builders in `things.py`, or `take=` from a model we have) is baked with it.
+2. `bodies.py`: the book. Joints in metres of the baked body, read off with `chart.py out.jpg <name> views=front,left,back,top raw=1` (a grid over the picture; `box=` for a detail). `kind`: `man` (47 bones), `quad`, `crawler`, `flyer`.
+3. `into.py <name> --out <dir>`: skeleton, weights by heat through the flesh, bent straight, painted, far levels. Its keys: `limb` (what is leg, however close the cloth), `apart` (legs grown together are cut and closed), `chains` (hair, copes, lamps on bones of their own; name them in `hangs`), `stiff` (a shell bends nowhere), `twins` (a leg it came without is another one turned), `press` (what a beast need not show), `shape` (another outline from the same body), `plant` (four soles on one floor), `touch` (strokes of paint by hand: `touch.py` has the list), `'load:chest'` as the bone of a thing (it comes off when he falls).
+4. Relief, packing, skeleton test as for every model, then the critics' sheets with `ring=1` (sixteen sides).
+
+What goes wrong most: thighs drawn into each other (`limb`), a fist that does not close (`fist`), a long weapon through the body in one certain blow (another word in `foes.js` before another model), gold that glows, black without a drawing in it.
+
+## The walking dead: many out of few
+
+`tools/borrow/deadbook.py` is a book for `monsters.py` with its own knives: `off` (an arm, a leg, everything below the waist; the cut is painted with real flesh and gets a lid with a splinter of bone), `half` (a body that crawls), `old`, `flay`, `blood`, `land` (**`mould`**: thin, in the folds and hollows; moss all over looks like a uniform), `add` with `('grip', d)` (the thing sits in the fist, d metres from its end), `'big'` (only the largest piece of a prop) and `'load:chest'`. A variant (`V_`) takes another's body and must change outline, skin, what it carries **and** how it goes. No children, ever.
+
+`legs()` in `monsters.py` hangs what lies below the crotch on the leg it lies on: rigs that were made automatically leave soles and calves on the hips, and then a stride draws the boots out long and the dead lie with their feet under the floor. Older bodies that still have a little of it: `v_heart_choir`, `v_root_monk`, `v_court_dance`, `v_sluice_warden`, `v_cistern_gaoler`, `bone_lamplighter`; build them anew when you next touch them.
+
 ## Skeletons for animals
 
 `tools/pets/bones.py` holds one short description per animal: where its joints are, in metres. `rig.py` turns it into bones and weights and writes them into the GLB; the mesh and its paint are not touched.

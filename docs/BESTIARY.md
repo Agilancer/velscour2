@@ -948,6 +948,56 @@ Hungry Lid `v_tenfold_lid` (a coffin on six arms, snatches), Waiting Line `v_ten
 
 **Left out**: nine of the ten kings as bodies of their own, the draw of four, the two kings and the border of day and night, the last act in which the hero wears the crown, the shadow that points, the lids that snatch. One body stands in for all ten. **Known to be wrong**: a wizard dies six times on auto-play (two are allowed), and the guardian stands him 128 s; a paladin arrived, but only after 58 minutes (the other places take him ten to thirteen) and once stood still for 27 s (25 are allowed): why is not known; the dial floor is pale. *No critic has seen this place.*
 
+## The walking dead: plain people who did not stay buried
+
+Forty-one of them, and no land of their own: they get up wherever somebody has dug. `src/lands/walking_dead/` has them (`foes.js` who they are and what they do, `half.js` the two that go without legs, `guests.js` where they turn up); `tools/borrow/deadbook.py` is the book of their bodies. On every visit two of a land's parties are there and the seed says which, so the same road is never walked by the same dead twice running, and a phone never carries more than a handful of them.
+
+They are slow, and they are many. Two or three of them run, and those are the ones people talk about. What killed them is still in them; what they carried comes off when they fall (`src/anim/load.js`) and lies beside them. **No children, ever** (the owner, 31 December 2026).
+
+| Who | What one sees | Rank | What it does |
+|---|---|---|---|
+| **Tuesday's Burial** `dead_tuesday` | A plain man in what he was buried in, ribs open on one side, one arm off at the elbow. | grunt | Throws up the earth they put on him, in a line. |
+| **Wednesday's Burial** `dead_wednesday` | The same grave a day later: taller, mouldy, the other arm gone. | ambusher | Goes back down and comes up nearer. |
+| **Pauper** `dead_sleeper` | A pauper: bald, bent, thin as a rake. Nobody paid for his coffin. | swarm | Nothing but teeth; they come by the half dozen. |
+| **Open Casket** `dead_open` | The belly was opened and never shut again. | grunt | Throws you what is inside. |
+| **Half of Him** `dead_barrowman` | The upper half. The lower one is still on the barrow. Walks on his hands, belly up behind him. | swarm | Claws, bites. Slow, low, always two or three. |
+| **The Rest of Him** `dead_legless` | Cut off at the waist the other way round, older, drags what trails after him. | swarm | The same, from the other hand. |
+| **Coffin Bearer to Himself** `dead_lid` | Carries his coffin on his back, lid and all. | guard | Brings the lid down on you. |
+| **Forked Farmhand** `dead_fork` | A farmhand with the fork through him, from the back to the front. | runner | Runs head down, tines first. |
+| **Hatchet Head** `dead_hatchet` | The hatchet is still in his head. | grunt | Takes it out, throws it, catches it, puts it back. |
+| **Cut Down Too Soon** `dead_noose` | Hanged, neck too long, the rope still on. | grunt | Catches you with the other end. |
+| **Speared Bridegroom** `dead_groom` | A groom in shirt and waistcoat with a spear through him, back to front. | runner | Runs you through with it. |
+| **Churchyard Widow** `dead_wife` | His widow, in what is left of the dress. | caster | Opens her mouth. Flies. |
+| **Third Helping** `dead_glutton` | Fat, yellow, split. He ate at his own funeral. | heavy | Is sick, widely. |
+| **Butcher's Apprentice** `dead_butcher` | Apron, hood of somebody's skin, a cleaver of bone. | bruiser | Three cuts: neck, loin, shank. |
+| **Stone Bearer** `dead_bearer` | Two and a half metres, a gravestone on his back. | heavy | Drops it. Here lies. |
+| **The Potter's Field** `dead_potter` | Three metres of several people from the potter's field. | heavy | Hands come out of the ground where he points. |
+| **Mill-race Drowner** `dead_drowner` | Green, swollen, reeds in his back. | grunt | A wave of all he has swallowed. |
+| **Mother Superior of the Weir** `dead_abbess` | Under a wet veil with a lamp in her hand. | caster | The lights go ahead and look for a sister. |
+| **Leech Mother** `dead_leechmother` | A fat old woman under wet hair, leeches wherever she has room. | healer | Feeds the others: they heal. |
+| **The Ship's Purser** `dead_purser` | Hat, waistcoat, belly, barefoot. Went down with the money. | bruiser | Pays the crew: coins from above. |
+| **Buoyed Up** `dead_buoyed` | The glutton's brother from the sea, lashed to a channel buoy whose lamp still burns. | heavy | The bilge comes up, all round him. |
+| **Leaf-bed Sleeper** `dead_lurker` | Roots and leaves with somebody inside; antlers of branches. | ambusher | Makes the floor soft: roots hold you. |
+| **The Crow's Landlord** `dead_shambler` | A scarecrow the crows have moved into, arrows in his back. | grunt | One bird goes ahead and looks for both. |
+| **Kept for Later** `dead_webbed` | Wrapped by a spider to be kept. | grunt | Passes the silk on. |
+| **Last Shift** `dead_stoker` | Cap, apron, a furnace shovel as long as he is. | bruiser | A shovelful of coals. |
+| **Cinder Man** `dead_cinder` | Black, cracked, burning in the cracks. | runner | Falls apart a little, hot all round. |
+| **Slag-fed** `dead_smelter` | Fat, slag-crusted, the ladle in his hand. | heavy | Strikes the floor: a cross of fire. |
+| **Dried Man** `dead_husk` | Brown leather over bones, four hundred years dry. | grunt | Breathes sand. |
+| **King of a Dry Well** `dead_dryking` | A crown, a scythe, a gown in strips. | heavy | Calls everybody to him, and then lets go. |
+| **Driftling** `dead_driftling` | White, furred with snow, small. | grunt | Brings the weather he died of. |
+| **Picket Without Relief** `dead_rimewalker` | A soldier in a frozen coat with a lance, on guard. | guard | A line of ice. |
+| **Thawed by Mistake** `dead_icicle` | The hanged one, thawed: ice grows out of his back. | grunt | Shakes it off, all round. |
+| **Under the Rockfall** `dead_slagback` | Armoured, humped, rock on his shoulders, a pick. | heavy | Coughs, and the roof comes down. |
+| **Gnawer** `dead_gnawer` | Naked, bent double, long hands. | runner | Eats the fallen and heals. |
+| **Shroud-eater** `dead_shroud` | Bent, in half a shroud. He has eaten the other half. | ambusher | Leaps, and wraps you. |
+| **Gravecaller** `dead_caller` | A monk's hood, a skull, a little bell on a chain. | caster | One stroke, and two more get up. |
+| **The Miller's Man** `dead_miller` | White with flour from head to foot, a sack on his shoulder. | bruiser | Claps: a cloud in which you see nothing. |
+| **Night Nurse** `dead_nurse` | A woman in an apron with too much on it. | healer | There, there: heals one of them well. |
+| **Colour Sergeant** `dead_sergeant` | Fat, in plate, a flail of a mace. | guard | Close up! The ones round him take a third less. |
+| **Gravedigger's Mate** `dead_digger` | Pick, rags, long hair. He dug it himself. | bruiser | Digs two pits and waits. |
+| **Candle-head** `dead_tallow` | A thin one with candles burning on his head and shoulders. | caster | Four flames go round him. |
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

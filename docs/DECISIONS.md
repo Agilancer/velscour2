@@ -29,6 +29,9 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** One skeleton of 47 bones for everybody on two legs, so that a suit fits any body and a motion any wearer.
 - **S** Six pieces a suit, cut by region out of one skin, no seams to hide.
 - **S** Kitbash first, buy second: 61 suits, a third of the weapons, the whole train cost nothing.
+- **O** The ugliest old enemies get new bodies from the Tripo Studio, all its credits may go into them, and a bought body may serve several foes if each has a new skin and a new outline (31 December 2026).
+- **S** Zombies have no land of their own. They are guests: about one pack in three, two parties a visit, chosen by the seed. Why: a land of zombies would be one more land, and what the owner asked for is that there are plenty of them, everywhere.
+- **O** No children among the dead, nor anywhere else among those one fights.
 - **S** Relief (normal maps) is measured, not believed: many arrive upside down (`relief.py`).
 
 ## Engine

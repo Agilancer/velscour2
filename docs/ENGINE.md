@@ -144,7 +144,9 @@ Standing is what the player sees most of, so whoever stands has a line of his ow
 | Beasts | `src/anim/beast.js` | `src/anim/beasts.js`, `wilds.js` |
 
 - **Breath and small deeds** for all of them: `src/anim/stir.js`, called by `rig.js`. The shoulders' part of a breath fades while somebody walks or strikes, or it moves the weapon.
-- **Fields of a rig are shared by the whole class**: `air` and `sunk` were each used for two things, and one of the two made the Font's belly crash whenever it stood. Look a name up in `rig.js` before you give it to something new.
+- **Fields of a rig are shared by the whole class**: `air` and `sunk` were each used for two things, and one of the two made the Font's belly crash whenever it stood. Look a name up in `rig.js` before you give it to something new, methods too: a field called `under` hid the method of that name for an hour on 31 December 2026, and nobody could walk.
+- **The dead**: `limp()` in `foes_rig.js` lays them on the floor. `flat: .8` in a foe's line (quickfolk) for the fat and the armoured: the torso is then measured after it has been laid down, up to .8 of a man's scale, instead of before. `load.js`: a bone called `load` comes loose when its bearer falls, tips to its flat side and lies beside him. `corpse.js` (`lies`): beasts and crawlers go slack from the joints outwards.
+- **Guests**: `src/lands/walking_dead/guests.js` has parties for forty-six kits; `visit(kit, seed)` in `bring.js` puts two of them among the land's own packs before the land is made.
 - **Checks without a browser**: `node tools/tests/stands.mjs lands=1` (every foe: width, pitch, two arms alike, boots that skate; seven seconds) and `node tools/tests/paws.mjs` (beasts). They find what is broken, not what is ugly: look at the front view, large.
 
 ## Pets and servants

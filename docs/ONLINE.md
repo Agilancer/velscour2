@@ -2,7 +2,7 @@
 
 [Play online](https://agilancer.github.io/velscour2/#online) · [Open the game normally](https://agilancer.github.io/velscour2/) · [Play on a local network](LAN.md)
 
-**One desktop player can host and play with up to seven guests.** Phones and tablets can join or play solo online. Everyone opens the same game in a browser. A party needs no installer, command window, port forwarding or separate computer to run it.
+**A desktop hosts up to 8 players, an iPhone or iPad up to 4.** The host is one of them and plays along. Every other phone and tablet can join or play solo online. Everyone opens the same game in a browser. A party needs no installer, command window, port forwarding or separate computer to run it.
 
 ## Pick the right character
 
@@ -37,10 +37,16 @@ Select **Forgot username or password?** and verify the original email. You will 
 
 ## Host a game
 
-1. On a desktop, open **Online Multiplayer**. Leave the public-list box clear to play by invitation. For a public game, check **Show my party in the public list**. For either kind, put a password in **Party password** before hosting if you want one.
-2. Select **Host a game**. The party opens while you choose your hero. Select **Invite** at the top of the screen for the eight-character code, QR code, **Copy invite link** and player list.
+| You host on | Players, you included |
+| --- | --- |
+| Desktop or laptop with a mouse or trackpad | 8 |
+| iPhone or iPad, in any browser | 4 |
+| Android phone or tablet, touch-first PC, console | Joining only |
+
+1. Open **Online Multiplayer**. Leave the public-list box clear to play by invitation. For a public game, check **Show my party in the public list**. For either kind, put a password in **Party password** before hosting if you want one.
+2. Select **Host a game**. The party opens while you choose your hero. Select **Invite** at the top of the screen for the eight-character code, QR code, **Copy invite link** and player list. On an iPhone or iPad, **Send invite** opens the share sheet, so you can message friends without leaving the game.
 3. Send your friends the invitation and tell them any party password separately. The link contains just the party code. Anyone with that code can try to join an unlocked, unlisted party.
-4. Choose a hero and start playing. Ready guests enter with you. Late arrivals can join while you play until the party fills or you lock it. Leave the desktop tab open and in front.
+4. Choose a hero and start playing. Ready guests enter with you. Late arrivals can join while you play until the party fills or you lock it. Leave the game open and in front.
 
 | Party control | What happens |
 | --- | --- |
@@ -48,6 +54,16 @@ Select **Forgot username or password?** and verify the original email. You will 
 | **Lock party** / **Unlock party** | Stop or resume new arrivals. Locking also hides the room. Existing players stay. |
 | **Remove** | Disconnect that guest and lock the party. Unlock when you want to accept new guests. This does not permanently block an account. |
 | **End party** | Disconnect everyone. The game has no host migration. Start another party to get a fresh code or change the password. |
+
+### Hosting on an iPhone or iPad
+
+Your device runs the fight for everyone, so what happens to it happens to the party.
+
+- **Keep the game on screen.** While you host, the game asks the device not to lock itself. If you do switch apps or lock it, the game tries to play on. iOS may stop it all the same. Your friends then read **Host paused**.
+- **Come back within half a minute** and everybody carries on. After about 45 seconds the service closes the room. When you return, the same room opens again under the same code, and your friends join once more with the invitation they have.
+- **While you are away → Waits** in Settings stops the fight for the whole party whenever you leave the screen.
+- **Use Wi-Fi and a charger** for a long evening. Mobile data more often needs the relay, which adds delay.
+- If the device can’t keep up with a full party, it draws 30 pictures a second instead of stuttering, until your guests have left.
 
 ## Join on phone, tablet or desktop
 
@@ -100,10 +116,11 @@ Both restore methods add offline copies, including personal chests. A populated 
 | No verification email | Check the address, spam and filtered folders. Wait a minute before **Change email or resend**. Use the newest code in the requesting tab. After five failed attempts request a fresh code. |
 | My hero disappeared | Check **Continue** for offline heroes and **Play solo online** for online heroes. Use the original account, browser profile and game address. A local IP and the public site have different offline saves. |
 | My account is playing elsewhere | Finish and close the other game. If the other device crashed, wait 45 seconds after its last successful save and reopen the online menu. |
-| I see no host button | Use a desktop with a mouse or trackpad. Mobile and tablet browsers only offer solo and joining. A touch-first computer may also be classified as mobile. |
+| I see no host button | Hosting needs a desktop with a mouse or trackpad, an iPhone or an iPad. Android and touch-first computers can join and play solo. |
+| “The party is full” at four players | An iPhone or iPad is hosting. For up to eight, someone hosts on a desktop. |
 | I cannot see a friend’s game | Check that both players chose the same multiplayer mode. Ask for the code. Hidden, full, locked or expired rooms are absent from the list. |
 | Choppy motion or disconnects | Keep the host in the foreground. Open the badge to check the connection. A direct connection can reduce delay. If a network blocks it, reconnect with **Always use the relay**. |
-| Party closed | Check that the host’s tab is open. Rejoin by code if the party still exists. Ask for a new invite if the host started another party. |
+| Party closed | Check that the host’s game is open and on screen. Rejoin with the same code: a room that closed while the host’s phone slept opens again when they return. Ask for a new invite if the host started another party. |
 | Backup will not open | Check the original passphrase and file. Keep the original copy. An unsuccessful import leaves your roster alone. |
 
 For a report, include the browser, device, time, game mode, connection type and exact message. Keep email codes, invitations, passwords, passphrases, save files and captured network requests private.

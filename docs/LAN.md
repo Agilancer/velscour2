@@ -2,17 +2,17 @@
 
 This mode uses offline heroes. For internet parties, solo online play and account backups, see [Online Multiplayer](ONLINE.md).
 
-One desktop player hosts and plays. Up to seven friends can join on desktop, phone or tablet. Everyone should use the same trusted Wi-Fi or local network. The regular browser game needs no installation.
+One player hosts and plays: on a desktop for up to 8 players, on an iPhone or iPad for up to 4, the host included. Friends join on desktop, phone or tablet. Android devices can join but not host. Everyone should use the same trusted Wi-Fi or local network. The regular browser game needs no installation.
 
 ## Host a game
 
-1. On a desktop, choose **Local Network Multiplayer** → **Host a game**. You go straight to the character gallery.
+1. Choose **Local Network Multiplayer** → **Host a game**. You go straight to the character gallery.
 2. Share the eight-character code at the top of the screen. Select the code to show a QR code, copy an invitation link or see who has joined. If your browser exposes its local IP and automatic discovery is available, the invite panel also shows that address.
-3. Choose a saved hero and press **Start Game**, or name a new character as usual. You play as the leader. Everyone who is ready enters with you. Others can join during play. Keep the tab open and in the foreground.
+3. Choose a saved hero and press **Start Game**, or name a new character as usual. You play as the leader. Everyone who is ready enters with you. Others can join during play. Keep the game open and in the foreground. On an iPhone or iPad the screen stays on while you host, and **Send invite** opens the share sheet. [What else to know when a phone hosts](ONLINE.md#hosting-on-an-iphone-or-ipad): on a local network there is no room to reopen, so return within 20 seconds or your friends join again with the same code.
 
 ## Join a game
 
-Choose **Local Network Multiplayer** → **Automatically connect to host**. You can also enter the code and press **Join**, or open a link or scan the QR with the phone camera to fill in the code. If the desktop shows a host IP, you can type that instead. Select your character. If the host is still choosing, the waiting screen shows the party. The game starts automatically when the host enters.
+Choose **Local Network Multiplayer** → **Automatically connect to host**. You can also enter the code and press **Join**, or open a link or scan the QR with the phone camera to fill in the code. If the host’s screen shows an IP, you can type that instead. Select your character. If the host is still choosing, the waiting screen shows the party. The game starts automatically when the host enters.
 
 **If discovery fails**, use the code or QR. Those also help distinguish two parties on the same network. Guest Wi-Fi with device isolation, browser restrictions, VPNs or a firewall can block direct connections. Check that both devices can reach each other. Keep your invitation private. To leave, select the party badge. When the leader ends the party everyone disconnects.
 
@@ -20,11 +20,11 @@ The regular browser version needs internet access to introduce players. PeerJS C
 
 ## Offline option for maintainers
 
-The existing local server is still available for networks without internet. Install Node.js 22.18 or later on the desktop and run `npm ci` followed by `npm start` inside `tools/lan` before going offline. On that desktop open <http://127.0.0.1:8787/> and select **Host a game**. Guests open the displayed HTTP address including port 8787. This mode uses HTTP, local WebSocket and multicast DNS at `velscour2.local`. Only allow the helper on trusted private networks. Never forward its ports to the internet. Different web addresses have separate character storage.
+The existing local server is still available for networks without internet. Install Node.js 22.18 or later on the desktop and run `npm ci` followed by `npm start` inside `tools/lan` before going offline. On that desktop open <http://127.0.0.1:8787/> and select **Host a game**. Only that desktop can host through the helper, for up to 8. Guests open the displayed HTTP address including port 8787. This mode uses HTTP, local WebSocket and multicast DNS at `velscour2.local`. Only allow the helper on trusted private networks. Never forward its ports to the internet. Different web addresses have separate character storage.
 
 ## What a character keeps
 
-The host chooses the route, advances quests and keeps campaign loot. Guests play their class and build with temporary equipment and skills scaled to the host's level on entering a land. Stay together. Distant companions regroup, fallen guests revive automatically, and pausing on the desktop stops the action. Guests earn XP, kill credit and gold on their own devices. Their solo inventories, gear and campaign locations are preserved. Guest equipment changes during a party are temporary. This is cooperative play, with no trading or competitive rankings.
+The host chooses the route, advances quests and keeps campaign loot. Guests play their class and build with temporary equipment and skills scaled to the host's level on entering a land. Stay together. Distant companions regroup, fallen guests revive automatically, and pausing on the host stops the action. Guests earn XP, kill credit and gold on their own devices. Their solo inventories, gear and campaign locations are preserved. Guest equipment changes during a party are temporary. This is cooperative play, with no trading or competitive rankings.
 
 Each browser profile keeps a separate roster for each web address. The public site, a numeric LAN address and a .local name have separate storage. Use the same address each time or transfer a backup. A reserved DHCP address can help. Avoid playing with the same browser profile in two tabs.
 
@@ -40,7 +40,7 @@ To move or recover heroes, open **Characters & storage** (or **Character backups
 - The host sends quantized snapshots at up to about 20 Hz. Guests predict directional movement, ease corrections and send controls at about 25 Hz plus immediate actions. Congested sockets skip frames. Each area has its own epoch and generation seed. On a brief network interruption the seat is reserved for 20 seconds. A page reload requires a fresh join.
 - Backups use a V2B1 header, a random 16-byte salt, PBKDF2-SHA256 with 600,000 iterations and AES-256-GCM with a random 12-byte IV. The header is authenticated. Web Crypto and the local helper's pinned Noble modules read the same files.
 - Run `npm test` inside `tools/lan`. With Playwright and Chromium available, run `node tools/tests/lan.js`, `node tools/tests/lan-crossplay.js` `node tools/tests/lan-lobby.js` and `node tools/tests/lan-storage.js` separately from the repository root. Set CHROME to override the Chromium executable. The first three tests require port 8787 to be free.
-- Before a release test a physical phone and desktop on Wi-Fi. Check discovery, IP join, foreground and background transitions, connection recovery, ordinary combat, summons, scripted bosses, town and travel. The host owns scripted encounters. Some special enemies, summoned allies, quest scenes and effects can differ on guests. Loopback timings do not predict Wi-Fi latency.
+- Before a release test a physical phone and desktop on Wi-Fi, each once as the host. Check discovery, IP join, foreground and background transitions, connection recovery, ordinary combat, summons, scripted bosses, town and travel. The host owns scripted encounters. Some special enemies, summoned allies, quest scenes and effects can differ on guests. Loopback timings do not predict Wi-Fi latency.
 
 ## Browser dependencies
 

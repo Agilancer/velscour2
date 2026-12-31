@@ -29,3 +29,82 @@ Works: `frame` is the best of his: both arms high and somewhat ahead of the body
 Works: `light` still has eye, hand and stone in one line; `hey` is an easy greeting, elbow low, shoulder at rest; `sad` bows from hip and back together, hand at the brow, the other on the hip.
 1. [should] side and front | `ear` @ 0.99-2.19: **only half cured.** The hand is on the right side now and no longer over the mouth, but it does NOT lie at the ear: from the side the fingers are level with mouth and nose, about 13 cm ahead of the ear, and from the front there is a gap of 5 to 8 cm to the cheek. It reads as calling out, not as listening. No joint suffers -> fingers 10 to 13 cm back and 5 cm in, elbow 10 to 15 further out and back, elbow bent 130 to 135, head tilted 8 to 10 towards the hand.
 2. [should] front and side | `light` @ 0.94-2.64, `tell`: the wrist hangs bent about 60 for 1.7 s; whoever holds a stone to the light holds it with a wrist nearly straight -> 20 to 30.
+
+## Group B: nine keepers
+
+Seen: the row of each and every sheet of single gestures, front and side; four rows and one single gesture enlarged. Not seen: any view from above or behind; Garrick's and Jamie's farewells and their `sag`, Malakor's, Halla's and Lily Belle's grief in the row. `manner.mjs` and `bounds.mjs` are as reported by the maker, not run by me. `cap` was left out, and so was Jamie's `wring`, which is on the sheet but no longer among Jamie's gestures. Centimetres and degrees are read from the pictures, give or take 3 cm and 5 degrees.
+
+**The [must]s of round 33** (all six were the same: treading on the spot)
+
+| Who | In the pictures now |
+|---|---|
+| Garrick, `sag` | **Not shown for Garrick**: `sag` is still in use (temper `grim`) but is on neither sheet. The same gesture keeps its boots still in Stevie, Lily Belle, Wren, Malakor, Vane and Halla, and Garrick's boots do not move in anything that is shown. Taken as cured, on the maker's test. |
+| Stevie, `waveR`, `sag` | **Cured.** Both soles stay, front and side. |
+| Wren, `waveR` | **Cured.** Still in the row and singly. |
+| Jamie, `waveR*.8` | **Not shown for Jamie**: it is still the farewell (temper `old`). Cured in Stevie and Wren; Jamie's boots are still in everything shown. Taken as cured, on the maker's test. |
+| Malakor, `sag` | **Cured.** The front boot and the rear one stay where they are, under the pack too. |
+| Halla, `verse` | **Cured.** The visible shoe does not move in 4.1 s; the other is under the hem from the front and still from the side. |
+
+No shoulder out of its socket, no elbow backwards, no neck, wrist or knee past its limit in any picture of the nine. No [must].
+
+### npc_weapons (Garrick): 8.2 APPROVE
+`hey` is right for a heavy man: elbow low, forearm upright, shoulder at rest, trunk quiet; `swing` still runs from trunk to arm. [should] front | `length` @ 1.46-2.83: only half cured, the fingers still droop and the palms look down -> roll the forearms another 50 to 60, palms facing each other, fingers in line. [should] row | `face` (sad): the fingers touch the hair at the temple, the palm stands 5 to 8 cm off -> 5 cm inwards, brow resting on the hand.
+
+### npc_armor (Stevie): 8.3 APPROVE
+`waveR` has the shoulder rising with the arm; `sag*.65` now bows about 35 to 40, as asked for a breastplate; `flex` and `rap` are sound. [should] row | `tell` (pictures 6 to 8): arm out, down, both arms out again in 0.6 s, a lot of flapping in plate -> 0.45 s each way. [should] side | `shrug` @ 0.94-1.22: the trunk drops about 30 and comes up again within 0.6 s -> 15 to 20.
+
+### npc_enchant (Lily Belle): 8.5 APPROVE
+`ring` and `part` are carried by the shoulder blade, elbows below the hands, wrists nearly straight, the breast going with the arm. Boots still in `sag` too. [should] side | `sag` @ 1.01-2.64: the back is bowed about 40 and the arms swing to and fro under it twice -> one swing, then let them hang.
+
+### npc_alchemist (Wren): 8.1 APPROVE
+The greeting is an old woman's now: hand at the height of the chin, elbow low, feet still; `sniff` and `pinch` stay near the body; `sag*.6` bows about 45 instead of 67. [should] row | `idle` (`shiver`, third row, pictures 12 to 15): the trunk turns about 45 over planted feet in 0.6 s, and back in 0.3 s; that is the end of what a back turns, and quick at her age -> 25 to 30, and 0.6 s back. [should] row | `hail` (pictures 3 to 5): the hand goes from the belly to beside the head in about 0.4 s -> 0.6 s.
+
+### npc_socket (Jamie): 8.4 APPROVE
+`glasses`, `card` and `chuckle` are small and economical: elbows at the ribs, wrists straight, the head coming to the hands; in `look2`, `ease` and `wait` the weight is quiet. [should] side | `glasses` @ 0.61-1.52: the fingers stop about 5 to 8 cm ahead of the eyes -> closer by 5. [should] row | `ask` (`shrug`): both arms hang 25 to 30 off the body for nearly 2 s -> let the elbows sink to the ribs after 1 s.
+
+### npc_gamble (Fortunato): 8.6 APPROVE
+Still the freest mover: in `cheer` both arms are overhead with shoulders and ribs up with them; in `woe` the trunk turns first and the arm follows, so the shoulder is at peace. `sweep_` sets the left foot 10 to 15 cm aside once and shifts the weight onto it: that is a step with a reason. [should] row | `glad` to `toss` (third row, pictures 10 to 12): from both arms overhead to the hands at the waist in 0.6 s -> 0.8 to 0.9 s.
+
+### npc_infernal (Malakor): 8.1 APPROVE
+`beckon` comes from elbow and wrist while the loaded trunk stays quiet; `sag` bows about 35 to 40 under the pack over boots that stay. [should] side | `scales` @ 1.22-2.64: with both arms out in front the trunk leans BACK about 10 to 15 and the pack hangs behind the heels; whoever carries that weight would go over or strain the small of the back -> trunk 5 to 10 forwards, hips under the pack. [should] row | `tell` (pictures 11 to 14): the hand goes up, down, up, down at 0.3 s each, too nervous for this one -> 0.5 s each way.
+
+### npc_captain (Vane): 8.4 APPROVE
+`brow` is a sound salute: elbow a little ahead of the shoulder, pauldron up with it, wrist nearly straight; `palm`, `thumb` and `look` are calm. [should] row | `face/L*.8` (sad, last row, pictures 1 to 4): the hand stands in the air 12 to 15 cm from the brow with half-closed fingers; at full measure (single sheet) it does lie there. The scaling robs it of its place -> scale the bow only, not the hand, or use `face/L` at 1. No joint suffers.
+
+### npc_chorus (Halla): 8.5 APPROVE
+She sings over planted feet now, the trunk turning and the breast open; `bar` is a conductor's arm, from the shoulder with a soft elbow; `sag*.35` is restrained. [should] side | `hush` @ 0.77-2.17: the finger stands about 8 to 10 cm ahead of the lips and, from the front, beside them -> 6 to 8 cm back and 3 cm in.
+
+## Group C, the townsfolk
+
+### The 47 as a whole: 8.1 APPROVE (four persons excepted, below)
+Seen: the eight pages, and large Finn, Ilse, Halric, Rowan, Quill and Bjorn. One view from the front at an angle, a picture every 0.3 s: no side, back or top view, and what happens between two pictures is not shown. The maker's `manner.mjs` and `bounds.mjs` were not run by me.
+
+**The [must]s of round 33**
+1. Finn, torn lower leg: **cured where it is shown.** In "glad" (row 2, pictures 13 to 16, row 3, pictures 1 to 4) shin, shaft and cuff are whole at every bend of the knee and the boot sits under the shin. `kick` is not named on the sheet and there is no side view: not confirmed there.
+2. Thirty-three people treading on the spot: **cured in the pictures.** The boots stand in the same place through hail, tell, hear and idle in all of them. Finn's dance and Rowan's wider stance in "hear" are steps with a reason. A glide shorter than 0.3 s would not show here.
+The two [should]s: Halric's head no longer sinks into the fur, cured. Ilse's wrist is not cured, see below.
+
+**What is right.** No shoulder looks out of its socket and no elbow or knee goes the wrong way. The raised hands (Finn, Bess, Ulf, Rowena, Mira) have a bent elbow and a soft wrist now. In the salutes (Elsabet, Cassius) the elbow stands a little ahead of the shoulder. Whoever sits stays on both hips. The old (Agatha, Agnes, Quill) bow over feet that stay. Bjorn, Nell, Marta and Ottilie keep their packs over their heels.
+
+**Below 8, each REJECT until cured**
+1. **Ilse 7.6** [must] front | "tell", row 1, pictures 9 to 14, and "idle", row 4, pictures 2 to 7: the right hand hangs hooked from an upright forearm above the hood, wrist bent about 50 to 60, for nearly 2 s; again in "ask" and "no". No tear, but a cramp of the forearm, and it reads as a claw -> wrist 15 at most, hand 15 cm lower (at the cheek), hold 0.8 s.
+2. **Halric 7.7** [must] front | "tell" into "hear", row 1, picture 11 to row 2, picture 4: the arms go up to shoulder height and down again about four times in 2.7 s, 0.3 s each way, under a heavy cloak. The shoulder could do it; nobody tells a story so -> two beats, 0.6 s up and 0.6 s down, upper arm 55 at most, the trunk 0.1 s ahead of it.
+3. **Bramble 7.7** [must] front | "listen", row 3, picture 15 to row 4, picture 4: trunk and neck together hang about 45 forwards and aside, head at the height of the shoulder, for about 1.8 s, with no hand on knee or stick. An old back does not hold that (seen on the page only) -> trunk 20 less, neck 10 aside, the free hand on the thigh.
+4. **Maeve 7.8** [must] front | "kneel", row 3, pictures 6 to 8, and row 4, pictures 13 to 14: from standing to the knee in 0.6 s or less, so the kneecap strikes the stone. I passed her in round 33 for the way she rises, which is still sound -> 1.1 s down, trunk 15 forwards, the hips slowing over the last 10 cm; 0.9 s up.
+
+**[should], they pass as they are**
+- Rowan (8.0), Brina, Odo, Marta, Isolde | the wide "ask": both arms from hanging to shoulder height within 0.3 to 0.6 s, trunk up to 25 to 30 aside in Rowan -> 0.6 s, trunk 15, upper arm 60.
+- Quill (8.0) | "tell", row 1, picture 12 to row 2, picture 1: elbow almost at shoulder height, forearm hanging, held 1.8 s; that pinches the tendon under the shoulder roof -> elbow 25 lower.
+- Dain, Greta | `chip`, `hammer2`: the arm shoots from the waist to overhead within 0.3 s and the trunk does not help -> 0.5 s up, trunk 10 back first.
+- Bjorn (8.0) | "glad", row 2, picture 16 to row 3, picture 1: bows about 35 under the pack until it rides over his head -> 20.
+- Pip | "glad", arms overhead: the cloak hides both shoulders; whether they rise with the arms cannot be seen here.
+
+### Group C, second look: Ilse, Halric, Bramble, Maeve
+Seen: one sheet each, from the front at an angle, a picture every 0.3 s. No side, back or top view; angles are read by eye; nothing was run. No [must] is left on what is shown.
+1. **Ilse 8.0 APPROVE.** Cured: in "tell" the hand comes up once, to the face, for one picture (row 1, picture 10), and no longer hangs above the hood; "idle" is quiet. At this size the wrist itself cannot be measured.
+2. **Halric 8.0 APPROVE.** Cured: in "tell" (row 1, pictures 8 to 16) the hands work between belt and breast, the upper arms stay low, and the pumping to shoulder height is gone.
+3. **Bramble 8.0 APPROVE.** Cured, with little to spare: in "listen" (row 3, picture 14 to row 4, picture 4) the head stays above the shoulders, trunk about 25 to 30 forwards, the free arm down by the thigh. Whether that hand bears weight is not shown.
+4. **Maeve 8.2 APPROVE.** Cured: down over about 1.2 s (row 3, pictures 4 to 8; row 4, pictures 11 to 15), the last part the slowest; up in about 1.2 s (row 4, pictures 3 to 7), feet in place.
+- [should] front | Halric "ask", row 2, pictures 13 to 14: arm from hanging to shoulder height in 0.3 s, trunk about 20 aside -> 0.6 s, upper arm 60, trunk 15. Ilse "ask", row 2, pictures 9 to 10: the same.
+- [should] front | Ilse "hear", row 1, pictures 14 to 16: bows about 35 within 0.6 s -> 20.
+- [should] front | Bramble "listen": 5 to 10 less in the trunk would make it easy for an old back.

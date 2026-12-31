@@ -1397,6 +1397,14 @@ Madness and what else came back from the first Velscour: does it fill, is it let
 die like anybody else; does a cursed chest hold for three waves and then pay; has every trait of a pack its trick.   node tools/tests/madness.js part=mad|ways|full|curse|traits gpu=webgl   shots=<folder>: pictures
 ```
 
+### `tools/tests/manner.mjs`
+
+```text
+What the critics saw and no number did (round 33): people who tread on the spot while they talk, a greeting with a straight arm and a flat hand, a hand meant for the ear that lies on the mouth. Every gesture of everybody in Herrington Hollow, and of Homunculus, from the first picture to the last.
+  node tools/tests/manner.mjs [npc_gems folk_bess ...] [part=1/3] [v=1]      without a browser, half a minute for all
+A fault: a boot that is lifted more than 5.5 cm (a heel that comes down once when the weight goes over is 4 to 5), or wanders more than 14 cm from its place, in a gesture that does not need the legs (LEGS in anim/manners.js); an arm all but straight (under 35 degrees at the elbow) held out between level and steep for more than .4 s, one arm alone (what was called a salute lasted .7) (the first half second is still the work before it: Percy has a hand at his door); a fingertip that should be at the ear and is not on its own side of the head.
+```
+
 ### `tools/tests/mobile.js`
 
 ```text

@@ -54,7 +54,7 @@ const GRIP = 8;                                                        // a seco
 /** Deeds that are meant to be low: a prayer kneels, a leap lands deep. */
 const LOW = /^(pray|die|leap|slam|wake)/;
 /** Where a hand arrives, from the joint of the head: [aside to its own side, up, before the face, how far beyond the last joint of the fingers it touches, 1: as far as they are long from there], in metres of somebody 1.80 m tall. */
-const TOUCH = { face: [0, .115], brow: [.05, .13, -.02, .8], nose: [.0, .085, .02, 1], ear: [.105, .08, -.085, .7], lips: [-.005, .035, .02, 1], light: [-.02, .15, .24, .8], palm: [0, .05, 0, 0] };
+const TOUCH = { face: [0, .115], brow: [.05, .13, -.02, .8], nose: [.0, .085, .02, 1], ear: [.125, .165, -.085, 1], lips: [-.005, .035, .02, 1], light: [-.02, .15, .24, .8], palm: [0, .05, 0, 0] };
 export class Rig {
   /** inst from glb.instance(); def from creatures.js */
   constructor(inst, def, model) {
@@ -792,11 +792,11 @@ export class Rig {
   touches() {
     const { wp, wq, lq, rp, par, id } = this, k = this.tall / 1.8, F = this.face || TOUCH.face; for (const L of this.layers) for (const [s, place, from, till] of L.c.touch || []) {
       const e = sstep(from - .5, from, L.t) * (1 - sstep(till, till + .5, L.t)) * L.w * (L.out !== null ? clamp(L.out / (L.ow ?? Math.max(.02, L.out))) : 1), P = TOUCH[place], g = s === 'L' ? 1 : -1, o = s === 'L' ? 'R' : 'L', a = id['arm' + s], f = id['fore' + s], h = id['hand' + s], G9 = id['fing' + s], N9 = id['tip' + s]; if (e < .01 || !P || G9 === undefined || N9 === undefined || a === undefined || f === undefined || h === undefined) continue;
-      const w = e, on = place === 'palm' ? id['hand' + o] : id.head, goal = [0, 0, 0], O = id['fing' + o], tipOf = () => [0, 1, 2].map((c) => wp[(P[3] ? N9 : G9) * 3 + c] + (wp[N9 * 3 + c] - wp[G9 * 3 + c]) * P[3]); if (place === 'palm') { if (O === undefined) continue; for (let c = 0; c < 3; c++) goal[c] = (wp[O * 3 + c] * 2 + wp[on * 3 + c]) / 3; goal[1] += P[1] * k; } else { qRot(T, 0, wq, on * 4, (F[0] + g * P[0]) * k, P[1] * k, (F[1] + P[2]) * k); for (let c = 0; c < 3; c++) goal[c] = wp[on * 3 + c] + T[c]; }
+      const w = e, on = place === 'palm' ? id['hand' + o] : id.head, goal = [0, 0, 0], O = id['fing' + o], tipOf = () => [0, 1, 2].map((c) => wp[(P[3] ? N9 : G9) * 3 + c] + (wp[N9 * 3 + c] - wp[G9 * 3 + c]) * P[3]); if (place === 'palm') { if (O === undefined) continue; for (let c = 0; c < 3; c++) goal[c] = (wp[O * 3 + c] * 2 + wp[on * 3 + c]) / 3; goal[1] += P[1] * k; } else { qRot(T, 0, wq, on * 4, (F[0] + g * P[0]) * k, P[1] * k, ((place === 'ear' ? TOUCH.face[1] : F[1]) + P[2]) * k); for (let c = 0; c < 3; c++) goal[c] = wp[on * 3 + c] + T[c]; }
       const was = tipOf(), to = goal.map((x, c) => was[c] + (x - was[c]) * w), bend = (b, u, v) => { qArc(T, 20, ...unit(u), ...unit(v)); for (let i = 0; i < 4; i++) T[24 + i] = wq[b * 4 + i]; qMul(wq, b * 4, T, 20, T, 24); qInvMul(lq, b * 4, wq, par[b] * 4, wq, b * 4); this.follow(b); };
       for (let n = 0; n < 4; n++) {
         const at = (i) => [wp[i * 3], wp[i * 3 + 1], wp[i * 3 + 2]], sub = (x, y) => [x[0] - y[0], x[1] - y[1], x[2] - y[2]], A = at(a), E = at(f), W = at(h), miss = sub(to, tipOf()); if (Math.hypot(...miss) < .004) break;
-        const up = sub(E, A), lo = sub(W, E), l1 = Math.hypot(...up), l2 = Math.hypot(...lo), d = sub([W[0] + miss[0], W[1] + miss[1], W[2] + miss[2]], A), len = Math.hypot(...d) || 1, l = clamp(len, Math.abs(l1 - l2) + .02, (l1 + l2) * .985), q = d.map((x) => x / len), t = dot(up, q); let pole = up.map((x, i) => x - q[i] * t); if (Math.hypot(...pole) < .012) pole = [g * .4, -1, 0]; pole = unit(pole);
+        const up = sub(E, A), lo = sub(W, E), l1 = Math.hypot(...up), l2 = Math.hypot(...lo), d = sub([W[0] + miss[0], W[1] + miss[1], W[2] + miss[2]], A), len = Math.hypot(...d) || 1, l = clamp(len, Math.abs(l1 - l2) + .02, (l1 + l2) * .93), q = d.map((x) => x / len), t = dot(up, q); let pole = up.map((x, i) => x - q[i] * t); if (Math.hypot(...pole) < .012) pole = [g * .4, -1, 0]; pole = unit(pole);
         const ca = clamp((l1 * l1 + l * l - l2 * l2) / (2 * l1 * l), -1, 1), sa = Math.sqrt(1 - ca * ca), E1 = q.map((x, i) => (x * ca + pole[i] * sa) * l1); bend(a, up, E1); bend(f, sub(at(h), at(f)), q.map((x, i) => x * l - E1[i]));
       }
     }

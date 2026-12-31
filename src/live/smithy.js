@@ -18,7 +18,7 @@ const HEAT = [[0, .020, .019, .021], [.30, .055, .018, .015], [.45, .55, .05, .0
 const glow = (h, o, i) => { let a = HEAT[0], b = HEAT[1]; for (let k = 1; k < HEAT.length; k++) if (h <= HEAT[k][0] || k === HEAT.length - 1) { a = HEAT[k - 1]; b = HEAT[k]; break; } const u = clamp((h - a[0]) / (b[0] - a[0])); for (let c = 0; c < 3; c++) o[i + c] = a[c + 1] + (b[c + 1] - a[c + 1]) * u; };
 
 /** What his hands do when he talks (assets/smith/clips.bin): he is big, and he means it. */
-const HIS = { hail: ['cap', 'greet_4'], tell: ['both', 'weighs', 'agree', 'lays'], ask: ['agree', 'weighs'], no: ['press', 'fold'], sad: ['face', 'look_around'], glad: ['clap', 'roar', 'nod'], hear: ['fold_arms_ual', 'fold', 'look_around'], deal: ['lays', 'agree', 'both', 'fold'], idle: ['cap', 'sweep', 'clap', 'nod'] };
+const HIS = { hail: ['wave', 'both'], tell: ['both', 'weighs', 'agree', 'lays'], ask: ['agree', 'weighs'], no: ['press', 'fold'], sad: ['face', 'look_around'], glad: ['clap', 'roar', 'agree'], hear: ['fold_arms_ual', 'fold', 'look_around'], deal: ['lays', 'agree', 'both', 'fold'], idle: ['wave', 'agree', 'clap', 'both'] };
 
 export class Smithy {
   constructor(town, p) {
@@ -32,7 +32,7 @@ export class Smithy {
   }
   *welcome() {
     yield* this.to('front', { brisk: true });
-    this.sign('cap'); for (let t = 0; t < 2.6 && !this.called(); t += this.dt) yield;          // he has seen who is coming up from the gate
+    this.sign('wave'); for (let t = 0; t < 2.6 && !this.called(); t += this.dt) yield;          // he has seen who is coming up from the gate
     yield* this.rest(['fold_arms_ual'], 12);
     yield* this.life();
   }
@@ -111,7 +111,7 @@ export class Smithy {
       const talk = this.G.quests?.talk, line = talk?.L[talk.i];
       if (talk?.partner === p && !talk.departed && line) {
         // his hands go with what he says: what the line prescribes, or what it sounds like; when that is over and the line is not, another after a breath
-        const mine = talk.speaker === p; if (last !== line) { this.sign(line.bless ? 'nod' : mine && this.R.clips[line.act] ? line.act : mine ? this.hand(moodOf(line.say, talk.i === 0)) : this.hand('hear')); last = line; first = false; still = 0; said = 1.2; next = mine && line.then; since = 0; }
+        const mine = talk.speaker === p; if (last !== line) { this.sign(line.bless ? 'agree' : mine && this.R.clips[line.act] ? line.act : mine ? this.hand(moodOf(line.say, talk.i === 0)) : this.hand('hear')); last = line; first = false; still = 0; said = 1.2; next = mine && line.then; since = 0; }
         else if (next && (since += this.dt) > next[1]) { this.sign(next[0]); next = null; still = 0; }          // in the middle of a line something occurs to him
         else if (!this.R.playing() && (still += this.dt) > (mine ? .5 : 1.8) && talk.t > 1.4) { this.sign(this.hand(mine ? 'tell' : 'hear')); still = 0; }
       } else { const g = h.save.gold; if (purse !== undefined && g !== purse && !first) { this.sign(this.hand('glad')); said = 1.4; } purse = g; if (!this.R.playing() && (said -= this.dt) <= 0) { if (first && (!p.shopping || this.town.stop?.blessing)) said = .2; /* he has waved already, and has more to say than that */ else { this.sign(this.hand(first ? 'hail' : 'deal')); said = first ? .9 : rnd(1.4, 2.6); first = false; } } } yield; } this.face = null; this.ready = false; this.R.stop(.6);

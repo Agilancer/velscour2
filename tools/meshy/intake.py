@@ -79,7 +79,7 @@ def skeleton(m):
 # ---------------------------------------------------------------- one body plan for everybody on two legs
 SK = 8                                                                  # skirt chains, clockwise from the front: every 45 degrees, three bones each
 CHAINS = [f'sk{i}{c}' for i in range(SK) for c in 'abc']; FINGERS = [f + s for s in 'LR' for f in ('fing', 'tip')]; PLAN = list(TREE) + FINGERS + CHAINS
-PLANTREE = {**TREE, **{'fing' + s: 'hand' + s for s in 'LR'}, **{'tip' + s: 'fing' + s for s in 'LR'}, **{f'sk{i}{c}': ('hips' if c == 'a' else f'sk{i}{"ab"["bc".index(c)]}') for i in range(SK) for c in 'abc'}}
+PLANTREE = {**TREE, 'load': 'chest', **{'fing' + s: 'hand' + s for s in 'LR'}, **{'tip' + s: 'fing' + s for s in 'LR'}, **{f'sk{i}{c}': ('hips' if c == 'a' else f'sk{i}{"ab"["bc".index(c)]}') for i in range(SK) for c in 'abc'}}
 SLOTS = ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots']
 sst = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 

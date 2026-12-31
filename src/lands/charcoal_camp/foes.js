@@ -28,7 +28,7 @@ const HER = {
 export const moves = people({
   v_char_carrier: { gait: 'burden', idle: 'weary', atk: 'shove', atk2: 'claw', cast: 'push', weight: 1, feel: 'loose', hurts: 'load', rise: 'drag', die: 'front' },
   v_char_stoker: { gait: 'stalk', idle: 'lean', R: 'trail', atk: 'rake', atk2: 'chop', cast: 'throw', weight: 1, skirt: 1, hurts: 'stiff', rise: 'plank', die: 'knees' },
-  v_char_golem: { gait: 'lurch', idle: 'heavy', atk: 'slam', atk2: 'bash', cast: 'spread', weight: 2, feel: 'iron', hurts: 'stiff', rise: 'heave', die: 'slow' },
+  v_char_golem: { gait: 'lurch', wide: .58, idle: 'heavy', atk: 'slam', atk2: 'bash', cast: 'spread', weight: 2, feel: 'iron', hurts: 'stiff', rise: 'heave', die: 'slow' },
   v_char_bellows: { gait: 'puppet', idle: 'slack', atk: 'headlong', cast: 'clap', weight: 0, feel: 'lax', hurts: 'whip', rise: 'throne', die: 'back' },
   v_char_cinderhand: { gait: 'wade', idle: 'guard', L: 'staff', atk: '~sweep', atk2: 'maul', cast: 'summon', weight: 2, feel: 'heavy', skirt: 1, boss: 1, ...HER },
 }, quick({ v_char_hen: flyer({ like: 'bird', temper: 'mad', atk: 'peck', atk2: 'buffet', cast: 'shriek', speed: 4.4 }) }));

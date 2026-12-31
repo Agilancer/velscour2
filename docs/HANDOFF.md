@@ -296,6 +296,13 @@ Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's
 
 ## 10. Where everything stands
 
+**31 December, the pieces of the suits** (`claude/hopeful-ritchie-icyn59`). `tools/forge/hale.py` has gone over all 180 suits; its head says what it does. It marks a suit (`extras.hale`) and leaves a marked one alone: to do one again, start from the suit as it was before (`--from <rev>`, the commit before this one). A whole suit keeps the bones it had, only the pieces have new ones. Next: look at mixed outfits of all twenty, front and back, run `armoury.js`, hold a critics' round.
+
+*To go on at the owner's computer (Blender and Kiln are there):* open a local session in the folder of the game, `git pull`, then
+1. `node tools/review/kiln.mjs bard`, and open Kiln Studio as [`briefs/kiln.md`](briefs/kiln.md) says. The owner stops a move and clicks on what is wrong.
+2. `$PY tools/forge/hale.py --look out.png <suit>`: a picture from Blender of what is leg (grey), coat (red) and new (green), and of every piece alone. For a true picture it needs the suit from before: put it into a folder and name that folder in `HALE_IN`.
+3. After a change of the rules: `$PY tools/forge/hale.py --from <the commit before this one> <suits>`, then `node tools/review/icons.js <class>` for the item pictures, `skins.py`, `paint.py`, `pack.py --check`, `relief.py --check`, `webs.mjs` (`part=0/3` and so on, side by side).
+
 **31 December, sticks that keep out of the way** (`claude/dazzling-knuth-5u4b1k`). In `src/ui/hands.js`: `strides` asks whether a finger lies on the walking stick (`RING`, 10 px round it; the same number stands in `controls.css`, `.strike s`), `wake` shows both at once, `STAYS` is how long they remain under Auto. A critter over the unseen strike is had without a blow (`soft`). Test: `hands.js part=glass`.
 
 **31 December, new bodies for the monsters** (`claude/loving-ptolemy-4a45u3`). **[MONSTERS.md](MONSTERS.md) is the running page of this job: read it first, write there after every group.** 46 bodies from the Tripo Studio, 41 walking dead, 17 of the war bands and 21 of the household are in the game; 45 of the 125 are approved by all three critics; most of the others have been cured and wait for their next look, 8 beasts are not ready, and the household has not been judged at all. After them come the variants, the rest of `bm` (about 110) and the rest of `velscourtactics`. It is merged group by group, so that nothing is lost when the computing time runs out.
@@ -557,6 +564,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**After the suits were gone over** (31 December). `paint.py` counts 34 suits above 26,000 triangles, 32 before (new: Whitewyrm, Rosewindow), because legs were added. `stowed.mjs` stops with an error and `inside.mjs` fails (147 times, 146 before): both did so with the old suits too. `webs.mjs` finds as much torn cloth as before on whole suits; it does not look at mixed ones. Small scraps were seen at the shins or ankles of a few suits (Necromancer, Death Knight, Wizard, Vampire).
+
 **A phone as host has not been tried on a phone** (31 December). Not known: whether iOS lets the page run on behind another app or under the lock (if not, the guests read "Host paused" and the room opens again on return); heat and pictures a second with four heroes (here every guest costs 1.2 ms of script a step, and the iPhone spent 10 ms a picture alone in a fight); memory in Herrington Hollow with three more bodies; whether Safari grants the wake lock at the first touch. On a local network nobody can be told that the host is gone for good before 20 seconds are over. There is still no handing over of a party to another host.
 
 **`sounds.js` and `loud.js part=paper` name faults that are older than the new monsters** (31 December, measured on `main` at fb75d66). `sounds.js`: `boss_roar`, `shot` and `fire` are called in `src` and cannot be heard; "Cannot set property currentTime" in `src/audio/audio.js` line 164, which the test's own stand-in for `Audio` causes; and "recordings heard" comes out differently from run to run on a busy machine. `loud.js`: `SHELVES.interface.wager` is .38 and should be .71, though the wager itself is gone from the game. The 58 ambiences are stored at a lower rate since the same day (40 to 22 MB, the same length, loudness within .06 dB) and changed nothing in either test.
@@ -801,6 +810,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**31 December, the suits.** The owner: "It looks like characters are equipping new armor pieces directly on top of the initial model", "the other is missing part of their leg", "Use blender to make sure you get all the parts for all characters fixed and put in the right places", and at the end: "Just push the seperated armor pieces and what not then push PR and merge, running out of compute." The owner also asked for Blender and Kiln on their own computer; it could not be reached from the cloud session, so Blender ran there. `kiln.mjs` works with the new suits.
 
 **31 December, a phone as host.** The owner asked whether iPads and iPhones are strong enough to host, and then: "implement 4 player hosting on both iPad and iPhone and leave 8 player to desktop hosting only. Test and use critics, then push PR and merge. Be sure to document everything perfectly in the repo." Done (10.0). **Open:** a try on both devices (11). If parties of four are too much for a phone, `TOUCH_SEATS` in `src/lan/device.js` is the one number to change. Worth doing next, for desktops too: another player takes over when the host drops out.
 

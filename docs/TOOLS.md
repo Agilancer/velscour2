@@ -853,8 +853,8 @@ All of them: part=1/4 ... part=4/4 side by side, two to three minutes. The page 
 ### `tools/tests/bites.mjs`
 
 ```text
-Does the BLADE meet the foe? The foe stands before him. At the instant of the hit: how far the head of the axe is out before the fist, and how far the edge looks away from the foe (0: straight at him, 90: he gets the flat, 180: the back of the axe). And as long as the axe is still out there after the hit: does it go on looking at him? No browser.
-  node tools/tests/bites.mjs [heroes with axes: barbarian] [v=1: every blow] [only=swing2 show=L: from picture to picture]
+Does the BLADE meet the foe? Two things are asked of the edge at once: that it leads the flight of the head (45 degrees at most, or the axe slaps; and no higher than 1.85 m, or it goes over his head; and no further than 42 cm beside the line to him, or it goes past him), and that it looks at him (65 at most: a level cut comes from his side and bites into his flank, so it cannot do both to the full). The foe stands before him. At the instant of the hit: how far the head of the axe is out before the fist, and how far the edge looks away from the foe (0: straight at him, 90: he gets the flat, 180: the back of the axe). And as long as the axe is still out there after the hit: does it go on looking at him? No browser.
+  node tools/tests/bites.mjs [heroes with axes: barbarian] [v=1: every blow] [near=1: at which hundredths round each hit it would pass] [when=1: at which second each blow would land best] [only=swing2 show=L: from picture to picture]
 ```
 
 ### `tools/tests/bloom.js`
@@ -3229,6 +3229,13 @@ Hips square to the way: how many degrees each hero's hips stay turned and tilted
   node tools/motion/balance.mjs [heroes: all twenty] [dry=1: only say it]      without a browser, some seconds. Work it out anew after every change of a stance, a walk or a run; tools/tests/limp.mjs is the test
 ```
 
+### `tools/motion/bite.mjs`
+
+```text
+The blade shall meet the foe. The clips are blows with a sword, and a sword may point at whom it cuts: an axe that does so gives him its flat. So the forearm is turned about itself, no more than a man turns it: when the blow lands the haft stands across the way to the foe and the head comes at him, and it stays so until the arm goes home. Fist, arm, body and pace stay as they were recorded.
+  node tools/motion/bite.mjs barbarian [only=swing1,Frenzy] [dry=1] [v=1] [move=1: at which second the hit should be counted; write it into his file by hand]        writes src/anim/own/<hero>_bite.js; then twice: node tools/tests/edges.mjs barbarian write=1; proof: node tools/tests/bites.mjs barbarian
+```
+
 ### `tools/motion/both.mjs`
 
 ```text
@@ -3877,6 +3884,16 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/lan/browser.test.mjs`
 - `tools/lan/party.test.mjs`
 - `tools/lan/server.mjs`
+- `tools/motion/lab/durs.mjs`
+- `tools/motion/lab/env.sh`
+- `tools/motion/lab/film.sh`
+- `tools/motion/lab/filmall.sh`
+- `tools/motion/lab/gaits.sh`
+- `tools/motion/lab/gate.sh`
+- `tools/motion/lab/path.sh`
+- `tools/motion/lab/round.sh`
+- `tools/motion/lab/sheet.py`
+- `tools/motion/lab/suite.sh`
 - `tools/online/account.test.mjs`
 - `tools/online/browser.mjs`
 - `tools/online/channel.test.mjs`

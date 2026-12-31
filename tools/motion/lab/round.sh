@@ -1,0 +1,3 @@
+# round.sh <hero> [width]: after EVERY change of a blow or of a hit time: blades, edges (twice), then the eight tests such a change can break. One minute. For axes, hatchets, hammers, maces
+. "$(dirname "$0")/env.sh"; h=$1; node tools/motion/bite.mjs $h 2>/dev/null | tail -1; for i in 1 2; do node tools/tests/edges.mjs $h write=1 >/dev/null 2>&1; done
+node tools/tests/bites.mjs $h 2>/dev/null | cut -c1-${2:-700}; for t in "edges skills=1" human hops flesh "wrists skills=1" inside home weight; do set -- $t; ( node tools/tests/$1.mjs $h $2 2>/dev/null | tail -1 | sed "s/^/$1: /" | cut -c1-200 ) & done; wait

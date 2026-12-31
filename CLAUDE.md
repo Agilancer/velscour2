@@ -58,13 +58,15 @@ node tools/tests/ankles.mjs paladin; node tools/tests/seams.mjs paladin; node to
 node tools/tests/limp.mjs; node tools/tests/jerk.mjs part=1/2; node tools/tests/flinch.mjs; node tools/tests/struck.mjs; node tools/tests/covered.mjs     # both steps equally long and equally high (after a change of a walk or run: node tools/motion/balance.mjs); nobody jumps from one picture to the next; whoever is hit gives and keeps his weapon still; a shield stays before its man and never before his face
 node tools/tests/landed.mjs paladin               # whoever has struck stands: no boot hangs in the air after a blow; deed=great: soles, weapon and hips over the floor, in cm
 node tools/tests/upright.mjs; node tools/tests/folded.mjs; node tools/tests/sense.mjs paladin      # nobody crouches when he stands, walks or runs; nobody squats, folds or strikes behind himself in a deed; deeds that freeze, straddle or make no sense
+node tools/review/bench.mjs out barbarian rows=clay z=1  # body, face, hands without paint from sixteen sides, before every critics' round; rows=grips: the hands; lod=1: as phones draw it. Holes: python tools/forge/darn.py <model> --fix
+node tools/review/kiln.mjs barbarian; node tools/review/notes.mjs barbarian     # the hero with all his moves for Kiln Studio, and what the owner wrote on him there (docs/briefs/kiln.md)
 node tools/review/hilts.mjs out kinds=sword side=1  # where the hand is on every weapon: under the guard, never on the pommel
 node tools/tests/arrives.mjs                      # at the instant of the hit the weapon is before him and points at the foe; whoever leans on a staff has its foot on the floor; skills=1: every skill that strikes too
 node tools/tests/locktop.mjs                      # is a pistol the right way up when it speaks: lock on top, guard below
 node tools/tests/whole.mjs                        # one number that is not a number and a hero is gone from the picture: every deed of all twenty, half a minute
 node tools/tests/human.mjs barbarian              # could a man do that: shoulder, elbow, back, neck, hip and knee of every deed against what a body can do; only=slam v=1, at=slam; the limits: src/anim/human.js
 node tools/tests/shiver.mjs                       # no weapon goes to and fro from picture to picture
-node tools/tests/hops.mjs barbarian               # no weapon jumps from one picture to the next, on the way home least of all; node tools/tests/flesh.mjs barbarian: nor goes through the man as thick as he is drawn
+node tools/tests/hops.mjs lancer                  # no weapon jumps from one picture to the next, on the way home least of all; node tools/tests/flesh.mjs lancer: nor goes through the man as thick as he is drawn
 node tools/tests/inside.mjs; node tools/tests/wrists.mjs; node tools/tests/hafts.mjs     # no weapon goes through its own man, his other arm least of all; the wrist is straight; the haft lies across a closed fist (and look: node tools/review/palms.js); whips.mjs, elbows.mjs, faces.mjs, twins.mjs: flickers, wrung elbows, frozen pictures, deeds that look alike
 node tools/tests/stowed.mjs                       # at peace: weapon on the hip and shield on the back go through neither man, cloak nor leg, in every suit
 node tools/tests/anew.mjs                         # who of the twenty is new from zero, and what the others still lean on

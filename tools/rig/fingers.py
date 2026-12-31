@@ -1,6 +1,7 @@
 """New fingers for a hand that was modelled as a claw, and a hollow palm: so that a fist goes round a haft.
 
     python tools/rig/fingers.py barbarian_pitborn [--try] [from=folder]       # --try: says what it would do and writes nothing; from=: takes the untouched model from there
+    python tools/rig/fingers.py barbarian_pitborn --grow [--try] [to=folder]       # a finished suit: the thumb grows out of the palm with a ball at its root
 
 The hands came as mittens: four fingers that run together into one point, the palm as thick as the fingers are long. Closed, all four met in the middle of the haft and nothing went round it. Here the old fingers are cut off at the
 knuckles, clean along a line, and four new ones are set in, side by side across the whole hand, each a tube with two joints that lie where the bones fing and tip lie; the palm is pressed in (HOLLOW) so that a haft has room between it and
@@ -191,6 +192,38 @@ def fingers(name, src, dst, dry=False):
     if not dry: print('  written', m.save(os.path.join(dst, name + '.glb')) // 1024, 'KB, was', os.path.getsize(os.path.join(src, name + '.glb')) // 1024)
 
 
+# where a grown thumb runs, in the measure of BASE's thumb: out of the wrist, under the wrap, over the ball of the thumb, and from its middle on exactly as it was. Near: eight rings, far: four
+BALL = [(.014, -.004, .001), (.044, .003, .020), (.066, .013, .034), (.084, .029, .0425)]; ROUND = (.0120, .0205, .0205, .0178)
+
+
+def ring(O, L, dz, far, ball=False):
+    """The points of the thumb as fingers() sets them, or with a ball at its root; in the frame of the hand."""
+    K = np.array(O['thumb'], float) + ([L - .127, 0, dz] if O.get('rel', 1) else [0, 0, dz]); tt = np.linspace(0, 1, 8 if not far else 4); fr = np.linspace(0, 1, len(K)); C = np.stack([np.interp(tt, fr, K[:, i]) for i in range(3)], 1); C[1:-1] = (C[:-2] + C[1:-1] * 2 + C[2:]) / 4; k = O['r'] / .0125; th = np.interp(tt, fr, O['thick']) * k * (1 + .06 * np.exp(-((tt - .55) / .1) ** 2)); d = C[-1] - C[-3]
+    if ball: B = np.array(BALL) + (K[0] - np.array(BASE['thumb'][0])); n = (0, 1, 2, 3) if not far else (0, 2); C = C.copy(); C[:len(n)] = B[list(n)]; th = th.copy(); th[:len(n)] = np.array(ROUND)[list(n)] * k
+    back = np.array([0, 1., .25]); back -= d * (back @ d) / (d @ d); return tube(C, np.stack([th * 1.08, th * .94], 1), np.cross(back, d / np.linalg.norm(d)), 6 if not far else 4, close=(0, 1), v=(.12, 1))
+
+
+def grown(name, src, dst, dry=False):
+    """A thumb that was set on the outside of the wrist, its cut end in sight, grows out of the palm (found in clay, 30 December 2026). The same points and triangles; tip and grip stay. May be run on a finished suit; once."""
+    m = Model(os.path.join(src, name + '.glb')); book = HANDS[name]; hidden = 0
+    if m.ex.get('fingers') != 1: sys.exit(f'{name}: no fingers of ours, or grown already')
+    for s in 'RL':
+        if s not in book: continue
+        O = {**BASE, **book.get('*', {}), **book[s]}; h, A, L, _ = frame(m, s); Q = (m.a['POSITION'] - h) @ A.T; i = m.names.index('hand' + s); J, W = m.a['JOINTS_0'], m.a['WEIGHTS_0']; mine = np.where((J[:, 0] == i) & (J[:, 3] == i) & (W[:, 0] > 250))[0]; best = (9,)
+        for dz in np.arange(-.03, .04, .0005): P = ring(O, L, dz, 0)[0]; e = np.sort(np.linalg.norm(P[::5, None] - Q[mine][None], axis=2).min(1))[:-1].mean(); best = min(best, (e, dz))
+        for dz in np.arange(best[1] - .0005, best[1] + .0005, .00005): P = ring(O, L, dz, 0)[0]; e = np.sort(np.linalg.norm(P[::5, None] - Q[mine][None], axis=2).min(1))[:-1].mean(); best = min(best, (e, dz))
+        if best[0] > .001: sys.exit(f'{name} {s}: the thumb is not where it was set ({best[0] * 1000:.1f} mm)')
+        side = -1 if np.linalg.det(A) < 0 else 1; done = 0
+        for far in (0, 1):
+            P, _, F = ring(O, L, best[1], far); P1 = ring(O, L, best[1], far, True)[0]; D = np.linalg.norm(Q[mine][:, None] - P[None], axis=2); j = D.argmin(1); on = D.min(1) < .0012; X = P1; F = F if side > 0 else F[:, ::-1]; n = np.cross(X[F[:, 1]] - X[F[:, 0]], X[F[:, 2]] - X[F[:, 0]]) * side; _, inv = np.unique(np.round(X, 5), axis=0, return_inverse=True); inv = inv.ravel(); nn = np.zeros((inv.max() + 1, 3))
+            for c in range(3): np.add.at(nn, inv[F[:, c]], n)
+            nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-12); N = nn[inv][j[on]] @ A; v = mine[on]; m.a['POSITION'][v] = (h + P1[j[on]] @ A).astype(np.float32); m.a['NORMAL'][v, :3] = np.round(N * 127).astype(m.a['NORMAL'].dtype)
+            t = m.a['TANGENT'][v].astype(float); u = t[:, :3] - N * (t[:, :3] * N).sum(1, keepdims=True); u /= np.maximum(np.linalg.norm(u, axis=1, keepdims=True), 1e-9); m.a['TANGENT'][v, :3] = np.round(u * 127).astype(m.a['TANGENT'].dtype); done += len(v)
+        print(f'{name} {s}: {done} of {len(mine)} points of the thumb laid anew, found to {best[0] * 1000:.2f} mm')
+    m.ex['fingers'] = 2
+    if not dry: print('  written', m.save(os.path.join(dst, name + '.glb')) // 1024, 'KB, was', os.path.getsize(os.path.join(src, name + '.glb')) // 1024)
+
+
 if __name__ == '__main__':
     A = sys.argv[1:]; K = dict(a.split('=', 1) for a in A if '=' in a); D = os.path.join(ROOT, 'assets', 'models')
-    for n in [a for a in A if a[0] != '-' and '=' not in a]: fingers(n, K.get('from', D), K.get('to', D), '--try' in A)
+    for n in [a for a in A if a[0] != '-' and '=' not in a]: (grown if '--grow' in A else fingers)(n, K.get('from', D), K.get('to', D), '--try' in A)

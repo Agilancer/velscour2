@@ -2300,6 +2300,24 @@ Where is every weapon and off-hand thing held? The game itself is asked: each is
 { w_name: { grip: [x, y, z], up: [x, y, z] (only where the held piece does not run along y: a boomerang), grip2: [x, y, z] (the other fist on the same haft), how: 'fist' | 'bow' | 'neck' | 'bar' | 'lie' | 'rest' | 'hover' | 'hang' | 'back' | 'strap' | 'belt', by: the hero } }
 ```
 
+### `tools/forge/hale.py`
+
+```text
+Makes the suits of the heroes whole and tells their six pieces apart (the owner, 31 December 2026: "characters are equipping new armor pieces directly on top of the initial model", "missing part of their leg").
+
+    . tools/meshy/env.sh; $PY tools/forge/hale.py <suit ...>          mends and saves; no name: every suit, --jobs N side by side
+    $PY tools/forge/hale.py --look out.png <suit>                     changes nothing: a picture from Blender of what it takes for leg (grey), coat (red) and what it adds (green), and of each piece by itself
+    $PY tools/forge/hale.py --dry <suit ...>                          changes nothing, only says what it would do
+
+Three things, in Blender's own geometry (mathutils' BVH):
+  coat or leg    a generated body is one skin, and where a coat hung before a shin the two were one: the panel went with the boot. Below the knee every point is told by the way over the skin, and by colour, whether it is leg or coat; what was wrong gets the bones of what it is.
+  the leg        what the coat hid was never made: a boot with nothing above it. From the middle of each leg one looks out; where there is no skin a new one is laid in, as wide as the leg is beside the hole, painted with the leg that is there.
+  the pieces     the six pieces were cut with a hand's breadth to spare, so the breastplate had shoulder caps of its own, the boots a strip of coat, the leggings the tips of a second pair of shoes. What belongs to the neighbour goes to the neighbour; and whoever wears both has all of it.
+The whole suit (all six pieces of one kind) keeps its cloth and the bones it had, for there coat and leg were sewn well enough; it gets the missing leg and loses only what was grown from hem to shin. The new bones are for the pieces, which have points of their own for them.
+  more           cloak(): a cloak goes with the breastplate, not cut across at the belt; waist(): leggings are taken in at the belt; seat(): a seat where the cloak hid one; torn(), sole(), slivers(): nothing drawn out between two legs, no shreds; knees(): three suits had their knees in the coat.
+A suit that has been here (extras.hale) is left alone, or it would be done twice; --from <rev> starts from the suit as it lies in git there.
+```
+
 ### `tools/forge/hands.py`
 
 ```text

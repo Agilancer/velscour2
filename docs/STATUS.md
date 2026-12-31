@@ -4,6 +4,8 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
+**Armour pieces sit in their places** (31 December). The owner saw heroes who seemed to wear new armour over their old body, and one without half a leg. All 180 suits were gone over in Blender (`tools/forge/hale.py`): each of the six pieces has only what is its own (no second pair of shoulders on a breastplate, no strip of coat on a boot), and legs a coat had hidden are there. When a model came back after a lost graphics device, the bare body was drawn under the suit: cured in `src/game/body.js`. The item pictures were taken again. **Not done:** no critics have judged it; the last pass was looked at on a few suits, not on all mixed outfits; `armoury.js` was not run. Small scraps may be left at a few ankles.
+
 **New bodies for the ugliest enemies, and forty-one walking dead** (31 December). 46 enemies and guardians have a new body from the owner's Tripo Studio, with skeleton, paint and three levels of detail; 41 zombies, each with a name, a deed, a voice and a place of their own, come wherever somebody has dug. **All of them were judged by three critics from sixteen sides, and most were sent back:** 10 of 87 are approved by all three. The others are in the game all the same, because they are better than what stood there before; they are being cured and will be judged again. Which ones, and what is wrong with them: [MONSTERS.md](MONSTERS.md).
 
 | New bodies | Artist | Animator | Technical art |

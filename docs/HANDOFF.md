@@ -296,6 +296,13 @@ Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's
 
 ## 10. Where everything stands
 
+**31 December, the pieces of the suits** (`claude/hopeful-ritchie-icyn59`). `tools/forge/hale.py` has gone over all 180 suits; its head says what it does. It marks a suit (`extras.hale`) and leaves a marked one alone: to do one again, start from the suit as it was before (`--from <rev>`, the commit before this one). A whole suit keeps the bones it had, only the pieces have new ones. Next: look at mixed outfits of all twenty, front and back, run `armoury.js`, hold a critics' round.
+
+*To go on at the owner's computer (Blender and Kiln are there):* open a local session in the folder of the game, `git pull`, then
+1. `node tools/review/kiln.mjs bard`, and open Kiln Studio as [`briefs/kiln.md`](briefs/kiln.md) says. The owner stops a move and clicks on what is wrong.
+2. `$PY tools/forge/hale.py --look out.png <suit>`: a picture from Blender of what is leg (grey), coat (red) and new (green), and of every piece alone. For a true picture it needs the suit from before: put it into a folder and name that folder in `HALE_IN`.
+3. After a change of the rules: `$PY tools/forge/hale.py --from <the commit before this one> <suits>`, then `node tools/review/icons.js <class>` for the item pictures, `skins.py`, `paint.py`, `pack.py --check`, `relief.py --check`, `webs.mjs` (`part=0/3` and so on, side by side).
+
 **31 December, new bodies for the monsters** (`claude/loving-ptolemy-4a45u3`). **[MONSTERS.md](MONSTERS.md) is the running page of this job: read it first, write there after every group.** 46 bodies from the Tripo Studio and 41 walking dead are in the game, 10 of the 87 approved by all three critics, the other 77 sent back and being cured. After them come the variants, the rest of `bm` and the rest of `velscourtactics`. It is merged group by group, so that nothing is lost when the computing time runs out.
 
 **30 December, the Barbarian in the Amber Wastes** (`claude/peaceful-knuth-b0d73b`). Three changes. `choices()` in `src/game/hero.js`: under four fifths of his life, a skill with `leech` that is no blessing and no curse comes first, and while it comes round again (4 s or less) nothing is spent that would leave too little mana for it; what `choices` was is now `able()`. It touches the Barbarian (Bloodbath), the Necromancer (Blood Tithe), the Vampire, and early on the Death Knight and the Slime Lord; Paladin and Monk have no such skill. `src/data/classes.js`: his life 130, not 110. `punch` in `src/game/express.js`: each of the five that lands on the same one does half of the one before. What did not do it alone: 150 life (4.2 deaths a walk), two hundredths more life regained a second (7.5), a quarter less damage taken (8 and 6). The tool is `deaths.js`: `if=` tries a line before he sets out, `old=<commit>` walks with the code as it was there. **Chance is large:** the same seed gave 2 deaths and 13, so four walks or more before anything is believed.
@@ -552,6 +559,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**After the suits were gone over** (31 December). `paint.py` counts 34 suits above 26,000 triangles, 32 before (new: Whitewyrm, Rosewindow), because legs were added. `stowed.mjs` stops with an error and `inside.mjs` fails (147 times, 146 before): both did so with the old suits too. `webs.mjs` finds as much torn cloth as before on whole suits; it does not look at mixed ones. Small scraps were seen at the shins or ankles of a few suits (Necromancer, Death Knight, Wizard, Vampire).
+
 **`unique.mjs --all` fails, and did so before the new monsters** (31 December). It says "move too much alike: 66411", every pair at 0.000, on `main` at f0ebfbf just as on this branch: the measure of the heroes' motion reads nothing, so it compares nothing with nothing. Looks (0 alike), gestures (0 of 862) and sounds are still measured. Whoever mends it looks at how the test plays a skill since the heroes' motion lies in `src/anim/own/`. Until then rule 3 is not proved for motion.
 
 **77 of 87 new bodies are not approved** (31 December): the list and the reasons are in [MONSTERS.md](MONSTERS.md) and `docs/critics/round34` to `round39`.
@@ -790,6 +799,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**31 December, the suits.** The owner: "It looks like characters are equipping new armor pieces directly on top of the initial model", "the other is missing part of their leg", "Use blender to make sure you get all the parts for all characters fixed and put in the right places", and at the end: "Just push the seperated armor pieces and what not then push PR and merge, running out of compute." The owner also asked for Blender and Kiln on their own computer; it could not be reached from the cloud session, so Blender ran there. `kiln.mjs` works with the new suits.
 
 **31 December, new monsters.** The owner: "look at all the monsters in Velscour2 and start replacing the worst looking of enemy and boss models", "have multiple critics look at it, and if it doesn't pass their inspection from 16 different angles, use the free model regeneration until it passes the critics", "You can palette swap the skins and change them a bit after the fact to get even more enemy variants", "use all the credits", "Make sure there are plenty of zombies and zombie variants", then the rest of `bm` ("don't put the zombie kids in this game. But everything else, yes") and of `velscourtactics`, all "with the critics, fix/add animations, etc.", and "Be sure to be writing to handoff documents consistently and pushing PR and merging as groups of monsters complete, as we're running out of compute". **Open:** nearly all of it but the first two groups, [MONSTERS.md](MONSTERS.md).
 

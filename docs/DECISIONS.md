@@ -57,6 +57,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** An online room that ran out is opened again by its host under the same code, never under a new one: the invitation is already in somebody's messages.
 
 ## Interface
+- **O** The hero's outline is royal purple, and every outline may have one of twenty colours. **S** All twenty are bright: a line one pixel wide in a dark shade cannot be seen in this game's dark.
 - **S** In a fight the party's badge says how many are in, not the code: the code is needed when inviting, and there one touch shows it.
 - **S** Orbs, sculpted iron and bone, `Cinzel` and `Grenze Gotisch`: the genre's own furniture, made by us in 3D and photographed. Flat boxes with gold lines were thrown out after the owner said the interface "really needs work".
 - **S** Panels hide the world behind them: readable, and the battery rests.

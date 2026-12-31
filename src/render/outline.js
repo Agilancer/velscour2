@@ -54,22 +54,32 @@ void main(){
   gl_FragColor = vec4(uC, 1.);
 #endif
 }`;
-const FRIEND = [.12, 1, .27], ENEMY = [1, .10, .07];
+/** The twenty colours a line may have. One channel of each is full: the mask keeps the number of the body in the brightest one (mat, below) and post.js takes it out again, so a darker shade would come out as this one all the same. */
+export const HUES = Object.fromEntries([
+  ['blood', 'Blood red', '#ff1a12'], ['ember', 'Ember', '#ff5c1f'], ['amber', 'Amber', '#ff981a'], ['gold', 'Gold', '#ffc82e'], ['candle', 'Candlelight', '#ffe08f'],
+  ['sulphur', 'Sulphur', '#f2ff33'], ['bile', 'Bile', '#a2ff1f'], ['green', 'Green', '#1fff45'], ['verdigris', 'Verdigris', '#1fffa4'], ['turquoise', 'Turquoise', '#1fffee'],
+  ['ice', 'Ice', '#a8eeff'], ['sky', 'Sky', '#38b8ff'], ['royalblue', 'Royal blue', '#2e62ff'], ['royal', 'Royal purple', '#7f2bff'], ['lavender', 'Lavender', '#b9a0ff'],
+  ['orchid', 'Orchid', '#d05cff'], ['magenta', 'Magenta', '#ff1fe0'], ['rose', 'Rose', '#ff3f8e'], ['blush', 'Blush', '#ffa6c4'], ['white', 'White', '#ffffff'],
+].map(([id, name, css]) => [id, { name, css, c: [1, 3, 5].map((i) => parseInt(css.slice(i, i + 2), 16) / 255) }]));
+/** Who can have a line: the name in the settings, and the colour nobody had to choose. Loot without a choice shines in the colour of its rarity. */
 export const CHARACTERS = {
-  me: ['The hero', FRIEND], pets: ['Pets and servants', FRIEND], folk: ['Townsfolk and allies', FRIEND],
-  foes: ['Enemies', ENEMY], elites: ['Champions and gods', ENEMY],
+  me: ['The hero', 'royal'], mates: ['Other players', 'green'], pets: ['Pets and servants', 'green'], folk: ['Townsfolk and allies', 'green'],
+  foes: ['Enemies', 'blood'], elites: ['Champions and gods', 'blood'],
 };
-export const EXTRAS = { loot: ['Loot', [1, 1, 1]], vermin: ['Vermin', [1, .84, .3]] };
+export const EXTRAS = { loot: ['Loot', null], vermin: ['Vermin', 'candle'] };
 const KINDS = { ...CHARACTERS, ...EXTRAS };
+/** The colour of a kind as it stands in the settings (want.hues holds only what was chosen); null: loot by its rarity. */
+export const hueOf = (want, kind) => HUES[want.hues?.[kind]] || HUES[KINDS[kind][1]] || null;
 
 /** The old menu saved a snapshot of every row, even when only loot changed. Upgrade the two stock presets, keeping custom choices. */
 export function lineSettings(saved) {
-  const usual = { characters: 1, me: 2, pets: 2, folk: 2, foes: 2, elites: 2, loot: 0, vermin: 2 };
+  const hues = Object.fromEntries(Object.entries(saved?.hues || {}).filter(([k, v]) => KINDS[k] && HUES[v]));
+  const usual = { characters: 1, me: 2, mates: saved?.me ?? 2 /* they had the hero's switch once */, pets: 2, folk: 2, foes: 2, elites: 2, loot: 0, vermin: 2 };
   if (saved && saved.characters == null && saved.me === 1 && saved.foes === 0 &&
       ((saved.pets === 1 && saved.elites === 1) || (saved.pets === 0 && saved.elites === 0))) {
-    return { ...usual, loot: saved.loot ?? usual.loot, vermin: saved.vermin ?? usual.vermin };
+    return { ...usual, mates: 2, loot: saved.loot ?? usual.loot, vermin: saved.vermin ?? usual.vermin, hues };
   }
-  return { ...usual, ...saved };
+  return { ...usual, ...saved, hues };
 }
 
 const NOBODY = { value: new THREE.Vector3() }; let feet = 0;          // what is held goes up with its bearer (HELD in surface.js)
@@ -84,9 +94,8 @@ export class Outline {
   // The brightest channel is a body number in the 8-bit mask. All meshes under a root get the same number.
   // Post normalizes it back out of the colour. Loot and vermin keep full intensity. Depth belongs to the mask
   // alone, so a nearer character wins at a crossing even when both are behind a wall.
-  mat(root, c, slot, shy, skin, b, map, foot = NOBODY) {
+  mat(root, c, actor, slot, shy, skin, b, map, foot = NOBODY) {
     // Cache per root, not per position in the list. Passing a crowd must not give every mesh a new material.
-    const actor = c === FRIEND || c === ENEMY;
     const key = `${actor ? root.id : c.join()}/${foot.n ||= ++feet}/${shy}/${!!skin}/${map?.id}/${shy ? b.center.x + ':' + b.center.y + ':' + b.center.z + ':' + b.radius : ''}`;
     let mat = this.mats[key];
     if (!mat) {
@@ -99,8 +108,8 @@ export class Outline {
     if (actor) mat.uniforms.uC.value.fromArray(c).multiplyScalar((254 - slot % 128) / 255);
     return mat;
   }
-  /** Ask for a line round everything under `root`. kind: see KINDS; c: a colour of its own. */
-  add(kind, root, c = KINDS[kind][1]) { const w = this.want[kind]; if (w && root?.visible) this.list.push(root, w === 1, c); }
+  /** Ask for a line round everything under `root`. kind: see KINDS; c: a colour of its own where the settings name none. */
+  add(kind, root, c) { const w = this.want[kind]; if (w && root?.visible) this.list.push(root, w === 1, hueOf(this.want, kind)?.c || c || HUES.white.c, kind in CHARACTERS); }
   /** A body can be loading, out of view, or dissolved. Leave those out even in Always mode. */
   body(kind, b) { if (b?.root && (b.u?.uGone?.value ?? 0) < .95) this.add(kind, b.root); }
   /** Draw the patches; true if there are any. */
@@ -118,13 +127,13 @@ export class Outline {
     this.depth.value = depth; this.px.z = C.near; this.px.w = C.far;
     const a = R.getClearAlpha();
     try {
-      for (let i = 0; i < L.length; i += 3) { const take = (o) => {
+      for (let i = 0; i < L.length; i += 4) { const take = (o) => {
         const M = o.material;
         if (!o.isMesh || !M?.userData?.u || o.userData.noLine) return;
         const g = o.geometry;
         if (L[i + 1] && !g.boundingSphere) g.computeBoundingSphere();
         K.push(o, M);
-        o.material = this.mat(L[i], L[i + 2], i / 3, L[i + 1], o.isSkinnedMesh, g.boundingSphere, M.alphaTest > 0 ? M.map : null, o.userData.held ? M.userData.u.uFoot : undefined);
+        o.material = this.mat(L[i], L[i + 2], L[i + 3], i / 4, L[i + 1], o.isSkinnedMesh, g.boundingSphere, M.alphaTest > 0 ? M.map : null, o.userData.held ? M.userData.u.uFoot : undefined);
         ch.push(o);
       }; L[i].traverseVisible(take); for (const o of L[i].userData.also || []) if (o.visible) take(o); }      // also: what is his and stands beside him in the world (the Lancer's banner): one figure, one line
       if (!ch.length) return (this.on = false);

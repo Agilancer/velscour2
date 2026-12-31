@@ -17,6 +17,12 @@ const args = Object.fromEntries(process.argv.slice(2).map(s => s.split('=')));
       const { Game } = await import('/src/game/game.js');
       const st = new Stage(canvas, q), post = st.post, lines = post.lines;
       check(lines.want.characters === 1, 'Default off');
+      const { HUES, CHARACTERS, EXTRAS, hueOf } = await import('/src/render/outline.js'), ids = Object.keys(HUES);
+      check(ids.length === 20 && new Set(ids.map((k) => HUES[k].css)).size === 20, 'Not twenty colours');
+      check(ids.every((k) => Math.max(...HUES[k].c) === 1), 'A colour the pass cannot draw as it is shown');
+      check(hueOf(lines.want, 'me') === HUES.royal && hueOf(lines.want, 'foes') === HUES.blood && hueOf(lines.want, 'mates') === HUES.green && !hueOf(lines.want, 'loot'), 'Default colours');
+      const chosen = lineSettings({ characters: 1, me: 0, hues: { foes: 'sky', me: 'no such colour', nobody: 'sky' } });
+      check(chosen.hues.foes === 'sky' && Object.keys(chosen.hues).length === 1 && hueOf(chosen, 'me') === HUES.royal && chosen.mates === 0, 'Saved colours');
       for (const old of [0, 1]) {
         const migrated = lineSettings({ me: 1, foes: 0, elites: old, pets: old, loot: 2, vermin: 0 });
         check(migrated.foes === 2 && migrated.elites === 2 && migrated.loot === 2 && !migrated.vermin, 'Old preset');
@@ -46,19 +52,33 @@ const args = Object.fromEntries(process.argv.slice(2).map(s => s.split('=')));
         let last = '';
         for (let i = 0; i < width; i++) {
           const [r, g, b] = row.subarray(i * 4, i * 4 + 3);
-          const c = r > 160 && g < 100 && b < 100 ? 'R' : g > 160 && r < 100 && b < 130 ? 'G' : '';
+          const c = r > 80 && r < 170 && g < 90 && b > 200 ? 'P' : r > 160 && g < 100 && b < 100 ? 'R' : g > 160 && r < 100 && b < 130 ? 'G' : '';
           if (c && c !== last) edges.push(c);
           last = c;
         }
         return edges.join('');
       }
       const on = await draw();
-      check(on === 'GGRRRGG', 'Missing or extra edges ' + on);
+      check(on === 'PPRRRGG', 'Missing or extra edges ' + on);
       check(foe.body.root.children[0].material === mat, 'Material was not restored');
       lines.want.characters = 0;
       check(!await draw() && !lines.on, 'Selected target or stale mask still visible');
       lines.want.characters = 1;
       check(await draw() === on, 'Did not restore after toggle');
+      // Every colour reaches the screen as the settings show it, for whoever may have one, and the next frame has it.
+      const solo = { hero: { ...hero, dead: true }, foes: [], allies: [], town: { all: [] }, vigil: { ready: true, outlines: (l) => l.add('vermin', friend.body.root) }, loot: { all: [] } };
+      const seen = async (kind, id) => {
+        const G2 = { ...solo };
+        if (kind === 'me') G2.hero = hero; if (kind === 'mates') G2.party = { others: () => [friend] }; if (kind === 'pets') G2.allies = [{ ...friend, team: 0 }]; if (kind === 'folk') G2.town = { all: [friend] };
+        if (kind === 'foes') G2.foes = [friend]; if (kind === 'elites') G2.foes = [{ ...friend, champion: true }]; if (kind === 'loot') G2.loot = { all: [{ g: friend.body.root, x: hero.x, z: hero.z, it: { q: 0 } }] };
+        if (kind !== 'vermin') G2.vigil = {}; if (kind === 'loot') lines.want.loot = 2; lines.want.hues[kind] = id;
+        Game.prototype.outlines.call(G2, lines); post.render(scene, camera, { near: [] }, 0);
+        const row = await st.R.readRenderTargetPixelsAsync(result, 0, Math.floor(post.h / 2), post.w, 1, device.on ? 0 : new Uint8Array(post.w * 4)), c = HUES[id].c; let far = 999;
+        for (let i = 0; i < post.w; i++) far = Math.min(far, Math.max(...c.map((v, k) => Math.abs(v * 255 - row[i * 4 + k]))));
+        delete lines.want.hues[kind]; lines.want.loot = 0; return far;
+      };
+      for (const kind of Object.keys({ ...CHARACTERS, ...EXTRAS })) for (const id of ids) { const far = await seen(kind, id); check(far < 16, `${kind} in ${id} is off by ${far}`); }
+      check(await draw() === on, 'Colours did not go back');
       hero.dead = true; friend.body.root.visible = false; boss.dead = true;
       check(await draw() === 'RR', 'Hidden and dead bodies');
       // Pooled bodies can move between roles without changing their model or root.

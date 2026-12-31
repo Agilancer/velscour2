@@ -102,6 +102,7 @@ export class Powers {
   /** A skill has just been used. */
   used(k, t, x, z) {
     const h = this.h, F = this.F, g = GROUP[k.kind], c = { k, t, x, z, el: k.el, u: t }; if (F.has('many')) { if (this.last.includes(k.id)) { if (!k.m.free) this.run = 0; } else this.run = Math.min(6, (this.run || 0) + 1); this.last.push(k.id); if (this.last.length > 4) this.last.shift(); }
+    if (k.m.chant && (h.chants = (h.chants || 0) + 1) % 4) return;                    // what is thrown twice a second counts as one use in four, or everything that waits for a cast would never stop
     if (F.has('freesteps') && g === 'step') h.hp = Math.max(1, h.hp - h.hpMax * .03); if (F.has('bell') && this.bell > 11.9) { this.bell = 0; h.G.sound('bell', h.x, h.z, .8); h.G.banner('The Hour', GOLD, .8); for (let i = 1; i < 5; i++) this.again_(k, 100, t, x, z, i * .16); this.shows = 0; } if (F.has('twin') && !k.m.free && ++this.casts % 4 === 0) { this.shadow(k); this.again_(k, 70, t, x, z, .3); }
     this.fire('cast', c); if (g === 'step') this.fire('step', c); if (k.kind === 'curse') this.fire('curse', c);
   }

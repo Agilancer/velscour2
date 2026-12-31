@@ -10,7 +10,7 @@ export const SKILLDATA = {
     // Tree 0: Holy Wrath (Hammerdin & Holy Caster)
     [
       'Holy Bolt|proj|holy|bolt|free wc=0.8 pierce',
-      'Blessed Hammer|orbit|holy|hammer|spiral n=2 dur=2.8 pow=0.82',
+      'Blessed Hammer|orbit|holy|hammer|chant n=3 dur=2.8 cd=0 mana=0.6 pow=1.2',
       'Consecration|zone|holy|holy|r=1.35 dur=6 heal pow=0.35',
       'Fist of the Heavens|strike|holy|lightning|n=4 pow=0.58 cd=2.5',
       'Judgment Beam|beam|holy|laser|dur=1.6 range=1.2 pow=0.95',

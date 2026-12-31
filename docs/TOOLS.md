@@ -364,7 +364,7 @@ Every keeper of Herrington Hollow as one sees them while trading: does the head 
 ```text
 A hero with all his moves as one plain GLB, to be looked at in Kiln Studio: there the owner stops a move, clicks on the body and writes what is wrong. It is the drawn hero, not the file: dressed, armed, with twist bones and cloth, thirty pictures a second as the game's own rig makes them.
   node tools/review/kiln.mjs barbarian [only=swing1,slam] [lod=0] [out=kiln-studio] [stage=final]        writes <out>/<hero>/<hero>_<stage>.glb (never committed: .gitignore). stage=original for a before: Studio shows both as steps of one model
-  then: python <kiln>/studio/studio.py kiln-studio --asset <hero>/<hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
+  then: python <kiln>/studio/studio.py kiln-studio --asset <hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
 ```
 
 ### `tools/review/land.js`
@@ -420,7 +420,7 @@ The critics' sheets for motion: every hero from eight sides and from above, Afte
 
 ```text
 What the owner wrote on a hero in Kiln Studio, with the move and the second it was written at. Studio keeps the spot, the bone, the camera and a picture, but not which move was playing: that is found here, by asking at which moment of which move that spot of that bone was at that place in the room.
-  node tools/review/notes.mjs barbarian [all=1: closed ones too] [out=kiln-studio]        after a cure: node tools/review/kiln.mjs barbarian, then answer the note (reply_to_note, or in Studio)
+  node tools/review/notes.mjs barbarian [all=1: closed ones too] [save=1: notes, pictures and a page into docs/briefs/kiln_notes/<hero>, for the repository] [out=kiln-studio]        after a cure: node tools/review/kiln.mjs barbarian, then answer the note (reply_to_note, or in Studio)
 ```
 
 ### `tools/review/pairs.py`
@@ -827,6 +827,13 @@ The milliseconds are those of a machine without a card and mean nothing; that ev
 ```text
 node tools/tests/bestiary.js [part=1/4] [ids=mourner,uc_rider]     the bestiary (bestiary.html): every enemy opens, and every move of each runs from first to last without an error, a number that is no number or a body that flies apart; the list and the portraits are whole.
 All of them: part=1/4 ... part=4/4 side by side, two to three minutes. The page alone (tabs, search, slider, the next enemy, a link that is opened again): part=page, a quarter of a minute.
+```
+
+### `tools/tests/bites.mjs`
+
+```text
+Does the BLADE meet the foe? The foe stands before him. At the instant of the hit: how far the head of the axe is out before the fist, and how far the edge looks away from the foe (0: straight at him, 90: he gets the flat, 180: the back of the axe). And as long as the axe is still out there after the hit: does it go on looking at him? No browser.
+  node tools/tests/bites.mjs [heroes with axes: barbarian] [v=1: every blow] [only=swing2 show=L: from picture to picture]
 ```
 
 ### `tools/tests/bloom.js`

@@ -98,3 +98,13 @@ The two [should]s: Halric's head no longer sinks into the fur, cured. Ilse's wri
 - Dain, Greta | `chip`, `hammer2`: the arm shoots from the waist to overhead within 0.3 s and the trunk does not help -> 0.5 s up, trunk 10 back first.
 - Bjorn (8.0) | "glad", row 2, picture 16 to row 3, picture 1: bows about 35 under the pack until it rides over his head -> 20.
 - Pip | "glad", arms overhead: the cloak hides both shoulders; whether they rise with the arms cannot be seen here.
+
+### Group C, second look: Ilse, Halric, Bramble, Maeve
+Seen: one sheet each, from the front at an angle, a picture every 0.3 s. No side, back or top view; angles are read by eye; nothing was run. No [must] is left on what is shown.
+1. **Ilse 8.0 APPROVE.** Cured: in "tell" the hand comes up once, to the face, for one picture (row 1, picture 10), and no longer hangs above the hood; "idle" is quiet. At this size the wrist itself cannot be measured.
+2. **Halric 8.0 APPROVE.** Cured: in "tell" (row 1, pictures 8 to 16) the hands work between belt and breast, the upper arms stay low, and the pumping to shoulder height is gone.
+3. **Bramble 8.0 APPROVE.** Cured, with little to spare: in "listen" (row 3, picture 14 to row 4, picture 4) the head stays above the shoulders, trunk about 25 to 30 forwards, the free arm down by the thigh. Whether that hand bears weight is not shown.
+4. **Maeve 8.2 APPROVE.** Cured: down over about 1.2 s (row 3, pictures 4 to 8; row 4, pictures 11 to 15), the last part the slowest; up in about 1.2 s (row 4, pictures 3 to 7), feet in place.
+- [should] front | Halric "ask", row 2, pictures 13 to 14: arm from hanging to shoulder height in 0.3 s, trunk about 20 aside -> 0.6 s, upper arm 60, trunk 15. Ilse "ask", row 2, pictures 9 to 10: the same.
+- [should] front | Ilse "hear", row 1, pictures 14 to 16: bows about 35 within 0.6 s -> 20.
+- [should] front | Bramble "listen": 5 to 10 less in the trunk would make it easy for an old back.

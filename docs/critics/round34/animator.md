@@ -97,3 +97,15 @@ Below 8, each with one [must]:
 9. `cheer` (Bess, Pip, Greener): both arms up 1.5 to 1.8 s, one picture → two pumps.
 
 Across: hands without a job. What is left is at the wrist or in the palm: a held hand without `hR` (Ilse), a tool's motion without a tool (Finn, Nell, Ferris, Ulf).
+
+## Group C, second look
+
+Seen: `court9/folk/folk_ilse`, `folk_finn`, `folk_nell`, `folk_ferris`, the changed moments enlarged. Pictures only, three a second. Not labelled on the sheets, so not judged by name: `talk` (Nell), `stand` (Finn, Ferris).
+
+- **Ilse: 8 APPROVE.** CURED: no hand is held folded beside the hood any more; `idle` stands with loose arms and straight wrists. [should] `tell` picture 5 (row 1 picture 10): at the top of the weighing the right wrist still folds by about 80 degrees, for one picture, in passing → `hR` within 30 degrees there.
+- **Finn: 8 APPROVE.** CURED: the broomless sweep is gone. `strap` is a hand laid on the left breast, wrist straight, boots still; the hand on the hip after it is his. [should] He wears no strap and the hand lies still for 1.8 s → rub once towards the shoulder, 5 cm and back.
+- **Nell: 8 APPROVE.** CURED: no chopping with an open hand. `weigh` reads as one hand laid on the other forearm, both wrists straight. [should] Nothing is weighed: seven pictures alike → right palm up, 6 cm up and down once, the head after it.
+- **Ferris: 7.5 REJECT.** The rodless fishing is gone, but [must] `peer2` (row 4 pictures 3 to 9, about 1.8 s): the hand that should shade his eyes stands at collar height beside the chin, brow and eyes free above it; in the outline it is a hand at the throat, not a look over the pond → in the held keys raise the hand by about 12 cm and bring it in to the face: edge of the forefinger at the right brow, 3 to 5 cm before the forehead, palm down, wrist within 20 degrees, elbow at shoulder height and out to the side; check it from the game camera, which draws a hand held far forward lower than it is.
+
+**Ferris, third look: 8 APPROVE.** Seen: `peer2` enlarged and his sheet. CURED: the hand stands with its fingertips at brow height, about 5 cm off the face, elbow out at shoulder height, for the whole hold; in the outline it is a man looking out over the pond, no longer a hand at the throat. The way up and down is clean, the boots stay.
+[should] The hand is cupped and upright beside the eye rather than a flat roof over it, and it stays where it is while the head turns to the front, so at the end it is beside the temple → palm down by about 40 degrees more, fingers straight, and let the hand follow the turn of the head.

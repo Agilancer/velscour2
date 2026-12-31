@@ -90,3 +90,9 @@ Should (keeps nobody from 8):
 3. [should] Finn, glad, row 2 picture 14 to row 3 picture 2 (`jig`): deep in the knees, in profile, both forearms level: he sits on a chair that is not there → `*.6`, and one arm above the other.
 4. [should] Grinner, hail 4-5: the green hand lies before his own bush of hair and is lost in it → hand 15 cm further out.
 5. [should] Bjorn, hail 2: on the way up the forearm crosses beard and mouth for one picture → lead the hand up outside the shoulder.
+
+## Group C, second look
+Seen: the sheets of Kestrel and Hale, and `thumb` large from the front and the side (Kestrel, Hale, Stevie), with crops.
+- **Kestrel: 8 APPROVE.** [must] CURED: glad, row 3, pictures 9-13: elbow low and bent, forearm rising about 45 degrees, a closed fist at the height of the shoulder and higher than the elbow. Nothing sags; it reads as a raised fist, "well done".
+- **Hale: 8 APPROVE.** [must] CURED: the same raised forearm in the large strip, hand above the elbow. In his own sheet `glad` fell on another gesture (hand to the belly), which is sound too; his thumb I judged from the large strip only.
+- [should] both: still no thumb to be seen, only a fist, and from straight ahead the forearm is foreshortened to a stump → forearm 15-20 degrees steeper, thumb bone straightened and upward.

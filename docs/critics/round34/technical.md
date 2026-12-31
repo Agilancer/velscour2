@@ -106,3 +106,9 @@ The rest, all [should]:
 5. Bramble, `listen` (row 3, picture 15 to row 4, picture 4): hands before the mouth, hair over the brow, no face for 1.5 s → hands 10 cm lower.
 
 Across group C: [should] a gesture made for one person (`light` for Zafir, narrow sleeve, stone in hand) is lent to another with other sleeves and nothing in the hand → before lending, one look at the borrower with the arm at its highest.
+
+## Group C, second look
+
+Looked at: `court9/folk/folk_ilse`, `folk_agnes`, with crops. One side only, a third to the front.
+- **Ilse (folk_ilse): 8 APPROVE.** Cured: no hook above the shoulder, no stiff wedge, no drawn-out cuff in `tell` or `idle`; the hands weigh and offer at breast height and clear of the body. [should] `tell` (row 1, picture 10): for one picture the dark hand is still a hook beside the hood → hand 15 cm lower. [should] `idle` (row 4, pictures 1 to 14): the right arm is not to be seen, neither sleeve nor cuff, about 4 s → elbow 15° outwards, so that the white cuff shows.
+- **Agnes (folk_agnes): 8 APPROVE.** Cured: in `stand`, `idle`, `hear` and `glad` the end of the belt lies on the skirt and follows its slope; only the tip still breaks the outline, by a finger's breadth, and at phone size it is a fold. [should] `glad` (row 3, pictures 2 to 9): a black patch under the cloak at her left hip, as big as a hand → look whether it is shadow or a hole; if a hole, close it with skirt cloth.

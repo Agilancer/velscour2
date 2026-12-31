@@ -60,8 +60,8 @@ What was changed after the verdict. "Seen" means that the author looked at it af
 | `v_cove_liar` | his lantern has two bones of its own and swings from his fingers (`chains` in `bodies.py`, `hangs` in `src/lands/wreckers_cove/foes.js`); not seen yet |
 | `dead_` abbess, icicle, leechmother, nurse, potter, purser, shroud, slagback, stoker, tallow, webbed, wife | rebuilt after round 44: hems split by two strides, ice in its own colours, veil in 27 folds, thinner silk, other falls |
 | `band_` bailiff, doorman, knocker, nanny, pike, piper, snatcher, templebuck, wick | rebuilt after round 46: grips, deeds, falls, a sack instead of guts, the cage on the belt |
-| all of `house_` but the four approved | round 47: **held by the grip** (see "Known at the root"), whatever they hold is duller and darker than the head, the ladle right way up, a wooden pail for the painter, jars outside the belly, a chain for the Keeper, a wheel-headed mace and a wheel on the back for the Clockmaker, moss a third as much, new words for five blows |
-| all of `watch_` but the five approved | round 48: the same grips and the same dulling, bucket in ox-blood, the glass man dark with pale crown and fists, grey iron for the butcher, the jailer in three colours, grooves between the three faces, new words for seven blows |
+| all of `house_` but the four approved | round 47: **held by the grip** (see "Known at the root"), whatever they hold is duller and darker than the head, the ladle right way up, a wooden pail for the painter, jars outside the belly, a chain for the Keeper, a wheel-headed mace and a wheel on the back for the Clockmaker, moss a third as much, new words for five blows (seen: captain, framer, kennelmaster, star reader, great work: every one strikes before himself now) |
+| all of `watch_` but the five approved | round 48: the same grips and the same dulling, bucket in ox-blood, the glass man dark with pale crown and fists, grey iron for the butcher, the jailer in three colours, grooves between the three faces, new words for seven blows (seen: bridgeman, brine, garrow, mask duke, warrant) |
 
 The four and five that are approved were built again too, with the better grips and duller weapons; nothing else about them was changed.
 
@@ -84,6 +84,7 @@ The four and five that are approved were built again too, with the better grips 
 | watch_sinker | a dead forearm holds the iron ball 50 cm up | forearm and hand along the floor from `'fall'` on |
 | watch_pinion | right arm wrung backwards when he walks | `keep: { right: .9, left: .9 }` with `aR: [.44, -.86, .06]`, `fR: [.26, -.62, .72]` |
 | watch_warden | the stump of a neck stands up behind the head | cut it at the collar and close the hole |
+| portraits | the picture in the bestiary cuts off the heads of `watch_lens`, `house_clockmaker` and `house_quartermaster`, because something wide or high stands on them | a wider frame for them in `tools/review/foefaces.js`, then `ids=...` |
 | watch_dune | the eyes were smeared shut | sockets with a small light are painted in; look whether they read |
 
 **Beasts of group 1 that are not ready (8):** wisp_toad (tongue not seen in his deed), chitin_emperor (stays a dome when he dies), azimuth_mantis (does not lie on its side), grate_gnawer (tail stands up in rise and fall), hunt_calf (elbow over the back, sinks when it rises), cure_cow (barrel in the floor when it rises), court_hound (eye hollows lost in the veil), trial_alpha (pale; glow of the eyes not looked at from afar). Sisters that share a body and were not built again: gulch_jackal, ebb_jackal, lapis_ear, trial_wolf, erg_king, khep_khepra, abbey_mule, char_hen (erg_king and khep_khepra fail with "the sheet is too small").

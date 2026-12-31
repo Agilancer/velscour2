@@ -5,7 +5,7 @@
       "id": "n_cafb3b4dd470",
       "kind": "pin",
       "text": "The axe is hitting the target with the side of the axe head instead of hitting them with the blade, like you're supposed to use an axe to attack enemies.",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:23:12+00:00",
       "version": {
@@ -94,13 +94,29 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_cafb3b4dd470.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_cafb3b4dd470_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05c8529d5",
+          "by": "answer",
+          "at": "2026-12-31T11:50:56+00:00",
+          "text": "Bash now lands with the edge. The blade looks at the target from the hit (.39) to .60 and the axe stays in him instead of flying on past.",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_cafb3b4dd470_r_cbf05c8529d5.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_cafb3b4dd470_r_cbf05c8529d5_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:56+00:00"
     },
     {
       "id": "n_cafb772d455b",
       "kind": "pin",
       "text": "His arm is all kinds of messed up.  Fix it.",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:23:27+00:00",
       "version": {
@@ -189,13 +205,29 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_cafb772d455b.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_cafb772d455b_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05cad5eae",
+          "by": "answer",
+          "at": "2026-12-31T11:50:56+00:00",
+          "text": "The arm is stretched towards the target now, no longer folded across the body with the elbow turned out.",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_cafb772d455b_r_cbf05cad5eae.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_cafb772d455b_r_cbf05cad5eae_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:56+00:00"
     },
     {
       "id": "n_cafd153d70d4",
       "kind": "pin",
       "text": "This is an axe swing, why aren't you hitting the target with your axe blade?  Your just punching it seems like.  Come on, you're dual wielding hatchets.",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:25:13+00:00",
       "version": {
@@ -284,13 +316,29 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_cafd153d70d4.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_cafd153d70d4_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05cba6464",
+          "by": "answer",
+          "at": "2026-12-31T11:50:56+00:00",
+          "text": "No more punching: the axe head is well out before the fist and comes down on the target, edge first (hit at .33).",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_cafd153d70d4_r_cbf05cba6464.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_cafd153d70d4_r_cbf05cba6464_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:56+00:00"
     },
     {
       "id": "n_cafdf2ef8d1e",
       "kind": "pin",
       "text": "Another axe blade not hitting the target",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:26:10+00:00",
       "version": {
@@ -379,13 +427,29 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_cafdf2ef8d1e.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_cafdf2ef8d1e_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05cca8b3f",
+          "by": "answer",
+          "at": "2026-12-31T11:50:56+00:00",
+          "text": "The right axe is turned in the fist: its edge is 23 degrees off the target at the hit (.285), it was 43 to 70.",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_cafdf2ef8d1e_r_cbf05cca8b3f.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_cafdf2ef8d1e_r_cbf05cca8b3f_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:56+00:00"
     },
     {
       "id": "n_cafe1ece1740",
       "kind": "pin",
       "text": "And what the fuck is this supposed to be hitting?",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:26:21+00:00",
       "version": {
@@ -474,13 +538,29 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_cafe1ece1740.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_cafe1ece1740_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05cd8ca65",
+          "by": "answer",
+          "at": "2026-12-31T11:50:56+00:00",
+          "text": "Nothing, you were right. The left axe is a guard before his belly now and no longer points out to the side.",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_cafe1ece1740_r_cbf05cd8ca65.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_cafe1ece1740_r_cbf05cd8ca65_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:56+00:00"
     },
     {
       "id": "n_cafeb2266d7b",
       "kind": "pin",
       "text": "Janky arm",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:26:59+00:00",
       "version": {
@@ -569,13 +649,29 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_cafeb2266d7b.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_cafeb2266d7b_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05cf0bbd1",
+          "by": "answer",
+          "at": "2026-12-31T11:50:57+00:00",
+          "text": "The left arm goes forward and lower, the axe stands upright in the fist and its edge stays on the target until .56.",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_cafeb2266d7b_r_cbf05cf0bbd1.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_cafeb2266d7b_r_cbf05cf0bbd1_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:57+00:00"
     },
     {
       "id": "n_caff57ae0e34",
       "kind": "pin",
       "text": "What in the fuck is going on here?",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:27:41+00:00",
       "version": {
@@ -664,13 +760,29 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_caff57ae0e34.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_caff57ae0e34_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05cfe63d5",
+          "by": "answer",
+          "at": "2026-12-31T11:50:57+00:00",
+          "text": "Both axes now come down side by side on the same target instead of left and right of him. Hit at .45.",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_caff57ae0e34_r_cbf05cfe63d5.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_caff57ae0e34_r_cbf05cfe63d5_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:57+00:00"
     },
     {
       "id": "n_cafffbcaf83e",
       "kind": "pin",
       "text": "What are these even hitting?!",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:28:23+00:00",
       "version": {
@@ -759,13 +871,29 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_cafffbcaf83e.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_cafffbcaf83e_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05d0f7ba3",
+          "by": "answer",
+          "at": "2026-12-31T11:50:57+00:00",
+          "text": "They stay in the target after the hit now. On the way home the hafts still open into a V, one critic would like them closer.",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_cafffbcaf83e_r_cbf05d0f7ba3.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_cafffbcaf83e_r_cbf05d0f7ba3_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:57+00:00"
     },
     {
       "id": "n_cb0113ded9d8",
       "kind": "pin",
       "text": "WHAT THE FUCK EVEN IS THIS?",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:29:35+00:00",
       "version": {
@@ -854,13 +982,29 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_cb0113ded9d8.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_cb0113ded9d8_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05d1cfa8c",
+          "by": "answer",
+          "at": "2026-12-31T11:50:57+00:00",
+          "text": "Both axes lie level in the turn, and he really spins here now, as he does in the game. The left arm is set by hand. The critics still find his arms a little stiff; tell me if you want it freer.",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_cb0113ded9d8_r_cbf05d1cfa8c.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_cb0113ded9d8_r_cbf05d1cfa8c_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:57+00:00"
     },
     {
       "id": "n_cb015263e1ff",
       "kind": "pin",
       "text": "WHAT ARE YOU EVEN HITTING?  WHY IS IT POINTED THAT WAY?!",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:29:51+00:00",
       "version": {
@@ -949,13 +1093,29 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_cb015263e1ff.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_cb015263e1ff_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05d2e99fb",
+          "by": "answer",
+          "at": "2026-12-31T11:50:57+00:00",
+          "text": "Both edges lead the spin. Part of it was this viewer: it showed him standing still, so the left axe seemed to cut backwards.",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_cb015263e1ff_r_cbf05d2e99fb.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_cb015263e1ff_r_cbf05d2e99fb_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:57+00:00"
     },
     {
       "id": "n_cb01cdb224cf",
       "kind": "pin",
       "text": "AXE NOT HITTING WITH BLADE AGAIN",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:30:22+00:00",
       "version": {
@@ -1044,13 +1204,29 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_cb01cdb224cf.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_cb01cdb224cf_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05d3dccb1",
+          "by": "answer",
+          "at": "2026-12-31T11:50:57+00:00",
+          "text": "Same cure as note 1: at .59 the edge is still on the target.",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_cb01cdb224cf_r_cbf05d3dccb1.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_cb01cdb224cf_r_cbf05d3dccb1_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:57+00:00"
     },
     {
       "id": "n_cb01efb7c62b",
       "kind": "pin",
       "text": "Janky gimp arm",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:30:31+00:00",
       "version": {
@@ -1139,13 +1315,29 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_cb01efb7c62b.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_cb01efb7c62b_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05d4ca666",
+          "by": "answer",
+          "at": "2026-12-31T11:50:57+00:00",
+          "text": "Same cure as note 2: the arm stays stretched after the hit and goes home from there.",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_cb01efb7c62b_r_cbf05d4ca666.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_cb01efb7c62b_r_cbf05d4ca666_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:57+00:00"
     },
     {
       "id": "n_cb02c0f05417",
       "kind": "pin",
       "text": "WHY IN THE FUCK DO YOU HAVE SO MANY ATTACKS ENDING WITH THE HATCHET BLADE FACING THE WRONG FUCKING WAY?!",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:31:25+00:00",
       "version": {
@@ -1234,13 +1426,29 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_cb02c0f05417.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_cb02c0f05417_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05d5c0724",
+          "by": "answer",
+          "at": "2026-12-31T11:50:57+00:00",
+          "text": "Every blow he has was checked for this, not only this one: at the hit and after it the edge faces the target. In Leap Attack it stays on him right through the landing.",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_cb02c0f05417_r_cbf05d5c0724.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_cb02c0f05417_r_cbf05d5c0724_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:57+00:00"
     },
     {
       "id": "n_cb02eb1c26ba",
       "kind": "pin",
       "text": "WHAT THE FUCK GIMPY ARM",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:31:35+00:00",
       "version": {
@@ -1329,13 +1537,29 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_cb02eb1c26ba.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_cb02eb1c26ba_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05d6bbe44",
+          "by": "answer",
+          "at": "2026-12-31T11:50:57+00:00",
+          "text": "The arm is stretched, and the hips turn with the chest now; before, his back was wrung by 59 degrees.",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_cb02eb1c26ba_r_cbf05d6bbe44.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_cb02eb1c26ba_r_cbf05d6bbe44_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:57+00:00"
     },
     {
       "id": "n_cb03921f9305",
       "kind": "pin",
       "text": "FUCKING CHRIST GO BACK AND MAKE SURE THE AXE IS FACING THE RIGHT FUCKING WAY.  FOR THE LOVE OF FUCKING GOD WHY CANT YOU GET THIS RIGHT?!",
-      "status": "open",
+      "status": "addressed",
       "by": "user",
       "created": "2026-12-31T07:32:18+00:00",
       "version": {
@@ -1424,7 +1648,23 @@
       },
       "shot": ".kiln-studio/assets/barbarian/shots/n_cb03921f9305.webp",
       "detail": ".kiln-studio/assets/barbarian/shots/n_cb03921f9305_detail.webp",
-      "thread": []
+      "thread": [
+        {
+          "id": "r_cbf05d7c49fb",
+          "by": "answer",
+          "at": "2026-12-31T11:50:57+00:00",
+          "text": "Rending Chop lands edge first and stays that way after the hit. There is a test for it now, and every hero with a blade has to pass it.",
+          "status": "addressed",
+          "version": {
+            "variant": "final",
+            "file": "barbarian/barbarian_final.glb",
+            "hash": "e4c6a1b65683"
+          },
+          "shot": ".kiln-studio/assets/barbarian/shots/n_cb03921f9305_r_cbf05d7c49fb.webp",
+          "detail": ".kiln-studio/assets/barbarian/shots/n_cb03921f9305_r_cbf05d7c49fb_detail.webp"
+        }
+      ],
+      "updated": "2026-12-31T11:50:57+00:00"
     }
   ]
 }

@@ -345,7 +345,7 @@ node tools/review/kiln.mjs <hero>                       # writes the hero with a
 ```powershell
 $env:PYTHONUTF8=1; python "$HOME\.claude\plugins\cache\blender-kiln\blender-kiln\3.0.0\studio\studio.py" kiln-studio --asset barbarian
 ```
-I stop a move, press N, click the body, write. `node tools/review/notes.mjs <hero>` says which move and second each note is on; **at once** `save=1` and commit, before anything is cured. After the cure export again, look at the same second from sixteen sides, answer each note as "addressed". Only I close a note. All notes and what became of them: `docs/briefs/kiln_notes/README.md`. Answer them honestly: what changed, what is still marginal.
+I stop a move, press N, click the body, write. `node tools/review/notes.mjs <hero>` says which move and second each note is on; **at once** `save=1` and commit, before anything is cured. After the cure export again, look at the same second from sixteen sides, answer each note as "addressed". Only I close a note. All notes and what became of them: `docs/briefs/kiln_notes/README.md`. Answer them honestly: what changed, what is still marginal. **State:** all fifteen on the Barbarian are cured, merged (pull request 179) and answered on 31 December; I have not closed them yet. So look first whether I wrote back (`get_notes` with the asset `barbarian`, or `notes.mjs barbarian`): my word there goes before the Lancer.
 
 ## 14. Traps
 
@@ -430,7 +430,7 @@ Casters live from hands, breast and head: eleven skills with "weapon held uprigh
 1. Read this, `CLAUDE.md`, `docs/briefs/hero_rebuild.md`, `docs/briefs/kiln_notes/README.md`. Run the skill `start`.
 2. `git fetch origin; git switch claude/ual-heroes; git merge origin/main`. Run `bash tools/motion/lab/suite.sh barbarian`: red may be only what section 9 calls known (covered, glide_s, poses, style, upright, weight_s, whips); `bites` says "every blow lands with the blade". If it does not, stop and find out why before you change anything.
 3. Film one deed of the Barbarian (`film.sh`), open it. Now you know the machine works and what "good" looks like.
-4. Ask me whether there are new notes or wishes about the Barbarian before you go on. Then **the Lancer**: four musts, tests, clay, critics, pull request. Then Dragoon, Rogue, Death Knight, Dragon Knight, clay for the Paladin in between, then the thirteen.
+4. Ask me whether there are new notes or wishes about the Barbarian before you go on. (Where I left it: the whirl's arms were called a little stiff by two critics, and the V of the hafts after the double blow; I was asked whether I want them freer.) Then **the Lancer**: four musts, tests, clay, critics, pull request. Then Dragoon, Rogue, Death Knight, Dragon Knight, clay for the Paladin in between, then the thirteen.
 5. After the first hour tell me in five lines what stands and what you are doing.
 
 ## 17. Never

@@ -108,3 +108,42 @@ Seen: one sheet each, from the front at an angle, a picture every 0.3 s. No side
 - [should] front | Halric "ask", row 2, pictures 13 to 14: arm from hanging to shoulder height in 0.3 s, trunk about 20 aside -> 0.6 s, upper arm 60, trunk 15. Ilse "ask", row 2, pictures 9 to 10: the same.
 - [should] front | Ilse "hear", row 1, pictures 14 to 16: bows about 35 within 0.6 s -> 20.
 - [should] front | Bramble "listen": 5 to 10 less in the trunk would make it easy for an old back.
+
+## 31 December: the three tools and the hands that arrive
+
+**7.6, NOT APPROVED: two [must]s, both about hands on tools. No joint is over its limit.**
+Ferris 8.3 APPROVE, the keepers' gestures 8.2 APPROVE, Finn 7.7 REJECT, Nell 7.4 REJECT.
+
+Seen: the seven sheets, enlarged. Angles and centimetres are read by eye. Town sheets carry no times, and show Finn and Nell from one side only; no back or top view of anybody. Run: `bounds.mjs folk_finn folk_nell folk_ferris npc_socket npc_chorus npc_captain`: no joint over its limit in 25,569 pictures. It does not judge whether a hand is closed; my two [must]s are not joint faults but things a hand cannot hold.
+
+1. [must] front | Finn, sweeping, all three pictures of the upper row: the lower (left) hand lies open under the shaft, fingers straight out past it; the upper hand is only half closed. Nothing would tear, but the push from hips and trunk ends at an open palm: he could not draw the broom back, and it would slide through -> close the fingers of both hands round the shaft (about 80 to 90 at the knuckles and middle joints, thumb over them), wrists within 15 of straight.
+2. [must] side | Nell, talking, lower row, pictures 2 and 3 (in 1 the hand is behind her, the knife not visible): the knife hand hangs behind her hip under the pack, upper arm drawn back, wrist cocked, and the knife lies across open fingers. For a moment harmless; for minutes, under pack straps, it strains the front of the shoulder, she would drop the knife, and the blade is beside her own thigh -> right elbow at the waist, upper arm 0 to 15 forwards, forearm forwards and 10 to 20 down, fist closed, blade low over the board, hand 15 to 20 cm before the hip; only the left hand talks.
+3. [should] side | Nell, cutting: the left hand hangs from a bent wrist (about 50) before the apron and holds nothing -> lay it on the board or the food, wrist 15 at most, fingertips 8 cm from the blade.
+4. [should] front | Finn, sweeping: the hands are only about 20 cm apart, a short lever -> 35 to 40 cm.
+5. [should] side | Ferris, talking: the rod goes from nearly level to about 25 up between pictures; how fast is not shown -> 10 at most, over at least 1 s.
+6. [should] front | `hush` @ 1.34-1.97: the hand sinks to the collar, below the lips -> 8 to 10 cm up, fingertip before the middle of the mouth, held there.
+7. [should] front | `ear` @ 0.92-2.12: the hand is at the temple, on the edge of the turban, and reads as a salute -> 6 to 8 cm lower, behind the ear, elbow 10 to 15 lower.
+8. [should] front | `clap`, woman in the pale dress and man in the turban: the hands are together 10 to 15 cm right of the middle; under the turban it reads as folded arms -> before the breastbone, forearms 20 to 30 up. The separate beats cannot be seen in these pictures.
+9. [should] front | `face`, both men @ 0.10-0.43: the head is fully down before the hand is there -> bow over 0.6 s, head and hand arriving together, 5 to 10 less in the neck.
+10. [should] front | `frame` @ 0.47-0.82: both armoured arms go from shoulder height to overhead in 0.35 s -> 0.6 s, wrists nearer straight.
+
+**Right.** Ferris can hold that rod for minutes: elbows low, front hand closed on the binding, rear hand at the belt, weight between two hands. Finn's one-handed hold while he talks is a proper fist with a straight wrist and a low shoulder; the same fist is what the sweep needs. `length`, `thumb`, `glasses` and `palm` are easy on shoulder and elbow. In `face` the hand now reaches the face, and the mirrored `sniff` reaches the nose. `flex` stays within the shoulder's room, though its in-out-in hardly shows at these moments. In `frame` the shoulder plates rise with the arms. No shoulder looks out of its socket.
+
+### Second look: the tools and the hands
+**8.2 APPROVE. Both [must]s are cured; no new one.** Finn 8.2, Nell 8.1, Ferris 8.3 (kept from the first look), keepers 8.2.
+
+Seen: the four `second_*` sheets, enlarged; again no back or top view. The joint limits after the changes are the maker's report; I did not run `bounds.mjs` again. Finn's narrowed sweep is in no picture, so I have not judged it.
+
+1. **Finn, cured.** The upper hand is a closed fist round the shaft. The lower no longer lies flat: it closes behind the shaft, a fingertip showing on the far side, wrist nearly straight. The fingers behind the shaft are hidden from here.
+2. **Nell, cured.** While she talks (pictures 2 and 3) the knife hand is before her, forearm about level, fist closed, blade down towards the board, away from her thigh. In picture 1 her body hides that hand; only the blade is seen, pointing forwards.
+
+**`hush`, cured:** the fingertip is at the mouth or just under it.
+
+**Left, all [should]:**
+- side | Nell, cutting, upper row: the last fingers of the knife hand still hang below the grip -> close them as in the talking row. The left hand still hangs bent about 50 before the apron -> on the board, wrist 15 at most.
+- front | Finn: the hands are still only 20 to 25 cm apart -> 35 to 40 cm.
+- front | `ear` @ 0.92-2.12: the height is right now, but the hand stands about 8 to 10 cm out from the head -> bring it in until the edge of the palm is behind the ear.
+- front | `clap`, both people: still right of the middle; under the turban still like folded arms -> before the breastbone.
+- front | `face*.5` @ 0.10-0.74: the bow is gentler, but the head still goes down before the hand arrives -> together, over 0.6 s.
+- Ferris: he stands outside the frame, only his front hand is seen, closed on the grip. The rod still sinks from about 35 to 20 between the talking pictures; how fast is not shown -> 10 at most, over 1 s or more.
+- `frame` was not shown again; that point stands.

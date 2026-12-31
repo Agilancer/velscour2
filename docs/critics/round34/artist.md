@@ -96,3 +96,52 @@ Seen: the sheets of Kestrel and Hale, and `thumb` large from the front and the s
 - **Kestrel: 8 APPROVE.** [must] CURED: glad, row 3, pictures 9-13: elbow low and bent, forearm rising about 45 degrees, a closed fist at the height of the shoulder and higher than the elbow. Nothing sags; it reads as a raised fist, "well done".
 - **Hale: 8 APPROVE.** [must] CURED: the same raised forearm in the large strip, hand above the elbow. In his own sheet `glad` fell on another gesture (hand to the belly), which is sound too; his thumb I judged from the large strip only.
 - [should] both: still no thumb to be seen, only a fist, and from straight ahead the forearm is foreshortened to a stump → forearm 15-20 degrees steeper, thumb bone straightened and upward.
+
+## 31 December: the three tools and the hands that arrive
+Seen: tools, town_nell, town_nell2, town_ferris, town_ferris2, town_finn, keepers1, keepers2, with crops of the hands. There were no pictures of the gestures as they were before, so "worse" is judged against sense, not side by side.
+
+### trade_knife: 8 APPROVE
+Works: long worn blade, collar, riveted wooden grip; a knife at once, also in her hand.
+1. [should] blade: the red ends in a straight line across it, one even tone, with a round blot at the heel; in town_nell it looks like a brush dipped in paint → let the red run in uneven tongues along the edge, darken it by a third towards brown, break the blot up; the steel between them a little darker and less blurred.
+
+### trade_rod: 8 APPROVE
+Works: thin, slightly bent, dark bindings, wrapped grip, line through the rings; believable from near and from afar.
+
+### trade_broom (existing): no new verdict
+Only the end of the stick is in frame on tools.jpg. In Finn's hands it reads as a broom at once.
+
+### Ferris fishing: 8 APPROVE
+Works: the closed hand sits on the wrapped grip, the butt rests at the belt, the cork stays at one height while the rod rises. The clearest of the three trades.
+1. [should] town_ferris, all six: line and cork fall in front of or behind the big pale thing in the foreground, and apart from the green outline the cork is not seen → turn his cast about 1 m away from it, and give the cork a pale top.
+
+### Nell at her stall: 7.5 REJECT
+Works: knife over the board, hood and basket make a strong outline; the forearm leads the blade.
+1. [must] right hand, talking (lower row, pictures 2 and 3, both sheets): the hand is open and flat, the grip lies across the palm and nothing holds it; the knife is glued on → close the four fingers round the grip and lay the thumb over them for as long as she has the knife, in talk too; let the free left hand do the talking.
+2. [must] right hand, cutting (upper row): the four fingers hang down straight below the grip like a comb → the same closed fist (one grip pose for both cures both).
+3. [should] cutting: nothing lies under the blade and the left hand is a fist at her belly → a fish on the board, the left hand flat on it.
+
+### Finn sweeping: 7.5 REJECT
+Works: both arms at the stick, the weight leans into the stroke; talking with one hand on the broom is natural, and that hand is nearly closed.
+1. [must] left (lower) hand, sweeping, upper row 1-3: flat, fingers straight out past the stick like a spike, and the stick cuts through the palm → curl all fingers round the stick, thumb opposite, and move the palm out by half the thickness of the stick.
+2. [must] right (upper) hand, same pictures: the fingers lie together and point past the stick towards his body instead of round it → the same grip pose, mirrored.
+
+### The changed gestures of the keepers: 8 APPROVE
+Works: `clap`: the hands meet, on all three who do it. `glasses` reaches the eye, `~sniff` the nose, `face` of the old knight the brow. No torn shoulder, no hand through a head. None looks broken.
+1. [should] `ear`, the man in the turban, 0.92-2.12: the fingertips stand at the edge of the turban, above the ear; it reads as a salute → hand 6-8 cm lower and behind the ear, palm forward, head tilted 10 degrees towards it.
+2. [should] `hush`, the lady in gold, 1.03-1.97: the hand stops at chin and throat → 5 cm higher, forefinger upright before the lips.
+3. [should] `face*.7`, the fair-haired knight, 0.74-2.36: the head sinks so far that only a ball of hair is left and the hand is lost at its edge → a third less nod, so that brow and hand are both seen.
+
+Musts: Nell 1 and 2, Finn 1 and 2. All four are one fault: a hand that carries a tool without closing on it.
+
+### Second look
+Seen: second_finn, second_nell, second_ferris, second_keepers, with crops of the hands. All four musts are CURED.
+- **Finn sweeping: 8 APPROVE.** Both hands are closed round the stick, sweeping and talking; no spike, no stick through the palm. NOT SEEN: the narrowed end of the sweep. In the picture (row 1, picture 3) the twigs still lie over his boot; no verdict on that cure from me.
+- **Nell at her stall: 8 APPROVE.** Cutting, the fingers are folded under the grip; talking, a whole fist holds the knife forward over the table while the other hand speaks.
+  1. [should] talking, picture 1: the blade flares up almost white, the brightest spot in the picture → roughness of the steel up by about .2, or its paint a third darker.
+  2. [should] STILL: nothing lies on the board under the blade, and the red ends in a straight line.
+- **Ferris fishing: 8 APPROVE.** The cork is now seen on the water. [should] in two of six pictures (lower row 1 and 2) it still touches the pale thing in front → another 40 cm away from it.
+- **Gestures of the keepers: 8 APPROVE.** `hush` CURED, the hand is at the lips.
+  1. [should] `ear`: the height is right now, but the hand stands about a hand's breadth away from the head and reads as a wave → bring it in until the fingertips touch the edge of the turban behind the ear.
+  2. [should] STILL, Stevie `face*.5`, 0.74-2.36: less bent, yet the face is still only hair and the hand lies beside the jaw → take the nod of neck and head down to about 15 degrees and bring the hand to the brow.
+
+Left: no must.

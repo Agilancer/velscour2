@@ -74,7 +74,7 @@ export class SmithRig {
       if (l.c.loop) l.t = ((l.t % l.c.dur) + l.c.dur) % l.c.dur; else if (l.out === undefined && !l.hold && (l.speed > 0 ? l.t >= l.c.dur - l.fade * .5 : l.t <= l.fade * .5)) { l.out = l.fade; l.end = l.w / Math.max(l.fade, .01); /* without this he was not a number for one picture, and gone */ }
     }
     const top = this.layers.length - 1; this.layers = this.layers.filter((l, i) => l.out === undefined || l.out > 0 || (i < top && this.layers[top].out === undefined && this.layers[top].w < 1));      // what is being covered stays under until it is
-    this.layers.forEach((l, i) => { this.read(l.c, clamp(l.t, 0, l.c.dur), this.a, this.ap); const over = this.layers[i + 1], k = l.out !== undefined && (!over || this.layers[this.layers.length - 1].out !== undefined) ? clamp(l.out * l.end) : l.w, e = k * k * (3 - 2 * k); this.lay(e, BUSY.has(l.name) || LEGS.has(l.name) ? null : this.masks.top); /* at work the legs are the work's; when he talks he stands: the recorded man's boots walked under him and slid (round 33) */ busy = BUSY.has(l.name) ? Math.max(busy, e) : busy * (1 - e); });
+    this.layers.forEach((l, i) => { this.read(l.c, clamp(l.t, 0, l.c.dur), this.a, this.ap); const over = this.layers[i + 1], k = l.out !== undefined && (!over || this.layers[this.layers.length - 1].out !== undefined || SMALL[over.name]) /* under something that does not cover him whole he fades like everything else */ ? clamp(l.out * l.end) : l.w, e = k * k * (3 - 2 * k) * (SMALL[l.name] ?? 1); this.lay(e, BUSY.has(l.name) || LEGS.has(l.name) ? null : this.masks.top); /* at work the legs are the work's; when he talks he stands: the recorded man's boots walked under him and slid (round 33) */ busy = BUSY.has(l.name) ? Math.max(busy, e) : busy * (1 - e); });
     // ---- whom he looks at: neck and head share it, never while his hands are at work, never round the corner
     const L = st.look === null || st.look === undefined ? 0 : wrap(st.look - st.yaw), far = Math.abs(L) > 1.9 ? 0 : clamp(L, -1, 1) * (1 - busy); this.look += (far - this.look) * (1 - Math.exp(-5 * dt)); this.kq[0] *= Math.exp(-7 * dt); this.kq[1] *= Math.exp(-7 * dt);
     const hy = Math.sin(st.yaw / 2), hc = Math.cos(st.yaw / 2), hips = this.id.hips, nk = this.id.neck, hd = this.id.head, sin = Math.sin(this.look * .25), cos = Math.cos(this.look * .25);
@@ -88,4 +88,6 @@ export class SmithRig {
   }
 }
 /** What game/body.js is given instead of a creature's definition. */
+/** What he does only so much of: at full strength his grief was one bald crown and two fingertips over it (round 34). */
+const SMALL = { face: .66 };
 export const SMITH = { kind: SmithRig, ready, clips: {} };

@@ -23,7 +23,7 @@ export const FOES = foes({
 export const moves = people({
   v_mercy_householder: { gait: 'shuffle', idle: 'sway', R: 'candle', atk: 'claw', atk2: 'backhand', cast: 'throw', weight: 1, feel: 'loose', skirt: 1, hurts: 'stiff', rise: 'heave', die: 'knees' },
   v_mercy_diver: { gait: 'burden', idle: 'sag', R: 'hammer', atk: 'slam', atk2: 'sweep', cast: 'ring', weight: 2, feel: 'iron', hurts: 'heavy', die: 'front' },
-  v_mercy_tallyman: { gait: 'stalk', idle: 'crouch', R: 'club', atk: 'chop', atk2: 'sweep', cast: 'raise', weight: 1, feel: 'loose', skirt: 1, hurts: 'heavy', die: 'knees' },
+  v_mercy_tallyman: { gait: 'stalk', idle: 'crouch', R: 'club', atk: '~heave+~chop@.73', atk2: '~thump+~shove@.82', cast: '~brood+~open@1.02', weight: 1, feel: 'loose', skirt: 1, hurts: 'heavy', falls: 'B B2,F F2,S S2' },
 }, quick({
   v_mercy_bed: crawler({ like: 'table', temper: 'heavy', weight: 1, atk: 'slam', atk2: 'pounce', cast: 'flail', speed: 2.4 }), v_mercy_cock: flyer({ like: 'bird', temper: 'mad', atk: 'dive', atk2: 'peck', cast: 'gust', speed: 4.2 }),
   v_mercy_pike: worm({ like: 'eel', temper: 'mad', atk: 'strike', atk2: 'lash', cast: 'spit', speed: 3.4, rise: 'ground' }),

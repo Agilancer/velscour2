@@ -99,13 +99,13 @@ def fingers(V, bn, at, W):
         W[:, k] = w * (1 - f1); W[:, bn.index('fing' + s)] = w * f1 * (1 - f2); W[:, bn.index('tip' + s)] = w * f2
 
 
-def skirt(V, bn, at, W, s, F=None, free=None):
-    """Whatever hangs below the hips away from the legs is cloth: eight chains round the waist carry it. free: points that are cloth however near a leg they are. Returns how much of each vertex is cloth."""
+def skirt(V, bn, at, W, s, F=None, free=None, thick=1.):
+    """Whatever hangs below the hips away from the legs is cloth: eight chains round the waist carry it. free: points that are cloth however near a leg they are. thick: his legs against a man's (the fat 1.5 and more, or their trousers are taken for a skirt; a gown .75, or it is taken for trousers). Returns how much of each vertex is cloth."""
     hp = at['hips']; legs = np.full(len(V), 9.); r = np.full(len(V), 9.); low = min(at['footL'][1], at['footR'][1])
     for q in 'LR':
         for a, b, r0, r1 in (('thigh', 'shin', .135, .125), ('shin', 'foot', .115, .088)):
-            d, t = seg(V, at[a + q], at[b + q]); d = d - (r0 + (r1 - r0) * t) * s; m = d < legs; legs[m] = d[m]
-        d = np.linalg.norm((V - at['foot' + q]) * [1, .8, .62], axis=1) - .1 * s; legs = np.minimum(legs, d)
+            d, t = seg(V, at[a + q], at[b + q]); d = d - (r0 + (r1 - r0) * t) * s * thick; m = d < legs; legs[m] = d[m]
+        d = np.linalg.norm((V - at['foot' + q]) * [1, .8, .62], axis=1) - .1 * s * max(1., thick); legs = np.minimum(legs, d)
     legs = legs if free is None else np.where(free, 9., legs); arm = W[:, [bn.index(b + q) for q in 'LR' for b in ('arm', 'fore', 'hand', 'fing', 'tip')]].sum(1); top = hp[1] - .035 * s; ang = np.arctan2(V[:, 0] - hp[0], V[:, 2] - hp[2]) / (2 * np.pi / SK) % SK
     c = sst(-.005 * s, .045 * s, legs) * sst(top, top - .13 * s, V[:, 1]) * (1 - sst(.2, .5, arm)) * sst(low + .02 * s, low + .10 * s, V[:, 1] + np.maximum(0, legs) * .6)
     if F is not None:                                                     # cloth hangs from the waist: spikes, plates and bones that stand off a leg do not

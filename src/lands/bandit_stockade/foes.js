@@ -25,7 +25,7 @@ export const moves = people({
   v_tom_bow: { gait: 'march', idle: 'guard', R: 'crossbow', atk: 'bash', cast: 'push', weight: 1, feel: 'heavy', hurts: 'guard', rise: 'plank' },
   v_tom_fire: { gait: 'limp', idle: 'proud', R: 'torch', atk: 'backhand', atk2: 'headlong', powder: 'throw@.9', cast: 'throw', weight: 1, feel: 'heavy', hurts: 'heavy', rise: 'heave' },
   v_tom_cook: { gait: 'lurch', idle: 'heavy', R: 'swing', L: 'low', atk: 'chop', soup: 'stir', ladle: 'spread', cast: 'stir', weight: 2, feel: 'fat', skirt: 1, hurts: 'heavy', rise: 'heave', die: 'back' },
-  v_tom_black: { gait: 'stride', idle: 'proud', R: 'staff', L: 'swing', atk: 'sweep', atk2: 'slam', crook: 'push@1.0', toss: 'throw@1.1', censer: 'raise', health: 'drink', cast: 'call', weight: 2, feel: 'fat', boss: 1, rise: 'throne', hurts: 'heavy' },
+  v_tom_black: { gait: 'stride', idle: 'proud', R: 'staff', L: 'swing', atk: '~heave+~pommel@.80', atk2: '~uplift+~quake@1.05', crook: '~veil+~hurl@1.0', toss: '~heave+~toss@1.0', censer: '~gather+~burst@1.07', health: '~veil+~kneel@1.18', cast: '~kneel+~uplift@.98', weight: 2, feel: 'fat', boss: 1, rise: 'throne', hurts: 'heavy' },
 }, quick({
   v_tom_dog: quad({ like: 'hound', temper: 'mad', speed: 5.4, weight: .5, atk: 'bite', atk2: 'gore', cast: 'howl' }),
 }));

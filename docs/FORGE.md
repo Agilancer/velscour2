@@ -76,6 +76,8 @@ What goes wrong most: thighs drawn into each other (`limb`), a fist that does no
 
 `legs()` in `monsters.py` hangs what lies below the crotch on the leg it lies on: rigs that were made automatically leave soles and calves on the hips, and then a stride draws the boots out long and the dead lie with their feet under the floor. Older bodies that still have a little of it: `v_heart_choir`, `v_root_monk`, `v_court_dance`, `v_sluice_warden`, `v_cistern_gaoler`, `bone_lamplighter`; build them anew when you next touch them.
 
+**More knives of the same book** (31 December): `split` cuts the rags of a hem that hang on both legs at once (`1` below the knee, `1.3` up to the middle of the thigh); `lash` ropes, and with `silk=1` bands that lie on the skin; `('hang:A:4:neck', ...)` a thing on a chain of its own bones (`hngA1` ...), to be named in `hangs` of his moves; `load:chest` a thing that comes off when he falls; `on` paints a place (a ball, eyes, bones) in another stuff. Things that name somebody: `tools/blend/walking_dead.py` and `war_bands.py`, built by `tools/blend/quickplace.py`, kept in `tools/borrow/props`. Two more books use all of it: `bandbook.py` and `housebook.py`; a new family is a dictionary of recipes and one line at the end.
+
 ## Skeletons for animals
 
 `tools/pets/bones.py` holds one short description per animal: where its joints are, in metres. `rig.py` turns it into bones and weights and writes them into the GLB; the mesh and its paint are not touched.

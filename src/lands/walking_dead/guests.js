@@ -16,4 +16,4 @@ export const GUESTS = {
   caravan_road: [SAND, FARM], red_canyon_tombs: [SAND, FALLEN], salt_flats: [SAND, FALLEN], pyramid_khepra: [SAND, SHROUD], bone_wastes: [SAND, GNAW, FIELD], sunscar_citadel: [SAND, MUSTER], wreckers_cove: [CREW, BLOAT], hanged_fleet: [CREW, ROPE], gullwrack_light: [CREW, WEIR], forge: [SHIFT, SLAG], frozen: [ICE, PICKET],
 };
 /** The same parties for everybody who plays this seed. */
-export function party(kit, seed) { const L = GUESTS[kit]; if (!L) return []; const n = L.length, i = ((seed | 0) >>> 0) % n, j = (i + 1 + (((seed | 0) >>> 3) % Math.max(1, n - 1))) % n; return [...L[i], ...(j !== i ? L[j] : [])]; }
+export function party(kit, seed, most = 2) { const L = GUESTS[kit]; if (!L) return []; const n = L.length, i = ((seed | 0) >>> 0) % n, j = (i + 1 + (((seed | 0) >>> 3) % Math.max(1, n - 1))) % n; return [...L[i], ...(j !== i && most > 1 ? L[j] : [])]; }

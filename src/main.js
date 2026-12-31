@@ -179,12 +179,13 @@ class App {
     const meter = this.frames = Q.has('frames') ? new FrameMeter(this.stage) : null;
     if (Q.has('bench')) setTimeout(() => import('./render/bench.js').then((m) => m.bench(this)), (+Q.get('bench') || 20) * 1000);      /* ?bench or ?bench=40: after so many seconds of play, what each part of a picture costs here */
     const verdict = this.stage.phone && !Q.get('q') ? new Verdict() : null;
+    const calm = () => this.opts.pace === 30 || !!this.party?.eased;      // thirty a second: chosen, or a phone that hosts and cannot keep up (lan/party.js); what a phone does in a party says nothing about how it does alone
     const tick = (now) => {
       requestAnimationFrame(tick); if (!document.hidden) this.hands.poll(now);
       if ((roster.online && roster.error) || document.hidden || this.recovering || this.loading || this.failed || this.hold || (this.inHall && !this.gallery?.ids.length) || this.resetTime) {
         this.resetTime = false; clock.reset(now); meter?.reset(); adaptive?.reset(); if (!document.hidden && !this.recovering && !this.failed) this.stage.feed(); /* behind the title too, a picture goes to the card and leaves the page's memory */ return;
       }
-      const elapsed = clock.step(now, this.opts.pace === 30 ? 30 : this.stage.phone ? 60 : 0);
+      const elapsed = clock.step(now, calm() ? 30 : this.stage.phone ? 60 : 0);
       if (!elapsed) return;
       this.stage.live = true;
       try {
@@ -193,9 +194,9 @@ class App {
         if (this.paused || !G.live || this.inHall || this.stage.t === t) {
           meter?.reset(); adaptive?.reset();
         } else {
-          meter?.tick(now, this.cpu || 0, this.spent || 0);
-          if (adaptive?.sample(this.stage, Math.min(100, elapsed), this.opts.pace === 30 ? 30 : 60)) store.slow = true;
-          const fps = this.opts.pace !== 30 && verdict?.sample(Math.min(100, elapsed)); if (fps) this.judged(fps, !!adaptive);
+          meter?.tick(now, this.cpu || 0, this.spent || 0); this.party?.ease(elapsed, this.cpu || 0);
+          if (adaptive?.sample(this.stage, Math.min(100, elapsed), calm() ? 30 : 60)) store.slow = true;
+          const fps = !calm() && !this.party && verdict?.sample(Math.min(100, elapsed)); if (fps) this.judged(fps, !!adaptive);
         }
       } finally { this.stage.live = false; }
     };

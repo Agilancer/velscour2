@@ -19,6 +19,6 @@ export const moves = people({
   v_redoubt_tentcoat: { gait: 'march', idle: 'weary', R: 'low', atk: 'chop', atk2: 'shove', cast: 'spread', weight: 1, feel: 'heavy', skirt: 1, hurts: 'heavy' },
   v_redoubt_sling: { gait: 'stride', idle: 'sway', R: 'swing', atk: 'whirl', atk2: 'flick', cast: 'throw', weight: 0, feel: 'lithe', skirt: 1, hurts: 'light' },
   v_redoubt_general: { gait: 'march', idle: 'proud', R: 'maul', boss: 1, atk: 'hew', atk2: 'sweep', cast: 'stomp', weight: 2, feel: 'iron', hurts: 'heavy', rise: 'heave' },
-}, quick({ v_redoubt_elephant: quad({ like: 'bull', temper: 'heavy', weight: 1, speed: 3.2, atk: 'gore', atk2: 'stomp', cast: 'roar' }) }));
+}, quick({ v_redoubt_elephant: quad({ like: 'bull', temper: 'heavy', weight: 1, speed: 3.2, atk: 'gore', atk2: 'stomp', cast: 'roar', lies: { give: { neck: [14, 20], head: [10, 60] } } }) }));
 export const VOICES = voices({ redoubt_tentcoat: 'man deep rough old wood', redoubt_elephant: 'beast deep loud hollow bone chain', redoubt_sling: 'woman high quick rough stone', redoubt_general: 'giant deep rough loud fire metal' });
 export const ONLY = rule({ drum: { kind: 'thing', of: 'fire', does: 'wrath', n: 6, rest: 14, last: 12, gives: 45, says: ['You are the relief. The garrison has seen you'] } }, { says: ['He brands the ground you stand on', 'He burns out his own oath. The host sits down'] });

@@ -12,7 +12,7 @@ import { learnDeeds, needs } from '../game/strikes.js';
 import { PLACES } from '../data/places.js';
 import { DENS } from './lairs/index.js';
 import { teach, instruments } from '../audio/audio.js';
-import { GUESTS, party } from './walking_dead/guests.js';
+import { GUESTS, party } from './walking_dead/guests.js'; import { BANDS, band } from './war_bands/guests.js'; import { SHIFTS, shift } from './household/guests.js';
 /** kit -> its folder. One line for each. */
 export const LATER = {
   crowfield: () => import('./crowfield/index.js'),
@@ -86,15 +86,19 @@ export const LATER = {
   moonlit_barrens: () => import('./moonlit_barrens/index.js'),
   black_glass: () => import('./black_glass/index.js'),
   walking_dead: () => import('./walking_dead/index.js'),           // no land: people who turn up in others
+  war_bands: () => import('./war_bands/index.js'),                 // the same
+  household: () => import('./household/index.js'),                 // the same
 };
 const here = {};
 /** Lays the land with this kit beside the others. Gives back what its index.js says, or null for a land that was there from the start. */
 const fetched = (kit) => (LATER[kit] ? here[kit] ||= LATER[kit]().then(({ land: A }) => {
   Object.assign(FOES, A.foes); if (A.kit) KITS[kit] = A.kit(LAMPS); if (A.mood) MOODS[kit] = A.mood; Object.assign(SKY, A.air); Object.assign(BRITTLE, A.brittle); if (A.litter) LITTER[kit] = L(A.litter); if (A.own) learn(A); if (A.deeds) learnDeeds(A.deeds); if (A.foes) needs(A.foes); if (A.voices) teach(A.voices); if (A.sounds) instruments(A.sounds); if (A.song) for (const k in PLACES) if (PLACES[k].kit === kit) PLACES[k].song ||= A.song; return A;
 }).catch((e) => { delete here[kit]; throw e; }) : Promise.resolve(null));
-/** The land, and the walking dead with it where they have got in. */
-export const bring = (kit) => (GUESTS[kit] ? Promise.all([fetched(kit), fetched('walking_dead')]).then(([A]) => A) : fetched(kit));
-/** Whom one meets there this time: the land's own people, and two parties of the dead, which the seed chooses. To be said before the area is laid out. */
-export const visit = (kit, seed) => { const K = KITS[kit]; if (K && GUESTS[kit]) { K.own ||= K.packs; K.packs = [...K.own, ...party(kit, seed)]; } };
+// Whoever comes through other people's land: where they may be, and who of them is there with this seed. The dead bring two parties when they are alone.
+const COMERS = [['walking_dead', GUESTS, party], ['war_bands', BANDS, band], ['household', SHIFTS, shift]];
+/** The land, and with it the guests who have got in there. */
+export const bring = (kit) => Promise.all([fetched(kit), ...COMERS.filter(([, at]) => at[kit]).map(([k]) => fetched(k))]).then(([A]) => A);
+/** Whom one meets there this time: the land's own people and two parties of guests at most, however many kinds could be there, for a phone carries no more. The seed chooses. To be said before the area is laid out. */
+export const visit = (kit, seed) => { const K = KITS[kit], A = COMERS.filter(([, at]) => at[kit]), n = ((seed | 0) >>> 0) % 3; if (!K || !A.length) return; if (A.length > 2) A.splice(n, 1); K.own ||= K.packs; K.packs = [...K.own, ...A.flatMap(([, , who]) => who(kit, seed, A.length > 1 ? 1 : 2))]; };
 /** Every one of them: for the tests and the viewers. */
 export const all = () => Promise.all(Object.keys(LATER).map(bring));

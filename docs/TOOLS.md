@@ -364,7 +364,7 @@ Every keeper of Herrington Hollow as one sees them while trading: does the head 
 ```text
 A hero with all his moves as one plain GLB, to be looked at in Kiln Studio: there the owner stops a move, clicks on the body and writes what is wrong. It is the drawn hero, not the file: dressed, armed, with twist bones and cloth, thirty pictures a second as the game's own rig makes them.
   node tools/review/kiln.mjs barbarian [only=swing1,slam] [lod=0] [out=kiln-studio] [stage=final]        writes <out>/<hero>/<hero>_<stage>.glb (never committed: .gitignore). stage=original for a before: Studio shows both as steps of one model
-  then: python <kiln>/studio/studio.py kiln-studio --asset <hero>/<hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
+  then: python <kiln>/studio/studio.py kiln-studio --asset <hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
 ```
 
 ### `tools/review/land.js`
@@ -420,7 +420,7 @@ The critics' sheets for motion: every hero from eight sides and from above, Afte
 
 ```text
 What the owner wrote on a hero in Kiln Studio, with the move and the second it was written at. Studio keeps the spot, the bone, the camera and a picture, but not which move was playing: that is found here, by asking at which moment of which move that spot of that bone was at that place in the room.
-  node tools/review/notes.mjs barbarian [all=1: closed ones too] [out=kiln-studio]        after a cure: node tools/review/kiln.mjs barbarian, then answer the note (reply_to_note, or in Studio)
+  node tools/review/notes.mjs barbarian [all=1: closed ones too] [save=1: notes, pictures and a page into docs/briefs/kiln_notes/<hero>, for the repository] [out=kiln-studio]        after a cure: node tools/review/kiln.mjs barbarian, then answer the note (reply_to_note, or in Studio)
 ```
 
 ### `tools/review/pairs.py`
@@ -787,6 +787,13 @@ The browser here cannot be minimized, so the page is told that it is hidden: no 
 NOT tested by this, and by nothing else here: that iOS and Android really leave the page running. That needs a telephone.
 ```
 
+### `tools/tests/badge.js`
+
+```text
+The party badge in play lies on nothing: name, gauge, map, seals, sticks, dock and a guardian's bar, at nine sizes, with the longest name, eight players, a slow connection and a message.
+  node tools/tests/badge.js [out]     half a minute; with a folder it also takes pictures
+```
+
 ### `tools/tests/bal.sh`
 
 ```text
@@ -820,6 +827,13 @@ The milliseconds are those of a machine without a card and mean nothing; that ev
 ```text
 node tools/tests/bestiary.js [part=1/4] [ids=mourner,uc_rider]     the bestiary (bestiary.html): every enemy opens, and every move of each runs from first to last without an error, a number that is no number or a body that flies apart; the list and the portraits are whole.
 All of them: part=1/4 ... part=4/4 side by side, two to three minutes. The page alone (tabs, search, slider, the next enemy, a link that is opened again): part=page, a quarter of a minute.
+```
+
+### `tools/tests/bites.mjs`
+
+```text
+Does the BLADE meet the foe? The foe stands before him. At the instant of the hit: how far the head of the axe is out before the fist, and how far the edge looks away from the foe (0: straight at him, 90: he gets the flat, 180: the back of the axe). And as long as the axe is still out there after the hit: does it go on looking at him? No browser.
+  node tools/tests/bites.mjs [heroes with axes: barbarian] [v=1: every blow] [only=swing2 show=L: from picture to picture]
 ```
 
 ### `tools/tests/bloom.js`
@@ -1517,6 +1531,18 @@ Measures how the pets move, in the running rig: node tools/tests/pets.mjs [only=
   pop    the fastest any limb turns from one sixtieth to the next, in degrees, through every gait, start, stop, turn, clip and blow (over 60 is a jump cut)
   sunk   how deep the lowest point of the body goes into the ground, and floats: how high above it it hangs while it should lie or stand on it, cm
   ms     what one update costs, thousandths of a second
+```
+
+### `tools/tests/phone-host.js`
+
+```text
+An iPhone or an iPad hosts four, against the local PHP service (needs php; docs/online/TESTING.md).
+  node tools/tests/phone-host.js part=hall|fight|room [device=iphone|ipad|land] [area=ruined_temple] [shots=<dir>]     each about a minute; run them side by side; with shots= it also takes pictures, and the hall then takes minutes
+  hall    the real menus: both offer hosting for four, the invitation goes out by the share sheet, the screen stays on, a page hidden in the hall keeps its room, three guests sit down and a fourth is turned away
+  fight   four heroes in one land; hidden it fights on and the guests go on getting pictures by the relay; whoever "Waits" tells the guests; what a step of the game costs with four heroes and with one
+  room    the room runs out while the phone sleeps: it stands open again under the same code, and somebody comes back in the middle of the fight
+The guests are real links with thumbs, without a page of their own (a guest's page: lan-lobby.js --online).
+NOT tested by this: that iOS keeps the page running behind another app, heat, Safari itself. That needs a telephone.
 ```
 
 ### `tools/tests/pickup.js`
@@ -2834,6 +2860,16 @@ One contact sheet of concept images. usage: sheet.py out.png name:stage [name:st
 
 ## Making: from the sister games (`tools/borrow`)
 
+### `tools/borrow/bandbook.py`
+
+```text
+The war bands: goblins, kobolds and goat-men, made over from the bodies of the sister game (free, theirs and ours have the same owner). Recipes as in monsters.py and deadbook.py; what they do and how they go: src/lands/war_bands/foes.js.
+A goblin is a head and two hands with something between them that is not to be trusted; a kobold is a candle with teeth; a goat-man is a head taller than you and has been to church, once, from the outside.
+No green like a frog and no red like a toy: moss, liver, rust. Everyone carries something of their own (props/band_*, tools/blend/war_bands.py), and that is what one knows them by at phone size.
+
+    . tools/meshy/env.sh; $PY tools/borrow/bandbook.py [name ...] [--out DIR] [--jobs 3]
+```
+
 ### `tools/borrow/bellmfolk.py`
 
 ```text
@@ -2861,6 +2897,14 @@ swap ({what the pass takes it for: what it is}), zones ([(material, from, to (sh
 What was taken from the sister game for each land, and what was done to it (tools/borrow/monsters.py). Names and lore: docs/BESTIARY.md; numbers: src/data/foes.js.
 ```
 
+### `tools/borrow/crumbs.py`
+
+```text
+Crumbs: small pieces of a skin that hang on nothing. A body made by a machine is full of them (the tip of a rag, a splinter of a buckle), and as soon as somebody moves they fly along beside him.
+    $PY tools/borrow/crumbs.py [name ...]      says which bodies have pieces in the air, how far from the body and how large (no name: every walking dead)
+In a book: crumbs.gone(V, F, W, own) leaves out what stands in the air and hangs the rest, whole, on the spot of the body it touches.
+```
+
 ### `tools/borrow/deadbook.py`
 
 ```text
@@ -2872,6 +2916,10 @@ Everyone has an outline of their own (what they carry off with them, what is mis
 More words than monsters.py has:
 off    [(bone, share, side of the stump's bone in metres)]: the limb ends at this share of the bone's length; what hung on it is gone, a stump of meat with the bone in it stays. 'waist' cuts him in half
 old    is .85 unless said otherwise: what they lost, they lost long ago
+on     [(bone, stroke)]: a stroke of tools/tripo/touch.py whose places are counted from that bone, in metres of a man 1.8 tall. z may be 'f' or 'b': there where the skin is, seen from in front or from behind
+split  1: no rag of the hem hangs on both legs (it would be drawn out into a bar at every step)
+lash   [(bone, metres above it, tilt fore and aft, tilt to the side)]: a rope round him and what he carries; silk=1: silk, and a fifth number says how wide the band is
+props/ what they carry and what names them; made by tools/blend/walking_dead.py
 ```
 
 ### `tools/borrow/finish.py`
@@ -2901,6 +2949,15 @@ have turned, so nothing has to be stood up anew. Turned round the vertical when 
 The ground of the Forsaken Wilds, mixed from surfaces our sister game already has: nothing bought. Same sheets as tools/meshy/grounds.py makes (c: colour + height; n: normal xy, roughness, occlusion).
 
     . tools/meshy/env.sh; $PY tools/borrow/heath.py [heath fen track]
+```
+
+### `tools/borrow/housebook.py`
+
+```text
+The household: whoever kept a great house running and has not been told that it is over. Made over from the court of the sister game (free, theirs and ours have the same owner). Recipes as in monsters.py and deadbook.py; what they do and how they go: src/lands/household/foes.js.
+Their outlines were good already: a picture frame for a face, a lamp for a head, a crown on a cook. What they get here is the game's own paint (nothing blue as a toy, nothing yellow as butter), a tool of their trade in the hand and what it has done to them.
+
+    . tools/meshy/env.sh; $PY tools/borrow/housebook.py [name ...] [--out DIR] [--jobs 3]
 ```
 
 ### `tools/borrow/look.html`
@@ -3778,6 +3835,8 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/tiles.py`
 - `tools/blend/trial.py`
 - `tools/blend/trial_glades.py`
+- `tools/blend/walking_dead.py`
+- `tools/blend/war_bands.py`
 - `tools/blend/wayside.py`
 - `tools/blend/wear.py`
 - `tools/blend/widows_canopy.py`
@@ -3797,6 +3856,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/trial/lands.js`
 - `tools/trial/places.js`
 - `tools/tripo/bake.py`
+- `tools/tripo/beastthings.py`
 - `tools/tripo/bodies.py`
 - `tools/tripo/chart.py`
 - `tools/tripo/into.py`

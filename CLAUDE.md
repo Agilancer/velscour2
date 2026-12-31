@@ -59,7 +59,8 @@ node tools/tests/limp.mjs; node tools/tests/jerk.mjs part=1/2; node tools/tests/
 node tools/tests/landed.mjs paladin               # whoever has struck stands: no boot hangs in the air after a blow; deed=great: soles, weapon and hips over the floor, in cm
 node tools/tests/upright.mjs; node tools/tests/folded.mjs; node tools/tests/sense.mjs paladin      # nobody crouches when he stands, walks or runs; nobody squats, folds or strikes behind himself in a deed; deeds that freeze, straddle or make no sense
 node tools/review/bench.mjs out barbarian rows=clay z=1  # body, face, hands without paint from sixteen sides, before every critics' round; rows=grips: the hands; lod=1: as phones draw it. Holes: python tools/forge/darn.py <model> --fix
-node tools/review/kiln.mjs barbarian; node tools/review/notes.mjs barbarian     # the hero with all his moves for Kiln Studio, and what the owner wrote on him there (docs/briefs/kiln.md)
+node tools/review/kiln.mjs barbarian; node tools/review/notes.mjs barbarian     # the hero with all his moves for Kiln Studio, and what the owner wrote on him there; save=1 puts it into the repository, at once (docs/briefs/kiln.md)
+node tools/tests/bites.mjs barbarian v=1           # does the BLADE meet the foe: head out before the fist, edge towards him, no flat after the hit; show=R only=swing1: from picture to picture. The owner's notes on it: docs/briefs/kiln_notes
 node tools/review/hilts.mjs out kinds=sword side=1  # where the hand is on every weapon: under the guard, never on the pommel
 node tools/tests/arrives.mjs                      # at the instant of the hit the weapon is before him and points at the foe; whoever leans on a staff has its foot on the floor; skills=1: every skill that strikes too
 node tools/tests/locktop.mjs                      # is a pistol the right way up when it speaks: lock on top, guard below
@@ -95,6 +96,7 @@ node tools/tests/again.js                         # Continue after a game online
 node tools/tests/wreck.mjs; node tools/tests/smash.js                                  # things that break: every model cuts, every land has them; a finger breaks them, loot reaches the bag
 node tools/tests/first.js out paladin             # somebody new: title, hall, Herrington Hollow, and out into the first land by themselves
 node tools/tests/hands.js                         # two thumbs, a tapping finger and a controller play, and the cross reaches every button; part=glass|feel|tap|pad|menus|reach; node tools/tests/push.js part=1/2: the first blow of all twenty goes where the thumb points, however slow the thumb
+node tools/tests/phone-host.js part=hall          # an iPhone or iPad hosts four, against a local copy of the service (needs php); part=fight|room, device=ipad|land; node tools/tests/badge.js: the party badge lies on nothing
 node tools/tests/panels.js size=390x844           # from every panel to every other one: nothing is left behind
 node tools/tests/alone.js part=button              # Auto pressed in the town with a full bag: sells, buys, hammers, promises, leaves; part=road area=gallows_road class=wizard: a land, and nobody stands about
 node tools/tests/name.js                          # a new hero is named by the player: rules, keyboard, die, renaming; part=rules|play

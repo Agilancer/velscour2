@@ -46,7 +46,7 @@ export class Lesson {
   }
   update(dt) {
     const G = this.G, h = G.hero; if (!G.live || !h || G.party?.guest) return; if (this.on) { const o = this.on, V = G.vigil; o.t += dt; V.arrivals.next = Math.max(V.arrivals.next, 6); V.vermin.next = Math.max(V.vermin.next, 3); o.L = o.L.filter((p) => !p.gone); const why = o.t > 7 ? 'time' : o.L.length < (o.k === 'sweep' ? 2 : 1) ? 'broken' : !this.calm(5, true) ? 'company' : o.t > 1 && !o.L.some((p) => this.spot(p)) ? 'out of sight' : null; if (why) { this.end(why); this.wait = why === 'time' ? 14 : 3; if (why !== 'time' && o.t < 2.5) this.told[o.k === 'tap' ? 'showTap' : 'showSweep']--; } return; }
-    if ((this.wait -= dt) < 0) { this.wait = .5; const k = !G.town && G.t > 3 && this.next; if (k && this.calm(9)) this.start(k); }
+    if ((this.wait -= dt) < 0) { this.wait = .5; const k = !G.town && G.t > 3 && !globalThis.document?.hidden && this.next;      /* nobody would see it, and it would count as shown */ if (k && this.calm(9)) this.start(k); }
     if ((this.glintT -= dt) < 0) { this.glintT = rnd(.5, 1.1); if (G.vigil.busy9) return; const L = this.near(9); if (!L.length) return; const p = L[(Math.random() * Math.min(9, L.length)) | 0], [, , r, H] = this.w.kinOf(p), s = p.s || 1; G.fx.p.one({ x: p.x + rnd(-.3, .5) * r * s, y: (p.y || 0) + H * s * rnd(.7, 1), z: p.z + rnd(-.3, .5) * r * s, s: .05, s1: .34, c: [2.6, 2.0, 1.1], a: .95, life: .42, t: T.flare, add: 1, weak: true }); }
   }
   // ------------------------------------------------------------------------------------------- over the picture

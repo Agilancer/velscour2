@@ -50,13 +50,13 @@ export async function bitmap(blob, max) {
  *  (the owner, 30 December 2026: a white screen and a reload before leaving the town, sooner when the phone was turned). So a picture is let go as soon as it lies on the card. What is kept is how to come by it once
  *  more (`make`: the WebP as it lay in the file, which is small), for a context that was lost: `relit`. on: the stage that draws with WebGL2 says so (render/stage.js); whoever draws with a renderer of their own
  *  (tools, the title, the photos) keeps pictures as they were. late: loaded, not yet on the card; gone: on the card, let go here. Under WebGPU gpu/squeeze.js does the same in its own way. */
-export const PICTURES = { on: false, late: [], gone: new Set() };
+export const PICTURES = { on: false, late: [], gone: new Set(), shut: false, owed: new Set() };      // shut: the card is not to be touched now (stage.close), and what is read is let go at once; owed: what waits for the card because of that
 /** `t` gives its picture up once the card has it. make: () => Promise of the same picture again. */
 export function lean(t, make) {
   if (!PICTURES.on || !make) return t;
-  t.remake = make; PICTURES.late.push(t);
-  t.onUpdate = () => { const im = t.image; if (t.shut || !im || im.held || typeof im.close !== 'function') return; t.image = { width: im.width, height: im.height, held: true, close() {} }; im.close(); PICTURES.gone.add(t); };
-  t.addEventListener('dispose', () => { t.shut = true; PICTURES.gone.delete(t); });      // forget(): the model is gone, and so is its file
+  t.remake = make; const go = t.onUpdate = () => { const im = t.image; if (t.shut || !im || im.held || typeof im.close !== 'function') return; t.image = { width: im.width, height: im.height, held: true, close() {} }; im.close(); PICTURES.gone.add(t); };
+  t.addEventListener('dispose', () => { t.shut = true; PICTURES.gone.delete(t); PICTURES.owed.delete(t); });      // forget(): the model is gone, and so is its file
+  if (PICTURES.shut) { go(); PICTURES.owed.add(t); } else PICTURES.late.push(t);
   return t;
 }
 /** A few of the pictures nobody has looked at yet go to the card, so that they need not all go in the one frame in which they come into sight (a phone turned on its side showed sixty props more: 77 MB in one picture). */
@@ -66,14 +66,14 @@ export function feed(R, n = 2) {
   return i;
 }
 /** After a lost context: every picture that was let go is read again from its file, four at a time, and handed to `put` (which lays it on the new card, whereupon it is let go again). alive: false stops it, the context is gone once more. */
-export async function relit(put, alive = () => true) {
-  const P = PICTURES, L = [...P.gone];
+export async function relit(put, alive = () => true, from = PICTURES.gone) {      // from: PICTURES.owed, for what came while the card was shut
+  const P = PICTURES, L = [...from];
   const one = async () => {
     while (L.length && alive()) {
       const t = L.pop(); if (!P.gone.has(t)) continue;
       const im = await t.remake().catch(() => null); if (!im) continue;
       if (!P.gone.has(t) || !alive()) { im.close?.(); continue; }
-      P.gone.delete(t); t.image = im; put(t);
+      P.gone.delete(t); P.owed.delete(t); t.image = im; put(t);
     }
   };
   await Promise.all([one(), one(), one(), one()]);

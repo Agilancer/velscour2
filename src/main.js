@@ -25,6 +25,7 @@ import { Chamber, AT } from './world/chamber.js';
 import { measure } from './core/measure.js';
 import { Hands } from './ui/hands.js';
 import { playedOn } from './ui/last.js';
+import { Away } from './away.js';
 
 const $ = (s, e = document) => e.querySelector(s), Q = new URLSearchParams(location.search), wait = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
 const localRoster = new Roster();
@@ -47,7 +48,7 @@ class App {
     }
     this.party?.close(); this.played=false; location.reload();
   }
-  keep() { if (this.loading || this.failed) return; store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, pace: this.opts.pace, lines: this.opts.lines, mood: this.opts.mood, taunts: this.opts.taunts, silent: this.opts.silent, touch: this.opts.touch, skills: this.opts.skills, still: this.opts.still, taught: this.opts.taught, vol: this.audio.vol };
+  keep() { if (this.loading || this.failed) return; store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, pace: this.opts.pace, lines: this.opts.lines, mood: this.opts.mood, taunts: this.opts.taunts, silent: this.opts.silent, touch: this.opts.touch, skills: this.opts.skills, still: this.opts.still, away: this.opts.away, taught: this.opts.taught, vol: this.audio.vol };
     if (this.played && this.G?.hero) {
       const s = this.party?.local || this.G.hero.save;
       if (!this.party?.local) s.smite = this.G.hero.smite;
@@ -92,7 +93,7 @@ class App {
   save(cls, id) {
     return id ? structuredClone(store.heroes[id]) : { ...newSave(cls), at: HOME };
   }                         // a new hero begins at home, among people
-  // Never advance a fight the player cannot see, or resume a held test or an open menu by accident.
+  // Hidden, the hero fights on (away.js). A held test, an open menu and a hero who is steered by hand are never set going by accident.
   lifecycle(canvas) {
     const st = this.stage, stop = () => {
       this.K = {}; this.finger = null; this.F?.clear(); this.hands.stop(); this.hud?.releaseQuestions?.(); this.resetTime = true;
@@ -101,31 +102,30 @@ class App {
     addEventListener('blur', stop);
     addEventListener('pagehide', () => { stop(); this.keep(); });
     addEventListener('offline', () => { if (roster.online && this.played) this.keep(); });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { stop(); this.keep(); }
-      else { this.resetTime = true; st.fit(); }
-    });
+    this.away = new Away(this, stop);
     if (st.gpu) this.mind(st, stop);
     canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault(); this.recovering = true; stop();
       if (this.opts.quality === 'auto' && !Q.get('q')) store.slow = true;
       this.keep();
-      clearTimeout(this.watchdog);
-      this.watchdog = setTimeout(() => this.notice('Graphics interrupted. Waiting to reconnect…'), 8000);
-      st.lostContext();
+      this.cardBack = false; this.watch(); st.lostContext();
     });
-    canvas.addEventListener('webglcontextrestored', async () => {
-      try {
-        if (this.opts.quality === 'auto' && !Q.get('q') && st.phone) st.scale = Math.min(st.scale || 1, .8);
-        if (!await st.relight()) return;      // lost once more while the pictures were read again: the next return sees to it
-        st.restoreContext();
-        await st.book?.restore();
-        if (st.lost) return;
-        this.G?.build?.refresh(); this.resetTime = true;
-        clearTimeout(this.watchdog); this.recovering = false;
-        if (!this.failed) $('#reconnect')?.remove();
-      } catch (e) { this.fail(e); }
-    });
+    canvas.addEventListener('webglcontextrestored', () => { this.cardBack = true; return this.revive(); });
+  }
+  watch() { clearTimeout(this.watchdog); if (!document.hidden) this.watchdog = setTimeout(() => this.notice('Graphics interrupted. Waiting to reconnect…'), 8000); }
+  /** WebGL2: the card was lost and is there again. While the page is hidden that waits for the return (away.js), and the fight goes on without it. */
+  async revive() {
+    const st = this.stage; if (!this.cardBack) return this.watch(); if (st.shut) return;
+    try {
+      if (this.opts.quality === 'auto' && !Q.get('q') && st.phone) st.scale = Math.min(st.scale || 1, .8);
+      if (!await st.relight()) return;      // lost once more while the pictures were read again: the next return sees to it
+      st.restoreContext();
+      await st.book?.restore();
+      if (st.lost) return;
+      this.G?.build?.refresh(); this.resetTime = true;
+      clearTimeout(this.watchdog); this.recovering = false;
+      if (!this.failed) $('#reconnect')?.remove();
+    } catch (e) { this.fail(e); }
   }
   /** A WebGPU device that is gone does not come back by itself: a new one is asked for, everything that lay on the old one is made again, and the fight goes on where it stood. If that fails the page loads itself anew, at most once a minute. */
   mind(st, stop) {

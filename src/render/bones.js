@@ -8,13 +8,13 @@
 import * as THREE from 'three';
 
 const RING = 3, old = THREE.Skeleton.prototype.update, gone = THREE.Skeleton.prototype.dispose;
-export const BONES = { R: null, late: false, written: 0, pass: 0, n: 0 };      // pass: which picture of the game is being drawn (stage.js, render), 0 between two of them
+export const BONES = { R: null, late: false, shut: false, written: 0, pass: 0, n: 0 };      // pass: which picture of the game is being drawn (stage.js, render), 0 between two of them
 
 /** Call once with the WebGL renderer. Never under WebGPU: there the bones live in a buffer, and three writes it itself. */
 export function earlyBones(R) { BONES.R = R?.isWebGLRenderer ? R : null; }
 
 THREE.Skeleton.prototype.update = function () {
-  const R = BONES.R; if (!R || BONES.late) return old.call(this);
+  const R = BONES.R; if (!R || BONES.late || BONES.shut) return old.call(this);      // shut: the card is left alone (stage.close); the bones are reckoned all the same
   if (BONES.pass) { if (this.pass === BONES.pass) return; this.pass = BONES.pass; }      // a picture of the game is several of three's (the scene, and what is drawn of it again behind): nobody moves between them, once is enough
   if (this.boneTexture === null) this.computeBoneTexture();
   let ring = this.ring; if (!ring || ring.of !== this.boneMatrices) { if (ring) for (const t of ring) if (t !== this.boneTexture) t.dispose();      // bones added or taken away (anim/rig.js): a new picture, and a new ring

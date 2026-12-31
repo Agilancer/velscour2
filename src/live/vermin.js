@@ -18,7 +18,6 @@ const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), pick = (l)
 
 const LICK = () => T.flame + (Math.random() * 4 | 0);
 /** The edge of everything that crosses: gold white. Red is an enemy, green a friend; this is neither. */
-const TAP = [1, .88, .56];
 const ANTLERS = { id: 'antlers', horn: { long: .15, thick: .0085, curl: .9, about: [0, 0, 1], aim: [.62, .85, -.15], from: [.016, .036, -.006], rings: 0, col: [.34, .22, .12], thorn: 4, spike: .055 } };
 /** How one of them crosses. c: the creature (x z yaw to v t), v: metres a second; each sets c.want = [x, z] to walk to and c.v how fast. */
 const GAITS = {
@@ -180,7 +179,7 @@ export class Vermin {
     for (let i = this.all.length - 1; i >= 0; i--) { const c = this.all[i]; if (!this.all.includes(c)) continue; if (!c.update(dt)) { this.all.splice(i, 1); if (c.S.shy && !c.afraid && c.t > 2) { /* nobody touched her, and that is all she asks: also of whoever runs on, and when a wall ends her way */ this.enter(c); GIFT.quiet(c, G); this.vig.madness.feed('critter'); } c.end(); continue; } if (c.S.mad && !(h.mad > 0) && !c.gone9) { c.gone9 = true; this.all.splice(i, 1); c.end(); continue; } if (!c.S.tame && !c.S.hand && !c.S.mad && !c.high && c.S.id !== 'notarabbit' && c.t > 1 && !c.trod && this.near(c, .75)) { c.trod = true; if (Math.random() < .55) this.hit(c, true); } }
     this.burn();
   }
-  outlines(o) { for (const c of this.all) for (const b of c.bodies) o.add('vermin', b.root, TAP); }
+  outlines(o) { for (const c of this.all) for (const b of c.bodies) o.add('vermin', b.root); }
   tap(px, py) { const G = this.G, P = {}; let best = null, m = 1; for (const c of this.all) { const H = c.b.height * c.size; G.stage.screen(c.x, c.y + H * .5, c.z, P); if (P.off) continue; G.stage.screen(c.x, c.y + H, c.z, this.top ||= {}); const r = Math.max(36, Math.abs(P.y - this.top.y) * 2.6), d = Math.hypot(P.x - px, P.y - py) / r; if (d < m) { m = d; best = c; } } for (const s of this.spots) { G.stage.screen(s.x, .1, s.z, P); if (!P.off && Math.hypot(P.x - px, P.y - py) < 40 && s.c && this.all.includes(s.c)) best ||= s.c; } if (!best) return false; this.hit(best, false); return true; }
   /** A finger has it, or a boot (trod: the hero got there first, and it is worth a little less). */
   hit(c, trod) {

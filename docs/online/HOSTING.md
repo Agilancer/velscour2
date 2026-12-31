@@ -2,7 +2,7 @@
 
 [Operations of the multiplayer service](OPERATIONS.md) · [Accounts and saves](SAVES.md) · [Upload tool](../../tools/ship/v2.mjs) · [Server rules](../../tools/ship/v2.htaccess)
 
-GitHub Pages carries one gigabyte, and the game has reached it. So the code stays on GitHub and the game is played from the owner's IONOS webspace (358 GB, with SSH). **State on 31 December 2026: built and tested on a throwaway folder; nothing has been published, and the live server has not been tried.** Until the switch below, the game people play is the one on GitHub Pages.
+GitHub Pages carries one gigabyte, and the game has reached it. So the code stays on GitHub and the game is played from the owner's IONOS webspace (358 GB, with SSH). **State on 31 December 2026: built and tested on a throwaway folder; nothing has been published, and the live server has not been tried.** The whole game (10,294 files, 990 MB) was published to a local folder and played from `/v2/` at 390x844, 844x390 and 1280x720: no file was missing and none was asked for outside `/v2/`. The server rules wait for their first run in Apache, in the pull request. Until the switch below, the game people play is the one on GitHub Pages.
 
 ## How it works
 

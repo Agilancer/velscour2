@@ -568,6 +568,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**`map.html` by itself does not open** (31 December, on GitHub Pages too): it has no import map, and something it loads asks for `three`. The map inside the game is not touched by this.
+
 **velscour.com/v2 has not been tried on the real server** (31 December). Not known: whether IONOS allows every line of `.htaccess`, whether its SFTP replaces a file in one step (the tool finds out first and stops if not), how fast it is beside GitHub Pages, and how long the first upload takes. Heroes kept on a device do not move to the new address by themselves; the notice that says so on the old one is not built.
 
 **After the suits were gone over** (31 December). `paint.py` counts 34 suits above 26,000 triangles, 32 before (new: Whitewyrm, Rosewindow), because legs were added. `stowed.mjs` stops with an error and `inside.mjs` fails (147 times, 146 before): both did so with the old suits too. `webs.mjs` finds as much torn cloth as before on whole suits; it does not look at mixed ones. Small scraps were seen at the shins or ankles of a few suits (Necromancer, Death Knight, Wizard, Vampire).

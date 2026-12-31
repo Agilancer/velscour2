@@ -41,7 +41,7 @@ const LQ = new Float64Array(8), lay = (G, i, k) => {
   LQ[4] = y * Z - z * ny; LQ[5] = z * X - x * Z; LQ[6] = x * ny - y * X; LQ[7] = w; const n = Math.hypot(LQ[4], LQ[5], LQ[6], w); for (let c = 4; c < 8; c++) LQ[c] /= n; for (let c = 0; c < 4; c++) LQ[c] = G.wq[i * 4 + c]; qMul(G.wq, i * 4, LQ, 4, LQ, 0); G.local(i);
 };
 /** A def whose clips are finished only when the model is there, because how it lies depends on how thick it is. */
-const fitted = (def, model, how) => { const F = (def.fits ||= new WeakMap()); let d = F.get(model); if (!d) { d = { ...def, clips: { ...how(def.o), ...def.clips } }; F.set(model, d); } return d; };
+const fitted = (def, model, how) => { const F = (def.fits ||= new WeakMap()); let d = F.get(model); if (!d) { const D = how(def.o); for (const [a, b] of Object.entries(def.o?.lies?.as || {})) D[a] = D[b]; d = { ...def, clips: { ...D, ...def.clips } }; F.set(model, d); } return d; };          // lies.as: { dieS: 'dieF' }: a body the one way of falling does not suit takes another
 
 // ------------------------------------------------------------------------------------------------ on four legs
 // v: how fast it walks; run: gallop or trot and how fast; deeds; m: how heavy it is

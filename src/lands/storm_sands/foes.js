@@ -16,7 +16,7 @@ export const FOES = foes({
   v_djinn_djinn: { name: 'The Djinn of the Storm Pyramid', title: 'Somebody let the weather in, out of politeness', role: 'guardian', acts: ['djinn_tied', 'djinn_helmet', 'djinn_eye'], stages: [0, 1, 2], r: 1.3, voice: 'djinn_djinn', stands: 19, blow: .76, glow: ['arcane', .2] },
 }, DEEDS);
 export const moves = people({ v_djinn_grown: { gait: 'lurch', idle: 'twitch', R: 'claws', L: 'claws', atk: 'rake', atk2: 'maul', cast: 'spread', weight: 1, feel: 'loose', hurts: 'stiff' } }, quick({
-  v_djinn_zigzag: ghost({ like: 'rags', temper: 'mad', speed: 5, atk: 'pass', atk2: 'claw', cast: 'wail' }), v_djinn_tortoise: quad({ like: 'lizard', temper: 'heavy', weight: 1, speed: 2.4, atk: 'bite', atk2: 'stomp', cast: 'stamp' }), v_djinn_djinn: ghost({ like: 'torso', temper: 'heavy', weight: 1, speed: 3.2, atk: 'claw', atk2: 'reach', cast: 'gather' }),
+  v_djinn_zigzag: ghost({ like: 'rags', temper: 'mad', speed: 5, atk: 'pass', atk2: 'claw', cast: 'wail' }), v_djinn_tortoise: quad({ like: 'lizard', temper: 'heavy', weight: 1, speed: 2.4, atk: 'bite', atk2: 'stomp', cast: 'stamp', lies: { as: { dieS: 'dieF' } } }), v_djinn_djinn: ghost({ like: 'torso', temper: 'heavy', weight: 1, speed: 3.2, atk: 'claw', atk2: 'reach', cast: 'gather' }),
 }));
 export const VOICES = voices({ djinn_grown: 'man high dry rough glass', djinn_zigzag: 'ghost shrill quick clean glass', djinn_tortoise: 'beast deep slow hollow stone', djinn_djinn: 'giant deep loud hollow wind breath' });
 // Before every bolt the dune sings where it will land: the mark is there for more than a second, and never do more than two bolts fall in one.

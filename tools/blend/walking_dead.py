@@ -75,7 +75,7 @@ def _(g):
 @thing('dead_ice')
 def _(g):
     """He was dug out too soon. It had already grown."""
-    I_ = [g.st('slime#1d4b5c'), g.st('slime#2c6478'), g.st('slime#123642')]; tip = g.st('slime#b9dbe6'); r = np.random.default_rng(9)
+    I_ = [g.st('slime#23384a'), g.st('slime#30485c'), g.st('slime#182836')]; tip = g.st('slime#6f8ea2'); r = np.random.default_rng(9)
     for i in range(23):
         big = i < 8; x, y = ((-.16 + .32 * r.random()), (.02 + .36 * r.random())) if big else ((-.27 + .54 * r.random()), (-.13 + .62 * r.random())); z = -.05 + .16 * (x / .25) ** 2; l = (.30 + .34 * r.random()) if big else (.07 + .15 * r.random()); w = l * (.135 if big else .20) + .006; e = np.array([x * 1.5, .35 + .5 * r.random() + y * .8, -1.0]); e /= np.linalg.norm(e); o = np.array([x, y, z]); k = r.random() * 9; q = r.normal(0, .02, 3) * l * 2
         g.add(tube([o - e * .05, o + e * l * .10, o + e * l * .62 + q, o + e * l], [w * .75, w, w * .66, w * .03], 5, twist=k * .1, shape=lambda a, i, k=k: 1 + .22 * C(2 * a + k)), I_[i % 3]); g.add(tube([o + e * l * .60 + q, o + e * l * .80 + q * .5, o + e * (l + .004)], [w * .70, w * .38, w * .03], 5, twist=k * .1, shape=lambda a, i, k=k: 1 + .22 * C(2 * a + k)), tip)          # clear at the point, dark where it comes out of him
@@ -161,9 +161,8 @@ def _(g):
 @thing('dead_veil')
 def _(g):
     """She had it dyed."""
-    A = g.st('cloth#1c1a20'); r = np.random.default_rng(8); n = 17; a = np.linspace(-2.25, 2.25, n) + math.pi; rag = r.random(n)
-    L = [np.stack([rr * S_(a), np.broadcast_to(y + dy, n), rr * C(a) * 1.12 - .012 - dz], 1) for rr, y, dy, dz in ((.02, .195, 0, 0), (.075, .180, 0, 0), (.115, .135, 0, 0), (.128, .075, 0, .004), (.134, .0, 0, .012), (.146 + .014 * C(8 * a), -.09, 0, .026), (.154 + .026 * C(8 * a), -.19, 0, .034), (.158 + .036 * C(8 * a), -.27 - .16 * rag, 0, .038))]; V = np.concatenate(L); F = np.array([q for i in range(7) for j in range(n - 1) for q in ((i * n + j, (i + 1) * n + j + 1, i * n + j + 1), (i * n + j, (i + 1) * n + j, (i + 1) * n + j + 1))]); g.add((V, F[:, ::-1]), A); g.add((V * [.97, 1, .97] - [0, .004, .002], F), A)
-    for i in range(9): t = math.pi + (-1.9 + i * .475); g.add(lump(.018, g.g, (.122 * S_(t), .128 - .01 * abs(i - 4), .135 * C(t)), .5, 1), g.st('cloth#33251c' if i % 2 else 'cloth#2a1212'))
+    A = g.st('cloth#2b2830'); r = np.random.default_rng(8); n = 27; a = np.linspace(-1.80, 1.80, n) + math.pi; rag = r.random(n)
+    L = [np.stack([rr * S_(a), np.broadcast_to(y + dy, n), rr * C(a) * 1.12 - .012 - dz], 1) for rr, y, dy, dz in ((.02, .195, 0, 0), (.075, .180, 0, 0), (.115, .135, 0, 0), (.128 + .006 * C(9 * a), .075, 0, .004), (.134 + .011 * C(9 * a), .0, 0, .012), (.146 + .018 * C(9 * a), -.09, 0, .026), (.154 + .026 * C(9 * a), -.19, 0, .034), (.158 + .036 * C(9 * a), -.27 - .16 * rag, 0, .038))]; V = np.concatenate(L); F = np.array([q for i in range(7) for j in range(n - 1) for q in ((i * n + j, (i + 1) * n + j + 1, i * n + j + 1), (i * n + j, (i + 1) * n + j, (i + 1) * n + j + 1))]); g.add((V, F[:, ::-1]), A); g.add((V * [.97, 1, .97] - [0, .004, .002], F), A)
 
 @thing('dead_shroom')
 def _(g):

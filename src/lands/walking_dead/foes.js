@@ -118,7 +118,7 @@ export const moves = people({
   dead_icicle: { gait: 'limp', idle: 'weary', atk: 'backhand', atk2: 'butt', cast: 'clap', weight: 1, feel: 'heavy', hurts: 'stiff', rise: 'plank', flat: .20 },
   dead_slagback: { gait: 'lurch', idle: 'heavy', R: 'pick', atk: 'chop', atk2: 'sweep', cast: 'hunch+scream@1.0', weight: 2, feel: 'heavy', skirt: 1, hurts: 'heavy', rise: 'heave' },
   dead_gnawer: { gait: 'prowl', idle: 'crouch', atk: 'bite', atk2: 'maul', cast: 'gather+kneel@.9', weight: 0, feel: 'lithe', hurts: 'light', rise: 'claw/1.2' },
-  dead_shroud: { gait: 'prowl', idle: 'bristle', atk: 'rake', atk2: 'bite', cast: 'hunch+pounce@.86', weight: 1, feel: 'lithe', hurts: 'crawl', rise: 'claw', falls: 'B B2,F F2,S S2', is: { slim: 1 } },
+  dead_shroud: { gait: 'prowl', idle: 'bristle', atk: 'rake', atk2: 'bite', cast: 'hunch+pounce@.86', weight: 1, feel: 'lithe', hurts: 'crawl', rise: 'claw', falls: 'S S2,F F2,S S2', is: { slim: 1 } },
   dead_caller: { gait: 'limp', idle: 'proud', R: 'bell', atk: 'butt', cast: 'ring', weight: 1, feel: 'calm', skirt: 1, hurts: 'guard', rise: 'throne/2.6', hangs: [[['hngA1', 'hngA2'], [0, -.26, 0]]] },
   dead_miller: { flat: .80, gait: 'burden', idle: 'weary', atk: 'punch', atk2: 'hook', cast: 'clap', weight: 1, feel: 'heavy', hurts: 'load', rise: 'heave' },
   dead_nurse: { gait: 'march', idle: 'watch', atk: 'claw', cast: 'brood+exalt@.9', weight: 0, feel: 'calm', skirt: 1, hurts: 'stiff', rise: 'plank', atk2: 'bite' },

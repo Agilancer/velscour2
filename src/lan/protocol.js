@@ -9,7 +9,7 @@ export function localIP(host) {
 export const loopback = host => host === 'localhost' || host === '127.0.0.1';
 export function address(text) {
   const host = text.toLowerCase().trim().replace(/^https?:\/\//,'').replace(/\/$/,'').replace(/:8787$/,'');
-  if (!loopback(host) && host !== ALIAS && !localIP(host)) throw Error('Enter the private IPv4 address shown on the desktop.');
+  if (!loopback(host) && host !== ALIAS && !localIP(host)) throw Error('Enter the private IPv4 address shown by the host.');
   return host;
 }
 const axis = v => Number.isFinite(v) && Math.abs(v) <= 1;

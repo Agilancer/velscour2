@@ -998,6 +998,58 @@ They are slow, and they are many. Two or three of them run, and those are the on
 | **Gravedigger's Mate** `dead_digger` | Pick, rags, long hair. He dug it himself. | bruiser | Digs two pits and waits. |
 | **Candle-head** `dead_tallow` | A thin one with candles burning on his head and shoulders. | caster | Four flames go round him. |
 
+## The war bands: whoever comes through while nobody is looking
+
+Seventeen goblins, kobolds and goat-men, and no land of their own. `src/lands/war_bands/` has them, `tools/borrow/bandbook.py` is the book of their bodies, `guests.js` says whose land they come through. Goblins take, or burn what they cannot take. Kobolds were here first, and lower down. The goat-men come when somebody has called, and nobody will say who it was.
+
+| Who | What one sees | Rank | What it does |
+|---|---|---|---|
+| **Toll Snatcher** `band_snatcher` | A small green goblin under a sack twice as wide as he is. | runner | Runs past you, and something of yours goes along. |
+| **Borrowed Plate** `band_pike` | Green, in stolen plate, behind a house door with the knocker still on it. | guard | Prods from behind the door. |
+| **The Tin King's Bailiff** `band_bailiff` | The tall one with the tin crown and the studded mace. | heavy | Collects: a round blow that throws and stuns. |
+| **Barn Burner** `band_burner` | Red-brown and burnt, a keg on his back, a torch in his fist. | caster | Three fires over your head. |
+| **Stovepipe Spearman** `band_javeliner` | Thin, a stovepipe full of javelins on his back. | caster | Three at once, spread. |
+| **Tooth Reader** `band_toothreader` | A crone hung with other people's teeth; an antler staff, a green lamp at the hip. | caster | Reads you: you hit softer for a while. |
+| **Door Knocker** `band_knocker` | A heavy goblin with a tree on his shoulder. | bruiser | Comes in with the tree first. |
+| **Banner Rat** `band_standard` | A goblin with a red banner on his back. | guard | As long as the banner stands, less hurts them. |
+| **Wick** `band_wick` | A lean kobold with six candles on his head and a cage of light in his hand. | swarm | Hot wax goes round him. |
+| **Cellar Knock** `band_tunneler` | A kobold with a pick, and everything he found on his back. | ambusher | Goes under the floor and comes up beneath you. |
+| **The Doorman** `band_doorman` | A pale kobold behind a cellar door. | guard | Shuts it: a wall for some seconds. |
+| **Short Fuse** `band_fuse` | A kobold between two powder kegs, with a torch. | grunt | Leaves three small ones lying. |
+| **Night Ram** `band_nightram` | A grey goat-man with an axe longer than he is. | bruiser | Once along, once across. |
+| **The Pied Buck** `band_piper` | Dark, with a crook, a war horn and a string of teeth. | caster | A tune that goes outward as smoke and makes you run. |
+| **The Gilded Buck** `band_gilded` | The biggest of them, with gilt in his hide and a morning star. | heavy | Jumps, and lands on whoever stands there. |
+| **Temple Buck** `band_templebuck` | A fair goat-man with a crimson spear and a shield of boards. | guard | Three rays, like the ones in the window. |
+| **Nanny** `band_nanny` | A white goat with a basket of what was left, and a censer. | healer | Feeds the others until they are well. |
+
+## The household: whoever is still at work
+
+Twenty-one people who kept a great house running and have not been told that it is over. `src/lands/household/`, bodies `tools/borrow/housebook.py`. One meets them wherever there was a master once: throne halls, chapels, cellars, observatories. They are not wild. They are busy, and you are in the way.
+
+| Who | What one sees | Rank | What it does |
+|---|---|---|---|
+| **The Binder** `house_binder` | Broad, hooded, bales of paper on his shoulders and back. | heavy | His volumes circle him. |
+| **Captain of the Gate** `house_captain` | Black iron, an iron crown, a lance for the gate. | guard | One long thrust. |
+| **The Clockmaker** `house_clockmaker` | Bones and brass, and a hammer for the bell. | caster | A ring of cog teeth with gaps in it. |
+| **The Distiller** `house_distiller` | Wine-red hood, a gourd of green at his throat, a ladle. | caster | Three splashes that go on eating. |
+| **The Duchess at Home** `house_duchess` | Red and white, a crown like a hedge, a thin sword. | runner | Asks you to dance, once, straight through you. |
+| **The Feast That Walks** `house_feast` | A crowned cook as wide as his kitchen door. | heavy | Serves: a blow all round him. |
+| **The Framer** `house_framer` | A bent skeleton whose head hangs in a gilded frame. | bruiser | Puts a wall where you wanted to go. |
+| **The Duchess in the Glass** `house_glass` | The same duchess in silver. | ambusher | Two cuts of glass, crossed. |
+| **The Great Work** `house_greatwork` | Two men sewn into one: a yellow half and a red half. | heavy | The red half jumps. |
+| **The Indexer** `house_indexer` | A skull between two fans of file cards, a pen behind it. | caster | Enters you: you hit softer. |
+| **Mother of Jars** `house_jarmother` | Huge, a jar on her head and more on her back. | heavy | Puts three where you will step. |
+| **Keeper of the Chains** `house_keeper` | Moss-green, antlered, with an iron maul. | heavy | A chain brings you back. |
+| **The Kennelmaster** `house_kennelmaster` | A man under the head of his own bear hound. | bruiser | Whistles, and you run. |
+| **The Drowned Lector** `house_lector` | Sea-green and swollen, the book still open. | caster | Puts the floor under water. |
+| **The Old Marshal** `house_marshal` | Grey plate, a plume, an executioner's sword. | guard | The line holds: less hurts them. |
+| **The Matron** `house_matron` | Bird-faced, two heads of brood on her shoulders, a crook. | caster | Sends the little ones after you. |
+| **The Portrait Painter** `house_painter` | A round helmet with one lens, a brush, a pot. | caster | A sweep of red. |
+| **The Quartermaster** `house_quartermaster` | Rust-brown armour without a head in it. | heavy | Everything in the stores comes down. |
+| **The Regulator** `house_regulator` | Blue iron with a dial for a halo and a measuring staff. | guard | One ray, swept from side to side. |
+| **The Star Reader** `house_starreader` | Violet, horned, very thin. | caster | Pulls the stars down in a spiral. |
+| **The Hour Striker** `house_striker` | Green bronze with bells for forearms. | heavy | Strikes three. |
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

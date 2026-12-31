@@ -1,8 +1,9 @@
 // A browser host owns seat zero. PeerJS only arranges the WebRTC handshakes.
 // No TURN relay or public STUN candidates on gameplay connections.
 import { LIMIT, VERSION, input } from './protocol.js';
-import { canHost } from './device.js';
+import { canHost, hostSeats } from './device.js';
 import { identity } from './identity.js';
+import { stayAwake } from './awake.js';
 import { newCode, readCode, roomName, nearby } from './discovery.js';
 
 const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -28,9 +29,10 @@ export class BrowserLink {
   constructor(host) {
     this.host=host; this.players=[]; this.ips=[]; this.nodes=new Set();
     this.seats=new Map(); this.pending=new Set();
+    this.cap=host && hostSeats() || LIMIT;      // a guest hears the host's from the host
   }
   async find(code,ip) {
-    if (this.host && !canHost()) throw Error('Join a game hosted on a desktop.');
+    if (this.host && !canHost()) throw Error('This device can join parties. Host on a desktop, iPhone or iPad.');
     if (!globalThis.RTCPeerConnection) throw Error('This browser does not support local multiplayer.');
     await import('../../vendor/peerjs/peerjs.min.js');
     if (this.done) return;
@@ -122,13 +124,13 @@ export class BrowserLink {
           clearTimeout(seat.expiry);
           const previous=seat.c; seat.c=c; previous?.close();
         } else {
-          if (this.seats.size>=LIMIT) return deny('The party is full.');
+          if (this.seats.size>=this.cap) return deny('The party is full.');
           while (this.seats.has(id)) id++;
           seat={id,token:random(),hero:null,seq:0,c,ticket:c.ticket};
           this.seats.set(id,seat);
         }
         clearTimeout(timer); this.pending.delete(c);
-        write(c,JSON.stringify({type:'seat',id:seat.id,token:seat.token,code:this.code}));
+        write(c,JSON.stringify({type:'seat',id:seat.id,token:seat.token,code:this.code,cap:this.cap}));
         this.list();
         if (this.world) write(c,JSON.stringify(this.world));
         return;
@@ -199,7 +201,7 @@ export class BrowserLink {
           if (m.type!=='seat' || !Number.isInteger(m.id) || m.id<1 || m.id>=LIMIT ||
               typeof m.code!=='string' || !readCode(m.code) || typeof m.token!=='string') return fail();
           clearTimeout(timer); joined=true; this.refused=null;
-          this.token=m.token; this.id=m.id; this.code=m.code; if (!this.online) this.target=roomName(m.code);
+          this.token=m.token; this.id=m.id; this.cap=Number.isInteger(m.cap) && m.cap>1 && m.cap<LIMIT ? m.cap : LIMIT; this.code=m.code; if (!this.online) this.target=roomName(m.code);
           this.lost=0; this.searching=false; this.requested=null;
           if (this.chosen) this.send(this.chosen);
           this.notify?.(); resolve(); return;
@@ -219,7 +221,7 @@ export class BrowserLink {
     }
     if (!this.done) this.end('Party disconnected. Join again from the title screen.');
   }
-  end(reason) { this.reason=reason; this.close(); this.notify?.(); }
+  end(reason) { if (this.host) stayAwake(false); this.reason=reason; this.close(); this.notify?.(); }
   close() {
     if (this.done) return;
     if (this.host) this.send({type:'end',reason:'The host ended the party.'});

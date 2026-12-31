@@ -33,7 +33,8 @@ export class Channel {
       this.fastRaw=raw;
       this.fast=m; this.snapshot++; this.published=false;
     } else {
-      if (m.type==='world' || m.type==='input') this.fast=null;
+      // A picture still waiting would arrive with the pause, be read after it and take the message away again.
+      if (m.type==='world' || m.type==='input' || (m.type==='pause' && m.on)) this.fast=null;
       this.rows.push([++this.seq,raw]);
       if (this.rows.length>64) return this.close();
     }

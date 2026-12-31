@@ -34,6 +34,6 @@ export const moves = people({
   v_silk_knight: { gait: 'burden', idle: 'heavy', R: 'greatsword', atk: 'chop', atk2: 'sweep', cast: 'round', weight: 2, feel: 'iron', skirt: 1, hurts: 'load', rise: 'heave', die: 'slow' },
 }, quick({
   v_silk_glove: crawler({ like: 'hand', temper: 'mad', speed: 4.6, atk: 'pounce', atk2: 'slam', cast: 'drum' }),
-  v_silk_duchess: crawler({ like: 'spider', temper: 'heavy', weight: 1, speed: 3.4, atk: 'stab', atk2: 'sweep', cast: 'drum', rise: 'drop', clips: GOWN }),
+  v_silk_duchess: crawler({ like: 'spider', temper: 'heavy', weight: 1, speed: 3.4, stride: 1.62, nod: .4, atk: 'point', atk2: 'embrace', cast: 'reverence', rise: 'drop', clips: GOWN, lies: { body: /^(hips|tail)/, give: { chest: [80, 40], neck: [40, 40], head: [40, 60], arm: [80, 60], fore: [60, 60] } } }),
 }));
 export const VOICES = voices({ silk_husk: 'man hollow dry slow breath paper', silk_glove: 'rat soft quick dry', silk_parasol: 'crone high clean soft wind', silk_spinner: 'crone deep dry slow metal', silk_knight: 'giant deep hollow slow metal sobbing', silk_duchess: 'woman deep clean loud slow glass breath' });

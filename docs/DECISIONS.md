@@ -53,7 +53,11 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **O** People are spoken with face to face, so their paint is half as fine again as the things around them (29 December). **S** On a phone that is their paint only: creases at half and what shines at a third, and never more than 768. Sixty people with three pictures of 768 each were two thirds of the town's memory, and the page died with them (30 December).
 - **S** What was loaded and not yet seen goes to the card two pictures a frame, not all in the frame in which it comes into sight.
 
+- **O** An iPhone or iPad hosts four, a desktop eight (31 December 2026). **S** Android and touch-first computers go on joining only: they were not asked for and nobody has measured one. **S** The phone counts its own seats, so the service on IONOS stays as it is. **S** A strained phone host draws thirty a second: a steady thirty is better for four people than sixty that stumbles.
+- **S** An online room that ran out is opened again by its host under the same code, never under a new one: the invitation is already in somebody's messages.
+
 ## Interface
+- **S** In a fight the party's badge says how many are in, not the code: the code is needed when inviting, and there one touch shows it.
 - **S** Orbs, sculpted iron and bone, `Cinzel` and `Grenze Gotisch`: the genre's own furniture, made by us in 3D and photographed. Flat boxes with gold lines were thrown out after the owner said the interface "really needs work".
 - **S** Panels hide the world behind them: readable, and the battery rests.
 - **O** Blood drips from the title into the pool below it. **S** It is alive, not sculpted (`src/ui/bleed.js`): it gathers, sags, lets go, falls straight while the word leans, and the pool is a small wave equation that answers every drop. A stream never reaches the pool whole: a rope that touches the floor reads as a pole on which the name stands.
@@ -71,6 +75,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** The word level stands on the plate and nowhere else: the lines stay true at every rise and can be shuffled for ever.
 - **O** Sticks for two thumbs, tap to move and attack as an option, a controller; the skills stay below, and may go to the side only with the phone on its side.
 - **S** The sticks are the usual way on glass and Auto stays on under them: whoever lets go gives the hero back.
+- **O** A stick feels a finger only where it lies, with a very small ring round it, and both are out of sight while Auto plays until one is touched (31 December). **S** Before, the whole lower left walked, and a tap for a critter took the hero from Auto. They stay 1.2 s after they are let go, so that a thumb can take a new hold.
 - **O** Auto plays the game, not only the fight: quests, selling, better gear, all of it, as in the first game. **S** It says in one line what it is about: whoever watches wants to know why somebody walks away from a fight.
 - **O** The player names a new hero. **S** A name is already written on the plate, and the keyboard stays shut until it is wanted: on a phone nobody should have to type before they may play.
 - **S** What a controller presses is shown as it looks on the one that is held, and never beside a key.

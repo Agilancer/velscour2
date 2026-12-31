@@ -5,7 +5,7 @@
 ## What there is
 | Hand | Walk | Strike | Skills | Chosen where |
 |---|---|---|---|---|
-| Two thumbs (the usual way on glass) | left stick; it comes to a thumb that lands anywhere on the left | right stick: pressed, the nearest; pushed, that way | the row below, or round the right thumb (only with the phone on its side) | Settings, Hands |
+| Two thumbs (the usual way on glass) | left stick: on it or within 10 px of its rim; unseen while Auto plays, until either is touched | right stick: pressed, the nearest; pushed, that way | the row below, or round the right thumb (only with the phone on its side) | Settings, Hands |
 | One finger | tap or hold the floor | tap an enemy: with Auto off it is fought until it lies | the row below, or round the thumb | Settings, Hands |
 | Controller | left stick | right stick aims and strikes, right trigger strikes the nearest | A B X Y, LB RB; R3 the great stroke, LT a flask | by pressing any button on it |
 | Mouse, keys | as before | as before | 1 to 6, Space, Q | |

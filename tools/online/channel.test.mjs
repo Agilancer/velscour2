@@ -59,3 +59,12 @@ test('remote snapshot validation bounds the world and discards unknown visuals',
   assert.equal(valid({type:'list',players:[0,0].map(id=>({id,online:true,hero:null}))}),false);
   assert.equal(valid({type:'world',epoch:1,area:'constructor',seed:1,level:1,lvl:1,night:1}),false);
 });
+
+test('a pause is the last word: no waiting picture arrives behind it',()=>{
+  const a=make(true),b=make(false),got=[];
+  b.on('data',raw=>got.push(JSON.parse(raw)));
+  const f=frame(1); a.send(JSON.stringify(f),f);
+  a.send(JSON.stringify({type:'pause',on:true}));
+  b.receive(packet(a));
+  assert.deepEqual(got.map(m=>m.type),['pause']);
+});

@@ -15,14 +15,14 @@ node --version
 node --test tools/online/*.test.mjs
 ```
 
-Look for `sqlite` in the driver list and six passing tests. [fixture.mjs](../../tools/online/fixture.mjs) creates a temporary public root, copies the production PHP file there, starts a loopback PHP server on a free port and redirects sendmail to a local file. It removes the temporary directory on close. Use `example.invalid` identities. Never paste a live code into a test.
+Look for `sqlite` in the driver list and eight passing tests. [fixture.mjs](../../tools/online/fixture.mjs) creates a temporary public root, copies the production PHP file there, starts a loopback PHP server on a free port and redirects sendmail to a local file. It removes the temporary directory on close. Use `example.invalid` identities. Never paste a live code into a test.
 
 | File | Failure it is designed to catch |
 | --- | --- |
 | [password.test.mjs](../../tools/online/password.test.mjs) | Upgrade a code-only account with an existing hero, reject duplicate usernames, verify login and revocation, protect the device cookie and exercise password recovery |
 | [account.test.mjs](../../tools/online/account.test.mjs) | Reused or wrong PINs, unauthorized room creation, drift between 20 starter kits, cross-account slot access, lease takeover, stale writes, duplicate saves, invalid progress, backup conflicts, password checks and mailbox ownership |
 | [channel.test.mjs](../../tools/online/channel.test.mjs) | Missed scenery on slow connections, old-area events, repeated actions, stale envelopes, malformed snapshots and unknown visual effects |
-| [eight.test.mjs](../../tools/online/eight.test.mjs) | Seven guests joining a private relay room, ninth-player rejection, world and command delivery, duplicate or wrong-epoch inputs, reconnect, removal, lock and closure |
+| [eight.test.mjs](../../tools/online/eight.test.mjs) | Seven guests joining a private relay room, ninth-player rejection, world and command delivery, duplicate or wrong-epoch inputs, reconnect, removal, lock and closure. A phone’s party of four: turns a fifth player away, leaves the public list while full, and opens again under its code after the room has run out |
 
 The eight-seat example uses a single synthetic login and eight independent transport links. It bypasses WebRTC deliberately and sends small synthetic frames. It tests room and protocol behavior. Use the separate browser and account tests to verify different users’ saves. Use the field matrix to evaluate rendering and network quality.
 
@@ -45,13 +45,17 @@ node tools/tests/online-login.js
 node tools/tests/lan-lobby.js
 node tools/tests/lan-lobby.js --online
 node tools/tests/online-solo.js
+node tools/tests/phone-host.js part=hall      # also part=fight and part=room, side by side; device=ipad|land
+node tools/tests/badge.js
 ```
 
 | Run | Required outcome |
 | --- | --- |
 | Login | Portrait, landscape and desktop forms, username and password autofill fields, automatic sign-in after navigation, sign-out, blocked cookie fallback and verified recovery. Confirm native password-manager prompts manually on each target browser. |
-| LAN lobby | Desktop hosts directly from the gallery. The simulated phone has no host button. It waits for the desktop and both enter the same world with their chosen heroes. |
+| LAN lobby | Desktop hosts directly from the gallery. The simulated Android phone has no host button. It waits for the desktop and both enter the same world with their chosen heroes. |
 | Online lobby | Two test email accounts, public listing, rejection of a wrong party password, waiting guest, matching world seed, isolated online saves, empty local rosters, frame and input delivery, removal and lock. The expected 403 for the wrong password is part of the test. |
+| Phone host | An emulated iPhone or iPad offers hosting for four in both menus, sends the invitation by the share sheet, holds the wake lock until the party ends, keeps its room while hidden, seats three and turns a fourth guest away. Hidden in a fight it plays on and relayed guests keep receiving frames. An expired room reopens under its code. With `shots=<dir>` it takes pictures. |
+| Party badge | In play it lies on no part of the interface at nine sizes. |
 | Solo online | Encrypt and store a device roster, restore copies only to offline slots, start a separate online hero, save 73 gold, return to the title and reopen the same online character. |
 
 The lobby checks control animation scheduling and advance selected updates manually. They are not performance measurements. A slow software renderer may need several minutes. Keep the first browser error and the failing action when reporting timeouts.
@@ -79,6 +83,8 @@ Use consenting testers, fresh test heroes and non-sensitive names. Keep real acc
 | --- | --- | --- |
 | Across networks | Desktop on home broadband, phone on mobile data. Join an unlisted game by link, then by QR. | The phone signs in, chooses a hero and enters the host’s seed. No LAN IP or setup prompt is required. |
 | Mixed party | Fill one desktop-hosted party with seven distinct guest accounts. Use phones, tablets and desktops. Set at least one guest to relay-only. | Host plays, every guest receives controls and snapshots, each badge shows the expected mode, and a ninth participant cannot enter. |
+| Phone as host | An iPhone and an iPad host four on Wi-Fi, then the iPhone on mobile data. Play 15 minutes with a guardian in it. Watch frame rate and heat with `?frames`. | Nobody but the four gets in. The screen never locks by itself. The fight stays playable for the guests throughout. |
+| Phone host leaves | Send an invitation from the hall by the share sheet, then by switching to Messages. In a fight, lock the phone for 10, 30 and 90 seconds. Take a call. | Up to 30 seconds everybody keeps their seat. After 90 the same code works again. Record whether the fight went on meanwhile. |
 | Public and private | List a password-protected game, try a wrong password, join with the correct one, hide, lock, remove and unlock. | Hidden games leave the directory. Locked games reject fresh joins. Removing a player also locks admission. |
 | Guest progress | Play solo first. Record level, gold, kills, gear and location. Join a higher-level host, clear a group and a boss, travel, leave and reopen solo. | Rewards persist once. The temporary kit and host campaign state never replace the guest’s original items or location. |
 | Journey and recovery | Change areas while someone is joining. Pause, resume, die as a guest and move away from the host. | No old-area damage or enemies persist. Guest revives, regroups and sees current party members. |
@@ -92,7 +98,7 @@ Use consenting testers, fresh test heroes and non-sensitive names. Keep real acc
 
 ## Performance measurements
 
-For comparable results, keep the area, enemies and camera workload consistent. Measure direct and relay-only play separately with two and eight players. Record a quiet minute and a busy fight for each group. Repeat on the same devices after a change.
+For comparable results, keep the area, enemies and camera workload consistent. Measure direct and relay-only play separately with two and eight players, and with four when an iPhone or iPad hosts. Record a quiet minute and a busy fight for each group. Repeat on the same devices after a change.
 
 - Record median and 95th-percentile round trips, longest snapshot gap, reconnect duration, frame time and large position corrections. A badge ping alone cannot distinguish rendering delay from network delay.
 - Review aggregate request counts, response times, bytes transferred, 429/503 responses and memory growth. Never attach raw request bodies, relay payloads or sensitive network captures.

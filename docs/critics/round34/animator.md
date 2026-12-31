@@ -28,3 +28,45 @@ A. **[must] The old loop `wave` has no key for the hand** (Percy; Marta has the 
 B. **[should] `cap` hides an eye** (Zafir, Percy) → upper arm further out in the one word.
 C. **[should] Held gestures without a second beat** (`ear`, `face`, the smith's `wave`).
 D. For the bench: `flow` of the smith with the fades of the game (.5, .75 when something is broken off), or it goes on showing jumps that are not there.
+
+# Group B: nine keepers, and Percy once more
+
+Seen: `keepers/<id>`, `body/<id>`, `percy/`, enlarged where a fault was suspected. Pictures only, nothing measured: "stands" means the boots are in the same place from picture to picture. `cap` is not judged.
+The one [must] all of round 33 shared (A, boots treading on the spot in `waveR`, `cap`, `sag`) is CURED on every sheet here: boots stand, knees and hips over them.
+
+### npc_doors (Percy): 8 APPROVE
+The [must] of group A (the hooked `wave`) is CURED: from .53 to 1.13 the hand continues the forearm, open palm to the front, elbow bent, and it goes to and fro in two clear beats; up in half a second, down by another way (`keepers`, rows 3 and 5). `hey*.9` leaves the face free where `cap` hid it. [should] from the side the fingers still fall forward by 30 to 40 degrees → `fingR`/`tipR` at 0 and .6 from 4 and 6 to 0, `hR` z from -.16 to -.25.
+
+### npc_weapons (Garrick): 8 APPROVE
+Had no [must]. `hey*.8` is his: short, heavy, from the elbow, the shoulder hardly moves, both boots stand. Folding the arms and unfolding them goes over cleanly. `length` is better: arms apart and one correction, but [should] the hands at 1.73 to 2.56 still hang about 30 degrees from the wrists with curled fingers and show no length → `fingR`/`fingL` to 0, `hR`/`hL` y from .1 to .25, palms facing.
+
+### npc_armor (Stevie): 8 APPROVE
+Her [must] (walked on the spot in `waveR`) is CURED: front and side, .06 to 2.07, the boots do not move, the hips stay over them, and the bent elbow lifts a hand that is seen beside the head. The turn from chest to hip in `shrug` and `both` carries the arms, not the other way round. [should] STILL `flex` @1.12 to 2.41: six pictures alike → forearm 25 degrees in at 1.4, out at 1.7, in at 2.0. [should] `waveR` has one beat only.
+
+### npc_enchant (Lily Belle): 8 APPROVE
+Had no [must]; the treading in `sag` is gone. `ring` is now wide enough to be seen and the sleeve hangs and lags under it; `part` opens from the middle and rests. The look round in `idle` (row 4, last three) turns over the whole back in .9 s with the hands following: calm. [should] `ask` and `tell` are near one picture for 1.5 s, one hand on the breast and one at the hip → the free hand 10 cm further out at the middle beat.
+
+### npc_alchemist (Wren): 8 APPROVE
+Had no [must]; `sag*.6` no longer lays the back level, the boots stand. `sniff` with the right hand (body sheet) reaches the nose, stays and recoils. [should] with the LEFT hand (`keepers`, rows 2 and 5: `ask`, `deal`) the hand ends over the eyes and the bridge of the nose, and the forearm crosses the face: she looks ashamed, not curious → mirrored word: fingertip 4 cm lower, upper arm 15 degrees further out.
+
+### npc_socket (Jamie): 8 APPROVE
+Had no [must]; the farewell stands. `card` is bent patience, `glasses` arrives in .6 s and goes home slower. [should] STILL `glasses` in the town's view (row 1, pictures 4 to 9, and row 5): fingertips at the edge of the hood beside the jaw, below the eye, 1.8 s → hand 3 cm further in and 5 cm up, head 4 degrees down, and away after 1.0 s.
+
+### npc_gamble (Fortunato): 8 APPROVE
+Had no [must]. The widest arcs of the town and the hips lead them: in `sweep_` the weight goes onto one leg first, then the arm rises, then the other hand answers. `shake` still throws. `oath` has a small sink in it now. [should] `cheer` (`glad`, row 3, pictures 5 to 10): both arms straight up for 1.8 s, one picture → two pumps, elbows 30 degrees in at .5 and 1.1, or cut at 1.2 s. [should] `woe`: the left hand passes flat before the whole face for one picture → upper arm 10 degrees out.
+
+### npc_infernal (Malakor): 8.5 APPROVE
+Had no [must]; the treading in `sag` is gone. `beckon` and `scales` slow, from the wrist, under a load that does not bob: the weight of the rack is believed, since the back goes first and the hand after. [should] `sag` @1.01 to 2.41: the rack bends in the middle like cloth → bind it to one bone of the back only.
+
+### npc_captain (Vane): 7.5 REJECT
+Had no [must]; `sag` stands, `brow` is still the only real salute of the town, `palm` lands. But his everyday act fails, and I did not name it in round 33: my oversight, the same as with Percy.
+1. [must] `point` (`act: ['point']` in `hollow.js`; `keepers/npc_captain`, row 2 pictures 12 to 16, row 4 pictures 7 to 13): the forearm goes down to the map and the hand is folded inward at the wrist by 60 to 70 degrees, all fingers curled, for more than two seconds. Nothing points: he holds an empty hook over the table. Cause as with the old `wave`: the loop in `src/live/folk.js` (line 45) has keys for `aR` and `fR`, none for `hR` and the fingers → `hR` along the forearm in all three keys: `[-.08, -.50, .86]`, `[-.32, -.48, .82]`, `[.12, .12, .98]`, and `fingR`, `tipR` `[0, 0, 0]` (index straight if it can be had alone, the others at 40). Good when hand and forearm are within 20 degrees and the fingertips are the lowest and foremost point of the arm in every picture. Odo has the same act and is cured with it.
+
+### npc_chorus (Halla): 8.5 APPROVE
+Had no [must]. `bar` draws its measure from the shoulder, the wrist follows and the sleeve comes last: the best follow-through of the town. `verse` rises from the ribs, the hem stands, `sag*.35` is a grief and not a fall. [should] `hush` in the town's view (row 4, last two, row 5, first): the finger stands beside the cheek, not before the lips → fingertip 4 cm further in.
+
+## Across group B
+
+A. **[must] Hand-made loops without a key for the hand**: `point` now, `wave` before. `polish`, `fit`, `weave`, `stir`, `toss`, `count`, `read` in the same table have none either; on these sheets none of them hooks, but look there first when a hand hangs.
+B. **[should] A hand that touches the face lands 3 to 5 cm off** in the town's view (Jamie's glasses, Halla's lips, Wren's left hand).
+C. **[should] Held gestures without a second beat** (`flex`, `cheer`).

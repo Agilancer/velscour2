@@ -76,7 +76,7 @@ export class Game {
     // The wardrobe already culls bodies against the camera. Distance from the hero and aggro can both exclude visible enemies.
     if (W.characters) {
       if (!h.dead) o.body('me', h.body);
-      for (const mate of this.party?.others() || []) if (!mate.dead) o.body("me", mate.body);
+      for (const mate of this.party?.others() || []) if (!mate.dead) o.body('mates', mate.body);
       for (const a of this.allies) if (!a.dead && !a.gone) o.body(a.team === 1 ? 'foes' : 'pets', a.body);
       for (const f of this.foes) if (!f.dead) {
         const kind = f.team === 0 ? 'pets' : f.champion || f.F.boss ? 'elites' : 'foes';

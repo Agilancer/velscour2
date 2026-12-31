@@ -365,7 +365,9 @@ Three things found on the Barbarian that every hero after him needs from the fir
 
 **Conversations and hub returns, 28 December.** The camera in `src/render/conversation.js` frames a shopkeeper beside or above the panel and follows both speakers in live dialogue. A separate orbit keeps the compass stable. Moving away releases the camera. Only the current speaker grumbles. See [the blessing review](critics/blessing.md) and [sound](style/sound.md). `Quests.collectHub` takes every eligible town quest once on a live return, then checks again on progress. The opening walk through Herrington Hollow still teaches acceptance. See [QUESTS.md](QUESTS.md).
 
-**Character outlines, 28 December.** Settings → Outlines → Characters controls the red enemy and green friendly silhouettes on all quality levels. Each group keeps its own visibility choice when Characters is switched off. Loot and vermin have independent controls.
+**Outline colours, 31 December.** The hero's line is royal purple; Settings → Outline colours gives each of eight kinds (the hero, other players, pets, townsfolk, enemies, champions, loot, vermin) one of twenty colours. `HUES` in `src/render/outline.js` holds them, `CHARACTERS` and `EXTRAS` the usual ones; `opts.lines.hues` holds only what was chosen, so a new default reaches everybody who chose nothing. One channel of every colour must be full: the mask keeps the body's number in it. Loot shines by rarity until a colour is chosen. Other players used to share the hero's switch and now have their own; they are seen in the colour chosen on this machine, not in the one they chose. Test: `node tools/tests/outlines.js` (and `gpu=webgpu`): every colour on every kind, read from the picture.
+
+**Character outlines, 28 December.** Settings → Outlines → Characters controls the enemy and friendly silhouettes on all quality levels. Each group keeps its own visibility choice when Characters is switched off. Loot and vermin have independent controls.
 
 **Loot and movement, 28 December.** In manual play and Auto, a tap on a breakable or critter clears the old floor target. The hero walks only for drops. Auto finishes an opened chest, a cursed one's three waves and any bonus item included, before the next errand or portal. A new movement or attack command takes over.
 
@@ -954,6 +956,8 @@ Kept up to date with each merge; the last entry is the newest.
 **31 December 2026, hidden play.** The owner: "Make sure the game continues playing while minimized on both desktop and iOS", then "Just worry about mobile and desktop". A session decided that whoever steers by hand is waited for.
 
 **28 December 2026, the Forge.** Preserve the confirmed kill hook for material drops. Ordinary loot can trigger twice on some guardian deaths and the Throne finale suppresses ordinary loot. Keep both sides of shared transfers in one roster write. See `docs/critics/interface/forge.md`.
+
+**31 December 2026, outline colours.** The owner: "Make the starting player outline color royal purple. Allow the player to select from 20 different colors for their outline and all the other things that can be outlined", then pushed and merged. Open: whether a party should see each player in the colour they chose themselves.
 
 ## 15. The road to ten out of ten
 

@@ -20,10 +20,11 @@ export class Tune {
       e.addEventListener('error', () => { if (!d.n) return; const n = d.n; d.n = 0; if (this.on === d) { this.on = null; this.n = 0; this.lost = n; A.music(A.want); } });          // it cannot be had: what played there before plays (audio.js)
       e.src = HUSH; e.play().catch(() => {}); return d;
     });
-    const wake = () => { if (this.on && this.on.e.paused && !document.hidden) this.go(this.on); }; for (const w of ['pointerdown', 'keydown']) addEventListener(w, () => this.shut && wake());
-    document.addEventListener('visibilitychange', () => { if (document.hidden) { for (const d of this.D) d.e.pause(); } else wake(); });
+    const wake = () => { if (this.on && this.on.e.paused) this.go(this.on); }; this.wake = wake; for (const w of ['pointerdown', 'keydown']) addEventListener(w, () => this.shut && wake());
   }
-  go(d) { if (document.hidden) return; d.e.play().then(() => { this.shut = false; }, (e) => { if (e.name === 'NotAllowedError') this.shut = true; }); }
+  /** Nobody is to hear anything: the players stand (audio.js, sleep). `wake` lets the song go on. */
+  rest() { for (const d of this.D) d.e.pause(); }
+  go(d) { if (this.A.asleep) return; d.e.play().then(() => { this.shut = false; }, (e) => { if (e.name === 'NotAllowedError') this.shut = true; }); }
   level(d) { const x = d.len ? Math.max(0, Math.min(1, (this.A.ac.currentTime - d.t0) / d.len)) : 1; return d.v1 > d.v0 ? d.v0 + (d.v1 - d.v0) * Math.sin(x * Math.PI / 2) : d.v1 + (d.v0 - d.v1) * Math.cos(x * Math.PI / 2); }
   /** Of equal power: while one goes and the other comes it is never louder nor softer than either. From wherever it stands just now. */
   fade(d, to, len, wait = 0) {

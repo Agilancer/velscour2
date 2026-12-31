@@ -742,6 +742,19 @@ Then whole lives from the first morning on: every offer taken as it appears, sid
 in the order they were taken, the main story only when none is left, and nothing jams.
 ```
 
+### `tools/tests/away.js`
+
+```text
+Minimized, another tab on top, phone locked: does the hero fight on while nobody looks, and is everything in the picture when somebody looks again?
+  node tools/tests/away.js                 all parts; part=desk|phone|travel|rules|lost for one of them. Each a minute or two with software graphics: run three side by side. gpu=webgpu for desk.
+  desk    a desktop window is hidden: the game's clock keeps pace with the wall's, nothing is drawn, the sound goes on, the save is written
+  phone   the same on a phone, and not one call reaches the card meanwhile      travel  a phone goes on to another land while hidden, and that land is whole on return (to=<place>; the train and the sanctuary paint on the card while they are built)
+  long    minutes of play while hidden, as fast as it goes: quests, talks, the town, from land to land; nobody may stand about, and nothing may go wrong. area=herrington_hollow mins=6 phone=1
+  rules   Auto off, an open panel and the setting "Waits" wait; "silent" plays on without sound; pause and play of the lock screen      lost  the card is taken away while hidden
+The browser here cannot be minimized, so the page is told that it is hidden: no pictures come, and its own clocks beat once a second, as in a hidden tab of Chrome.
+NOT tested by this, and by nothing else here: that iOS and Android really leave the page running. That needs a telephone.
+```
+
 ### `tools/tests/bal.sh`
 
 ```text

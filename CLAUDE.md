@@ -79,6 +79,7 @@ node tools/tests/armoury.js classes=monk          # the owner's viewer (armoury.
 /opt/bl/venv/bin/python tools/forge/relief.py --check   # after building a model: --add <name>, or its creases are lit inside out
 . tools/meshy/env.sh; $PY tools/forge/pack.py --check   # every model lies packed (half the room, the page may weigh 1 GB); after a merge that brought models: --all
 node tools/tests/turned.js                        # a phone from the title into Herrington Hollow, turned again and again: what the page and the card hold, and that turning adds nothing; gpu=webgpu
+node tools/tests/away.js part=phone                # minimized or locked: the hero fights on, the card is left alone, all is there on return; part=desk|travel|long|rules|lost, to=<place>
 node tools/tests/perf.js class=paladin q=mid      # what a picture costs on a phone
 node tools/tests/road.mjs                         # the road goes up level by level, every place is near the hero's level, and Auto wears what is better but never what is pinned
 node tools/tests/scale.mjs; node tools/tests/builds.mjs; node tools/tests/tree.mjs     # numbers, builds, the tree

@@ -1,4 +1,5 @@
 // The run of play: an area, who is in it, time, blows and what they do, deaths, and the way through. Everything else asks this for what it needs.
+import { soon } from '../core/heart.js';
 import * as THREE from 'three';
 import { Body, Wardrobe, ASSETS, REG, cutGeo } from './body.js';
 import { Gibs } from './gibs.js';
@@ -343,7 +344,7 @@ export class Game {
     if (this.live && this.pendingStream) {
       const start = this.pendingStream; this.pendingStream = null;
       const owner = this.build;
-      requestAnimationFrame(() => { if (this.build === owner) start(); });
+      soon(() => { if (this.build === owner) start(); });      // hidden, there is no next picture to wait for
     }
     if (this.party?.guest) {
       this.party.render(dt);

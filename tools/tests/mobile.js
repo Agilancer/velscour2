@@ -33,17 +33,21 @@ async function run() {
       G.live = true; APP.hud.bind(G);
       for (let i = 0; i < 5; i++) { APP.steer(); G.update(1 / 30); st.age(1 / 30); }
       st.at.copy(st.aim); APP.camera(1 / 30); st.render(1 / 30);
-      return { place: G.place.id, ...bitmaps(), ...st.R.info.memory, ready: Object.keys(G.wardrobe.ready).length,
+      // Every picture that was loaded goes to the card and is then let go by the page (core/glb.js, PICTURES).
+      const P = (await import('/src/core/glb.js')).PICTURES; while (st.feed(16)) ;
+      return { place: G.place.id, ...bitmaps(), ...st.R.info.memory, ready: Object.keys(G.wardrobe.ready).length, held: P.gone.size, late: P.late.length,
         gl: st.R.getContext().getError(), draws: st.R.info.render.calls };
     }, place);
     const first = await load(null);
     console.log(first); assert.equal(first.gl, 0);
+    assert.ok(first.held > 50 && first.late === 0 && first.liveMiB < 40, 'unpacked pictures are kept beside the ones on the card');
     if (route) {
       for (const id of ['gallows_road', 'crowfield', 'ruined_temple', 'ruined_temple']) {
         const r = await load(id); console.log(r);
         assert.equal(r.gl, 0); assert.equal(r.place, id); assert.ok(r.draws > 10); assert.ok(r.pending < 40);
         if (id === first.place) {
           assert.ok(r.liveMiB <= first.liveMiB + 12 && r.ready <= first.ready + 5, 'previous land retained');
+          assert.ok(r.held <= first.held + 30, 'pictures of a land that was left are still remembered');
           assert.ok(r.geometries <= first.geometries + 16 && r.textures <= first.textures + 30, 'GPU resources grew on repeat');
         }
       }
@@ -66,15 +70,18 @@ async function run() {
           ext.restoreContext();
         });
         await p.waitForFunction(() => window.FAILED || !APP.recovering, null, { timeout });
+        // What the new card was given: every picture that had been let go, read again from its file.
+        await p.evaluate(async () => { const P = (await import('/src/core/glb.js')).PICTURES, st = APP.stage; st.render(1 / 30); while (st.feed(16)) ; let bad = 0, n = 0; for (const t of P.gone) { n++; if (!st.R.properties.get(t).__webglTexture) bad++; } window.lit = { held: n, unlit: bad }; });
         const r = await p.evaluate(() => {
           const st = APP.stage;
           st.size(0, 0); APP.frame(1 / 30);
           return { failed: window.FAILED, hero: APP.G.hero === before.hero, room: !!APP.alone,
             sky: st.envRT !== before.land && !!st.S.environment, advanced: APP.G.t > before.t, aspect: st.C.aspect,
-            gl: st.R.getContext().getError(), draws: st.R.info.render.calls, ...bitmaps() };
+            gl: st.R.getContext().getError(), draws: st.R.info.render.calls, ...bitmaps(), ...window.lit };
         });
         console.log('restored', width, height, r);
         assert.ok(!r.failed && r.hero && r.sky && r.advanced && r.draws > 10); assert.equal(r.room, bag);
+        assert.ok(r.held > 50 && r.unlit === 0 && r.liveMiB < 40, 'pictures did not come back after the context was lost, or stayed unpacked');
         assert.equal(r.aspect, width / height); assert.equal(r.gl, 0);
         await p.screenshot({ path: path.join(OUT, 'restored_' + width + '.png'), scale: 'css', timeout });
         if (bag) await p.evaluate(() => APP.hud.close());

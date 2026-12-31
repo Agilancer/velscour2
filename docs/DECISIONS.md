@@ -44,6 +44,9 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** On phones, smooth mode aims for 60 pictures a second even on faster displays. Leave battery mode at 30. Keep the artistic settings intact. [Measurements and reasons](MOBILE_RENDERING.md).
 - **S** A phone begins with WebGL2 and earns WebGPU (29 December 2026). The owner asked for WebGPU, and then for sixty pictures a second on a phone; counted without a card, WebGPU asks twice the work. On the owner's iPhone it made 13 to 15 where WebGL2 made 44 to 57, so no rung of a phone has WebGPU until that is cured (`RUNGS` in `render/gpu.js`; `?gpu=webgpu` forces it). Desktop keeps WebGPU first. The owner may turn this round with a word.
 - **S** On phones edges are smoothed in the grade, never by extra samples: a larger sharp picture is worth more there than a small soft one.
+- **S** Under WebGL2 a picture is kept once: on the card. The page lets its unpacked copy go as soon as the card has it and keeps the small WebP to read it again after a lost context (`core/glb.js`). Why: a phone throws a page away for what the page holds, and the town held everything twice.
+- **O** People are spoken with face to face, so their paint is half as fine again as the things around them (29 December). **S** On a phone that is their paint only: creases at half and what shines at a third, and never more than 768. Sixty people with three pictures of 768 each were two thirds of the town's memory, and the page died with them (30 December).
+- **S** What was loaded and not yet seen goes to the card two pictures a frame, not all in the frame in which it comes into sight.
 
 ## Interface
 - **S** Orbs, sculpted iron and bone, `Cinzel` and `Grenze Gotisch`: the genre's own furniture, made by us in 3D and photographed. Flat boxes with gold lines were thrown out after the owner said the interface "really needs work".

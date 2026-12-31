@@ -1809,6 +1809,16 @@ The Flayed God must be sound: baked as drawn, all of one piece, every word of it
   node tools/tests/tree.mjs
 ```
 
+### `tools/tests/turned.js`
+
+```text
+A phone from the title to Herrington Hollow, turned on its side again and again: what the page and the card hold, and that neither grows with the turning.
+The owner, 30 December 2026: a white screen and a reload before leaving the town, sooner when the phone was turned. WebGL2 kept every picture twice (313 MiB unpacked beside 303 MB on the card).
+  node tools/tests/turned.js [gpu=webgl2|webgpu] [q=low|mid|high] [turns=6] [out=dir]        four minutes; gpu=webgl2 is what a phone gets (render/gpu.js, RUNGS)
+Counted here, not asked of the browser: bytes of every texture and renderbuffer made and deleted (WebGL2) or created and destroyed (WebGPU), and the pixels of every ImageBitmap that is still open.
+What it cannot tell: what a real phone does with that memory. It tells when somebody makes it worse.
+```
+
 ### `tools/tests/twins.mjs`
 
 ```text

@@ -23,7 +23,7 @@ const V = THREE.Vector3, UPY = new V(0, 1, 0), v3 = new V(), v4 = new V(), v1 = 
 export const ASSETS = { base: '', tex: 1024, lod: 0 };
 /** Thin things are drawn thicker than they are (data/hands.js). */
 function stout(m, g) { const q = STOUT_OF[g.name]; if (!q) return; const b = g.geo.boundingBox, wide = b.max.x - b.min.x > b.max.z - b.min.z; m.scale.x *= q[wide ? 0 : 1]; m.scale.z *= q[wide ? 1 : 0]; m.scale.y *= q[2]; }
-export const load = (n) => loadGLB(`${ASSETS.base}assets/models/${n}.glb`, { maxTex: ASSETS.tex, aniso: 2 }).then((g) => { g.name ||= n; return g; });
+export const load = (n) => loadGLB(`${ASSETS.base}assets/models/${n}.glb`, { maxTex: ASSETS.tex, aniso: 2, soft: !!ASSETS.soft }).then((g) => { g.name ||= n; return g; });
 
 /** What a summoned body lives by: animals have rigs of their own kind, servants the ordinary one with more laid over it. */
 export const petOf = (name) => BEASTS[name] || SERVANTS[name];

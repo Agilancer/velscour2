@@ -46,16 +46,53 @@ export async function bitmap(blob, max) {
   } finally { im.close(); }
 }
 
-function texture(im, srgb, aniso) {
+/** WebGL2 kept every picture twice: unpacked in the page's memory, and once more (with its smaller sizes) on the card. In Herrington Hollow on a phone that was 313 MiB beside 303 MB, and the page was thrown away
+ *  (the owner, 30 December 2026: a white screen and a reload before leaving the town, sooner when the phone was turned). So a picture is let go as soon as it lies on the card. What is kept is how to come by it once
+ *  more (`make`: the WebP as it lay in the file, which is small), for a context that was lost: `relit`. on: the stage that draws with WebGL2 says so (render/stage.js); whoever draws with a renderer of their own
+ *  (tools, the title, the photos) keeps pictures as they were. late: loaded, not yet on the card; gone: on the card, let go here. Under WebGPU gpu/squeeze.js does the same in its own way. */
+export const PICTURES = { on: false, late: [], gone: new Set() };
+/** `t` gives its picture up once the card has it. make: () => Promise of the same picture again. */
+export function lean(t, make) {
+  if (!PICTURES.on || !make) return t;
+  t.remake = make; PICTURES.late.push(t);
+  t.onUpdate = () => { const im = t.image; if (t.shut || !im || im.held || typeof im.close !== 'function') return; t.image = { width: im.width, height: im.height, held: true, close() {} }; im.close(); PICTURES.gone.add(t); };
+  t.addEventListener('dispose', () => { t.shut = true; PICTURES.gone.delete(t); });      // forget(): the model is gone, and so is its file
+  return t;
+}
+/** A few of the pictures nobody has looked at yet go to the card, so that they need not all go in the one frame in which they come into sight (a phone turned on its side showed sixty props more: 77 MB in one picture). */
+export function feed(R, n = 2) {
+  const L = PICTURES.late; let i = 0;
+  while (L.length && i < n) { const t = L.shift(); if (t.shut || t.image?.held || !(t.image?.width > 0)) continue; R.initTexture(t); i++; }
+  return i;
+}
+/** After a lost context: every picture that was let go is read again from its file, four at a time, and handed to `put` (which lays it on the new card, whereupon it is let go again). alive: false stops it, the context is gone once more. */
+export async function relit(put, alive = () => true) {
+  const P = PICTURES, L = [...P.gone];
+  const one = async () => {
+    while (L.length && alive()) {
+      const t = L.pop(); if (!P.gone.has(t)) continue;
+      const im = await t.remake().catch(() => null); if (!im) continue;
+      if (!P.gone.has(t) || !alive()) { im.close?.(); continue; }
+      P.gone.delete(t); t.image = im; put(t);
+    }
+  };
+  await Promise.all([one(), one(), one(), one()]);
+}
+
+function texture(im, srgb, aniso, make) {
   const t = new THREE.Texture(im);
   t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = aniso || 1; t.needsUpdate = true;
-  return t;
+  return lean(t, make);
 }
+/** How a picture of a model is come by, now and after a lost card. Made out here and not inside `read`: whatever is made in there holds on to the whole file for as long as it lives (its corners, packed, and all its pictures). */
+const painter = (blob, max, face) => (face ? async () => finer(await bitmap(blob, max), await face) : () => bitmap(blob, max));
+const faced = (folded, g, A) => Promise.resolve(folded).then((R) => (w, h) => faceOf(g, A, R, w, h), () => null);
 
+/** soft: only the paint is as fine as maxTex says; creases at half of it and what shines at a third, whatever the size (the people of a town on a phone: live/folk.js). */
 /** maxTex: textures larger than this are shrunk while loading (phones). There the creases of things (crease: 2) and what shines (always) are kept at half that: on a phone nobody can tell, and it is a third of all the memory on the card. own: a copy nobody else holds, to be thrown away after use (ui/photo.js). */
-export function loadGLB(url, { maxTex = 0, aniso = 4, crease = 1, own = false, persistent = false, prop = false, plain = false } = {}) {
-  const start = () => scheduled(() => read(url, maxTex, aniso, crease, prop, plain || own));      // plain: for a renderer of one's own (gpu/squeeze.js)
+export function loadGLB(url, { maxTex = 0, aniso = 4, crease = 1, own = false, persistent = false, prop = false, plain = false, soft = false } = {}) {
+  const start = () => scheduled(() => read(url, maxTex, aniso, crease, prop, plain || own, soft));      // plain: for a renderer of one's own (gpu/squeeze.js)
   if (own) return start();
   if (persistent) permanent.add(url);
   if (!cache.has(url)) { const p = start(); cache.set(url, p); p.catch(() => cache.get(url) === p && cache.delete(url)); }          // a line that broke is tried again, not remembered
@@ -104,7 +141,8 @@ async function finer(im, face) {
   if (!FINE.on || typeof OffscreenCanvas === 'undefined' || !(im.width >= 64)) return im;
   try {
     const w = im.width, h = im.height, cv = new OffscreenCanvas(w, h), x = cv.getContext('2d', { willReadFrequently: true }); if (!x) return im; x.drawImage(im, 0, 0);
-    const D = x.getImageData(0, 0, w, h), d = D.data, s = new Uint8ClampedArray(d); for (let i = 3; i < s.length; i += 4) if (s[i] < 255) return im;          // paint with holes cut into it keeps its edges as they are
+    const D = x.getImageData(0, 0, w, h), d = D.data; cv.width = cv.height = 0;      /* a canvas counts against what a phone allows all canvases together until the collector has been; sixty people are sixty of them */
+    const s = new Uint8ClampedArray(d); for (let i = 3; i < s.length; i += 4) if (s[i] < 255) return im;          // paint with holes cut into it keeps its edges as they are
     const L = new Uint8ClampedArray(256), M = face && face(w, h), k0 = FINE.sharp, k1 = FINE.face, col = FINE.colour; for (let v = 0; v < 256; v++) L[v] = Math.round(255 * (v / 255) ** FINE.lift);
     for (let y = 0; y < h; y++) { const up = (y ? y - 1 : y) * w, dn = (y < h - 1 ? y + 1 : y) * w, row = y * w; for (let q = 0; q < w; q++) { const i = (row + q) * 4, l = (row + (q ? q - 1 : q)) * 4, r = (row + (q < w - 1 ? q + 1 : q)) * 4, u = (up + q) * 4, n = (dn + q) * 4, k = k0 + (M && M[row + q] ? k1 : 0);
         let R0 = s[i] + k * (s[i] - (s[l] + s[r] + s[u] + s[n]) * .25), G0 = s[i + 1] + k * (s[i + 1] - (s[l + 1] + s[r + 1] + s[u + 1] + s[n + 1]) * .25), B0 = s[i + 2] + k * (s[i + 2] - (s[l + 2] + s[r + 2] + s[u + 2] + s[n + 2]) * .25);
@@ -114,7 +152,7 @@ async function finer(im, face) {
   } catch { return im; }
 }
 
-async function read(url, maxTex, aniso, crease, prop, plain) {
+async function read(url, maxTex, aniso, crease, prop, plain, soft) {
   const at = url.lastIndexOf('/') + 1; relief ||= fetch(`${url.slice(0, at)}relief.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   snips ||= fetch(`${url.slice(0, at)}snips.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));       // whose sleeve was baked on to his hip: the scraps between the two are left out (tools/tests/webs.mjs snip=1)
   const [res, flips, cuts] = await Promise.all([fetch(url), relief, snips]);
@@ -126,13 +164,13 @@ async function read(url, maxTex, aniso, crease, prop, plain) {
   const thing = g.skins && g.nodes[g.skins[0].joints[0]].name === 'grip', stiff = thing && !g.nodes[0].extras?.moves;          // a weapon has a skeleton of its own (tools/forge/bones.py); where nothing of it moves, nobody needs to unfold who hangs on what: all of it hangs on the grip
   // Keep large structures sharp. Small props occupy only a few dozen phone pixels.
   if (prop && maxTex <= 512 && Math.max(...box.max.map((v, i) => v - box.min[i])) < 2.5) maxTex = Math.min(maxTex, 256);
-  const few = maxTex && maxTex <= 512, cap = { base: maxTex, normal: few ? maxTex / crease : maxTex, orm: few ? maxTex / 2 : maxTex, emissive: maxTex / 2 };
+  const few = maxTex && maxTex <= 512, cap = soft && maxTex ? { base: maxTex, normal: Math.round(maxTex / 2), orm: Math.round(maxTex / 3), emissive: Math.round(maxTex / 3) } : { base: maxTex, normal: few ? maxTex / crease : maxTex, orm: few ? maxTex / 2 : maxTex, emissive: maxTex / 2 };
   const ti = { base: m.pbrMetallicRoughness.baseColorTexture, normal: m.normalTexture, orm: m.occlusionTexture, emissive: m.emissiveTexture };
-  const folded = H ? unfold(H, new Uint8Array(buf, ...view(H.bufferView)), box.count, 'JOINTS_0' in A && !stiff) : null, face = Promise.resolve(folded).then((R) => (w, h) => faceOf(g, A, R, w, h), () => null);          // the face is found in the corners, so the paint of a figure waits for them
+  const folded = H ? unfold(H, new Uint8Array(buf, ...view(H.bufferView)), box.count, 'JOINTS_0' in A && !stiff) : null, face = faced(folded, g, A);          // the face is found in the corners, so the paint of a figure waits for them
   const [unfolded, ...results] = await Promise.allSettled([folded, ...Object.keys(ti).filter((k) => ti[k]).map(async (k) => {
     const im = g.images[g.textures[ti[k].index].extensions.EXT_texture_webp.source], [o, len] = view(im.bufferView);
-    const blob = new Blob([new Uint8Array(buf, o, len)], { type: im.mimeType }), make = k === 'base' && g.skins && !thing ? async () => finer(await bitmap(blob, cap[k]), await face) : () => bitmap(blob, cap[k]), pic = await make(), srgb = k === 'base' || k === 'emissive';
-    tex[k] = (!plain && GPU.on && await GPU.squeeze(pic, srgb, aniso, make, m.alphaMode === 'MASK' && k === 'base', k === 'normal')) || texture(pic, srgb, aniso);
+    const blob = new Blob([new Uint8Array(buf, o, len)], { type: im.mimeType }), make = painter(blob, cap[k], k === 'base' && g.skins && !thing ? face : null), pic = await make(), srgb = k === 'base' || k === 'emissive';
+    tex[k] = (!plain && GPU.on && await GPU.squeeze(pic, srgb, aniso, make, m.alphaMode === 'MASK' && k === 'base', k === 'normal')) || texture(pic, srgb, aniso, plain ? null : make);
   })]);
   const failed = [unfolded, ...results].find((r) => r.status === 'rejected');
   if (failed) {

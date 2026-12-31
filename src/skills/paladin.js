@@ -124,9 +124,9 @@ export default {
     },
     // a patch of floor that has caught fire: soot, embers in the cracks of it, and tongues of fire with their roots on the floor
     field(s, f) {
-      const w = .8 + (f.i * 7 % 5) * .11; s.sigil(f.x, f.z, f.r * 1.75 * w, { y: .03, rings: 0, fill: 'ash', yaw: rnd(0, 6), spin: 0, life: f.dur + 1.8, in: .15, out: 1.6, c: [.05, .02, .01], d: [.010, .007, .006], a: .9 });
+      const w = .8 + (f.i * 7 % 5) * .11; s.sigil(f.x, f.z, f.r * 1.75 * w, { y: .03, rings: 0, fill: 'ash', yaw: rnd(0, 6), spin: 0, life: f.dur + 3, in: .15, out: 2.2, c: [.05, .02, .01], d: [.006, .004, .004], cov: 1.6 });
       s.sigil(f.x, f.z, f.r * .95 * w, { y: .04, rings: 0, fill: 'ash', yaw: rnd(0, 6), spin: 0, life: 0, in: .12, out: .7, c: ember.c, d: [.34, .075, .010] });
-      const put = (x, z, k, m) => s.form('flameTongue', x, 0, z, [k * .62, k * 1.4, k * .62], { mat: 'ember', c: mul(ember.c, .8), yaw: rnd(0, 6), life: 0, in: .16, how: 'tall', out: .34, a: .9, tick: (q, u, dt, t) => { q.s = [k * .62, k * (1.45 + .34 * Math.sin(t * 11 + f.i * 2 + m) + .14 * Math.sin(t * 23 + m * 5)), k * .62]; q.yaw += dt * 2; q.twist = Math.sin(t * 8 + m + f.i) * .7; } });
+      const put = (x, z, k, m) => s.form('flameFork', x, -.10, z, [k * .62, k * 1.4, k * .62], { mat: 'ember', c: mul(ember.c, .8), yaw: rnd(0, 6), life: 0, in: .16, how: 'tall', out: .34, a: .9, tick: (q, u, dt, t) => { q.s = [k * .62, k * (1.45 + .34 * Math.sin(t * 11 + f.i * 2 + m) + .14 * Math.sin(t * 23 + m * 5)), k * .62]; q.yaw += dt * 2; q.twist = Math.sin(t * 8 + m + f.i) * .7; } });
       const F = [put(f.x, f.z, 1.15 * w, f.i % 3)], l = f.i % 4 ? null : s.lamp(f.x, .6, f.z, 10, 3.4, 0, { p: 2, flick: .3 }); if (!(f.i % 5)) s.G.sound('fire_hit', f.x, f.z, .25); let e = rnd(0, .1);
       return (dt, t) => { const q = Math.min(1, (f.dur - t) * 1.6); if (l) l.p = 9 * q; for (const k of F) k.a = .9 * q; if ((e += dt) < .08) return; e = 0; const [X, Z] = s.spot(f.x, f.z, f.r * .7), h = rnd(.34, .66) * (.4 + .6 * q); s.one(pick([21, 22, 23, 24]), X, h * .5, Z, { p: 2, c: mul(ember.c, .7), vy: rnd(.3, .8), s: h, s1: .04, a: .8, life: rnd(.25, .45), rot: rnd(-.12, .12) }); if (Math.random() < .3) s.one(T.ember, X, .3, Z, { p: 2, vy: rnd(1, 2.2), vx: rnd(-.4, .4), s: .04, life: .8 }); };
     },

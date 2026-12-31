@@ -379,7 +379,7 @@ class App {
   /** For the hall and the bag the hero is carried into the round (world/chamber.js) and stands there alone, in one and the same light; then back to where they were, to the hair. */
   carry(on) {
     const G = this.G, h = G.hero, st = this.stage, R = this.room, B = G.build?.group; if (!on) { const a = this.alone; this.alone = null; st.hush(false); if (B) B.visible = true; R.show(false); Object.assign(h, a.h); h.tick(0); this.vk = null; return; }
-    if (!R.g.parent) { $('#ui').classList.add('dusk'); R.build().then(() => { if (this.view === 'hall' || this.view === 'doll') this.look(this.view, true); }).catch((e) => this.fail(e)).finally(() => $('#ui').classList.remove('dusk')); return; }
+    if (!R.g.parent) { $('#ui').classList.add('unbuilt'); R.build().then(() => { if (this.view === 'hall' || this.view === 'doll') this.look(this.view, true); }).catch((e) => this.fail(e)).finally(() => $('#ui').classList.remove('unbuilt')); return; }
     this.alone = { h: { x: h.x, z: h.z, y: h.y, yaw: h.yaw } }; if (B) B.visible = false; st.hush(this.view === 'doll'); R.show(true, this.view === 'hall'); R.dress(h.C.col); h.x = AT.x; h.z = AT.z; h.y = 0; h.yaw = this.view === 'hall' ? FACE : st.yaw + .28; st.at.set(h.x, 0, h.z); st.aim.copy(st.at); st.shake = 0; this.vk = this.big = null;
   }
   /** Where the hero may stand on the screen: `#hall .window` or the middle of the doll, in css pixels. */

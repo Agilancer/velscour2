@@ -24,6 +24,7 @@ import { offers, all } from '../quest/ledger.js';
 import { SMITH } from '../anim/smithrig.js';
 import { LIFT } from '../render/lift.js';
 import { manner } from '../anim/lines/folk.js';
+import { manners, gesture, moodOf, recordOf, FACE } from '../anim/manners.js';
 import { K, NEW_SMITH } from '../data/smithy.js';
 import { Smithy } from './smithy.js';
 
@@ -46,11 +47,11 @@ const ACT = {
   peer2: loop(5, { chest: [2, 16, 0], head: [-4, 18, 0], aR: [.66, .06, .72], fR: [-.86, .48, .10] }, { chest: [2, -14, 0], head: [-4, -20, 0], aR: [.60, .02, .78], fR: [-.86, .50, .06] }),
   warm: loop(2.2, { chest: [10, 0, 0], head: [8, 0, 0], ...BOTH([.18, -.62, .76], [-.12, .10, .98]) }, { chest: [12, 4, 0], aL: [.14, -.66, .72], fL: [-.34, .16, .92], aR: [.14, -.62, .76], fR: [-.34, .06, .94] }),
   lift: loop(4.6, { chest: [46, 0, 0], spine: [12, 0, 0], head: [-10, 0, 0], root: [0, -.20, -.04], ...BOTH([.20, -.72, .64], [-.10, -.68, .72]) }, { chest: [6, 0, 0], spine: [0, 0, 0], head: [4, 0, 0], root: [0, 0, 0], ...BOTH([.20, -.80, .56], [-.18, .04, .98]) }, { chest: [2, 22, 0], spine: [0, 0, 0], head: [0, 10, 0], root: [.02, 0, 0], ...BOTH([.24, -.74, .62], [-.10, .10, .98]) }),
-  chip: { ...PLAIN.clips.work, dur: 1.1 }, hammer2: { ...PLAIN.clips.work, dur: 1.1 },
+  chip: { ...PLAIN.clips.work, dur: 1.2 }, hammer2: { ...PLAIN.clips.work, dur: 1.1 },
   stir2: loop(2.4, { chest: [14, 6, 0], head: [10, 0, 0], aR: [.26, -.56, .78], fR: [-.10, -.10, .99], aL: [.40, -.82, -.10], fL: [-.60, -.60, .50] }, { chest: [16, -8, 0], aR: [.34, -.48, .80], fR: [.20, .10, .97] }),
   chop: { dur: .82, loop: true, fade: .25, keys: [[0, { chest: [16, -6, 0], head: [12, 0, 0], aL: [.14, -.60, .76], fL: [-.30, -.30, .90], aR: [.30, -.40, .86], fR: [-.06, .56, .82] }], [.40, { aR: [.30, -.30, .90], fR: [-.06, .72, .68] }], [.52, { chest: [22, 0, 0], aR: [.20, -.56, .80], fR: [-.16, -.36, .91] }, 'i'], [.82, { chest: [16, -6, 0], aR: [.30, -.40, .86], fR: [-.06, .56, .82] }]] },
   listen: loop(5, { chest: [26, 10, 14], spine: [8, 0, 4], head: [6, 14, 20], aR: [.70, -.06, .62], fR: [-.86, .50, -.10], aL: [.20, -.76, .58], fL: [-.10, -.34, .93], root: [0, -.07, .04] }, { chest: [30, 12, 16], head: [8, 18, 24] }, { chest: [18, 4, 8], head: [-4, 0, 6], aR: [.62, -.10, .70], fR: [-.70, .66, .10] }),
-  stamp: { dur: 1.3, loop: true, fade: .3, keys: [[0, { chest: [10, 0, 0], ...BOTH([.10, -.80, .56], [-.90, .16, .36]), kL: [.02, .14, .02], root: [-.02, -.01, 0] }], [.32, { kL: [.02, 0, .02], root: [0, -.03, 0] }], [.65, { kR: [.02, .14, .02], root: [.02, -.01, 0] }], [.97, { kR: [.02, 0, .02], root: [0, -.03, 0] }], [1.3, { kL: [.02, .14, .02], root: [-.02, -.01, 0] }]] },
+  stamp: { dur: 1.3, loop: true, fade: .3, keys: [[0, { chest: [10, 0, 0], ...BOTH([.10, -.80, .56], [-.90, .16, .36]), kL: [.02, .14, .02], kR: [.02, 0, .02], root: [-.02, -.01, 0] }], [.32, { kL: [.02, 0, .02], root: [0, -.03, 0] }], [.65, { kR: [.02, .14, .02], root: [.02, -.01, 0] }], [.97, { kR: [.02, 0, .02], root: [0, -.03, 0] }], [1.3, { kL: [.02, .14, .02], kR: [.02, 0, .02], root: [-.02, -.01, 0] }]] },
   swig: { dur: 4.4, loop: true, fade: .4, keys: [[0, { chest: [4, 0, 0], head: [0, 0, 6], aR: [.30, -.80, .52], fR: [-.20, .16, .96], hR: [0, .98, .1] }], [1.0, { chest: [-8, 0, 0], head: [-22, 0, 0], aR: [.44, -.26, .86], fR: [-.70, .68, .20], hR: [-.5, .5, -.5] }], [2.0, { chest: [-10, 0, 3], head: [-26, 0, 0] }], [2.7, { chest: [8, 6, 0], head: [6, 8, -8], aR: [.34, -.76, .56], fR: [-.10, .10, .98], hR: [0, .98, .1] }], [4.4, { chest: [4, 0, 0], head: [0, 0, 6], aR: [.30, -.80, .52], fR: [-.20, .16, .96] }]] },
   read: loop(6, { chest: [10, 0, 0], head: [22, -7, 0], aL: [.16, -.76, .62], fL: [-.20, .36, .91], aR: [.18, -.78, .60], fR: [-.34, .30, .88] }, { head: [24, 8, 0], aR: [.22, -.72, .66], fR: [-.24, .40, .88] }, { head: [18, -4, 0], aR: [.30, -.70, .64], fR: [-.60, .34, .72] }),
   weave2: loop(1.9, { chest: [16, -8, 0], head: [10, 0, 0], aL: [.24, -.20, .95], fL: [-.10, .10, .98], aR: [.30, -.74, .60], fR: [-.20, .20, .95] }, { chest: [16, 8, 0], aL: [.30, -.74, .60], fL: [-.20, .20, .95], aR: [.24, -.20, .95], fR: [-.10, .10, .98] }),
@@ -81,13 +82,14 @@ Object.assign(ACT, {
   hand: { dur: 3, loop: true, fade: .35, keys: [[0, { chest: [2, 0, 0], head: [10, 0, 0], aR: [.24, -.80, .54], fR: [-.30, .30, .90], hR: [-.3, .15, .94], ...HANG }], [.7, { chest: [10, 0, 0], head: [4, 0, 0], aR: [.20, -.30, .93], fR: [0, 0, 1], hR: [0, .08, 1] }], [1.7, { chest: [11, 0, 0], head: [2, 0, 0], aR: [.20, -.28, .94], fR: [0, .04, 1], hR: [0, .08, 1] }], [2.4, { chest: [2, 0, 0], head: [10, 0, 0], aR: [.24, -.80, .54], fR: [-.30, .30, .90], hR: [-.3, .15, .94] }], [3, { chest: [2, 0, 0], head: [10, 0, 0], aR: [.24, -.80, .54], fR: [-.30, .30, .90], hR: [-.3, .15, .94] }]] },          // held out at arm's length to whoever stands before her, for a third of the time, and taken back before it is taken
   heft: loop(3.8, { chest: [8, -14, 6], head: [12, -18, 0], root: [-.02, -.02, 0], aR: [.34, -.90, .26], fR: [.04, -.62, .78], hR: [0, -.5, .86], aL: [.10, -.76, .64], fL: [-.80, -.30, .52], hL: [-.8, -.44, .4] }, { chest: [-2, -8, 10], head: [0, -8, 0], root: [-.04, .015, 0], aR: [.38, -.80, .46], fR: [.06, -.16, .98], hR: [0, -.02, 1], aL: [.10, -.70, .70], fL: [-.80, -.10, .58] }, { chest: [4, 4, 0], head: [8, 6, 0], root: [.01, 0, 0], aR: [.30, -.92, .24], fR: [.10, -.70, .70], hR: [.1, -.8, .6] }),          // the whole bag lifted an inch off her hip by its bottom: forty-four, and she can tell
 });
-const SITS = { root: [0, -.47, -.10], kL: [.04, 0, .42], kR: [.05, 0, .40], hips: [-4, 0, 0] };
+const SEAT = 'sit:sit';          // the layer that carries whoever sits
+export const SITS = { root: [0, -.47, -.10], kL: [.04, 0, .42], kR: [.05, 0, .40], hips: [-4, 0, 0] };
 /** The same, sitting down. */
 const seated = (c) => ({ ...c, full: true, keys: c.keys.map(([t, k, e], i) => [t, { ...k, ...SITS, chest: [(k.chest?.[0] ?? 8) * .8, k.chest?.[1] || 0, 0], root: [0, -.47, -.10 + (i % 2) * .01] }, ...(e ? [e] : [])]) });
 Object.assign(ACT, { 'sit:sit': seated(loop(6, { chest: [8, 0, 0], head: [4, 0, 0], ...BOTH([.16, -.88, .42], [-.24, -.30, .92]) }, { chest: [12, 5, 0], head: [8, 10, 0] }, { chest: [6, -5, 0], head: [0, -10, 0] })), 'sit:talk': seated(PLAIN.clips.talk), 'sit:dice': seated(ACT.dice2), 'sit:count': seated(ACT.count) });
 export const POSES = ACT;
 /** One of the people: a plain man's gestures, and the way this one stands and goes (anim/lines/folk.js has a line for each name; whoever comes without one is dealt a manner by his number). */
-export const DEF = (i, tool, name) => { const L = manner(name, i, tool), m = WAYS, w = L.moves.walk; return { ...PLAIN, gait: { ...PLAIN.gait, sway: .5, stir: { every: [6, 15], s: 1 } }, stance: { ...PLAIN.stance, ...L.stance }, poise: L.poise, moves: { ...m, ward: false, idle: L.moves.idle, walk: { ...m.walk, f: w }, keep: L.moves.keep, add: L.moves.add, rest: L.moves.rest, fidget: .3, gaze: { ...m.gaze, by: .4 }, track: { ...m.track, stand: .13, toes: 40, splay: 15 } }, clips: { ...PLAIN.clips, ...ACT }, ...(tool ? { weapon: { R: [.02, .30, .95], L: [.02, .30, .95] } } : {}) }; };
+export const DEF = (i, tool, name) => { const L = manner(name, i, tool), m = WAYS, w = L.moves.walk; return { ...PLAIN, gait: { ...PLAIN.gait, sway: .5, stir: { every: [6, 15], s: 1 } }, stance: { ...PLAIN.stance, ...L.stance }, poise: L.poise, moves: { ...m, ward: false, soft: 24, idle: L.moves.idle, walk: { ...m.walk, f: w }, keep: L.moves.keep, add: L.moves.add, rest: L.moves.rest, fidget: .3, gaze: { ...m.gaze, by: .4 }, track: { ...m.track, stand: .13, toes: 40, splay: 15 } }, clips: { ...PLAIN.clips, ...ACT }, ...(tool ? { weapon: { R: [.02, .30, .95], L: [.02, .30, .95] } } : {}) }; };
 export const TOOLS = { ...(NEW_SMITH ? {} : { npc_upgrade: ['w_pilgrim_hammer', .62] }), folk_dain: ['w_bell_mallet', .55], folk_greta: ['w_bell_mallet', .55], folk_bjorn: ['w_silver_chalice', .62] };
 
 // ------------------------------------------------------------------------------------------- the town
@@ -105,7 +107,7 @@ export class Town {
   /** Those first whom the hero has business with, then the nearest; the rest come in while the hero is still at the gate. */
   async begin() {
     this.host(); const h = this.G.hero, A = this.A, want = new Set(), near = (p) => hyp(p.x - h.x, p.z - h.z) - (want.has(p) ? 1e3 : 0), who = (id) => { const p = this.by[id] || this.by[BOOK.PEOPLE[id]?.is] || this.by['npc_' + id]; if (p) want.add(p); };
-    for (const e of this.list) who(e.who); for (const q of offers(h.save, this.G.place.id).slice(0, 2)) who(q.by); for (const w of all(h.save)) if (w.at === this.G.place.id) who(w.e.who); const L = this.all.slice().sort((a, b) => near(a) - near(b)); await need(setsOf(DEF(0)).concat(...this.all.filter((p) => p.moves && CREATURES[p.moves]).map((p) => setsOf(CREATURES[p.moves])))); await Promise.all(L.slice(0, Math.max(7, Math.min(9, want.size + 3))).map((p) => this.dress(p)));
+    for (const e of this.list) who(e.who); for (const q of offers(h.save, this.G.place.id).slice(0, 2)) who(q.by); for (const w of all(h.save)) if (w.at === this.G.place.id) who(w.e.who); const L = this.all.slice().sort((a, b) => near(a) - near(b)); await need(['hollow', ...setsOf(DEF(0))].concat(...this.all.filter((p) => p.moves && CREATURES[p.moves]).map((p) => setsOf(CREATURES[p.moves])))); await Promise.all(L.slice(0, Math.max(7, Math.min(9, want.size + 3))).map((p) => this.dress(p)));
     const rest = L.slice(7).sort((a, b) => (a.x + a.z < b.x + b.z ? 1 : -1)); (async () => { while (rest.length && !this.gone) { await Promise.all(rest.splice(0, 3).map((p) => this.dress(p).catch((e) => console.warn(p.id, e.message)))); await new Promise((ok) => setTimeout(ok, 30)); } })();
     const q = A.town.portal; this.G.portal = { x: q.x, z: q.z, t: 0, l: null }; this.G.fx.m.add({ type: M.pit, x: q.x, z: q.z, r: 1.8, c: [3.4, .3, .2], life: 0 }); this.G.fx.m.add({ type: M.spin, x: q.x, z: q.z, r: 1.4, c: [3, .5, .2], life: 0 });
     if (!this.own) this.boot().catch(() => {}); const ui = document.querySelector('#ui'); this.box = document.createElement('div'); this.box.className = 'says'; ui?.prepend(this.box); return this;
@@ -137,8 +139,8 @@ export class Town {
   quiet() { for (const w of this.words) w.t = Math.min(w.t, .1); if (this.chat) { this.chat.a.busy = this.chat.b.busy = false; this.chat = null; } this.hush = Math.max(this.hush, 2.5); }
   say(p, text, secs = 1.6 + text.length * .055, own = false) { if (!p || !text) return; if (own) for (const w of this.words) w.t = Math.min(w.t, .1); else if (this.words.some((w) => w.own && w.t > .3)) return; /* while the hero has the word nobody else has it: there is not room for two over one head */ if (!own) said.set(text, performance.now()); for (const w of this.words) if (w.p === p) w.t = Math.min(w.t, .1); const e = document.createElement('div'); e.className = 'say' + (own && p === this.G.hero ? ' own' : ''); e.innerHTML = `<b></b><span></span>`; e.children[0].textContent = p === this.G.hero ? '' : (p.name || '').replace(/ the .*| of .*/, ''); e.children[1].textContent = text; this.box.append(e); this.words.push({ p, e, own, t: secs, T: secs });
     if (own && !this.stop?.blessing && !this.G.quests?.talk) this.G.audio?.speak?.(this.stop || p, p === this.G.hero ? 'hero' : p.id, p, text, this.G.hero.save.cls);
-    while (this.words.length > 3) this.words.shift().e.remove(); if (p.body?.rig && p !== this.G.hero) this.mouth(p); }
-  mouth(p) { if (p.sits && p.act) this.turnTo(p, 'talk'); p.wait = Math.max(p.wait || 0, 3); }
+    while (this.words.length > 3) this.words.shift().e.remove(); if (p.body?.rig && p !== this.G.hero) this.mouth(p, text); }
+  mouth(p, text) { if (p.talks || p.shopping || this.chat?.a === p || this.chat?.b === p || p.supper || p.line || hyp(p.vx || 0, p.vz || 0) > .1) return; const s = this.gest(p, moodOf(text, true)); if (s) p.wait = s + 1; else p.wait = Math.max(p.wait || 0, 3); }
   /** Somebody near has something to say. */
   gossip() {
     const h = this.G.hero, near = this.all.filter((p) => p.body && !p.busy && p.seen && hyp(p.x - h.x, p.z - h.z) < 9.5), one = near.filter((p) => p.greet <= 0 && hyp(p.x - h.x, p.z - h.z) < 4.6 && !(this.stop?.p === p)).sort((a, b) => hyp(a.x - h.x, a.z - h.z) - hyp(b.x - h.x, b.z - h.z))[0];
@@ -148,7 +150,7 @@ export class Town {
     const lone = near.filter((p) => p.k !== 'beast' && (p.say || []).some(fresh)); if (lone.length) { const p = pick(lone); this.say(p, pick(p.say.filter(fresh))); return rnd(4, 8); } return 2;
   }
   speak(dt) {
-    const c = this.chat; if (c) { if ((c.t -= dt) <= 0) { if (c.i >= c.L.length) { c.a.busy = c.b.busy = false; this.chat = null; this.hush = rnd(3, 6); } else { const text = c.L[c.i], p = c.i % 2 ? c.b : c.a; this.say(p, text, 1.5 + text.length * .055); c.t = 1.25 + text.length * .05; c.i++; } } } else if ((this.hush -= dt) <= 0 && this.G.live) this.hush = this.gossip();
+    const c = this.chat; if (c) { if ((c.t -= dt) <= 0) { c.now = null; if (c.i >= c.L.length) { c.a.busy = c.b.busy = false; this.chat = null; this.hush = rnd(3, 6); } else { const text = c.L[c.i], p = c.i % 2 ? c.b : c.a; c.now = { who: p, say: text }; this.say(p, text, 1.5 + text.length * .055); c.t = 1.25 + text.length * .05; c.i++; } } } else if ((this.hush -= dt) <= 0 && this.G.live) this.hush = this.gossip();
     for (let i = this.words.length - 1; i >= 0; i--) { const w = this.words[i]; w.t -= dt; if (w.t <= 0) { w.e.remove(); this.words.splice(i, 1); } }
   }
   /** Lines and names, over the heads and under the feet, never one on another. */
@@ -158,7 +160,34 @@ export class Town {
   }
 
   // ------------------------------------------------------------------------------------------- how they pass the time
-  turnTo(p, act) { const R = p.body?.rig; if (!R) return; const name = (p.sits ? 'sit:' : '') + (act === 'hammer' ? 'work' : act), c = R.clips[name] ? name : p.sits ? 'sit:sit' : null; p.now = act; if (!c || act === 'stand') { R.stop(.4); return; } if (!R.playing(c)) R.play(c, { fade: .35, speed: rnd(.9, 1.08), at: Math.random() * R.clips[c].dur * (act === 'hammer' ? 0 : 1) }); }
+  turnTo(p, act) { const R = p.body?.rig; if (!R) return; const name = (p.sits ? 'sit:' : '') + (act === 'hammer' ? 'work' : act), c = R.clips[name] ? name : p.sits ? 'sit:sit' : null; p.now = act; if (p.sits) { this.sit(R); if (c === SEAT) { R.stop(.6, SEAT); return; } } else if (!c || act === 'stand') { R.stop(.6); return; } if (!R.playing(c)) this.over(p, c, { on: p.sits && SEAT, speed: rnd(.9, 1.08), at: c.startsWith(SEAT) ? 0 : Math.random() * R.clips[c].dur * (act === 'hammer' ? 0 : 1) }); }
+  /** One thing over another: half a second, and longer when something is broken off in the middle. */
+  over(p, name, o) { const f = this.busyHands(p) ? .8 : .5, l = p.body.rig.play(name, { ...o, fade: f }); if (l) l.fade = f; return l; }
+  /** Whoever sits goes on sitting, whatever the hands do: the chair lies under every gesture, or he would rise a little from it at each change. */
+  sit(R) { const l = R.layers.find((q) => q.name === SEAT); if (!l || l.out !== null) R.play(SEAT, { fade: .4 }); }
+  /** One gesture of this person's own (anim/manners.js), of the kind that is wanted: the next of the list, never the one that was just made. Returns how long it takes; false: nobody has given this one any. */
+  gest(p, mood) {
+    const R = p.body?.rig; if (!R?.learn || p.k === 'beast' || (p.moves && CREATURES[p.moves])) return false; R.face ||= FACE[p.model || p.id]; const M = p.ways ||= manners(p.id, p.n, p.tool || TOOLS[p.model || p.id] ? 'R' : null, p.model || p.id), L = M[mood]?.length || mood === 'idle' ? M[mood] : M.tell, I = p.turns ||= {}, H = p.lately ||= []; if (!L?.length) return false; let w = L[(I[mood] = (I[mood] ?? p.n) + 1) % L.length]; for (let k = 1; k < L.length && H.includes(recordOf(w)); k++) w = L[(I[mood] += 1) % L.length]; H.push(recordOf(w)); if (H.length > 2) H.shift();
+    const key = (p.sits ? 'sit:' : '') + 'm:' + w; if (!R.clips[key]) { const c = gesture(w, p.sits && SITS); if (!c) return false; R.learn(key, c); } if (p.sits) this.sit(R); p.last = w; p.now = 'm:'; p.still = 0; this.over(p, key, { on: p.sits && SEAT }); return R.clips[key].dur;
+  }
+  /** Between two people. line: what is being said, by this one (mine) or to this one. A new line, a new gesture, taken from how the line sounds; when it is over and the line is not, the hands rest a moment and make another. What a line prescribes (`act`) is done. */
+  converse(p, dt, line, mine, first) {
+    p.talks = true; const key = line || (mine ? 'mine' : 'theirs'); if (p.of !== key || p.wasMine !== mine) { p.of = key; p.wasMine = mine; p.still = 0; p.pause = mine ? 0 : .35; p.told = !!(mine && line?.act && ACT[line.act]); if (p.told) { this.turnTo(p, line.act); return; } p.mood = mine ? moodOf(line?.say, first) : 'hear'; if (mine) { if (!this.gest(p, p.mood)) this.turnTo(p, 'talk'); } return; }
+    if (p.told || (p.now !== 'm:' && this.busyHands(p) && mine)) return; if (this.busyHands(p) && p.now === 'm:') return; p.still += dt; if (!mine && p.now !== 'm:' && p.now !== 'stand') this.turnTo(p, 'stand'); if (p.still < p.pause) return; p.pause = mine ? .35 + .3 * ((p.n * 7 % 5) / 5) : 1.6 + (p.n % 4) * .5; const left = this.G.quests?.talk?.t; if (mine && line && left < 1.1) return; if (!this.gest(p, mine ? 'tell' : 'hear') && p.now !== 'talk') this.turnTo(p, 'talk');
+  }
+  /** Somebody buys, or thinks about it: he is greeted, then shown what there is; and when money has changed hands both sides are glad. */
+  deal(p, dt) {
+    p.talks = true; const g = this.G.hero.save.gold; if (p.of !== 'deal') { p.of = 'deal'; p.purse = g; p.still = 0; p.pause = .9; if (!this.gest(p, 'hail')) this.turnTo(p, 'talk'); return; }
+    if (g !== p.purse) { p.purse = g; if (p.lastGlad === undefined || this.t - p.lastGlad > 3) { p.lastGlad = this.t; this.gest(p, 'glad'); return; } } if (this.busyHands(p)) return; if ((p.still += dt) < p.pause) return; p.pause = 1.2 + (p.n * 5 % 7) * .25; this.gest(p, 'deal');
+  }
+  /** Nobody wants anything: a while at work, then a moment for himself, then work again. */
+  pass(p) {
+    p.own = !p.own; const s = p.own && this.gest(p, 'idle'); if (s) { p.wait = s + rnd(1.2, 4); return; } p.i = (p.i + 1) % p.act.length; const a = p.act[p.i]; p.wait = a === 'stand' ? rnd(3, 7) : rnd(7, 15); this.turnTo(p, a);
+  }
+  /** Is anything lying over the way this one stands or sits? */
+  busyHands(p) { const l = p.body?.rig?.playing?.(); return !!l && l.name !== SEAT; }
+  /** It is over: what was being done before is taken up again, soon and not at once. */
+  resume(p) { p.of = null; p.wasMine = undefined; p.wait = rnd(.4, 1.4); }
   /** Downhill to a place; the ways are remembered. */
   way(p, x, z, out) { const n = this.G.nav, d = hyp(x - p.x, z - p.z); if (d < 9 && n.clear(p.x, p.z, x, z)) { out.x = (x - p.x) / (d || 1); out.z = (z - p.z) / (d || 1); return d; } const k = n.i(x, z); let f = this.keep.get(k); if (!f) { if (this.made > 0) { out.x = out.z = 0; return d; } this.made = 1; f = n.field(x, z); this.keep.set(k, f); if (this.keep.size > 90) this.keep.delete(this.keep.keys().next().value); } n.down(f, p.x, p.z, out); return Math.max(d, 1); }
   // Use the town clock even when a bird's skeleton is updated only every fifth frame.
@@ -193,31 +222,30 @@ export class Town {
     if (p.flight) return this.fly(p, dt);
     if (p.smith) return p.smith.step(dt);                                                        // he has a day of his own (live/smithy.js)
     const G = this.G, h = G.hero, b = p.body, s = b.st, o = this.o ||= {}; let vx = 0, vz = 0, face = null, pace = 0; p.greet -= dt; p.held -= dt; const dx = p.x - h.x, dz = p.z - h.z, d = hyp(dx, dz) || .01, talk = this.chat && (this.chat.a === p ? this.chat.b : this.chat.b === p ? this.chat.a : null);
-    const line = G.quests?.talk, pair = line?.eaves;
+    const line = G.quests?.talk, pair = line?.eaves; p.talks = false;
     const other = pair?.a === p ? pair.b : pair?.b === p ? pair.a : null;
     if (other || p.supper) {
       if (other) face = Math.atan2(other.x - p.x, other.z - p.z);
-      const act = line?.speaker === p ? line.L[line.i]?.act || 'talk' : other ? 'listen' : 'sit';
-      if (p.now !== act) this.turnTo(p, act);
+      if (other) this.converse(p, dt, line.L[line.i], line.speaker === p, line.i === 0); else if (p.now !== 'sit') this.turnTo(p, 'sit');
     }
-    else if (talk && !p.set) { if (hyp(talk.x - p.x, talk.z - p.z) < 5) face = Math.atan2(talk.x - p.x, talk.z - p.z); if (p.now !== 'talk') this.turnTo(p, 'talk'); }
+    else if (talk && p.k !== 'beast' && !p.line && (!p.set || p.shop || p.sits)) { if (!p.set && hyp(talk.x - p.x, talk.z - p.z) < 5) face = Math.atan2(talk.x - p.x, talk.z - p.z); this.converse(p, dt, this.chat.now, this.chat.now?.who === p, this.chat.i === 1); }
     else if (p.awed > 0 && !p.set) { p.awed -= dt; face = p.sits ? null : Math.atan2(-dx, -dz); if (p.now !== 'stand') this.turnTo(p, 'stand'); }          // somebody is carried past
     else if (p.shopping || G.conversation?.partner === p) {
       face = p.sits ? null : Math.atan2(-dx, -dz);
       const shot = G.conversation;
-      const act = shot?.partner === p ? (shot.listening ? 'listen' : line?.L[line.i]?.act || 'talk') : 'talk';
-      if (p.now !== act) this.turnTo(p, act);
+      if (line?.L[line.i]) this.converse(p, dt, line.L[line.i], line.speaker === p, !line.L.slice(0, line.i).some((l) => l.who !== 'hero')); else if (shot?.partner === p && line) this.converse(p, dt, line, false); else this.deal(p, dt);
       if (p.shopping && p.shopping !== true && (p.shopping -= dt) <= 0) { p.shopping = 0; p.wait = 0; }
     }
     else if (p.kid !== undefined) { this.kids(p, dt, o); vx = o.x; vz = o.z; pace = o.v; if (pace && p.now) this.turnTo(p, 'stand'); }
     else if (p.line) { const L = p.line; if (p.held <= 0 && (L.w = (L.w ?? 1) - dt) < 0) { const at = L.along ? p.x : p.z, to = L.to ?? (L.to = L.b); if (Math.abs(to - at) < .06) { L.to = to === L.b ? L.a : L.b; L.w = rnd(1.5, 6); } else { const s = Math.sign(to - at), v = .62; if (L.along) p.x += s * v * dt; else p.z += s * v * dt; p.vx = L.along ? s * v : 0; p.vz = L.along ? 0 : s * v; } } else p.vx = p.vz = 0; p.y = L.y; const go = hyp(p.vx, p.vz) > .1; if (go) p.yaw += wrap(Math.atan2(p.vx, p.vz) - p.yaw) * (1 - Math.exp(-6 * dt)); s.look = null; s.x = p.x; s.z = p.z; s.y = p.y; s.yaw = p.yaw; s.vx = p.vx; s.vz = p.vz; b.update(dt); return; }      // on the rope
     else if (p.k === 'beast') { if (!p.set) { this.beast(p, dt, o, d); vx = o.x; vz = o.z; pace = o.v; face = o.face; } }
     else if (p.walk) {
-      const w = p.walk[p.leg]; if (p.rest > 0) { p.rest -= dt; if (w[3] !== undefined) face = w[3] * D; if (w[4] && p.now !== w[4]) this.turnTo(p, w[4]); if (!w[4] && p.now !== 'stand') this.turnTo(p, 'stand'); if (p.rest <= 0) { p.leg = (p.leg + 1) % p.walk.length; this.turnTo(p, 'stand'); } }
+      const w = p.walk[p.leg]; if (p.rest > 0) { p.rest -= dt; if (w[3] !== undefined) face = w[3] * D; if (w[4] && p.now !== w[4]) this.turnTo(p, w[4]); if (!w[4] && !p.idled) { p.idled = true; if (p.rest > 2 && !p.drunk) { const s = this.gest(p, 'idle'); if (s) p.rest = Math.max(p.rest, s + .3); } } if (p.rest <= 0) { p.idled = false; p.leg = (p.leg + 1) % p.walk.length; this.turnTo(p, 'stand'); } }
       else { if (p.now !== 'stand' && !p.drunk) this.turnTo(p, 'stand'); const q = p.free?.[p.leg] || ((p.free ||= {})[p.leg] = G.nav.free(w[0], w[1], 4) || { x: w[0], z: w[1] }), l = this.way(p, q.x, q.z, o); if (hyp(q.x - p.x, q.z - p.z) < .35) { p.rest = w[2] * rnd(.8, 1.3) || .01; } else { vx = o.x; vz = o.z; pace = Math.min(p.drunk ? .8 : 1.15, .3 + l); if (p.drunk) { const a = Math.sin(this.t * 1.3 + p.n) * .75, c = Math.cos(a), n = Math.sin(a), x = vx; vx = vx * c + vz * n; vz = vz * c - x * n; if (p.now !== 'swig') this.turnTo(p, 'swig'); } } }
     } else if (!p.set || p.shop || p.sits) {
-      const off = hyp(p.x - p.hx, p.z - p.hz); if (off > .12 && d > 1.5 && !p.sits) { vx = (p.hx - p.x) / off; vz = (p.hz - p.z) / off; pace = Math.min(1, off * 2 + .2); } else { face = p.hy; if ((p.wait -= dt) <= 0) { p.i = (p.i + 1) % p.act.length; p.wait = rnd(7, 16); this.turnTo(p, p.act[p.i]); } }
+      const off = hyp(p.x - p.hx, p.z - p.hz); if (off > .12 && d > 1.5 && !p.sits) { vx = (p.hx - p.x) / off; vz = (p.hz - p.z) / off; pace = Math.min(1, off * 2 + .2); } else { face = p.hy; if (d > 11) p.saw = false; else if (!p.saw && d < 5.4 && d > 1.5 && p.seen && !this.stop?.blessing && Math.abs(wrap(Math.atan2(-dx, -dz) - p.yaw)) < 1.2) { p.saw = true; if (p.shop || (p.n * 3 + this.S.visits) % 5 < 2) { const s = this.gest(p, 'hail'); if (s) p.wait = s + rnd(.8, 2); } } if ((p.wait -= dt) <= 0) this.pass(p); }
     }
+    if (p.of && !p.talks) this.resume(p);
     // ---- room for whoever is in a hurry
     if (d < 1.05 && !p.y) { const k = (1.05 - d) / 1.05; if (p.set || p.guard) { G.nav.move(h, -dx / d * k * dt * 5, -dz / d * k * dt * 5); } else { const x = dx / d + (h.vz > 0 ? .4 : -.4) * dz / d, z = dz / d; vx = x; vz = z; pace = Math.max(pace, 1.4 + 2 * k); p.away = .3; } }
     if (pace > 0 && !p.set) { const l = hyp(vx, vz) || 1; vx = vx / l * pace; vz = vz / l * pace; for (const q of this.all) { if (q === p || q.y || q.kid !== undefined) continue; const ex = p.x - q.x, ez = p.z - q.z, e = hyp(ex, ez); if (e < .8 && e > .01) { const k = (.8 - e) * 2.6; vx += (ex / e - ez / e * .6) * k; vz += (ez / e + ex / e * .6) * k; } } }
@@ -230,7 +258,7 @@ export class Town {
   }
   /** Tag, played by four who have never agreed on the rules. */
   kids(p, dt, o) {
-    const K = this.kin ||= this.all.filter((q) => q.kid !== undefined), n = this.G.nav; o.x = o.z = o.v = 0; this.it ??= 0; if (p.kid === 0) { this.tagT = (this.tagT ?? 14) - dt; if (this.tagT < -6) this.tagT = rnd(12, 22); } if (this.tagT < 0) { if (p.now !== 'talk' && p.kid % 2) this.turnTo(p, 'talk'); const q = K[(p.kid + 1) % 4]; p.watch = q; return; } p.watch = null;
+    const K = this.kin ||= this.all.filter((q) => q.kid !== undefined), n = this.G.nav; o.x = o.z = o.v = 0; this.it ??= 0; if (p.kid === 0) { this.tagT = (this.tagT ?? 14) - dt; if (this.tagT < -6) this.tagT = rnd(12, 22); } if (this.tagT < 0) { if (!this.busyHands(p) && (p.still = (p.still || 0) + dt) > .3 + p.kid * .35) this.gest(p, p.kid % 2 ? 'glad' : 'idle'); const q = K[(p.kid + 1) % 4]; p.watch = q; return; } p.watch = null;
     const it = K[this.it]; if (p === it) { let b = null, m = 99; for (const q of K) if (q !== p && q !== this.was) { const d = hyp(q.x - p.x, q.z - p.z); if (d < m) { m = d; b = q; } } if (!b) return; if (m < .75) { this.was = p; this.it = b.kid; b.dash = 0; return; } this.way(p, b.x, b.z, o); o.v = 2.75; return; }
     if (!p.to || hyp(p.to.x - p.x, p.to.z - p.z) < .6 || (p.dash = (p.dash || 0) - dt) < -5) { for (let i = 0; i < 12; i++) { const a = rnd(0, 6.28), r = rnd(3, 7.4), x = this.yard.x + .2 + Math.cos(a) * r, z = this.yard.z - .2 + Math.sin(a) * r * .8; if (!n.ok(x, z) || !n.clear(p.x, p.z, x, z) || (it.body && hyp(x - it.x, z - it.z) < 3 && i < 9)) continue; p.to = { x, z }; p.dash = 0; break; } p.to ||= { x: p.hx, z: p.hz }; } this.way(p, p.to.x, p.to.z, o); o.v = hyp(it.x - p.x, it.z - p.z) < 4 ? 3.0 : 1.9;
   }
@@ -239,7 +267,7 @@ export class Town {
     if (!p.food && !p.heel) return; if (p.food && ((p.wait -= dt) < 0 || !p.goal)) { p.wait = rnd(16, 30); p.goal = pick([this.by.folk_bjorn, this.by.folk_bess, this.by.folk_nell, this.G.hero, this.G.hero]); } const g = p.heel ? this.by['folk_' + p.heel] : p.goal; if (!g) return; const l = hyp(g.x - p.x, g.z - p.z), near = p.heel ? 1.5 : 1.7; if (l > near + (p.going ? 0 : .8)) { p.going = true; this.way(p, g.x, g.z, o); o.v = Math.min(l > 6 ? 4.6 : 2.4, .7 + (l - near) * .9); } else { p.going = false; o.face = Math.atan2(g.x - p.x, g.z - p.z); if (R.clips.sit && (p.wag = (p.wag ?? 3) - dt) < 0) { p.wag = rnd(8, 14); R.play('sit', { fade: .3 }); } }
   }
   update(dt, real) {
-    const G = this.G, h = G.hero, st = G.stage; this.t += dt; this.made = 0; if (this.goTo) this.toShop(h); if (this.shy) { for (const [k, s] of this.shy) k.s = s; this.shy = null; h.body.root.visible = true; } this.f = (this.f || 0) + 1; const far = Math.min(24, st.dist * st.zoom * .66 + 4); let n = 0; for (const p of this.all) p.d = hyp(p.x - h.x, p.z - h.z); this.order = this.f % 20 && this.order ? this.order : this.all.slice().sort((a, b) => a.d - b.d);
+    const G = this.G, h = G.hero, st = G.stage; this.t += dt; this.made = 0; if (this.goTo) this.toShop(h); this.welcomed(h); if (this.shy) { for (const [k, s] of this.shy) k.s = s; this.shy = null; h.body.root.visible = true; } this.f = (this.f || 0) + 1; const far = Math.min(24, st.dist * st.zoom * .66 + 4); let n = 0; for (const p of this.all) p.d = hyp(p.x - h.x, p.z - h.z); this.order = this.f % 20 && this.order ? this.order : this.all.slice().sort((a, b) => a.d - b.d);
     // Clear the close foreground for the blessing. Everyone keeps walking,
     // and the ordinary visibility pass restores them as soon as we cut back.
     const blessing = G.quests?.talk?.blessing && G.conversation?.partner;
@@ -269,7 +297,7 @@ export class Town {
   toShop(h) { const p = this.goTo, q = this.spot(p), I = this.G.input; if (I.mx || I.mz || (I.to && I.to.who !== p)) { this.goTo = null; return; } if (hyp(q.x - h.x, q.z - h.z) < .8 || (hyp(p.x - h.x, p.z - h.z) < 1.5 && (!p.smith || p.smith.ready))) { I.to = null; if (p.smith && !p.smith.ready && this.t - (this.here ??= this.t) < 2.5) { h.face?.(p.x, p.z); return; } this.here = undefined; this.open(p); } else I.to ||= { x: q.x, z: q.z, t: 0, who: p }; }
   open(p) { p.shopping = 2.5; p.smith?.drop(); this.goTo = null; this.tagged = p; const h = this.G.hero; h.face?.(p.x, p.z); for (const w of this.words) w.e.remove(); this.words.length = 0; if (this.chat) { this.chat.a.busy = this.chat.b.busy = false; this.chat = null; } if (this.tag) this.tag.style.opacity = 0; this.G.hud?.open?.('shop', p.shop); }
   /** Whoever is being dealt with, seen close, while everything else holds its breath and the hero is not in the picture. */
-  pose(dt) { const p = this.tagged, b = p?.body; if (!b) return; if (p.now !== 'talk') this.turnTo(p, 'talk'); const s = b.st; p.yaw += wrap(this.G.stage.yaw + (this.G.stage.orbit || 0) + (this.G.stage.w > this.G.stage.h ? .17 : 0) - p.yaw) * (1 - Math.exp(-6 * dt)); s.yaw = p.yaw; s.vx = s.vz = 0; s.look = this.G.stage.yaw + (this.G.stage.orbit || 0) + .1; b.root.visible = true; this.G.hero.body.root.visible = false; if (!this.shy) { this.shy = (this.G.hero.wornShow?.own || []).map(([, k]) => [k, k.s]); for (const q of this.shy) q[0].s = 0; } b.update(dt); p.smith?.put(); this.G.vfx.update(dt); }
+  pose(dt) { const p = this.tagged, b = p?.body; if (!b) return; if (p.smith) { if (p.now !== 'talk') this.turnTo(p, 'talk'); } else this.deal(p, dt); const s = b.st; p.yaw += wrap(this.G.stage.yaw + (this.G.stage.orbit || 0) + (this.G.stage.w > this.G.stage.h ? .17 : 0) - p.yaw) * (1 - Math.exp(-6 * dt)); s.yaw = p.yaw; s.vx = s.vz = 0; s.look = this.G.stage.yaw + (this.G.stage.orbit || 0) + .1; b.root.visible = true; this.G.hero.body.root.visible = false; if (!this.shy) { this.shy = (this.G.hero.wornShow?.own || []).map(([, k]) => [k, k.s]); for (const q of this.shy) q[0].s = 0; } b.update(dt); p.smith?.put(); this.G.vfx.update(dt); }
   /** Across the whole town, and not in a hurry. */
   stroll(h, q) { const o = this.vo ||= { x: 0, z: 0 }; this.way(h, q.x, q.z, o); o.x *= .8; o.z *= .8; return o; }
   spot(p) { return p.spot ||= this.G.nav.free(...p.at, 4) || { x: p.at[0], z: p.at[1] }; }
@@ -278,6 +306,11 @@ export class Town {
   beside(h) {
     if (this.stop) return !!this.stop.near9; const buys = this.list.some((e) => /^(armor|weapons|gamble)$/.test(e.who)), i = this.list.findIndex((e) => { const p = this.by['npc_' + e.who]; return p?.body && e.who !== 'captain' && !(buys && /^(upgrade|enchant|socket|gems)$/.test(e.who)) && hyp(p.x - h.x, p.z - h.z) < 4; }); if (i < 0) return false;
     this.list.unshift(...this.list.splice(i, 1)); this.list[0].near9 = true; return true;
+  }
+  /** A hand steers, or Auto is off: then nobody sends the hero to the smith, and he would never say his welcome. So whoever comes within a few steps of him is welcomed: he lays his work down and begins (canon reader, round 2). */
+  welcomed(h) {
+    const Q = this.G.quests, p = this.by.npc_upgrade; let s = this.stop; if (!(h.manual > 0 || !h.save.auto) || h.dead || this.goTo || !Q?.ready || !Q.calm || Q.talk || !p?.body || (s && (!s.blessing || s.done))) return; const d = hyp(p.x - h.x, p.z - h.z), i = s ? 0 : this.list.findIndex((e) => e.blessing); if (i < 0 || d > 7) return;
+    if (!s) s = this.stop = { ...this.list.splice(i, 1)[0], t: 0 }; p.shopping = 1.2; if (d > 4.5 || (p.smith && !p.smith.ready)) return; s.p = p; s.here = true; h.face(p.x, p.z); this.bless(h, p, s);
   }
   bless(h, p, s) {
     if (s.done) return null;
@@ -301,11 +334,19 @@ export class Town {
     };
     if (!Q?.ready || !Q.say || !p.body) done();
     else Q.say([
-      "Hold still. Let me bless your weapon.",
-      ['hero', "What's that do?"],
-      "Makes it hit harder. You'll need that down in the temple.",
-      ['hero', "How much?"],
-      { say: "Nothing. I'd like to see you walk back through that gate.", bless: true },
+      { say: "You walked in! On your own two feet! Oh, that's marvellous!", act: 'cheer' },
+      ['hero', "Have we met?"],          // they have. He cannot lie, so he says who he is instead
+      { say: "Homunculus the Proud, blacksmith and paladin! The Light hasn't said no.", act: 'cap' },
+      { say: "And you're our new adventurer! Welcome to Herrington Hollow!", act: 'sweep' },
+      ['hero', "I woke up without a memory. I'd have remembered that scarf."],
+      { say: "Then it's all news to you! The bread, the forge, me. Start with me.", act: 'both' },
+      ['hero', "Are you this pleased to see everyone?"],
+      { say: "Everyone who gets up! Er. How are the boots?", act: 'clap', then: ['face', .9] },          // his one slip. That it was he who went up in the morning is told in l_tuesday
+      ['hero', "One foot's cold."],          // he remembers it after h_boots: "Which foot did you say was cold?"
+      { say: "I'll see to that! Weapon first, though. Hold still while I bless it.", act: 'agree' },
+      { say: "It hits harder after. Nobody's pleased to see you down in the Ruined Temple.", act: 'weighs' },
+      ['hero', "What do I owe you?"],
+      { say: "Nothing! Just walk back in through that gate. I'll be the one shouting.", bless: true },
     ], { hold: true, dflt: p.id, partner: p, blessing: s, done });
     return null;
   }

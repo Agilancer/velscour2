@@ -8,6 +8,8 @@ The heroes' motion since 29 December 2026 is cut from three collections the owne
 | Open Motion Project | ACCAD, The Ohio State University, <https://accad.osu.edu/research/motion-lab/mocap-system-and-data> | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | the Barbarian: `k-taunt`, `k-taunt-one`, `k-victory-one` and `k-victory-two` (in his cries and his cheers) |
 | The 100STYLE Dataset | Ian Mason, Sebastian Starke, Taku Komura (2022), <https://www.ianxmason.com/100style/> | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | nobody yet |
 
+The people of Herrington Hollow move by the owner's own book of clips from the sister game `bm` (`assets/game/folk/clips.bin`: clips made with Tripo, and some of Quaternius's Universal Animation Library), fitted to our skeleton by `tools/borrow/folkclips.py` (`assets/motion/hollow.bin`); Homunculus by the same book through `tools/borrow/smithclips.mjs`. What their hands do in a trade of their own is ours, by hand (`DEALS` in `src/anim/manners.js`).
+
 **Changed by us:** cut, retimed, fitted to other bodies, and on some moves an arm, the back or the head set differently (each is said in `src/anim/own/<class>*.js` above the move).
 
 A hero who takes a clip of ACCAD's or of 100STYLE's is entered here in the same commit. Which file is by whom stands in the `by` field that `tools/motion/kine_read.py` writes.

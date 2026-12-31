@@ -136,6 +136,7 @@ The game's bodies without a browser: node builds a whole hero, skeleton, weapons
 ```text
 The animator's bench: the same bodies, rigs and weapons as in the game under a plain lamp, without the game round them. Ten times as fast as judge.js: for the work itself; the critics still get judge.js.
   node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=twenty: how somebody stands from twenty sides, large, with outline, near views and eight moments] [rows=stand,cam,calm,ways,deeds,hands,fists,eight: stand, walk, run and clips= frozen and seen from all eight sides and from above] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [round=16: from all sixteen sides and both shoulders from near by, one row a side: how every deed is looked at, every time (the owner)] [round=1: from eight sides, one row a side] [raw=sword/*,great/slash: these recordings as they were taken, with like=slash|attack only those of that name] [rev=1b6c5ed: with the motion code of that commit, for a Before] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [peace=1: with his weapons put away] [bare=1: without weapon and shield, to see how he stands on his legs] [chain=1: each deed out of the one before it in the list, from the moment on at which the game begins the next one (perform() in src/game/cast.js: .86 of its length, or the hit * 1.9 + .15, whichever comes first), and shown as far as that] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
+  node tools/review/bench.mjs <outdir> npc_weapons gest=all rows=deeds [side=1] | flow=1 rows=none     -> what somebody of the town does with his hands, and how one thing goes over into the next (anim/manners.js)
   node tools/review/bench.mjs <outdir> <class>... rows=film clips=swing1,throw [skills=Jump]   -> frame by frame, large, from the front and from his left: how every swing and stab is judged
   node tools/review/bench.mjs <outdir> <class>... line=1    -> <outdir>/line.jpg: one row a hero, twelve pictures: stance, the same from the game camera and as a black outline, walk, run, the hits of the three blows, cast, guard: who looks like whom?
 One field of the floor is half a metre. Red frame: the moment nearest the hit. Yellow line: the way of the weapon's tip so far; blue: of the free hand. White number: the time.
@@ -623,6 +624,13 @@ The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tool
 Every armour set of a class, dressed, front and back. usage: tools/review/wear.sh <out prefix> <class> <set...>
 ```
 
+### `tools/review/welcome.js`
+
+```text
+The first conversation of the game, as a new player sees it: Homunculus welcomes whoever has just woken up (live/folk.js, bless). Every line, at the moments one asks for, in the game itself.
+  node tools/review/welcome.js <outdir> [class=paladin] [size=390x844] [at=.5,1.5,2.6] [q=mid] [n=20: so many lines] [hand=1: Auto is off, and somebody walks up to him by hand]      three quarters of a minute; one picture a line and moment, l03_1.png
+```
+
 ## Testing (`tools/tests`)
 
 ### `tools/tests/ability-audio.js`
@@ -783,6 +791,14 @@ A model that fails after another tool has written it: python tools/forge/bones.p
 
 ```text
 Both fists on the hilt: how firmly the second hand holds the grip through a blow (1 it holds, 0 it has let go), and why it lets go (sore: the wrist would break; else it cannot reach). node tools/tests/both.mjs <hero> [swing1 swing2 ...]
+```
+
+### `tools/tests/bounds.mjs`
+
+```text
+Could a man do that? What tools/tests/human.mjs asks of the heroes, asked of the people of Herrington Hollow (the owner, 30 December 2026: "make sure the animations look natural and don't move outside the bounds of the human body"). Every gesture of all 58 (anim/manners.js), every job they are at (live/folk.js) and the way over from the one into the next, sixty times a second: shoulder, shoulder blade, elbow, forearm, wrist, back, neck, hip, knee. The limits: src/anim/human.js; the wrist: 75 degrees bent.
+  node tools/tests/bounds.mjs [npc_gems folk_bess ...] [part=1/3] [v=1: the furthest each joint goes]       without a browser, about half a minute a third
+A fault: a joint more than 4 degrees beyond its limit for longer than .05 s.
 ```
 
 ### `tools/tests/builds.mjs`
@@ -1052,6 +1068,14 @@ Does WebGPU draw everywhere, at every quality? Goes through lands and scenarios,
 ```text
 Does WebGPU draw every place there is? Goes into each, looks at the start, half way and at the guardian's, and any refusal by the card or a material without a twin is a fault.
   node tools/tests/gpulands.js [part=1/4: a quarter, four can run side by side] [areas=reedmaze,sunken_village] [shots=<dir>: a picture of each spot] [gpu=webgl2: the same places on WebGL2, to compare]
+```
+
+### `tools/tests/graces.mjs`
+
+```text
+How smoothly the people of Herrington Hollow go from one thing to the next (live/folk.js, anim/manners.js; the owner, 30 December 2026: "Make sure the animations have smooth transitions between them"). Everybody goes through all he does, twice, and is interrupted half the time in the middle of it; every sixtieth of a second hands, head and hips are measured.
+  node tools/tests/graces.mjs [npc_weapons folk_bess ...] [v=1] [part=1/3]      without a browser, a minute for all; v=1: the worst of each
+A fault: a hand, the head or the hips change their speed from one picture to the next by more than 2.2 m/s within a second and a half of a change (a jump); a hand goes faster than 5.5 m/s there; whoever sits rises more than 4 cm off the chair; a gesture nobody knows; somebody with fewer than eight gestures of his own; two people with the same row. (A mallet that comes down is meant to be quick, and is not measured.)
 ```
 
 ### `tools/tests/grade.js`
@@ -2716,6 +2740,17 @@ The finishing pass every borrowed weapon goes through, so that it was plainly ma
 What gave them away, measured with tell.py: broad, wet relief in the normal map (five times ours), eight times as many colours, one oily metal from tip to butt, fat sections, and no fine drawing.
 So: rebake() puts the model on a closed, thinner mesh with a clean sheet of its own (no streaks, no torn seams, far levels stay whole), then paint() sorts the surface into a few real materials,
 draws creases dark and edges worn bright straight from the shape, lays the grain of our own paint (tiles/) over it, and keeps only a breath of relief for the light to catch.
+```
+
+### `tools/borrow/folkclips.py`
+
+```text
+The recorded gestures of the sister game's townsfolk (Bellmourn, repository bm) for ours: a greeting, a laugh, a complaint, a hand on the heart. So assets/motion/hollow.bin was made.
+
+    python3 tools/borrow/folkclips.py <the sister game's folder> <folder for the turns> [name ...]        then: python3 tools/motion/pack.py <that folder> assets/motion
+
+The folder is only read (assets/game/folk/clips.json and clips.bin). Her skeleton stands with its arms out and ours with its arms down: convert() in tools/motion/rokoko.py measures arms by where they point and trunk, head and boots by how far they
+have turned, so nothing has to be stood up anew. Turned round the vertical when a clip does not begin facing ahead; left as recorded otherwise. What each person does with them, and which seconds: src/anim/manners.js.
 ```
 
 ### `tools/borrow/heath.py`

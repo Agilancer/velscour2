@@ -312,10 +312,12 @@ for (const mode of ['full', 'skip', 'no actor', 'swap', 'leave']) {
   const stop = town.stop = errands(s,H)[0];
   Town.prototype.bless.call(town,G.hero,p,stop);
   if (mode === 'full') {
-    for (let i=0;i<4;i++) Q.next();
+    const L = Q.talk.L, last = L.length - 1;          // the smith begins and ends, the hero has a say, every line fits a phone, and only the last line gives the blessing
+    for (let i=0;i<last;i++) Q.next();
     assert.equal(weapon.up,0);
-    assert.ok(Q.talk.L[4].bless);
-    assert.deepEqual(lines,['npc_upgrade','hero','npc_upgrade','hero','npc_upgrade']);
+    assert.ok(L[last].bless && !L.slice(0,last).some(l=>l.bless));
+    assert.ok(lines[0] === 'npc_upgrade' && lines[last] === 'npc_upgrade' && lines.length === last + 1);
+    assert.ok(lines.filter(w=>w==='hero').length >= 4 && L.every(l=>l.say.length <= 84));
     stop.grant(false);
     assert.equal(weapon.up,1);
   }

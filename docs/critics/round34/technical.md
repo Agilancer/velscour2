@@ -112,3 +112,37 @@ Across group C: [should] a gesture made for one person (`light` for Zafir, narro
 Looked at: `court9/folk/folk_ilse`, `folk_agnes`, with crops. One side only, a third to the front.
 - **Ilse (folk_ilse): 8 APPROVE.** Cured: no hook above the shoulder, no stiff wedge, no drawn-out cuff in `tell` or `idle`; the hands weigh and offer at breast height and clear of the body. [should] `tell` (row 1, picture 10): for one picture the dark hand is still a hook beside the hood → hand 15 cm lower. [should] `idle` (row 4, pictures 1 to 14): the right arm is not to be seen, neither sleeve nor cuff, about 4 s → elbow 15° outwards, so that the white cuff shows.
 - **Agnes (folk_agnes): 8 APPROVE.** Cured: in `stand`, `idle`, `hear` and `glad` the end of the belt lies on the skirt and follows its slope; only the tip still breaks the outline, by a finger's breadth, and at phone size it is a fold. [should] `glad` (row 3, pictures 2 to 9): a black patch under the cloak at her left hip, as big as a hand → look whether it is shadow or a hole; if a hole, close it with skirt cloth.
+
+## 31 December: the three tools and the hands that arrive
+
+Looked at: `tools`, `town_finn`, `town_nell`, `town_nell2`, `town_ferris`, `town_ferris2`, `keepers1`, `keepers2` (pictures of 07:23 and 07:24), with crops; `CARRIED`, `angle`, `alone`, `grips`, `touches`. Pictures only, nothing run. The places of cork and boat are worked out from the numbers in the code, not measured in the game.
+
+### The three at work (Finn, Nell, Ferris): 7 REJECT
+Works: broom, knife and rod each give their owner an outline of his own, readable at phone size; the rod lies well in Ferris's right fist; nothing goes through a body or a cloak.
+1. [must] Ferris, line and cork: the cork is not to be seen in any of the six pictures, only its green ring. Talking (lower row, all three), line and cork end behind or inside the hull of the reed boat. Two causes. By the numbers the cork lands about 55 cm from the middle of the boat, whose hull reaches 1.19 m → in `src/data/hollow.js` turn him from yaw 20 to about -12: it then lies some 60 cm clear of the bow, still in the pond. And `WATER = -.06` puts a cork 10 cm high under a floor that is not lowered at the pond → `WATER = .02`, so that its upper half shows. Then one picture without the green line.
+2. [must] Finn, talking (lower row, pictures 2 and 3): the broom stands in the ground; the straw is cut off level, with bare earth below the cut, and its outline goes on about 20 cm deeper. From fist to straw ends it is 1.34 m, the fist is lower than that, and the haft is nearly upright → `pose` of `way_broom`: hR `[-.25, .80, -.55]`, the slant he sweeps with, or the fist 25 cm higher.
+3. [must] Nell, talking (`town_nell2`, lower row, pictures 2 and 3): the knife lies across an open palm with straight fingers, as if glued on, and one sees it while she is spoken with. Finn's left hand at the sweep is just as flat against the haft. `grasp` came into `DEF` at 07:26, after these pictures: the right cure, but I have not seen it → the same two crops again, fingers round both hafts.
+4. [should] Nell, `chop`: the blade goes up and down in the air over the edge of the table, nothing lies under it; it reads as pointing → a fish on a board under the blade, and the lowest key down to 2 cm above it.
+5. [should] Finn's straw is hidden by the trough before him in every picture of the sweep → 60 cm to the side, so that the camera sees it meet the ground.
+6. [should] The line is 7 mm thick, about half a pixel on a phone, and will flicker → radius .006. The rod has 1,086 triangles, twice the broom, for something two pixels wide → the twelve cord rings with 5 sides, the wire rings with 5: about 600.
+
+Cost otherwise: fine. The knife is 250 triangles, both new files are 12 KB, line and cork are two small draws, and bodies with a tool are disposed of on leaving.
+
+### The hands that arrive (keepers1, keepers2): 8 APPROVE
+Works: palms meet in all three claps, Jamie's fingers are at his glasses, Halla's at her lips, Zafir's at his ear, Vane's at his brow, and Wren's hand leaves her eyes free. No sleeve tears, no hand goes into a face. Nothing got worse.
+1. [should] Stevie, `face*.7` (0.74 to 2.67): the hair hangs over brow and hand, at phone size a ball of hair with a fist beside it → head 10° less forward.
+2. [should] `touches()`: a place that cannot be reached costs all 24 rounds in every picture → stop when a round brings the hand less than 1 mm nearer.
+
+### Second look (`second_finn`, `second_nell`, `second_ferris`, `second_keepers`, 07:32)
+
+**The three at work: 8 APPROVE.** The hands that arrive: still 8 APPROVE.
+- Ferris: cured. The red cork is seen in all six pictures, in the water and clear of the hull. The frames show only his right hand, so his left fist at the rod is not judged.
+- Nell and the fists: cured. Her fingers close round the hilt, the knife hand is before her while she talks, and both of Finn's fists are shut round the haft.
+- Finn's broom while he talks: better, not gone. The straw still goes into the ground, about 10 cm by my measure instead of about 20. Without the green line that looks like a broom resting on its straw, so it no longer holds him back.
+
+Left, all [should]:
+1. Finn, `pose` of `way_broom`: fist another 10 cm higher.
+2. Finn, sweep: the last picture of the upper row still has straw across his boot. The narrowed end (hR x -.05) came after the pictures and is not judged → one picture of that end.
+3. Ferris, talking (pictures 1 and 2): the edge of the boat covers the lower part of the cork → about 6° further, yaw -18.
+4. STILL from the first look: nothing lies under Nell's blade; the trough hides Finn's straw at the sweep; the line is half a pixel thick on a phone; the rod has 1,086 triangles.
+5. Stevie, now `face*.5`: the hair still covers brow and eyes.

@@ -4,12 +4,12 @@
 // The dozen nearest move at full rate; the rest every second or third frame; whoever cannot be seen is not drawn. Nobody here can be hurt.
 import * as THREE from 'three';
 import { TAU, lerp, sstep } from '../core/math.js';
-import { ASSETS, load } from '../game/body.js';
+import { ASSETS, Body, load } from '../game/body.js';
 import { FOLK as PLAIN, PLAIN as WAYS } from '../anim/folk.js';
 import { CREATURES } from '../anim/creatures.js';
 import { need, setsOf } from '../anim/motion.js';
 import { subset } from '../core/outfit.js';
-import { modelMaterial } from '../render/surface.js';
+import { modelMaterial, surface } from '../render/surface.js';
 import { T, M } from '../render/fx.js';
 import { FOES } from '../data/foes.js';
 import { PLACES, fallen, onward } from '../data/places.js';
@@ -23,7 +23,7 @@ import { BOOK } from '../quest/books.js';
 import { offers, all } from '../quest/ledger.js';
 import { SMITH } from '../anim/smithrig.js';
 import { LIFT } from '../render/lift.js';
-import { manner } from '../anim/lines/folk.js';
+import { manner, FOLK_LINES, HANDS } from '../anim/lines/folk.js';
 import { manners, gesture, moodOf, recordOf, FACE } from '../anim/manners.js';
 import { K, NEW_SMITH } from '../data/smithy.js';
 import { Smithy } from './smithy.js';
@@ -44,7 +44,7 @@ const ACT = {
   count: loop(1.8, { chest: [14, 0, 0], head: [20, 6, 0], aL: [.16, -.84, .50], fL: [-.46, .20, .86], aR: [.24, -.78, .58], fR: [-.66, .36, .66] }, { aR: [.26, -.74, .62], fR: [-.58, .06, .82], head: [22, 2, 0] }),
   point: loop(5.2, { chest: [24, 10, 0], head: [6, 4, 0], aR: [.30, -.40, .86], fR: [-.10, -.44, .88], hR: [-.08, -.50, .86], fingR: [0, 0, 0], tipR: [0, 0, 0], aL: [.30, -.86, .40], fL: [-.40, -.60, .70] }, { chest: [28, -14, 0], aR: [.10, -.34, .94], fR: [-.36, -.42, .84], hR: [-.32, -.48, .82] }, { chest: [12, 0, 0], head: [-6, -8, 0], aR: [.44, -.30, .84], fR: [.10, .20, .97], hR: [.12, .12, .98] }),
   sing: loop(6.4, { chest: [-4, 0, 0], head: [-10, 0, 3], aL: [.36, -.80, .46], fL: [.02, -.10, .99], aR: [.30, -.84, .42], fR: [-.40, .30, .86], jaw: [10, 0, 0] }, { chest: [-9, 7, 0], head: [-18, 4, -4], aL: [.58, -.34, .66], fL: [.34, .34, .87], aR: [.44, -.62, .62], fR: [.06, .30, .95], jaw: [22, 0, 0], root: [.02, .01, 0] }, { chest: [-3, -7, 0], head: [-6, -6, 4], aL: [.38, -.72, .56], fL: [-.30, .20, .92], aR: [.60, -.38, .64], fR: [.36, .30, .88], jaw: [6, 0, 0], root: [-.02, 0, 0] }),
-  peer2: loop(5, { chest: [2, 16, 0], head: [-4, 18, 0], aR: [.80, -.06, .56], fR: [-.72, .66, .02], hR: [-.86, .48, .1] }, { chest: [2, -14, 0], head: [-4, -20, 0], aR: [.78, -.08, .58], fR: [-.72, .66, .02], hR: [-.86, .48, .1] }, null, { touch: [['R', 'brow', -1, 1e6]] }),
+  peer2: loop(5, { chest: [2, 12, 0], head: [-4, 7, 0], aR: [.80, -.06, .56], fR: [-.72, .66, .02], hR: [-.86, .48, .1] }, { chest: [2, -12, 0], head: [-4, -7, 0], aR: [.78, -.08, .58], fR: [-.72, .66, .02], hR: [-.86, .48, .1] }, null, { touch: [['R', 'brow', -1, 1e6]] }),
   warm: loop(2.2, { chest: [10, 0, 0], head: [8, 0, 0], ...BOTH([.18, -.62, .76], [-.12, .10, .98]) }, { chest: [12, 4, 0], aL: [.14, -.66, .72], fL: [-.34, .16, .92], aR: [.14, -.62, .76], fR: [-.34, .06, .94] }),
   lift: loop(4.6, { chest: [46, 0, 0], spine: [12, 0, 0], head: [-10, 0, 0], root: [0, -.20, -.04], ...BOTH([.20, -.72, .64], [-.10, -.68, .72]) }, { chest: [6, 0, 0], spine: [0, 0, 0], head: [4, 0, 0], root: [0, 0, 0], ...BOTH([.20, -.80, .56], [-.18, .04, .98]) }, { chest: [2, 22, 0], spine: [0, 0, 0], head: [0, 10, 0], root: [.02, 0, 0], ...BOTH([.24, -.74, .62], [-.10, .10, .98]) }),
   chip: { ...PLAIN.clips.work, dur: 1.2 }, hammer2: { ...PLAIN.clips.work, dur: 1.1 },
@@ -89,7 +89,33 @@ const seated = (c) => ({ ...c, full: true, keys: c.keys.map(([t, k, e], i) => [t
 Object.assign(ACT, { 'sit:sit': seated(loop(6, { chest: [8, 0, 0], head: [4, 0, 0], ...BOTH([.16, -.88, .42], [-.24, -.30, .92]) }, { chest: [12, 5, 0], head: [8, 10, 0] }, { chest: [6, -5, 0], head: [0, -10, 0] })), 'sit:talk': seated(PLAIN.clips.talk), 'sit:dice': seated(ACT.dice2), 'sit:count': seated(ACT.count) });
 export const POSES = ACT;
 /** One of the people: a plain man's gestures, and the way this one stands and goes (anim/lines/folk.js has a line for each name; whoever comes without one is dealt a manner by his number). */
-export const DEF = (i, tool, name) => { const L = manner(name, i, tool), m = WAYS, w = L.moves.walk; return { ...PLAIN, gait: { ...PLAIN.gait, sway: .5, stir: { every: [6, 15], s: 1 } }, stance: { ...PLAIN.stance, ...L.stance }, poise: L.poise, moves: { ...m, ward: false, soft: 24, idle: L.moves.idle, walk: { ...m.walk, f: w }, keep: L.moves.keep, add: L.moves.add, rest: L.moves.rest, fidget: .3, gaze: { ...m.gaze, by: .4 }, track: { ...m.track, stand: .13, toes: 40, splay: 15 } }, clips: { ...PLAIN.clips, ...ACT }, ...(tool ? { weapon: { R: [.02, .30, .95], L: [.02, .30, .95] } } : {}) }; };
+export const DEF = (i, tool, name) => { const C = CARRIED[tool?.[0]], L = manner(name, i, tool, C && carrying(name, C)), m = WAYS, w = L.moves.walk; return { ...PLAIN, gait: { ...PLAIN.gait, sway: .5, stir: { every: [6, 15], s: 1 } }, stance: { ...PLAIN.stance, ...L.stance }, poise: L.poise, moves: { ...m, ward: false, soft: 24, idle: L.moves.idle, walk: { ...m.walk, f: w }, keep: L.moves.keep, add: L.moves.add, rest: L.moves.rest, fidget: .3, gaze: { ...m.gaze, by: .4 }, track: { ...m.track, stand: .13, toes: 40, splay: 15 } }, clips: { ...PLAIN.clips, ...ACT, ...C?.acts }, ...(tool ? { weapon: { R: [.02, .30, .95], L: [.02, .30, .95] }, grasp: { R: C?.grasp || [66, 74], ...(C?.both ? { L: C.grasp || [66, 74] } : {}) } } : {}), ...(C?.both ? { left: 'both', grip2: C.both } : {}) }; };
+/** How somebody carries the tool of the trade. pose: that arm between two jobs, and while he talks. acts: the jobs, told with the tool in the fist (hR: where the tool points), in place of the bare-handed ones above. both: how far below the right fist the left one takes hold too, in the acts named in `for`; in every other it lets go. line: this far up the rod a line hangs from it. */
+const LEFT = { aL: [.14, -.86, .50], fL: [-.44, -.12, .89] };
+const CARRIED = {
+  // the trunk turns, the arms only lead the haft; the boots stay
+  way_broom: { pose: [[.34, -.80, .50], [-.12, .22, .97], [-.25, .80, -.55]], both: -.25, for: /^sweep$/, acts: {
+    sweep: loop(1.9, { chest: [20, 14, 0], head: [4, -8, 0], aR: [.06, -.56, .83], fR: [-.58, .34, .74], hR: [.24, .80, -.55], aL: [.14, -.74, .66], fL: [-.40, -.02, .92] }, { chest: [22, -18, 0], head: [4, 10, 0], aR: [.20, -.54, .82], fR: [-.44, .34, .83], hR: [-.05, .81, -.58] }),
+  } },
+  trade_knife: { pose: [[.24, -.92, .30], [-.16, -.06, .98], [-.40, -.22, .89]], grasp: [76, 88], acts: {
+    chop: { dur: .82, loop: true, fade: .3, keys: [[0, { chest: [16, -4, 0], head: [16, 4, 0], aL: [.10, -.80, .58], fL: [-.44, -.10, .89], hL: [-.5, -.3, .8], aR: [.20, -.82, .54], fR: [-.34, .22, .91], hR: [-.50, .20, .84] }], [.36, { aR: [.22, -.76, .61], fR: [-.32, .42, .85], hR: [-.46, .42, .78] }], [.50, { chest: [20, 0, 0], aR: [.18, -.84, .52], fR: [-.40, -.08, .91], hR: [-.56, -.12, .82] }, 'i'], [.82, { chest: [16, -4, 0], aR: [.20, -.82, .54], fR: [-.34, .22, .91], hR: [-.50, .20, .84] }]] },
+  } },
+  trade_rod: { pose: [[.22, -.92, .32], [-.10, .04, .99], [.04, .66, .75]], both: -.24, for: /^fish$/, line: 2.29, acts: {
+    fish: loop(5.2, { chest: [10, -4, 0], head: [14, 0, 0], aR: [.20, -.84, .50], fR: [-.24, .06, .97], hR: [-.02, .60, .80], ...LEFT }, { chest: [6, 2, 0], head: [6, 4, 0], aR: [.20, -.76, .62], fR: [-.22, .20, .95], hR: [-.02, .74, .67] }),
+    peer2: loop(5, { chest: [2, 12, 0], head: [-4, 7, 0], aL: [.86, -.16, .48], fL: [-.72, .66, .02], hL: [-.86, .48, .1] }, { chest: [2, -10, 0], head: [-4, -7, 0] }, null, { fade: .9, touch: [['L', 'brow', -1, 1e6]] }),
+  } },
+};
+const WATER = .02;
+/** The line of a rod: from the tip plumb to the water, a cork where it goes in; it comes after the rod, never with it. */
+function angle(b, far) {
+  const mat = surface(new THREE.MeshStandardMaterial({ color: '#b9b29a', roughness: .8 }), {}), red = surface(new THREE.MeshStandardMaterial({ color: '#8c2a1c', roughness: .7 }), {}), L = new THREE.Mesh(new THREE.CylinderGeometry(.0035, .0035, 1, 4), mat), F = new THREE.Mesh(new THREE.SphereGeometry(.035, 8, 6), red), a = new THREE.Vector3(), c = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0); L.frustumCulled = false; F.scale.y = 1.5; b.root.add(L, F); let on = false;
+  const f = (dt, t) => {
+    const R = b.hands.R; if (!R) return; R.updateWorldMatrix(true, false); a.set(0, far, 0).applyMatrix4(R.matrixWorld); b.root.worldToLocal(a); const k = on ? 1 - Math.exp(-3.2 * dt) : 1; on = true; c.x += (a.x - c.x) * k; c.z += (a.z - c.z) * k; c.y = WATER + .012 * Math.sin(t * 1.9);
+    F.position.copy(c); L.position.copy(a).add(c).multiplyScalar(.5); a.sub(c); L.scale.y = a.length(); L.quaternion.setFromUnitVectors(up, a.normalize());
+  };
+  f.gone = () => { for (const m of [L, F]) { m.geometry.dispose(); m.material.dispose(); } }; return f;
+}
+const carrying = (name, C) => { const [s, a, b, o = {}] = FOLK_LINES[name] || [1, 'hang', 'hip']; return [s, a, b, { ...o, pose: { ...o.pose, aR: C.pose[0], fR: C.pose[1], hR: C.pose[2] } }]; };
 export const TOOLS = { ...(NEW_SMITH ? {} : { npc_upgrade: ['w_pilgrim_hammer', .62] }), folk_dain: ['w_bell_mallet', .55], folk_greta: ['w_bell_mallet', .55], folk_bjorn: ['w_silver_chalice', .62] };
 
 // ------------------------------------------------------------------------------------------- the town
@@ -126,11 +152,15 @@ export class Town {
   hurry(p) { if (p && !p.body && !p.dressed && this.all.includes(p)) this.dress(p).catch((e) => console.warn(p.id, e.message)); }
   async dress(p) {
     if (p.dressed) return; p.dressed = true; const W = this.G.wardrobe, mine = NEW_SMITH && !this.own && p.id === 'npc_upgrade', name = mine ? 'npc_smith' : p.model || p.id, was = ASSETS.tex, tool = p.tool || TOOLS[name], own = p.k !== 'beast' && p.moves && CREATURES[p.moves]; const phone = this.G.stage.phone; ASSETS.tex = this.G.stage.Q.name === 'high' ? (phone ? 768 : 1024) : this.G.stage.Q.name === 'mid' ? 768 : 384; ASSETS.soft = phone;          /* people are spoken with face to face now: half as fine again as the things around them (it was 1024, 512, 256). On a phone only their paint, where the face is: creases at half of it and what shines at a third, and no more than 768 (soft, core/glb.js). The sixty of Herrington Hollow were 425 MB of pictures at mid and 700 at high, and with them the page died before the town was left (the owner, 30 December) */ if (p.k === 'beast') ASSETS.tex = Math.min(256, ASSETS.tex); const smith = mine ? new Smithy(this, p) : null, go = Promise.all([W.fetch(tool ? [name, tool[0]] : [name]), smith && SMITH.ready()]); ASSETS.tex = was; ASSETS.soft = false; await go; if (this.gone) return;
-    const b = p.body = W.take(name, p.k === 'beast' ? undefined : smith ? SMITH : own ? { ...own, clips: { ...PLAIN.clips, ...ACT, ...own.clips } } : DEF(p.n, tool, name), { lod: this.G.stage.Q.name === 'high' && p.shop ? 0 : 1 }); if (tool && !b.tooled) { b.tooled = true; b.hold({ R: { model: W.ready[tool[0]], scale: tool[1] } }); } const s = b.st; s.x = p.x; s.z = p.z; s.y = p.y || 0; s.yaw = p.yaw; s.scale = /cat|raven/.test(name) ? 1.5 : /terrier/.test(name) ? 1.35 : p.k === 'beast' ? 1.12 : smith ? K : p.size || 1; s.vx = s.vz = 0; s.still = false; s.look = null; b.root.visible = false; b.u.uRimK.value = p.k === 'beast' ? 2.6 : 1.6; if (smith) await smith.load(); else if (b.rig && p.act) this.turnTo(p, p.act[0]);
+    const lod = { lod: this.G.stage.Q.name === 'high' && p.shop ? 0 : 1 }, b = p.body = tool && !smith ? this.alone(name, DEF(p.n, tool, name), lod) : W.take(name, p.k === 'beast' ? undefined : smith ? SMITH : own ? { ...own, clips: { ...PLAIN.clips, ...ACT, ...own.clips } } : DEF(p.n, tool, name), lod); if (tool && !b.tooled) { b.tooled = true; b.hold({ R: { model: W.ready[tool[0]], scale: tool[1] } }); if (CARRIED[tool[0]]?.line) p.angle = angle(b, CARRIED[tool[0]].line); } const s = b.st; s.x = p.x; s.z = p.z; s.y = p.y || 0; s.yaw = p.yaw; s.scale = /cat|raven/.test(name) ? 1.5 : /terrier/.test(name) ? 1.35 : p.k === 'beast' ? 1.12 : smith ? K : p.size || 1; s.vx = s.vz = 0; s.still = false; s.look = null; b.root.visible = false; b.u.uRimK.value = p.k === 'beast' ? 2.6 : 1.6; if (smith) await smith.load(); else if (b.rig && p.act) this.turnTo(p, p.act[0]);
   }
+  /** Whoever holds a tool has a body of his own: out of the wardrobe one with a broom in its fist could go to somebody else next (quest/wayside.js does the same). */
+  alone(name, def, o) { const W = this.G.wardrobe, b = new Body(name, W.ready[name], def, o); b.alone = true; this.G.stage.S.add(b.root); W.out.add(b); return b; }
+  /** Both fists on the haft at work; one of them is free to talk with. */
+  grips(p) { const C = CARRIED[(p.tool || TOOLS[p.model || p.id])?.[0]], H = C?.both && p.body?.rig?.holds; if (H) for (const h of H) if (h.pull) h.free = !C.for.test(p.now || ''); }
   /** Somebody's boot. The dog will not say whose. */
   async boot() { const m = await load('paladin_pilgrim').catch(() => null); if (!m || this.gone) return; const g = subset(m, ['boots'], true), P = g.attributes.position, I = g.index.array, L = [], b = new THREE.Box3(); for (let i = g.lod[0]; i < g.lod[0] + g.lod[1]; i += 3) if (P.getX(I[i]) > 0) for (let k = 0; k < 3; k++) { L.push(I[i + k]); b.expandByPoint(V.fromBufferAttribute(P, I[i + k])); } const q = new THREE.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(L); q.boundingSphere = g.boundingSphere; const o = this.shoe = new THREE.Mesh(q, this.G.loot.mat(m)); o.position.set(16.4 - (b.min.x + b.max.x) / 2, -b.min.y, 40.8 - (b.min.z + b.max.z) / 2); o.castShadow = o.receiveShadow = true; this.G.stage.S.add(o); }
-  clear() { this.gone = true; this.by.npc_upgrade?.smith?.clear(); for (const p of this.all) if (p.body) { p.body.root.visible = true; p.body.o.mesh.castShadow = true; if (p.flight) p.body.st.flight = undefined; this.G.wardrobe.give(p.body); p.body = null; } this.shoe?.removeFromParent(); this.shoe?.geometry.dispose(); this.box?.remove(); this.tag?.remove(); if (this.G.portal) this.G.portal = null; }
+  clear() { this.gone = true; this.by.npc_upgrade?.smith?.clear(); for (const p of this.all) if (p.body) { p.body.root.visible = true; p.body.o.mesh.castShadow = true; if (p.flight) p.body.st.flight = undefined; p.angle?.gone(); if (p.body.alone) { this.G.wardrobe.out.delete(p.body); p.body.root.removeFromParent(); p.body.dispose(); } else this.G.wardrobe.give(p.body); p.body = null; } this.shoe?.removeFromParent(); this.shoe?.geometry.dispose(); this.box?.remove(); this.tag?.remove(); if (this.G.portal) this.G.portal = null; }
 
   // ------------------------------------------------------------------------------------------- what they know, what they say
   known() { const s = this.G.hero.save, H = this.S, P = PLACES[H.left]; return { cls: s.cls, name: CLASSES[s.cls].name, lvl: s.lvl, deaths: H.died, visits: H.visits, won: H.won && !!P, boss: P ? FOES[P.guardian]?.name || P.lord : '', from: P?.name, nights: P ? fallen(s)[P.id] || 0 : 0, scars: s.scars || 0, mad: this.G.hero.madness || 0, rich: s.gold > 900 * goldOf(s.lvl), poor: s.gold < 5 * goldOf(s.lvl), kills: s.kills }; }
@@ -160,7 +190,7 @@ export class Town {
   }
 
   // ------------------------------------------------------------------------------------------- how they pass the time
-  turnTo(p, act) { const R = p.body?.rig; if (!R) return; const name = (p.sits ? 'sit:' : '') + (act === 'hammer' ? 'work' : act), c = R.clips[name] ? name : p.sits ? 'sit:sit' : null; p.now = act; if (p.sits) { this.sit(R); if (c === SEAT) { R.stop(.6, SEAT); return; } } else if (!c || act === 'stand') { R.stop(R.playing('kneel') ? 1 : .6); return; } if (!R.playing(c)) this.over(p, c, { on: p.sits && SEAT, speed: rnd(.9, 1.08), at: c.startsWith(SEAT) ? 0 : Math.random() * R.clips[c].dur * (act === 'hammer' ? 0 : 1) }); }
+  turnTo(p, act) { const R = p.body?.rig; if (!R) return; const name = (p.sits ? 'sit:' : '') + (act === 'hammer' ? 'work' : act), c = R.clips[name] ? name : p.sits ? 'sit:sit' : null; p.now = act; this.grips(p); if (p.sits) { this.sit(R); if (c === SEAT) { R.stop(.6, SEAT); return; } } else if (!c || act === 'stand') { R.stop(R.playing('kneel') ? 1 : .6); return; } if (!R.playing(c)) this.over(p, c, { on: p.sits && SEAT, speed: rnd(.9, 1.08), at: c.startsWith(SEAT) ? 0 : Math.random() * R.clips[c].dur * (act === 'hammer' ? 0 : 1) }); }
   /** One thing over another: half a second, and longer when something is broken off in the middle. */
   over(p, name, o) { const f = name === 'kneel' ? 1.2 : p.body.rig.playing('kneel') ? 1 : this.busyHands(p) ? .8 : .5, l = p.body.rig.play(name, { ...o, fade: f }); if (l) l.fade = f; return l; }
   /** Whoever sits goes on sitting, whatever the hands do: the chair lies under every gesture, or he would rise a little from it at each change. */
@@ -168,7 +198,7 @@ export class Town {
   /** One gesture of this person's own (anim/manners.js), of the kind that is wanted: the next of the list, never the one that was just made. Returns how long it takes; false: nobody has given this one any. */
   gest(p, mood) {
     const R = p.body?.rig; if (!R?.learn || p.k === 'beast' || (p.moves && CREATURES[p.moves])) return false; R.face ||= FACE[p.model || p.id]; const M = p.ways ||= manners(p.id, p.n, p.tool || TOOLS[p.model || p.id] ? 'R' : null, p.model || p.id), L = M[mood]?.length || mood === 'idle' ? M[mood] : M.tell, I = p.turns ||= {}, H = p.lately ||= []; if (!L?.length) return false; let w = L[(I[mood] = (I[mood] ?? p.n) + 1) % L.length]; for (let k = 1; k < L.length && H.includes(recordOf(w)); k++) w = L[(I[mood] += 1) % L.length]; H.push(recordOf(w)); if (H.length > 2) H.shift();
-    const key = (p.sits ? 'sit:' : '') + 'm:' + w; if (!R.clips[key]) { const c = gesture(w, p.sits && SITS); if (!c) return false; R.learn(key, c); } if (p.sits) this.sit(R); p.last = w; p.now = 'm:'; p.still = 0; this.over(p, key, { on: p.sits && SEAT }); return R.clips[key].dur;
+    const key = (p.sits ? 'sit:' : '') + 'm:' + w; if (!R.clips[key]) { const c = gesture(w, p.sits && SITS, p.id); if (!c) return false; R.learn(key, c); } if (p.sits) this.sit(R); p.last = w; p.now = 'm:'; this.grips(p); p.still = 0; this.over(p, key, { on: p.sits && SEAT }); return R.clips[key].dur;
   }
   /** Between two people. line: what is being said, by this one (mine) or to this one. A new line, a new gesture, taken from how the line sounds; when it is over and the line is not, the hands rest a moment and make another. What a line prescribes (`act`) is done. */
   converse(p, dt, line, mine, first) {
@@ -253,7 +283,7 @@ export class Town {
    
     if (face !== null) p.yaw += wrap(face - p.yaw) * (1 - Math.exp(-(p.k === 'beast' ? 7 : 5) * dt));
     // ---- who is looking at whom
-    const at = p.supper ? (line?.speaker !== p ? line?.speaker : null) : other || talk || (d < 5.2 && !h.dead && !/kneel|hammer|chip/.test(p.now || '') ? h : p.watch || null); s.look = at && !(p.k === 'beast' && sp > .3) ? Math.atan2(at.x - p.x, at.z - p.z) : null; s.x = p.x; s.z = p.z; s.y = p.y || 0; s.yaw = p.yaw; s.vx = p.vx; s.vz = p.vz; b.update(dt);
+    const at = p.supper ? (line?.speaker !== p ? line?.speaker : null) : other || talk || (d < 5.2 && !h.dead && !/kneel|hammer|chip/.test(p.now || '') ? h : p.watch || null); s.look = at && !(p.k === 'beast' && sp > .3) ? Math.atan2(at.x - p.x, at.z - p.z) : null; s.x = p.x; s.z = p.z; s.y = p.y || 0; s.yaw = p.yaw; s.vx = p.vx; s.vz = p.vz; b.update(dt); p.angle?.(dt, this.t);
     for (const ev of b.rig.events) if (ev === 'hit' && d < 15) { const k = p.id === 'npc_upgrade' || p.sparks; G.sound(k ? 'metal' : p.id === 'folk_greta' ? 'wood' : 'stone', p.x, p.z, k ? .34 : .12); if (k) { const X = this.own ? p.x + Math.sin(p.yaw) * .75 : 53.9, Z = this.own ? p.z + Math.cos(p.yaw) * .75 : 40.8; for (let i = 0; i < 9; i++) G.fx.p.one({ x: X, y: 1.02, z: Z, vx: rnd(-2.4, 2.4), vy: rnd(.6, 3), vz: rnd(-2.4, 2.4), s: rnd(.03, .07), s1: .01, c: [4, 1.8, .5], a: 1, life: rnd(.25, .6), t: T.ember, g: 9 }); G.vfx.light(X, 1.2, Z, 'fire', 14, 3.5, .16); } }
   }
   /** Tag, played by four who have never agreed on the rules. */

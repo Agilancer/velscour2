@@ -1,0 +1,18 @@
+// People of a town where they stand, each at work and then spoken to, cut out of the game's own picture: has he his tool, does it reach what he does with it?
+//   node tools/review/passers.js <outdir> finn,nell,ferris [n=5] [cut=420] [size=1280x720] [yaw=45: which way the camera stands] [pitch=28] [near=6.5: metres off] [ahead=.3: looks that far before him]        half a minute; <outdir>/<name>.png: n pictures at work, n while he talks to the hero
+const { open } = require('../tests/lib'), fs = require('fs'), path = require('path');
+(async () => {
+  const [, , out, who, ...r] = process.argv, a = Object.fromEntries(r.map((s) => s.split('='))), [w, h] = (a.size || '1280x720').split('x').map(Number), n = +(a.n || 5), cut = +(a.cut || 420); fs.mkdirSync(out, { recursive: true });
+  const o = await open({ viewport: { width: w, height: h }, dpr: 2 }), P = o.page; await P.goto(`${o.url}?go&whole&class=paladin&seed=3&q=mid&lvl=30&area=herrington_hollow`); await P.waitForFunction(() => window.READY && APP.G.live, null, { timeout: 90000 });
+  await P.addStyleTag({ content: '#ui,.ui,#hud{visibility:hidden!important}' }); await P.evaluate(() => { APP.hold = true; APP.G.hero.save.auto = false; });
+  for (const id of who.split(',')) {
+    const ok = await P.evaluate(async (id) => { const G = APP.G, p = window.WHO = G.town.by['folk_' + id] || G.town.by['npc_' + id]; if (!p) return 'nobody of that name'; const c = G.nav.free(p.x - 2.4, p.z - 2.4, 6); G.hero.x = c.x; G.hero.z = c.z; for (let j = 0; j < 80 && !p.body; j++) { for (let k = 0; k < 4; k++) { G.update(1 / 30); G.stage.age(1 / 30); } await new Promise((ok) => setTimeout(ok, 50)); } return p.body ? '' : 'no body'; }, id); if (ok) { console.log(id, ok); continue; }
+    const shots = [];
+    for (const talk of [0, 1]) for (let i = 0; i < n; i++) {
+      const at = await P.evaluate(([talk, i, YAW, PITCH, DIST, AHEAD]) => { const G = APP.G, p = window.WHO; if (!i) { if (talk) G.town.gest(p, 'tell'); else G.town.turnTo(p, p.act[0]); } p.wait = 99; for (let k = 0; k < (i ? 11 : 30); k++) { if (p.talks !== undefined && !talk) p.of = null; G.town.one(p, 1 / 30); if (!talk && p.now !== p.act[0]) G.town.turnTo(p, p.act[0]); if (talk && !G.town.busyHands(p)) G.town.gest(p, 'tell'); p.body.root.visible = true; } G.hero.body.root.visible = false; const st = G.stage, c0 = [p.x + Math.sin(p.yaw) * AHEAD, p.z + Math.cos(p.yaw) * AHEAD]; st.aim.set(c0[0], .25, c0[1]); st.at.copy(st.aim); st.yaw = YAW * Math.PI / 180; st.pitch = PITCH * Math.PI / 180; st.zoom = DIST / st.dist; st.look(1 / 30); G.stage.C.updateMatrixWorld(); G.stage.render(1 / 30); const c = G.stage.screen(c0[0], 1, c0[1]); return { x: c.x, y: c.y }; }, [talk, i, +(a.yaw || 45), +(a.pitch || 28), +(a.near || 6.5), +(a.ahead || .3)]);
+      const x = Math.max(0, Math.min(w - cut, at.x - cut / 2)), y = Math.max(0, Math.min(h - cut, at.y - cut / 2)); shots.push((await P.screenshot({ clip: { x, y, width: cut, height: cut } })).toString('base64'));
+    }
+    const url = await P.evaluate(async ([S, n, c]) => { const K = document.createElement('canvas'), k = c * 1.2; K.width = k * n; K.height = k * 2; const g = K.getContext('2d'); for (let i = 0; i < S.length; i++) { const m = new Image(); m.src = 'data:image/png;base64,' + S[i]; await m.decode(); g.drawImage(m, (i % n) * k, Math.floor(i / n) * k, k, k); } return K.toDataURL('image/png').split(',')[1]; }, [shots, n, cut]); fs.writeFileSync(path.join(out, id + '.png'), Buffer.from(url, 'base64')); console.log(id, 'done');
+  }
+  console.log('errors', o.errors.length, (o.errors[0] || '').slice(0, 300)); await o.close();
+})();

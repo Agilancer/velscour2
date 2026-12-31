@@ -109,3 +109,43 @@ Seen: `court9/folk/folk_ilse`, `folk_finn`, `folk_nell`, `folk_ferris`, the chan
 
 **Ferris, third look: 8 APPROVE.** Seen: `peer2` enlarged and his sheet. CURED: the hand stands with its fingertips at brow height, about 5 cm off the face, elbow out at shoulder height, for the whole hold; in the outline it is a man looking out over the pond, no longer a hand at the throat. The way up and down is clean, the boots stay.
 [should] The hand is cupped and upright beside the eye rather than a flat roof over it, and it stays where it is while the head turns to the front, so at the end it is beside the temple → palm down by about 40 degrees more, fingers straight, and let the hand follow the turn of the head.
+
+## 31 December: the three tools and the hands that arrive
+
+Seen: `court/town_*`, `keepers1`, `keepers2`, `tools`, the hands, faces, cork and broom head enlarged. Pictures only, nothing measured: three moments of each piece of work, three pictures a second of the gestures. Speed and easing of the work are therefore not judged.
+
+**As a set: NOT yet approved, because of Nell alone. Finn 8, Ferris 8, the keepers' gestures 8: APPROVED.**
+
+### folk_finn (broom): 8 APPROVE
+Works: two hands on one haft, the distance between them holds, the back bends with the stroke; when he speaks the left lets go and the right keeps the broom. At once a boy who sweeps.
+1. [should] both hands while sweeping (row 1): the fingers of the lower hand stand straight out past the haft, those of the upper are half open; the broom lies in the hands and is not held → `fingL` 70, `tipL` 60, `fingR` and `tipR` 20 more, thumb across.
+2. [should] talking (row 2): the broom does not stand; from the first picture to the second its top sinks by about 10 cm and it tilts → plant the head on the floor for the whole talk and let the hand follow the haft.
+3. [should] row 1 picture 1: one long straw lies across his shin → the head 10 cm further from the boot at the near end of the stroke.
+
+### folk_nell (knife): 7.5 REJECT
+Works: the knife points out of the hand towards the board, forearm and blade are nearly one line, pack and back stay quiet. The empty chopping hand is gone.
+1. [must] right hand, worst while talking (row 2 pictures 2 and 3 of both sheets): the hand is open, fingers spread, and the handle lies across the outside of it as if glued on, blade hanging behind her hip. While cutting (row 1) the four fingers also hang down open under the handle. WORSE than the second look, where she talked with empty, honest hands. → close the fist in every word she says or does with the knife: `fingR` about 75, `tipR` about 60, thumb over the forefinger, the handle through the middle of the fist (not on the skin); talking, bring the fist forward beside the hip, elbow bent by 70 to 90 degrees, blade forward and down. Or she lays the knife on the board before she speaks and takes it up after. Good when no finger is seen straight and the handle disappears in the fist.
+2. [should] left hand at the belt while she cuts: nothing is held on the board → left hand flat on the board, 15 cm beside the blade, fingertips drawn in.
+3. [should] the blade only tips by about 25 degrees; in none of the three pictures is it clearly down on the wood → one key with the edge on the board, held for .1 s.
+
+### folk_ferris (rod): 8 APPROVE
+Works: the best of the three. Fist round the cork grip, fingers closed, butt at the hip in the other hand, the rod rises by 15 to 20 degrees and the arm draws in with it; talking, he keeps it. The [should] on the cupped hand of `peer2` does not arise here.
+1. [should] the cork (row 2): when the rod rises the line grows by about half its length, and the cork goes behind the pale wreck in the water, seen only by its outline → cast 1 m to the side of the wreck (turn him 15 degrees), line of one length: slack bow when the tip is low, straight when it is high, cork at rest on the water.
+
+### The keepers' changed gestures: 8 APPROVE
+Cured: `length` (hand continues the forearm), `flex` (forearm goes in and out), `glasses` (fingertips inside the hood at the cheekbone, below the eye), `ear` (fingertips at the edge of the turban, face free), `frame` (face free), Wren's mirrored `sniff` (hand at nose and mouth, both eyes free), Vane's `face` (hand on the brow, read at once). `thumb` and `palm` are clean. All boots stand. Nothing here is worse.
+1. [should] STILL `hush` (Halla @1.34 to 1.97): the hand is at throat and chin, below the lips, and the head lifts away from it → fingertip 5 cm higher, on the lips, head 5 degrees down.
+2. [should] `clap` (Jamie, Halla, Zafir @.82 to 2.60): the palms meet, but in none of these pictures do they part; it reads as folded hands → open 15 cm twice, closed for .1 s each.
+3. [should] `face*.7` (Stevie @.74 to 2.67): still only hair is seen from the game camera, and the hand is at the temple → neck back by 10 degrees more, hand 4 cm further in; begin the way home at 2.2.
+4. [should] `frame` (Percy @.82 to 1.53): both hands fold over at the wrist by about 50 degrees at the top → `hR`/`hL` within 25 degrees of the forearm, fingertips up.
+
+### Second look (31 December)
+
+Seen: `court/second_finn`, `second_nell`, `second_ferris`, `second_keepers`, hands and faces enlarged. Stills only.
+
+**The [must] is CURED. As a set: 8 APPROVED.**
+
+- **Nell: 8 APPROVE.** Talking, the fist is closed round the handle and stands before her over the table, blade forward and down; cutting, the fingers are curled in and none hangs any more. [should] While cutting the handle still rides on top of the curled fingers → 1 to 2 cm deeper into the fist. [should] Left hand still at the belt → flat on the board. [should] Row 2 picture 1: the blade flares nearly white for a moment → look at its shine.
+- **Finn: 8 APPROVE.** Both fists are closed, sweeping and talking. [should] STILL: from the first to the second talking picture the broom sinks, its top by about 15 to 20 cm → head planted on the floor, the hand slides along the haft. The narrowed end of the sweep is NOT judged: in the picture (row 1, 3) twigs still cross his shin.
+- **Ferris: 8 APPROVE.** The cork is now seen on the water while he fishes. [should] Talking, it still slips behind the edge of the wreck in two of three pictures, and the line still changes its length → cast 50 cm further out.
+- **Keepers: 8 APPROVE.** `hush` CURED: fingers at the lips. Stevie's `face`: back and neck bend less and she goes home earlier; [should] STILL only hair is seen from the game camera → head up by 10 degrees more. `ear` (Zafir @1.32 to 1.72): [should] slightly worse, the hand now stands about 8 cm off the head → 6 cm further in. `clap`: the path of the hand is wider, but no picture catches the palms apart; whether it reads as a clap I cannot say from these stills. `frame` was not shown: its [should] stands.

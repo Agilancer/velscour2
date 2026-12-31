@@ -440,6 +440,13 @@ Both hands from near by, in the very pose he stands, walks and strikes in: is wh
   node tools/review/palms.js <outdir> <hero> [moves=stand,walk,run,swing1@.35,Grim_Ward@.7: a move or a skill by its name, and the moment to stop it at; a name he does not know is an error] [hands=R,L] [tall=.42: metres that one picture shows] [cell=300] [weapon=pit_axe] [suit=pitborn] [sides=0,60,120,180,240,300: degrees he is walked round] [pitch=.15]
 ```
 
+### `tools/review/passers.js`
+
+```text
+People of a town where they stand, each at work and then spoken to, cut out of the game's own picture: has he his tool, does it reach what he does with it?
+  node tools/review/passers.js <outdir> finn,nell,ferris [n=5] [cut=420] [size=1280x720] [yaw=45: which way the camera stands] [pitch=28] [near=6.5: metres off] [ahead=.3: looks that far before him]        half a minute; <outdir>/<name>.png: n pictures at work, n while he talks to the hero
+```
+
 ### `tools/review/photos.js`
 
 ```text
@@ -1402,7 +1409,7 @@ die like anybody else; does a cursed chest hold for three waves and then pay; ha
 ```text
 What the critics saw and no number did (round 33): people who tread on the spot while they talk, a greeting with a straight arm and a flat hand, a hand meant for the ear that lies on the mouth. Every gesture of everybody in Herrington Hollow, and of Homunculus, from the first picture to the last.
   node tools/tests/manner.mjs [npc_gems folk_bess ...] [part=1/3] [v=1]      without a browser, half a minute for all
-A fault: a boot that is lifted more than 5.5 cm (a heel that comes down once when the weight goes over is 4 to 5), or wanders more than 14 cm from its place, in a gesture that does not need the legs (LEGS in anim/manners.js); an arm all but straight (under 35 degrees at the elbow) held out between level and steep for more than .4 s, one arm alone (what was called a salute lasted .7) (the first half second is still the work before it: Percy has a hand at his door); a fingertip that should be at the ear and is not on its own side of the head.
+A fault: a boot that is lifted more than 5.5 cm (a heel that comes down once when the weight goes over is 4 to 5), or wanders more than 14 cm from its place, in a gesture that does not need the legs (LEGS in anim/manners.js); an arm all but straight (under 35 degrees at the elbow) held out between level and steep for more than .4 s, one arm alone (what was called a salute lasted .7) (the first half second is still the work before it: Percy has a hand at his door); a clap whose palms stay more than 9.5 cm apart; a fingertip that should be at the ear and is not on its own side of the head.
 ```
 
 ### `tools/tests/mobile.js`
@@ -3758,6 +3765,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/throne_folk.py`
 - `tools/blend/throne_of_ten.py`
 - `tools/blend/tiles.py`
+- `tools/blend/trades.py`
 - `tools/blend/trial.py`
 - `tools/blend/trial_glades.py`
 - `tools/blend/wayside.py`

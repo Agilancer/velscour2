@@ -63,3 +63,36 @@ Works: the slow wide sleeve on `bar` and `verse`, hands folded while she hears; 
 ## Across group B
 1. [should] A hand meant for the head stops beside it (Vane sad, Stevie `hush`) or lies over the face (Wren `sniff`, Fortunato `woe`): the touch must be set per person on the outline of the head.
 2. [should] `waveR` still sinks with a nearly straight arm (Lily Belle).
+
+# Group C, the townsfolk
+
+Seen: pages 1-8 once, enlarged crops of them, and the single sheets of Bjorn, Halric, Finn, Ilse, Odo and Bastian. The figures are the pictures of a row (.3 s each).
+
+### townsfolk (47): 8 APPROVE
+Works: the straight-arm salute is gone from every greeting shown. Marta, Bastian and Odo hold an open hand upright with the elbow bent and close to the body, which even at 60 pixels is a wave and nothing else. Still the best: Bess, Bramble, Hilda, Maeve, Quill, Pip. 45 of the 47 are an 8; the two below are not.
+
+The [must] of round 33 (`hail`, the salute):
+- Marta, hail 2-6: CURED. Open palm at the height of the cheek, elbow low.
+- Bastian, hail 2-7: CURED, seated; the tabard lies whole over the thigh.
+- Odo, hail 2-7: CURED. The hand stands above the shoulder, the forearm is upright.
+- Dain, hail 2-7: CURED. Bent arm, open hand beside the head.
+- Wenna: NOT SEEN, she is on none of the eight pages; no verdict from me.
+- The farewell (`bye`) of the ten: not on the pages; no verdict from the pictures.
+Finn's leg is whole in every picture of his sheet. No boot was seen to wander.
+
+Below 8:
+- **Kestrel: 7.5 REJECT.** [must] glad (`thumb`), row 3, pictures 8-12, about 1.5 s: the arm lies level at the height of the shoulder, elbow nearly open, the hand sinks at its end; no thumb is to be seen, he points at nothing → forearm upright: elbow at 80-90 degrees and beside the ribs, fist in front of the shoulder, thumb up (in `HELD.thumb` turn `fL` from [.16, .52, .84] to about [.10, .85, .50]); or give him `chuckle` instead.
+- **Hale: 7.5 REJECT.** [must] glad (`thumb`), row 2 picture 13 to row 3 picture 2, about 1.8 s: the same level forearm with a flat, hanging hand, bare skin and therefore the brightest line on him; a sleepwalker → the same raised forearm as Kestrel, or `chuckle`.
+
+Should (keeps nobody from 8):
+1. [should] Hale, Rosette, Kestrel, Gorm, Halvard, greeting: six to eight pictures without a change one can see at this size; nobody has greeted → one open hand at the hip, or a nod of 15 degrees with the shoulder behind it.
+2. [should] Elsabet and Mira, glad (`thumb`): the elbow is bent enough to pass, the thumb is not seen either; the change to `HELD.thumb` cures all four at once.
+3. [should] Finn, glad, row 2 picture 14 to row 3 picture 2 (`jig`): deep in the knees, in profile, both forearms level: he sits on a chair that is not there → `*.6`, and one arm above the other.
+4. [should] Grinner, hail 4-5: the green hand lies before his own bush of hair and is lost in it → hand 15 cm further out.
+5. [should] Bjorn, hail 2: on the way up the forearm crosses beard and mouth for one picture → lead the hand up outside the shoulder.
+
+## Group C, second look
+Seen: the sheets of Kestrel and Hale, and `thumb` large from the front and the side (Kestrel, Hale, Stevie), with crops.
+- **Kestrel: 8 APPROVE.** [must] CURED: glad, row 3, pictures 9-13: elbow low and bent, forearm rising about 45 degrees, a closed fist at the height of the shoulder and higher than the elbow. Nothing sags; it reads as a raised fist, "well done".
+- **Hale: 8 APPROVE.** [must] CURED: the same raised forearm in the large strip, hand above the elbow. In his own sheet `glad` fell on another gesture (hand to the belly), which is sound too; his thumb I judged from the large strip only.
+- [should] both: still no thumb to be seen, only a fist, and from straight ahead the forearm is foreshortened to a stump → forearm 15-20 degrees steeper, thumb bone straightened and upward.

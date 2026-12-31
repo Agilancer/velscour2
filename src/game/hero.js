@@ -149,8 +149,14 @@ export class Hero extends Unit {
   }
   /** The way to something, over ground that has been measured out from it as far as `far` goes: further off there is no direction at all (0, 0). */
   toward(t, far = 50) { const G = this.G, o = { x: 0, z: 0 }, dx = t.x - this.x, dz = t.z - this.z, d = Math.hypot(dx, dz) || 1; if (G.nav.clear(this.x, this.z, t.x, t.z)) { o.x = dx / d; o.z = dz / d; return o; } if (!this.ff || this.ff.t !== t || G.t - this.ff.at > (far > 200 ? 3 : .5)) this.ff = { t, at: G.t, f: G.nav.field(t.x, t.z, this.ff?.f, far) }; G.nav.down(this.ff.f, this.x, this.z, o); return o; }
-  /** What could be used now, the longest unused first: nobody wants to watch one button being pressed. */
+  /** What could be used now. Whoever is hurt and has a skill that gives life back with what it strikes (Bloodbath) uses that one first, and while it comes round again spends nothing that would leave too little mana for it:
+      the Barbarian died thirteen times in twenty minutes with Bloodbath ready and all his mana in an Avalanche (tools/tests/deaths.js). */
   choices() {
+    const L = this.able(), F = this.pow.F; if (this.hp > this.hpMax * .8 || F.has('bloodmagic')) return L; const k = this.save.slots.map((id) => SKILLS[id]).find((q) => q?.m.leech && !['buff', 'curse'].includes(q.kind)); if (!k) return L;
+    if (this.ready(k)) return [k, ...L.filter((q) => q !== k)]; const w = Math.max(0, this.cds[k.id] || 0); return w > 4 ? L : L.filter((q) => this.mp - this.cost(q) + this.mregen * w >= this.cost(k));
+  }
+  /** Whatever is ready and affordable, the longest unused first: nobody wants to watch one button being pressed. */
+  able() {
     const G = this.G, s = this.save, L = (this.lately ||= {}); const chant = s.slots.map((id) => SKILLS[id]).find((k) => k?.m.chant && this.ready(k)), sing = chant && (this.sung || 0) < 3; if (this.wove > 0 && this.mp < this.mpMax * .85 && this.tgt && !this.tgt.F?.boss) { this.wove = 0; return chant ? [chant] : []; }
     let dear = 0; const O = []; for (const id of s.slots) { const k = SKILLS[id]; if (!k) continue; const m = this.pow.F.has('bloodmagic') ? 0 : this.cost(k); if ((this.cds[id] || 0) < 1.5) dear = Math.max(dear, m); if (this.ready(k) && G.t - (L[id] ?? -99) > 1.7) O.push([G.t - (L[id] ?? G.t - 12) + k.row * 2.2, k, m]); }
     const R = O.filter((o) => !o[1].m.chant && !(sing && !['buff', 'heal'].includes(o[1].kind)) && (o[2] >= dear * .8 || this.mp > dear * 1.25 || this.mp > this.mpMax * .7)).sort((a, b) => b[0] - a[0]).map((o) => o[1]); if (chant) R.push(chant); /* the hammers never stop: three throws at least between any two of the others, and never a plain blow */ return R;

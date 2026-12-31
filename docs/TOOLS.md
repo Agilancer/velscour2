@@ -923,6 +923,14 @@ What the saw (src/live/cut.js) makes of a model, and how long it takes: triangle
   node tools/tests/cutcost.mjs t_crate t_urn        a second a model
 ```
 
+### `tools/tests/deaths.js`
+
+```text
+Who kills the hero on whole walks, and why: Auto goes through a land hands off, area after area on the same ground, for so many minutes of the game; for every death the last seconds of it.
+  node tools/tests/deaths.js area=amber_wastes class=barbarian seed=3 lvl=30 [mins=20] [last=6: seconds told of each death] [v=1: every blow of them] [quiet=1: only the sum] [old=origin/main: the same walk with every changed file of src as it was there] [if='C.life = 150': a line tried before he sets out; C his row in classes.js, h he, G the area, D scale.js]        a minute or two; two at once, no more
+share: lives lost in a minute; by: who took how much of that, in lives; guardian: seconds each one stood; low: share of the time under two fifths of life. fight.js does not show this: there nobody walks from pack to pack with half his flasks gone.
+```
+
 ### `tools/tests/dialogue.js`
 
 ```text

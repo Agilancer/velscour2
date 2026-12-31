@@ -54,7 +54,7 @@ const GRIP = 8;                                                        // a seco
 /** Deeds that are meant to be low: a prayer kneels, a leap lands deep. */
 const LOW = /^(pray|die|leap|slam|wake)/;
 /** Where a hand arrives, from the joint of the head: [aside to its own side, up, before the face, how far beyond the last joint of the fingers it touches, 1: as far as they are long from there], in metres of somebody 1.80 m tall. */
-const TOUCH = { face: [0, .115], brow: [.05, .13, -.02, .8], nose: [.0, .085, .02, 1], ear: [.125, .165, -.085, 1], lips: [-.005, .035, .02, 1], light: [-.02, .15, .24, .8], palm: [0, .05, 0, 0] };
+const TOUCH = { face: [0, .115], brow: [.05, .13, -.02, .8], nose: [.0, .085, .02, 1], ear: [.10, .175, -.17, 1], lips: [-.005, .035, .02, 1], light: [-.02, .15, .24, .8], palm: [0, .05, 0, 0] };
 export class Rig {
   /** inst from glb.instance(); def from creatures.js */
   constructor(inst, def, model) {

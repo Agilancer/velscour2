@@ -28,3 +28,38 @@ Works: `light` is the best gesture of the three: hollow hand high, eyes on the s
 ## Across all of them
 1. [should] Hands on their way to a high place cross the face for one picture (`frame`, `both`, `weighs`, `cap`) → let every raised hand go outside the cheek.
 2. [should] A hand that means to touch the head stops short of it or lies in the wrong place (`ear`, `face`, Zafir's grief) → set the touch on the outline of the head (turban, bald crown), not on the joint.
+
+# Group B, the Character Artist: Garrick, Lily Belle, Halla, Wren, Jamie, Fortunato, Malakor, Vane, Stevie
+
+Musts of round 33 that touch these nine: **both cured in the pictures.** (1) Fortunato's straight-armed greeting is gone: his whole `hail` (r1 p1-7) is a sweep with a bent elbow and a free face. (2) The recording `greet_4` appears in no row of any of the nine; Lily Belle, who had it lying ready for the farewell, now has `hey` there (read in `manners.js`, not on the sheet). The other seven had no must. Boots stand still in every row; the spike on Lily Belle's left shoulder is gone in the textured pictures. All points below are [should]. Judged from pictures only; the game was not run.
+
+### npc_weapons (Garrick): 8.5 APPROVE
+Works: `hey*.8` is the greeting he lacked: forearm up, a heavy half-closed hand beside the head, small and dry; `length` measures a blade that is not there, and the hand at the brow (r5 p7-12) is still the best grief in town. 1. [should] `thumb` @ .69-2.15 s: from the front and from the game's height the thumb stands before a dark glove and cannot be seen, only a forearm held out for 1.5 s → turn the fist 30 degrees inwards and lift it 8 cm, so that the thumb stands against the light shirt.
+
+### npc_armor (Stevie; called Lily Belle below by a mistake of the brief): 8 APPROVE
+Works: feet apart, arms folded with weight, and at `roar*.6` the face stays in the picture (r3 p2-5): cured. 1. [should] `waveR` on the way down @ 1.71-1.89 s (r1 p6): STILL one picture with the arm nearly straight and level, palm down → elbow at 80 degrees until the hand is below the breast. 2. [should] `both` @ 1.32 s: both fists stand before chin and jaw for one picture → 8 cm lower. 3. [should] sad r5 p14-16: only the crown of the head is left → `face*.7`.
+
+### npc_enchant (Lily Belle; called Halla below by a mistake of the brief): 8.5 APPROVE
+Works: `ring` and `part` are wide, slow and hers alone; the sleeve opens like a wing (r4 p10-13) and one hand always guards the veil. 1. [should] hail r1 p4-10, ask r3 p7-12: STILL, `open/L` stays inside the outline of the cloak, about two seconds in which nothing happens at 120 pixels → free hand 12 cm further out.
+
+### npc_alchemist (Wren): 8 APPROVE
+Works: the wave is an old woman's, the grief is shallower and keeps her face (r5 p2-8); `pinch` is a trade. 1. [should] `sniff` (r2 p7-10, r5 p11-14): STILL, from the game's side the back of the hand lies over mouth and nose for about one second and reads as nausea; from the front (@ .80-1.77 s) it is right → hand 4 cm lower, so that the nose shows above the fingers. 2. [should] `sag*.6` @ 1.47-1.94 s: the bundle on her back still rises beside the crown, on one side only → `*.5`.
+
+### npc_socket (Jamie): 8 APPROVE
+Works: fingertips at the edge of the glasses and both eyes free (@ .61-1.52 s); `card` is a man who reads; he laughs small, with a hand on the belly (r3 p2-7). 1. [should] hail r1 p4-10 and no r5 p9-15 are the same picture, hand at the jaw for two seconds: yes and no look alike → for "no" begin with `press*.6` and leave the hand away from the face. 2. [should] left hand in the same pose, fingers spread flat before the belt → close it 30 degrees.
+
+### npc_gamble (Fortunato): 8 APPROVE
+Must of round 33 **cured**: see above. Works: the greeting sweeps from the hip to above the crown while the other arm swings out, the largest outline in town and all elbow; dice at the ear, a hand on the heart. 1. [should] sad r5 p13-16: STILL, `woe` puts one arm over the head and at the end the hand across eye and temple; in a small picture he hails a coach → `woe*.7`, hands no higher than the brow, face free. 2. [should] `cheer` r3 p5-10: both arms stand straight up for 1.8 s without any change → let the fists fall 15 cm and rise again once, or cut the hold to .8 s.
+
+### npc_infernal (Malakor): 8.5 APPROVE
+Works: mask and pack are one outline in every gesture; `beckon` and `scales` say pedlar and danger at once. 1. [should] `sag` at full strength @ 1.01-2.64 s: seen from the front the pack tips over the skull and leaves a heap with a pale dot in it → `sag*.5` for him. 2. [should] hear r2 p2 to r3 p4: STILL four seconds without a change one can see at small size → one tilt of the head, 12 degrees.
+
+### npc_captain (Vane): 8 APPROVE
+Works: the salute stands: elbow at the height of the shoulder, fingertips at the temple, face free; `chuckle` (r2 p6-12) keeps mouth and beard clear of the gauntlet. 1. [should] sad r5 p1-4: the right hand hangs open about 12 cm beside the cheek and touches nothing, the left lies STILL on the small of the back: a man with a bad back → hand onto the brow as Garrick has it, left arm hanging (without /L). 2. [should] `sag` @ 1.0-2.6 s: deeper than an old soldier in plate bends → `*.6`.
+
+### npc_chorus (Halla; called Stevie below by a mistake of the brief): 8 APPROVE
+Works: the slow wide sleeve on `bar` and `verse`, hands folded while she hears; at `sag*.35` the hair falls back over the shoulders instead of out like wings: cured. 1. [should] `hush` @ .77-1.47 s (r4 p13-16): STILL for the first half the finger stands at the cheek, not at the mouth; only @ 1.7-1.9 s does it arrive → bring the last place (2 cm nearer the middle) to the key @ .8 s. 2. [should] clay, back of the head: a dark gap in the hair about as large as a hand, inside of the shell visible; from the front it never shows → a few triangles in the colour of the hair.
+
+## Across group B
+1. [should] A hand meant for the head stops beside it (Vane sad, Stevie `hush`) or lies over the face (Wren `sniff`, Fortunato `woe`): the touch must be set per person on the outline of the head.
+2. [should] `waveR` still sinks with a nearly straight arm (Lily Belle).

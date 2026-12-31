@@ -626,6 +626,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 
 **`lost.js` fails on `main`, 30 December.** `node tools/tests/lost.js fixed=1 size=390x844 area=ruined_temple slow=1` (WebGPU): after the second lost device and after travelling to Gallows Road it says `the picture is dark` (`light: 0`) and `travelling failed`. The same with and without the work of 30 December, so it was there before; whether the picture is truly dark or the test reads it too early on software graphics has not been looked at.
 
+**`unique.mjs --all` fails on `main`, 30 December.** It ends with `FAILED: 66411`, with and without that day's work, which touched no skill.
+
 **`hands.js` fails on `main`, 30 December.** 17 faults without the work of that day and 18 with it, not the same ones from run to run (panels with `0 things`, a push that goes nowhere, a shop that is not left). Software graphics and a slow clock are the likely reason; nobody has looked.
 
 **A phone in the town, 30 December.** Whether the page still dies on the owner's phone before Herrington Hollow is left is not known: the cure was counted in Chromium, where nothing kills a page. Ask the owner, and for which quality the phone stands on (Settings). If it does: `?q=low` as a first answer, then the people's paint from 768 to 512 on phones (`live/folk.js`), which the owner must agree to, since the 768 was asked for on 29 December.

@@ -12,6 +12,7 @@ import { learnDeeds, needs } from '../game/strikes.js';
 import { PLACES } from '../data/places.js';
 import { DENS } from './lairs/index.js';
 import { teach, instruments } from '../audio/audio.js';
+import { GUESTS, party } from './walking_dead/guests.js';
 /** kit -> its folder. One line for each. */
 export const LATER = {
   crowfield: () => import('./crowfield/index.js'),
@@ -84,11 +85,16 @@ export const LATER = {
   astronomy_halls: () => import('./astronomy_halls/index.js'),
   moonlit_barrens: () => import('./moonlit_barrens/index.js'),
   black_glass: () => import('./black_glass/index.js'),
+  walking_dead: () => import('./walking_dead/index.js'),           // no land: people who turn up in others
 };
 const here = {};
 /** Lays the land with this kit beside the others. Gives back what its index.js says, or null for a land that was there from the start. */
-export const bring = (kit) => (LATER[kit] ? here[kit] ||= LATER[kit]().then(({ land: A }) => {
-  Object.assign(FOES, A.foes); if (A.kit) KITS[kit] = A.kit(LAMPS); MOODS[kit] = A.mood; Object.assign(SKY, A.air); Object.assign(BRITTLE, A.brittle); if (A.litter) LITTER[kit] = L(A.litter); if (A.own) learn(A); if (A.deeds) learnDeeds(A.deeds); if (A.foes) needs(A.foes); if (A.voices) teach(A.voices); if (A.sounds) instruments(A.sounds); if (A.song) for (const k in PLACES) if (PLACES[k].kit === kit) PLACES[k].song ||= A.song; return A;
+const fetched = (kit) => (LATER[kit] ? here[kit] ||= LATER[kit]().then(({ land: A }) => {
+  Object.assign(FOES, A.foes); if (A.kit) KITS[kit] = A.kit(LAMPS); if (A.mood) MOODS[kit] = A.mood; Object.assign(SKY, A.air); Object.assign(BRITTLE, A.brittle); if (A.litter) LITTER[kit] = L(A.litter); if (A.own) learn(A); if (A.deeds) learnDeeds(A.deeds); if (A.foes) needs(A.foes); if (A.voices) teach(A.voices); if (A.sounds) instruments(A.sounds); if (A.song) for (const k in PLACES) if (PLACES[k].kit === kit) PLACES[k].song ||= A.song; return A;
 }).catch((e) => { delete here[kit]; throw e; }) : Promise.resolve(null));
+/** The land, and the walking dead with it where they have got in. */
+export const bring = (kit) => (GUESTS[kit] ? Promise.all([fetched(kit), fetched('walking_dead')]).then(([A]) => A) : fetched(kit));
+/** Whom one meets there this time: the land's own people, and two parties of the dead, which the seed chooses. To be said before the area is laid out. */
+export const visit = (kit, seed) => { const K = KITS[kit]; if (K && GUESTS[kit]) { K.own ||= K.packs; K.packs = [...K.own, ...party(kit, seed)]; } };
 /** Every one of them: for the tests and the viewers. */
 export const all = () => Promise.all(Object.keys(LATER).map(bring));

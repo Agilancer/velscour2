@@ -6,6 +6,7 @@
 // A clip may carry `more`: [[seconds, {channel: [pitch, yaw, roll]}], ...], laid over the recorded pose instead of put in its place, and `toil`, what a body
 // does while an attack goes on.
 import { Rig } from './rig.js';
+import { unload } from './load.js';
 import { qMul, qInvMul, qRot, qArc, clamp, lerp, wob, DEG } from '../core/math.js';
 
 const Q = new Float64Array(24), V = new Float64Array(9), MAJOR = /^(hips|spine|chest|b?neck|b?head|b?(arm|fore|hand|thigh|shin|foot)[LR])$/, LIMB = { armL: 'foreL', armR: 'foreR', foreL: 'handL', foreR: 'handR', thighL: 'shinL', thighR: 'shinR', shinL: 'footL', shinR: 'footR' }; for (const k of Object.keys(LIMB)) LIMB['b' + k] = 'b' + LIMB[k];          // b: the limbs of a second man on the same back
@@ -13,7 +14,7 @@ const DIR = []; for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (con
 
 /** How thick a model is: for every bone the outermost points of what hangs on it, for every limb its radius, for the hands what they hold. Measured once. */
 function girth(model, id, rw, sz) {
-  if (model.girth) return model.girth; const P = model.geo.attributes.position, J = model.geo.attributes.skinIndex, K = model.geo.attributes.skinWeight, B = model.bones, S = {}, own = B.map((b, i) => { let k = i; if (/^(sk\d|hng|wg|bch\d)/.test(b.name)) return null; while (k >= 0 && !MAJOR.test(B[k].name)) k = B[k].parent; return k < 0 ? null : B[k].name; }); if (!J) return (model.girth = S);
+  if (model.girth) return model.girth; const P = model.geo.attributes.position, J = model.geo.attributes.skinIndex, K = model.geo.attributes.skinWeight, B = model.bones, S = {}, own = B.map((b, i) => { let k = i; if (/^(sk\d|hng|wg|bch\d|load)/.test(b.name)) return null; while (k >= 0 && !MAJOR.test(B[k].name)) k = B[k].parent; return k < 0 ? null : B[k].name; }); if (!J) return (model.girth = S);
   for (const k of new Set(own)) if (k) S[k] = { far: DIR.map(() => [-9, 0, 0, 0]), rad: [], pts: /^hand/.test(k) ? [] : null };
   const step = P.count > 9000 ? 2 : 1; for (let i = 0; i < P.count; i += step) {
     let j = J.getX(i), w = K.getX(i); if (w < .5) { const w2 = K.getY(i); if (w2 > w) { w = w2; j = J.getY(i); } } const k = own[j]; if (!k || w < .4) continue; const b = id[k] * 3, x = P.getX(i) - rw[b], y = P.getY(i) - rw[b + 1], z = P.getZ(i) - rw[b + 2], s = S[k];
@@ -48,7 +49,7 @@ const PARTS = ['root', 'hips', 'spine', 'chest', 'neck', 'head'];
 
 export class Foe extends Rig {
   constructor(inst, def, model) {
-    const own = def.pose; super(inst, { ...def, pose: (r, st, dt, add) => { own?.(r, st, dt, add); r.give(st, dt); } }, model); this.made = model.extras?.made; def.ready?.(this); this.sz = this.tall / 1.8; this.G3 = girth(model, this.id, this.rw, this.sz); const F = typeof def.feel === 'string' ? FEEL[def.feel] : { ...FEEL[def.feel?.of || 'lithe'], ...def.feel }; this.F = F || FEEL.lithe;
+    const own = def.pose; super(inst, { ...def, pose: (r, st, dt, add) => { own?.(r, st, dt, add); r.give(st, dt); } }, model); this.made = model.extras?.made; this.whole3 = model; def.ready?.(this); this.sz = this.tall / 1.8; this.G3 = girth(model, this.id, this.rw, this.sz); const F = typeof def.feel === 'string' ? FEEL[def.feel] : { ...FEEL[def.feel?.of || 'lithe'], ...def.feel }; this.F = F || FEEL.lithe;
     this.sp1 = PARTS.map(() => new Float64Array(6)); this.vy = 0; this.aloft = 0; this.stepped = 0; const W = this.steel = this.G3.handR?.steel; if (W && def.weapon) { this.shy = [{}]; if (def.grip && this.armR.L) { const g = this.rw, i = this.id.handL * 3, f = (this.id.fingL ?? this.id.handL) * 3, H = { s: 'L', w: 0, pull: def.grip.pull ?? true, at: (O) => { const b = this.id.handR, t = def.grip.at * this.sz; qRot(Q, 0, this.wq, b * 4, W.at[0] + W.u[0] * t, W.at[1] + W.u[1] * t, W.at[2] + W.u[2] * t); for (let c = 0; c < 3; c++) O[c] = this.wp[b * 3 + c] + Q[c]; }, axis: () => { qRot(Q, 0, this.wq, this.id.handR * 4, ...W.u); return [Q[0], Q[1], Q[2]]; }, v: { x: (g[f] - g[i]) * .7, y: (g[f + 1] - g[i + 1]) * .7, z: (g[f + 2] - g[i + 2]) * .7 } }; this.two = H; (this.holds ||= []).unshift(H); } }
     if (!def.quad && this.armR.L && this.armR.R) this.fists = { R: W && def.weapon ? 'grip' : 'free', L: this.two ? null : 'free', lean: {} };          // their hands are hands too (rig.js: wrist)
   }
@@ -59,7 +60,7 @@ export class Foe extends Rig {
     const y = this.st.yaw0 === undefined || dt <= 0 ? 0 : Math.atan2(Math.sin(st.yaw - this.st.yaw0), Math.cos(st.yaw - this.st.yaw0)) / dt, t = clamp(y, -6, 6) * this.F.turn * h * 16; S[3][4] -= t * .5; S[4][4] -= t; S[5][4] -= t * 1.3;
     for (let i = 0; i < 6; i++) { const s = S[i], m = i ? this.F.max : .05; for (let c = 0; c < 3; c++) { s[3 + c] += (-s[c] * this.F.stiff - s[3 + c] * this.F.drag) * h; s[c] = clamp(s[c] + s[3 + c] * h, -m, m); } }
     const g = this.two; if (g) { const L = this.layers.at(-1), dead = L?.name?.startsWith('die'), off = dead || (L && L.out === null && (L.c.free || /^(hurt|rise|stagger)/.test(L.name))); let w = off ? 0 : lerp(this.def.grip.stand ?? 1, lerp(this.def.grip.walk ?? 1, this.def.grip.run ?? this.def.grip.walk ?? 1, this.run), this.moveW); if (L && !off) w = Math.max(w, L.c.free === false ? 1 : w); g.w += (w - g.w) * (1 - Math.exp(-(dead ? 16 : 9) * dt)); }
-    super.update(dt, st); if (this.aloft > .5) for (let i = this.events.length; i--;) if (this.events[i] === 'stepL' || this.events[i] === 'stepR') this.events.splice(i, 1);
+    super.update(dt, st); unload(this, dt); if (this.aloft > .5) for (let i = this.events.length; i--;) if (this.events[i] === 'stepL' || this.events[i] === 'stepR') this.events.splice(i, 1);
   }
   kick(dx, dz, s) { super.kick(dx, dz, s); const k = this.F.hit[1] / 20, S = this.sp1; S[5][3] += (Math.random() - .2) * s * 3 * k; S[5][5] += (Math.random() - .5) * s * 5 * k; S[4][5] += (Math.random() - .5) * s * 3 * k; }
 
@@ -116,8 +117,8 @@ export class Foe extends Rig {
 
   /** The dead have no strength: everything sinks until something holds it, and lies on the floor as thick as it is. */
   limp(k, dt, g = 0) {
-    const { wp, wq, lq, id, par, sz, G3 } = this; if (!(k > 0) && !g) { this.sink = 0; this.laid = null; this.eased = null; this.thick = null; this.askew = this.side = null; return; }
-    const w = k * k * (3 - 2 * k), laid = this.laid ||= {}, hip = id.hips * 3 + 1, was = this.sink || 0, all = (d) => { if (d) for (let i = 0; i < this.n; i++) wp[i * 3 + 1] += d; }, soft = 1 - Math.exp(-14 * (dt || .016)), T = this.thick ||= {}, thick = (n, most) => { const v = Math.min(-this.depth(n) * .92, most * sz); return (T[n] = T[n] === undefined ? v : T[n] + (v - T[n]) * soft); }; all(was);
+    const { wp, wq, lq, id, par, sz, G3 } = this; if (!(k > 0) && !g) { this.sink = 0; this.under = null; this.laid = null; this.eased = null; this.thick = null; this.askew = this.side = null; return; }
+    const w = k * k * (3 - 2 * k), laid = this.laid ||= {}, hip = id.hips * 3 + 1, was = this.sink || 0, all = (d) => { if (d) for (let i = 0; i < this.n; i++) wp[i * 3 + 1] += d; }, soft = 1 - Math.exp(-14 * (dt || .016)), T = this.thick ||= {}, thick = (n, most) => { const v = Math.min(Math.max(-this.depth(n) * .92, this.under?.[n] || 0), most * sz); return (T[n] = T[n] === undefined ? v : T[n] + (v - T[n]) * soft); }; all(was);
     let lw = 9; for (const n of ['hips', 'chest', 'head', 'shinL', 'shinR', 'footL', 'footR', 'bhead']) if (id[n] !== undefined) lw = Math.min(lw, wp[id[n] * 3 + 1] + this.depth(n) + .012 * sz); const want = lerp(-lw * Math.max(Math.min(1, k * 4), g), Math.max(thick('hips', .42), T.under || 0, Math.min(.2 * sz, (G3.thighL?.r || 0) * 1.05)) - wp[hip], w * w), d = want * (dt > 0 ? 1 - Math.exp(-26 * dt) : 1); all(d); this.sink = was + d; if (!(w > .02) && id.bhead === undefined) return;
     /** Turn bone b until the point v of it (in its own frame) is r over the floor. only: 1 never presses it down. aside: turn it so far round first. */
     const lay = (n, vx, vy, vz, r, f, only, aside = 0, still = false, fresh = false) => {
@@ -140,6 +141,7 @@ export class Foe extends Rig {
     if (id.bhead !== undefined) { to('bneck', 'bhead', thick('bhead', .26), w * .8); ease('bneck'); for (let k = 0; k < 3; k++) lift('bhead', w); ease('bhead', 'bneck'); }          // two men, one back: he behind is as dead as the other
     qRot(V, 0, wq, id.hips * 4, 0, 0, 1); const face = -V[1];          // who lies on the face has the instep on the floor, who lies on the back the heel
     for (const o of id.bhead === undefined ? [''] : ['', 'b']) for (const s of 'LR') { const fc = o ? -face : face, kn = wp[id[o + 'shin' + s] * 3 + 1], R = (n) => Math.max(.03 * sz, G3[n]?.r || 0) * .9; to(o + 'thigh' + s, o + 'shin' + s, kn > .34 * sz ? .30 * sz : R(o + 'thigh' + s), w); ease(o + 'thigh' + s); to(o + 'shin' + s, o + 'foot' + s, Math.max(.05 * sz, R(o + 'shin' + s)), w); ease(o + 'shin' + s, o + 'thigh' + s); const ft = G3[o + 'foot' + s]; if (ft && fc > .15) { let t = 0; for (let e = 0; e < ft.p.length; e += 3) if (ft.p[e + 2] > ft.p[t + 2]) t = e; lay(o + 'foot' + s, ft.p[t], ft.p[t + 1], ft.p[t + 2], .025 * sz, w * clamp(fc * 1.6)); } for (let k = 0; k < 3; k++) lift(o + 'foot' + s, w); ease(o + 'foot' + s, o + 'shin' + s); to(o + 'arm' + s, o + 'fore' + s, R(o + 'arm' + s), w * .9); ease(o + 'arm' + s); const W = G3[o + 'hand' + s]?.steel, U = W && (this.side ||= this.rest(W, id[o + 'hand' + s])); to(o + 'fore' + s, o + 'hand' + s, Math.max(.035 * sz, R(o + 'fore' + s) * .8, U ? Math.min(.55 * sz, U.fist) : 0), w); if (G3[o + 'fore' + s]?.wide > .42 * sz) for (let k = 0; k < 3; k++) lift(o + 'fore' + s, w); ease(o + 'fore' + s, o + 'arm' + s); if (!W) { for (let k = 0; k < 4; k++) lift(o + 'hand' + s, w); ease(o + 'hand' + s, o + 'fore' + s); } else this.drop(o + 'hand' + s, W, lay, w, dt); }
+    if (this.def.flat) (this.under ||= {}).chest = -this.depth('chest') * .92;          // the fat and the armoured: what points down after they have been laid down holds them up, not what pointed down while they fell
     if (id.bch1 !== undefined) { const f = Math.min(1, w * 9); to('bch1', 'bch2', .03 * sz, f, w < .5); to('bch2', 'bch3', .08 * sz, f, w < .5); lay('bch3', 0, -.22, 0, .09 * sz, f, w < .5); const u = Math.min(wp[hip] - wp[id.chest * 3 + 1] - this.depth('chest') - .05 * sz, .60 * sz); T.under = lerp(T.under ?? u, u, soft); }          // the ball on its chain; and one breastplate about two men is thicker than either of them
   }
   /** Of the sides it can lie on, the one that is nearest to being down already. */

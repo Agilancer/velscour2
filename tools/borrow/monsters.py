@@ -4,8 +4,8 @@
 
 A recipe: f (their model), h (metres), and as needed
 build ({bone: thick or (thick, long)}: every bone's own share; `arm fore hand thigh shin foot clav` mean both sides), lean ({bone: (x, y, z) metres}: moves a joint and what hangs on it)
-add ([(model, bone, (x, y, z) from the joint in metres (or 'grip': held in that hand), turn in degrees, size in metres of its longest side, share of its triangles or None, (from, to) which part of its height or None)]): kitbash. A model without a slash is one of ours, else a path under SISTERS
-hue ((r, g, b), amount): pulls the paint towards a colour; sat, light, grit; look: how light the 2nd, 10th, 50th, 90th and 98th hundredth of its paint come out, 0 to 1; cloud: how strong the big blotches are (.30, cloth .10); blood 0..1; flay 0..1 (skin gone, meat showing); land (moss, frost, hoar, ash, ember, wax, dust, spore, web, mud, flour) and how much of it; with flour: dryfeet (up to what height none lies, in body measures), mire (0..1, mud on the feet), bare ([x, y, z, x2, y2, z2, r, much]: where none stays); glow ((r, g, b), from, strength): what is that bright and that coloured burns
+add ([(model, bone, (x, y, z) from the joint in metres (or 'grip': held in that hand; ('grip', d): held d metres above its lower end), turn in degrees, size in metres of its longest side, share of its triangles or None, (from, to) which part of its height or None)]): kitbash. A model without a slash is one of ours, else a path under SISTERS
+hue ((r, g, b), amount): pulls the paint towards a colour; sat, light, grit; look: how light the 2nd, 10th, 50th, 90th and 98th hundredth of its paint come out, 0 to 1; cloud: how strong the big blotches are (.30, cloth .10); blood 0..1; old 0..1 (how much of it has dried); flay 0..1 (skin gone, meat showing); land (moss, mould: thin, in the folds and hollows, frost, hoar, ash, ember, wax, dust, spore, web, mud, flour) and how much of it; with flour: dryfeet (up to what height none lies, in body measures), mire (0..1, mud on the feet), bare ([x, y, z, x2, y2, z2, r, much]: where none stays); glow ((r, g, b), from, strength): what is that bright and that coloured burns
 """
 import io, os, sys
 import numpy as np
@@ -54,6 +54,15 @@ def paper(m, n):
 def fetch(f): return I.load(os.path.join(ROOT, 'assets', 'models', f + '.glb') if '/' not in f else os.path.join(EXT, f + '.glb'))
 
 
+def legs(V, W, bn, at):
+    """Their rigs hung soles, boot tips and whole calves partly on the hips: in a stride they were drawn out long, in death they stayed under the floor. What lies well below the crotch hangs on the leg it lies on (cloth on its own chain)."""
+    h = bn.index('hips'); y0 = at['hips'][1]; k = np.clip(((y0 - V[:, 1]) / y0 - .24) / .20, 0, 1); k = k * k * (3 - 2 * k) * W[:, h]; hit = k > 1e-4
+    if not hit.any(): return
+    L = [b + q for q in 'LR' for b in ('thigh', 'shin', 'foot')]; j = [bn.index(b) for b in L]; other = W[hit].copy(); other[:, h] = 0; other[:, [i for i, b in enumerate(bn) if b[:2] != 'sk' and b not in L]] = 0; n = other.sum(1)
+    D = np.stack([I.seg(V[hit], at[b], at[{'thigh': 'shin', 'shin': 'foot'}[b[:-1]] + b[-1]] if b[:4] != 'foot' else at[b] * [1, 0, 1] + np.array([0, .03, .16]) * y0)[0] for b in L], 1); D = D / D.min(1, keepdims=True).clip(1e-6); near = np.exp(-(D - 1) * 6); near /= near.sum(1, keepdims=True)
+    own = np.clip(n / .25, 0, 1)[:, None]; other = np.divide(other, n[:, None], out=np.zeros_like(other), where=n[:, None] > 1e-6) * own; other[:, j] += near * (1 - own); W[hit] += other * k[hit][:, None]; W[:, h] -= k
+
+
 def gather(name, r):
     """Body and everything put on it, as one mesh over one sheet."""
     m = I.load(os.path.join(THEIRS, r['f'] + '.glb')); b0, at, W0 = I.skeleton(m); l = sum(at[b + 'L'] - at[b + 'R'] for b in ('arm', 'thigh', 'clav')); l = l * [1, 0, 1] / np.linalg.norm(l * [1, 0, 1]); T = np.array([l, [0, 1, 0], np.cross(l, [0, 1, 0])]); V, N = m['V'] @ T.T, m['N'] @ T.T; at = {b: T @ p for b, p in at.items()}; lo, hi = V[:, 1].min(), V[:, 1].max(); k = r['h'] / (hi - lo)
@@ -62,22 +71,32 @@ def gather(name, r):
     for i, b in enumerate(b0): W[:, bn.index(b)] = W0[:, i]
     for q in 'LR': i, j = bn.index('foot' + q), bn.index('shin' + q); k1 = np.clip((V[:, 1] - at['foot' + q][1] - .01 * s) / (.05 * s), 0, 1); W[:, j] += W[:, i] * k1; W[:, i] *= 1 - k1      # a trouser leg goes with the shin, not with the foot
     I.fingers(V, bn, at, W); cl, _ = I.skirt(V, bn, at, W, s, m['F'])
+    legs(V, W, bn, at)
     if cl.mean() < .012: keep = [i for i, b in enumerate(bn) if not b.startswith('sk')]; W = W[:, keep]; bn = [bn[i] for i in keep]; lost = W.sum(1) < 1e-6; W[lost, bn.index('hips')] = 1; W /= W.sum(1, keepdims=True)
     F, _ = whole(V, F, .0004); F = fewer(V, F, 15000, .02) if len(F) > 16500 else F; add = r.get('add', ()); UV = m['UV'] % 1.0000001; B, O, H = paper(m, S if not add else 768); sheets = (np.zeros((S, S, 3), np.float32), np.zeros((S, S, 3), np.float32), np.full((S, S, 3), .5, np.float32)); kind = np.zeros(len(V))
     for a, b in zip(sheets, (B, O, H)): a[:b.shape[0], :b.shape[1]] = b
     if add: UV = UV * .75
     M = [(V, N, UV, F, W, kind)]; cells = [(768, 0), (768, 256), (768, 512), (768, 768), (0, 768), (256, 768), (512, 768)]; seen = {}
     for a in add:
-        f, bone, pos, trn, size, share, part = (*a, None, None)[:7]; root = f[0] == '^'; f = f.lstrip('^'); q = fetch(f); v, n, u, g = q['V'], q['N'], q['UV'] % 1.0000001, q['F']; ex = next((z['extras'] for z in q['G'].g['nodes'] if 'extras' in z), {}); L = ex.get('lods'); g = g[:L[0][1] // 3] if L else g; held = f.startswith('w_') and not root
-        if part: y = (v[:, 1] - v[:, 1].min()) / np.ptp(v[:, 1]); g = g[((y[g] > part[0]) & (y[g] < part[1])).all(1)]
+        f, bone, pos, trn, size, share, part = (*a, None, None)[:7]; loose = bone.startswith('load:'); bone = bone[5:] if loose else bone; root = f[0] == '^'; f = f.lstrip('^'); q = fetch(f); v, n, u, g = q['V'], q['N'], q['UV'] % 1.0000001, q['F']; ex = next((z['extras'] for z in q['G'].g['nodes'] if 'extras' in z), {}); L = ex.get('lods'); g = g[:L[0][1] // 3] if L else g; held = f.startswith('w_') and not root
+        if part == 'big':                                                     # only its biggest piece: a shovel without the heap it stands in
+            w0, inv = np.unique((v / np.ptp(v, 0).max() * 4000).round().astype(int), axis=0, return_inverse=True); inv = inv.reshape(-1); from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components as cc; e2 = np.concatenate([g[:, :2], g[:, 1:]]); lab = cc(coo_matrix((np.ones(len(e2)), (inv[e2[:, 0]], inv[e2[:, 1]])), shape=(len(w0),) * 2))[1][inv]; ext = [np.ptp(v[g[lab[g[:, 0]] == j]].reshape(-1, 3), 0).max() if (lab[g[:, 0]] == j).any() else 0 for j in range(lab.max() + 1)]; top = v[np.unique(g[lab[g[:, 0]] == int(np.argmax(ext))])]; ok = [j for j, x in enumerate(ext) if x and v[g[lab[g[:, 0]] == j]].reshape(-1, 3)[:, 1].max() > v[:, 1].min() + .13 * np.ptp(v[:, 1])]; g = g[np.isin(lab[g[:, 0]], ok)]
+        elif part: y = (v[:, 1] - v[:, 1].min()) / np.ptp(v[:, 1]); g = g[((y[g] > part[0]) & (y[g] < part[1])).all(1)]
         if share: g = fewer(v, g, int(share if share > 1 else len(g) * share), .02)
         use = np.unique(g); mp = np.full(len(v), -1); mp[use] = np.arange(len(use)); v, n, u, g = v[use], n[use], u[use], mp[g]
+        if loose and part is None:                                             # what comes off when he falls is one thing: no ring or nail that hangs in the air beside it
+            v, g = tied(v, g)
         if not held: v = v - (v.min(0) + v.max(0)) / 2 * [1, 0, 1] - [0, v[:, 1].min(), 0]
-        z = size / np.ptp(v, 0).max(); R = turn(trn); v = (v * z) @ R.T + (at['hand' + bone[-1]] * .3 + at['fing' + bone[-1]] * .7 if pos == 'grip' else at[bone] + np.array(pos) * s); n = n @ R.T
+        z = size / np.ptp(v, 0).max(); R = turn(trn); slide = 0 if isinstance(pos, str) or not isinstance(pos[0], str) else pos[1]; pos = 'grip' if slide else pos; v = (v * z - [0, slide, 0]) @ R.T + (at['hand' + bone[-1]] * .3 + at['fing' + bone[-1]] * .7 if pos == 'grip' else at[bone] + np.array(pos) * s); n = n @ R.T
         if f not in seen:
             x, y = cells[len(seen)]; seen[f] = (x, y); P = paper(q, 256)
             for A, b in zip(sheets, P): A[y:y + 256, x:x + 256] = b
-        x, y = seen[f]; e = 1 / 512; u = (np.clip(u, e, 1 - e) * 256 + [x, y]) / S; w = np.zeros((len(v), len(bn))); w[:, bn.index(bone)] = 1; M.append((v, n, u, g, w, np.ones(len(v))))
+        x, y = seen[f]; e = 1 / 512; u = (np.clip(u, e, 1 - e) * 256 + [x, y]) / S; w = np.zeros((len(v), len(bn)))
+        if loose:                                                              # a bone of its own, in the middle of it: src/anim/load.js
+            if 'load' not in bn: bn.append('load'); at['load'] = (v.min(0) + v.max(0)) / 2; M = [(*q[:4], np.concatenate([q[4], np.zeros((len(q[4]), 1))], 1), q[5]) for q in M]; w = np.zeros((len(v), len(bn)))
+            w[:, bn.index('load')] = 1
+        else: w[:, bn.index(bone)] = 1
+        M.append((v, n, u, g, w, np.ones(len(v))))
     o = 0; parts = [[] for _ in range(6)]
     for v, n, u, g, w, q in M:
         for l, a in zip(parts, (v, n, u, g + o, w, q)): l.append(a)
@@ -85,7 +104,19 @@ def gather(name, r):
     V, N, UV, F, W, kind = map(np.concatenate, parts); u = np.unique(F); mp = np.full(len(V), -1); mp[u] = np.arange(len(u)); V, N, UV, W, kind, F = V[u], N[u], UV[u], W[u], kind[u], mp[F]; N = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-9); return V, N, UV, F, W, kind, bn, at, s, sheets, cl
 
 
-SKIN = dict(moss=((.20, .25, .09), .86), frost=((.60, .80, .98), .30), hoar=((.66, .72, .80), .92), ash=((.30, .28, .27), .95), ember=((.075, .065, .065), .80), wax=((.66, .55, .37), .36), dust=((.55, .49, .39), .97), spore=((.38, .30, .34), .74), web=((.62, .62, .60), .80), mud=((.125, .095, .065), .42), flour=((.80, .77, .69), .97))
+def tied(v, g, gap=.012):
+    """Small pieces that touch nothing go nearer to the big one until they do."""
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components as cc; from scipy.spatial import cKDTree
+    span = np.ptp(v, 0).max(); _, inv = np.unique((v / span * 4000).round().astype(int), axis=0, return_inverse=True); inv = inv.reshape(-1); e = np.concatenate([g[:, :2], g[:, 1:]]); lab = cc(coo_matrix((np.ones(len(e)), (inv[e[:, 0]], inv[e[:, 1]])), shape=(inv.max() + 1,) * 2))[1][inv]; n = np.bincount(lab); big = np.isin(lab, np.flatnonzero(n > .12 * len(v))); v = v.copy()
+    if big.all() or not big.any(): return v, g
+    tris = v[g[big[g[:, 0]]]]; pts = np.concatenate([tris.mean(1), *(tris[:, i] * .6 + tris[:, (i + 1) % 3] * .4 for i in range(3)), v[big]]); T = cKDTree(pts)
+    for l in np.unique(lab[~big]):
+        m = lab == l; d, j = T.query(v[m]); a = int(np.argmin(d))
+        if d[a] > gap * span: v[m] += (pts[j[a]] - v[m][a]) * (1 - gap * span * .3 / d[a])
+    return v, g
+
+
+SKIN = dict(moss=((.20, .25, .09), .86), mould=((.21, .215, .135), .80), frost=((.60, .80, .98), .30), hoar=((.66, .72, .80), .92), ash=((.30, .28, .27), .95), ember=((.075, .065, .065), .80), wax=((.66, .55, .37), .36), dust=((.55, .49, .39), .97), spore=((.38, .30, .34), .74), web=((.62, .62, .60), .80), mud=((.125, .095, .065), .42), flour=((.80, .77, .69), .97))
 FLESH = None
 
 
@@ -127,10 +158,10 @@ def coat(V, N, UV, F, W, kind, bn, at, s, sheets, r, size=S):
     # ---- what the land does to a body: it settles on what looks up and creeps along the folds
     if 'land' in r:
         n, amt = r['land']; col, ro = SKIN[n]; col = np.array(col); big = noise(5.5, 41) * 1.1 + noise(17, 42) * .7 + noise(60, 43, 2) * .28; up = Nl[..., 1] * .55 + .1
-        a = {'moss': up + crease * .5, 'frost': up + edge * .5, 'hoar': Nl[..., 1] * (1 - A[..., 10]) * 2.3 + edge * .5 * (1 - .7 * A[..., 10]) - 1.6 * (Nl[..., 1] * (1 - A[..., 10]) < .12), 'ash': up, 'ember': -.05 + (1 - AO) * .2, 'wax': up * 1.2 + HD * .25, 'dust': up + crease * .7, 'spore': up + crease * .3, 'web': (1 - AO) * 1.2, 'mud': 1.3 - P[..., 1] / (.55 * s), 'flour': A[..., 11] * 1.35 + Nl[..., 1] * .16 + crease * .24 - .9 * step(B[..., 0] - B[..., 1] * 1.6, .02, .09) - .5 * HA * step(noise(13, 49), -.2, .3) - 3 * np.clip(1.25 - P[..., 1] / (at_('dryfeet', .13) * s), 0, 1)}[n] + big * (.60 if n == 'flour' else .85); body = n == 'hoar' and 'footL' in bn; amt = amt * .72 if body else amt; a = a - 1.5 * HD * step(.86 - Nl[..., 1], 0, .2) - 1.6 * step(.15 * s - P[..., 1], 0, .05 * s) - 1.1 * step(.72 - AO, 0, .3) if body else a; a = a - sum(q[7] * 2.4 * step(np.linalg.norm(P - (np.array(q[:3]) + np.clip(((P - np.array(q[:3])) @ (np.array(q[3:6]) - np.array(q[:3]))) / (np.sum((np.array(q[3:6]) - np.array(q[:3])) ** 2) + 1e-9), 0, 1)[..., None] * (np.array(q[3:6]) - np.array(q[:3]))), axis=-1) + noise(9, 53, 2) * q[6] * .25, q[6] * 1.1, q[6] * .8) for q in at_('bare', ())); own = (B.min(-1) > .54) & (n == 'flour'); a = np.where(own, a + 9, a); q = np.quantile(a[m & ~own] if (m & ~own).any() else a[m], 1 - amt); w = .32 if n in ('mud', 'ash', 'dust', 'hoar') else .14; k = step(a, q - w * .4, q + w); k = np.where(own, 1, np.clip(k * (.80 + .20 * step(noise(38, 47, 2), -.35, .25)) + .34 * step(a, q - .55, q + .05) * (1 - k), 0, 1)) if n == 'flour' else k; f = .92 + .07 * np.clip(noise(9, 44, 3) * 2., -1, 1) if n == 'flour' else .72 + .28 * np.clip(noise(38, 44, 3) * 2.4, -1, 1) + .10 * np.clip(G, -1, 1)
+        a = {'moss': up + crease * .5, 'mould': up * .35 + crease * 1.1 + (1 - AO) * 1.5 + noise(34, 55, 2) * .45, 'frost': up + edge * .5, 'hoar': Nl[..., 1] * (1 - A[..., 10]) * 2.3 + edge * .5 * (1 - .7 * A[..., 10]) - 1.6 * (Nl[..., 1] * (1 - A[..., 10]) < .12), 'ash': up, 'ember': -.05 + (1 - AO) * .2, 'wax': up * 1.2 + HD * .25, 'dust': up + crease * .7, 'spore': up + crease * .3, 'web': (1 - AO) * 1.2, 'mud': 1.3 - P[..., 1] / (.55 * s), 'flour': A[..., 11] * 1.35 + Nl[..., 1] * .16 + crease * .24 - .9 * step(B[..., 0] - B[..., 1] * 1.6, .02, .09) - .5 * HA * step(noise(13, 49), -.2, .3) - 3 * np.clip(1.25 - P[..., 1] / (at_('dryfeet', .13) * s), 0, 1)}[n] + big * (.60 if n == 'flour' else .45 if n == 'mould' else .85); body = n == 'hoar' and 'footL' in bn; amt = amt * .72 if body else amt; a = a - 1.5 * HD * step(.86 - Nl[..., 1], 0, .2) - 1.6 * step(.15 * s - P[..., 1], 0, .05 * s) - 1.1 * step(.72 - AO, 0, .3) if body else a; a = a - sum(q[7] * 2.4 * step(np.linalg.norm(P - (np.array(q[:3]) + np.clip(((P - np.array(q[:3])) @ (np.array(q[3:6]) - np.array(q[:3]))) / (np.sum((np.array(q[3:6]) - np.array(q[:3])) ** 2) + 1e-9), 0, 1)[..., None] * (np.array(q[3:6]) - np.array(q[:3]))), axis=-1) + noise(9, 53, 2) * q[6] * .25, q[6] * 1.1, q[6] * .8) for q in at_('bare', ())); own = (B.min(-1) > .54) & (n == 'flour'); a = np.where(own, a + 9, a); q = np.quantile(a[m & ~own] if (m & ~own).any() else a[m], 1 - amt); w = .75 if n == 'mould' else .32 if n in ('mud', 'ash', 'dust', 'hoar') else .14; k = step(a, q - w * .4, q + w); k = np.where(own, 1, np.clip(k * (.80 + .20 * step(noise(38, 47, 2), -.35, .25)) + .34 * step(a, q - .55, q + .05) * (1 - k), 0, 1)) if n == 'flour' else k; f = .92 + .07 * np.clip(noise(9, 44, 3) * 2., -1, 1) if n == 'flour' else .72 + .28 * np.clip(noise(38, 44, 3) * 2.4, -1, 1) + .10 * np.clip(G, -1, 1)
         if body: f = .80 + (f - .72) * .5; c = c * (1 - .75 * HD * step(.62 - AO, 0, .3))[..., None]          # frost in one piece, not in speckles; sockets and mouths stay dark
         if n == 'ember': k = k * .92; v = np.abs(noise(7, 51, 2) + noise(19, 52, 2) * .35); v2 = np.abs(noise(16, 53, 2)); line = np.clip(step(.055 - v, 0, .045) + step(.03 - v2, 0, .025) * .6, 0, 1) * k; c = c * (1 - k[..., None] * .8) + col * f[..., None] * k[..., None] * .8; hgt = hgt - line * 2.2 + k * .3; e += line[..., None] * np.array([1., .32, .06]) * (1.1 + .6 * noise(6, 54))[..., None]; c = c * (1 - .4 * line[..., None]) + line[..., None] * np.array([.9, .3, .06]) * .6
-        else: q2 = .92 if n in ('frost', 'wax', 'moss', 'flour') else .8; f = (np.where(own, f * .86, f * .74) if at_('body', 0) else f) if n == 'flour' else f; c = c * (1 - k[..., None] * q2) + np.clip((col if n != 'flour' or at_('body', 0) else np.array([.80, .78, .71])) * f[..., None] * (.55 + .45 * AO)[..., None], 0, 1) * k[..., None] * q2; hgt = hgt * (1 - k * .6) + k * {'moss': 1.4, 'frost': .9, 'wax': 1.6}.get(n, .4) + k * noise(70, 45, 2) * {'moss': 1.8, 'spore': 1.5, 'frost': .9, 'web': 1.2, 'flour': .12}.get(n, .5) * 2; M *= 1 - k * .95
+        else: q2 = .92 if n in ('frost', 'wax', 'moss', 'flour') else .62 if n == 'mould' else .8; f = (np.where(own, f * .86, f * .74) if at_('body', 0) else f) if n == 'flour' else f; c = c * (1 - k[..., None] * q2) + np.clip((col if n != 'flour' or at_('body', 0) else np.array([.80, .78, .71])) * f[..., None] * (.55 + .45 * AO)[..., None], 0, 1) * k[..., None] * q2; hgt = hgt * (1 - k * .6) + k * {'moss': 1.4, 'frost': .9, 'wax': 1.6}.get(n, .4) + k * noise(70, 45, 2) * {'moss': 1.8, 'spore': 1.5, 'frost': .9, 'web': 1.2, 'flour': .12}.get(n, .5) * 2; M *= 1 - k * .95
         if n == 'wax': d = step(noise(26, 46, 2, (1, .07, 1)) + noise(60, 47, 2, (1, .12, 1)) * .4 - .30 + a * .25, .05, .22) * (1 - k); c = c * (1 - d[..., None] * .8) + col * .92 * d[..., None] * .8; hgt += d * 1.5; k = np.maximum(k, d)
         R += (ro - R) * k * .9
         if n == 'flour': mk = step(P[..., 1] + (noise(16, 50, 2) * .035 + noise(5, 52, 2) * .03) * s, .105 * s, .035 * s) * .82 * at_('mire', 1.); c = c * (1 - mk[..., None]) + np.array([.185, .150, .112]) * (.75 + .35 * AO)[..., None] * mk[..., None]; R += (.46 - R) * mk; M *= 1 - mk          # and who comes through the bed of the river has it on his feet
@@ -140,6 +171,8 @@ def coat(V, N, UV, F, W, kind, bn, at, s, sheets, r, size=S):
     if bl:
         front = step(Nl[..., 2], -.2, .7); where = HA * .62 + step(P[..., 1], (at['chest'][1] - .05 * s), at['head'][1]) * front * .42 + HD * front * .28 + step(.32 * s - P[..., 1], 0, .3 * s) * .22 if 'head' in at else .30 + noise(2.2, 61) * .5; nb = lambda *q: noise(*q) * 2.2; runs = step(nb(30, 15, 2, (1, .09, 1)) + nb(85, 16, 2, (1, .15, 1)) * .4 + where * 1.5 - 1.30, .0, .22); pool = step(crease * .8 + nb(11, 17) * .5 + where * 1.5 - 1.35, 0, .3); fleck = step(nb(75, 18, 2) + nb(12, 19) * .6 + where * .9 - 1.35, 0, .10); b = np.clip(np.maximum.reduce([runs * .92, pool, fleck * .85]) * min(1.3, .35 + bl * 1.3), 0, 1); wet = np.clip(pool + runs * .5, 0, 1) * step(bl, .2, .8)
         c = c * (1 - b[..., None] * .84) + np.array([.255, .020, .014]) * (.85 + .2 * np.clip(G, -1, 1))[..., None] * b[..., None] * .84; M *= 1 - .9 * b; R += (.52 - R) * b * .75 - .20 * wet * b; hgt += runs * .5
+    if at_('old', 0):                       # blood of last week: everything red in it goes brown and black and lies flat; `old` says how much of it
+        q = step(c[..., 0] - 1.7 * np.maximum(c[..., 1], c[..., 2]), .02, .11) * at_('old', 0) * step(noise(9, 63) + .55, 0, .5); c = c * (1 - q[..., None]) + (c.mean(-1, keepdims=True) * np.array([1.32, .74, .52]) + .010) * q[..., None]; R += (.66 - R) * q * .6
     if 'glow' in r:
         gc, lo, k, *up = r['glow']; gc = np.array(gc, float); sB = B.max(-1) - B.min(-1); like = 1 - np.abs(B / (B.max(-1, keepdims=True) + 1e-3) - gc / gc.max()).mean(-1) * 2.; hot = step(inside(np.clip(like, 0, 1) * sB * (.35 + B.max(-1)), m, .8), lo, lo + .16) * (step(P[..., 1], up[0], up[0] + .02) if up else 1.); e += hot[..., None] * gc * k; c = c * (1 - .35 * hot[..., None]) + gc * .35 * hot[..., None]; R += (.4 - R) * hot
     keep = 1.

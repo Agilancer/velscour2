@@ -79,7 +79,7 @@ const EMPTY = { 0: 'claw rake bite kick', 1: 'claw maul punch bash', 2: 'maul st
 const FALL = { back: 'B B2 B3 B4', front: 'F F2 F3 F4 F5', side: 'S S2 S3', knees: 'F4 F5 F3', slow: 'B B2 F4' }, LAST = [['sword/death2', .2, 3.6, 2.1], ['great/death2', .1, 2.55, 1.7], ['dead/dying', .1, 3.3, 1.6], ['magic/react-death-forward', .1, 3.4, 1.8], ['magic/react-death-backward', .15, 3.4, 1.9], ['beast/dying', .1, 3.4, 1.8]];
 // something long is laid out to the side while he climbs, or it would come through the floor before him
 const CLEAR = (s, q) => { const [a, f, h] = ['a' + s, 'f' + s, 'h' + s]; return [[0, { [a]: [.80, -.45, .38], [f]: [.70, -.30, .64], [h]: [.85, -.10, .50] }], [.40 * q, { [a]: [.90, -.10, .40], [f]: [.80, -.26, .54], [h]: [.90, .06, .42] }, 'o'], [.85 * q, { [a]: [.84, -.44, .30], [f]: [.76, -.42, .50], [h]: [.90, .16, .40] }], [1.35 * q, { [a]: [.60, -.72, .34], [f]: [.40, -.40, .82], [h]: [.50, .50, .70] }]]; };
-const MINE = new Set('gait idle atk atk2 atk3 R L weight feel rise hurts die skirt arms2 hangs add own seed boss walk run limp rest falls is drift steel wide'.split(' '));
+const MINE = new Set('gait idle atk atk2 atk3 R L weight feel rise hurts die skirt arms2 hangs add own seed boss walk run limp rest falls is drift steel wide flat'.split(' '));
 
 /** One of them: { who, die, is, falls, own }, each with his name in it. */
 export function folk(name, o = {}) {
@@ -104,7 +104,7 @@ export function folk(name, o = {}) {
   const die = o.boss && !F && !o.falls ? pick(LAST) : Array.isArray(o.die) ? o.die : null, steel = o.steel ?? (tools.R ? 1 : 0);
   return {
     who: { [name]: [G, moves, does] }, die: die ? { [name]: o.boss && d() < .5 && !Array.isArray(o.die) ? ['~' + die[0], ...die.slice(1)] : die } : {},
-    is: { [name]: { w, feel, ...(steel ? { steel: 1 } : {}), ...(two ? { grip: { at: about(.32, .1), stand: 0, walk: 0, run: 0 } } : {}), ...(more || {}), ...(o.drift ? { drift: { up: .07, bob: .02, back: .2, hz: 1, lean: 7, ...o.drift } } : {}), ...(hangs.length ? { hangs } : {}), ...o.is } },
+    is: { [name]: { w, feel, ...(steel ? { steel: 1 } : {}), ...(two ? { grip: { at: about(.32, .1), stand: 0, walk: 0, run: 0 } } : {}), ...(more || {}), ...(o.flat ? { flat: o.flat } : {}), ...(o.drift ? { drift: { up: .07, bob: .02, back: .2, hz: 1, lean: 7, ...o.drift } } : {}), ...(hangs.length ? { hangs } : {}), ...o.is } },
     falls: { [name]: o.falls || (F ? [ways(F, 2), ways(F, 2), ways(F, 2)].join(',') : [ways(FALL.back, 2), ways(FALL.front, 2), ways(FALL.side, 2)].join(',')) }, own: { [name]: own },
   };
 }

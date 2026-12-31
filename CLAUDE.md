@@ -85,7 +85,7 @@ node tools/tests/lesson.js size=390x844           # is it explained that things 
 node tools/tests/again.js                         # Continue after a game online opens the online characters; after one at home the hero at home
 node tools/tests/wreck.mjs; node tools/tests/smash.js                                  # things that break: every model cuts, every land has them; a finger breaks them, loot reaches the bag
 node tools/tests/first.js out paladin             # somebody new: title, hall, Herrington Hollow, and out into the first land by themselves
-node tools/tests/hands.js                         # two thumbs, a tapping finger and a controller play, and the cross reaches every button; part=glass|feel|tap|pad|menus|reach
+node tools/tests/hands.js                         # two thumbs, a tapping finger and a controller play, and the cross reaches every button; part=glass|feel|tap|pad|menus|reach; node tools/tests/push.js part=1/2: the first blow of all twenty goes where the thumb points, however slow the thumb
 node tools/tests/panels.js size=390x844           # from every panel to every other one: nothing is left behind
 node tools/tests/alone.js part=button              # Auto pressed in the town with a full bag: sells, buys, hammers, promises, leaves; part=road area=gallows_road class=wizard: a land, and nobody stands about
 node tools/tests/name.js                          # a new hero is named by the player: rules, keyboard, die, renaming; part=rules|play

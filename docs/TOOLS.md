@@ -1448,6 +1448,13 @@ How well does a hero pose? What docs/style/posing.md asks for, measured without 
   node tools/tests/poses.mjs [heroes] [blows=1: the picture of the hit in every blow too] [faces=1: who looks at the floor after a blow, a skill, a sign] [v=1: both hands and the worst side] [try="{keys:[...]}": another poise than the written one]      about 2 s a hero
 ```
 
+### `tools/tests/push.js`
+
+```text
+Does the first blow go where the thumb points, however slow the thumb is? Every hero, an enemy on the right, a push to the left.   node tools/tests/push.js [ranger,vampire] [part=1/3]
+The strike does not wait for the thumb longer than 90 ms, but until it falls it turns to it (src/game/hero.js, late). A made-up finger, exact to the picture, says where: at once, after 60 ms, two pictures after the blow has begun, and never (a tap: the nearest, and at once). Asked is where the blow falls and who is hurt by it, not where it was meant to go.
+```
+
 ### `tools/tests/quests.js`
 
 ```text

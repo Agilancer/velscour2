@@ -732,7 +732,7 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 
 **Inventory verification.** The new screens were reviewed at both phone orientations, short portrait and desktop in Chromium. A physical iPhone or iPad check and a full level 1–100 crafting playthrough remain unverified.
 
-**`push.js ranger` fails on `main` too** (seen 31 December): a push that comes after his blow has begun strikes the other way. Not caused by the sticks, not cured. `unique.mjs --all` ends with "FAILED: 66411" on `main` as well (not looked into).
+**`push.js ranger` fails on `main` too** (seen 31 December): a push that comes after his blow has begun strikes the other way. Not caused by the sticks, not cured.
 
 ## 12. What is not in the repository
 

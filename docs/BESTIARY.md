@@ -1050,6 +1050,33 @@ Twenty-one people who kept a great house running and have not been told that it 
 | **The Star Reader** `house_starreader` | Violet, horned, very thin. | caster | Pulls the stars down in a spiral. |
 | **The Hour Striker** `house_striker` | Green bronze with bells for forearms. | heavy | Strikes three. |
 
+## The Long Watch: who was never relieved
+
+Twenty who were posted before dawn, and nobody came. `src/lands/long_watch/`, bodies `tools/borrow/watchbook.py`. Each has turned into what he was posted with. One meets them wherever something was once guarded: walls, bridges, cells, bell towers, shores. They do not hate you. You are the first who has come past since, and they have orders.
+
+| Who | What one sees | Rank | What it does |
+|---|---|---|---|
+| **Rampart Roost** `watch_bastion` | Grey, stooped, a beak, and a fan of spikes behind the head. | caster | Whatever slept on the wall gets up at once: feathers from above. |
+| **The Bridgeman** `watch_bridge` | Black plate, a rusted bucket for a helmet, a pike. | guard | The bridge is up: an iron wall. |
+| **The Pickled Ensign** `watch_brine` | A skull under a bell jar, bones, a trident. | caster | Pools of brine that slow. |
+| **The Bell for a Head** `watch_chime` | Plate, a purple sash, and a bronze bell where a face was. | bruiser | He strikes the hour with it: a ring with gaps. |
+| **Low-Tide Sentry** `watch_crab` | A swollen skull, crabs on both shoulders, a claw of its own. | grunt | Three crabs that come after you. |
+| **Sand Runner** `watch_dune` | A fox in rags with a blade of rib. | runner | Straight through you, in sand. |
+| **The Splintered Guard** `watch_facet` | Ice-blue splinters in the shape of a man. | heavy | He bursts, all round. |
+| **The Lion-Mask** `watch_garrow` | A gilded lion's face, a red cowl, a sword of nails. | bruiser | A howl that frightens. |
+| **Jack of the Watch** `watch_jack` | Cap and bells, a painted face, two knives, thin as a rake. | runner | A fan of nails. Pick a card. |
+| **The Lookout** `watch_lens` | A purple coat with a spyglass for a head. | caster | A sweeping ray. |
+| **The Blind Clerk** `watch_lockbook` | Green and hunched, a book as big as his chest. | caster | He reads your name: chains. |
+| **Three Faces** `watch_maskduke` | Blue steel, a high collar, a gold mask, a red rapier. | ambusher | A cross of steel. |
+| **Dog Feeder** `watch_meat` | Pelts, a wolf's skull over his own, a cleaver. | bruiser | Throws joints of meat. |
+| **The Night Orderly** `watch_orderly` | A pale smock, a black beak, goggles, a needle. | healer | Everybody lies still, and gets up again better. |
+| **Brass Fledgling** `watch_pinion` | A diver's helmet with teeth, on a body that has not grown yet. | swarm | A leap that shakes the floor. |
+| **The Sinker** `watch_sinker` | Mossy, barnacled, with an iron ball for each hand. | heavy | Throws the lead and hauls you in. |
+| **The Turnkey** `watch_turnkey` | Dull red leather, a barred visor, a mace. | guard | Everybody back to his cell: wards the others. |
+| **The Eye at the Door** `watch_varnish` | A sack of a man with one green eye as big as his face. | caster | A look that weakens. |
+| **Muzzled Warden** `watch_warden` | A cage round his head, a red apron, a chain axe. | heavy | Three irons at once. |
+| **The Warrant** `watch_warrant` | Blue plate, a skull's face, a white plume, a mace. | guard | Seals that fall in a line. |
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

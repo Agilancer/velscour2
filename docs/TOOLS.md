@@ -465,6 +465,13 @@ The page that is opened by tools/review/rack.js.
 node tools/review/rack.js <out.png> "m=w_nail_mace,../../tools/tests/out/graft/w_king_wand&cols=4"      many models in one picture
 ```
 
+### `tools/review/ring.sh`
+
+```text
+The critics' sheets of bodies: bash tools/review/ring.sh <folder> <name ...>
+makes <folder>/looks/<name>.jpg (front, side, back, face, sixteen steps round, from above, phone size) and <folder>/moves/<name>.jpg (walk, run, every deed in eight moments); one browser, about a minute a body; says DONE. Two side by side at most.
+```
+
 ### `tools/review/rooms.js`
 
 ```text
@@ -617,6 +624,13 @@ Lays the pictures of title_court.sh out as sheets.   python3 tools/review/title_
 ```text
 The sheets of the title for the critics, at the quality each screen really gets: tools/review/title_court.sh <outdir>      about a minute
 looks: three screens whole and close; moves: a drop's life, a splash, a haul of the arms, the tap
+```
+
+### `tools/review/turns.py`
+
+```text
+Built bodies from four sides, in seconds and without a browser: points strewn over the triangles, coloured by their own paint. For a first look after every build; the critics get tools/review/ring.sh.
+   . tools/meshy/env.sh; DIR=<folder with the GLBs, assets/models if left out> $PY tools/review/turns.py out.jpg name ...      Q= pixels a view (300), C= bodies in a row (2), YAWS=0,-.7,1.57,3.14
 ```
 
 ### `tools/review/twin.js`
@@ -3143,6 +3157,15 @@ What is done: all their little sheets are laid on one (xatlas; the head gets twi
 put through the same hand as every borrowed body (monsters.py, `coat`): lifted out of the black, creases drawn, edges worn, grain of leather and steel. Recipes: MEN. The folder is only read.
 ```
 
+### `tools/borrow/watchbook.py`
+
+```text
+The long watch: whoever was posted before dawn and never relieved. Made over from the dawn figures of the sister game (free, theirs and ours have the same owner). Recipes as in monsters.py and deadbook.py; what they do and how they go: src/lands/long_watch/foes.js.
+Each of them has turned into what he was posted with: the bell, the lamp, the glass, the bucket, the lock. That is what one knows them by from above, so nothing they carry may be louder than their heads. Of the toy colours only the memory is left.
+
+    . tools/meshy/env.sh; $PY tools/borrow/watchbook.py [name ...] [--out DIR] [--jobs 3]
+```
+
 ### `tools/borrow/wildbook.py`
 
 ```text
@@ -3848,6 +3871,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/wayside.py`
 - `tools/blend/wear.py`
 - `tools/blend/widows_canopy.py`
+- `tools/blend/window.py`
 - `tools/blend/witchlight_hollow.py`
 - `tools/blend/wreckers_cove.py`
 - `tools/lan/browser.test.mjs`

@@ -328,6 +328,13 @@ def closed(V, F, gone):
     return np.concatenate([F, np.array(new, F.dtype)]) if new else F
 
 
+def swept(V, F, own, hip, small=40):
+    """Where webs were cut and hidden legs left out, splinters stay behind and stand in the air beside the hem: whatever hangs together in fewer than `small` triangles below the hips goes."""
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+    _, q = np.unique(np.round(V, 4), axis=0, return_inverse=True); f = q.ravel()[F]; n, l = connected_components(coo_matrix((np.ones(2 * len(f)), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), shape=(q.max() + 1,) * 2), directed=False); l = l[f[:, 0]]
+    k = np.bincount(l, minlength=n); bad = (k[l] < small) & (own[F[:, 0]] == 0) & (V[F][..., 1].max(1) < hip); print(f'  splinters: {int(bad.sum())} triangles below the hips swept up'); return F[~bad]
+
+
 def chained(V, W, bn, at, kin, tips, own, L):
     """What hangs gets bones of its own: {name: dict(on=the bone it hangs from, line=[root, ..., end], box=((x0, x1), (y0, y1), (z0, z1)) or own=n, soft=metres over which it takes over, rear=((y, z), ...): only what lies behind this line, bow=and so much further forward for every metre to the side, ease=it shares with its neighbours to both sides, so far)}; the bones are hng<name>1.. (hangs of quickfolk.js)."""
     for n, c in L.items():
@@ -419,6 +426,7 @@ def make(name, r=None):
         ex = dict(**(dict(made=made) if made else {}), cloth=round(float(cl.mean()), 3), neck=round(float(at['neck'][1]), 3)); pts = {'head': ('head', at['head'] + (0, .12 * s, 0)), 'chest': ('chest', at['chest'] + (0, .05 * s, .12 * s)), 'back': ('chest', at['chest'] + (0, .06 * s, -.15 * s)), **{'hand' + q: ('hand' + q, at['hand' + q] * .25 + at['fing' + q] * .75) for q in 'LR'}}
     else: k = r.get('size', 1.); V = V * k; at = {b: p * k for b, p in at.items()}; tips = {b: p * k for b, p in tips.items()}; s = r.get('s', 1.) * k; pts = {}; ex = dict(rig=r['kind'], tips={b: [round(float(x), 5) for x in tips[b] - at[b]] for b in tips})
     if r.get('ease', 1) and not many and not bird: W, F = relax(V, F, W, bn, at, kin, own, r['kind'], **(r['ease'] if isinstance(r.get('ease'), dict) else {}))
+    if two: F = swept(V, F, own, at['hips'][1])
     W[W < .015] = 0; W /= W.sum(1, keepdims=True); p = dict(r.get('paint', {})); own = p.pop('own', .6); p = {'look': 'own', 'true': own, 'sat': .95, 'hue': ((1, 1, 1), 0.), 'cloud': .12, 'grit': .5, 'blood': .3, **p}; p.update({k: r[k] for k in ('touch',) if k in r}, V0=V0, own_v=d['own'].astype(float)); A = {'chest': at.get('chest', at['hips']), **at}; T, ao = coat(V, N, UV, F, W, kind, bn, A, s, Sh[:3], p, S)
     F, L = I.lods(V, F, r.get('far', (.45, .20)), I.faces(V, N, W[:, bn.index('head')], at['head'], s) if two else None); low = {b: region(b) for b in bn}; low.update({b: region(r['chains'][b[3:-1]]['on']) for b in bn if b[:3] == 'hng' and b[3:-1] in r.get('chains', {})})
     I.write(name, V, N, UV, F, W, bn, at, T, points=pts, height=round(float(r.get('height', V[:, 1].max())), 3), parents={b: kin[b] for b in bn}, ao=ao, lods=L, regions_of=low, told=1, **ex); return f'{name}: {[l[1] // 3 for l in L]} triangles, {len(V)} corners, {len(bn)} bones, {os.path.getsize(os.path.join(FG.OUT, name + ".glb")) // 1024} KB, {Sh[3] * 100:.1f} % of the sheet missed by the rays'

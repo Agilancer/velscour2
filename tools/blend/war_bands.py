@@ -10,7 +10,7 @@ def box(q): x, y, z = (v / 2 for v in q); V = np.array([(i, j, k) for i in (-x, 
 def _(g):
     """A sack as big as the thief. The farm is in it."""
     K = g.st('sack#4d412c'); M = g.st('brass#8a6a30'); P = g.st('blackiron#2c2c30'); R = g.st('rope#8a744c'); W = g.st('oak#5a4228')
-    g.add(tube([(0, .02, 0), (0, .06, 0), (.01, .22, -.01), (0, .42, 0), (.01, .56, .01), (0, .64, 0), (.02, .72, .01)], [.12, .25, .33, .29, .19, .10, .15], 20, shape=lambda a, i: 1 + (.035 * S_(3 * a + i) + .03 * S_(7 * a + 1) if i < 4 else .10 * C(9 * a))), K); g.add(hoop(.105, .64, .016), R)
+    g.add(tube([(0, .02, 0), (0, .06, 0), (.01, .22, -.01), (0, .42, 0), (.01, .56, .01), (0, .64, 0), (.02, .72, .01)], [.12, .25, .33, .29, .19, .10, .15], 28, shape=lambda a, i: 1 + (.045 * S_(2 * a + i) + .02 * S_(5 * a + 1) if i < 3 else .10 * C(7 * a + .3 * i))), K); g.add(hoop(.105, .64, .016), R)
     for x, y, z, l in ((.13, .60, .05, .30), (-.10, .62, .06, .24)): g.add(tube([(x * .5, y, z), (x, y + l * .7, z), (x * 1.05, y + l, z)], [.014, .012, .010], 6), M); g.add(hoop(.045, 0, .010, 8), M, at=(x * 1.05, y + l, z))          # two candlesticks out of the chapel
     g.add(tube([(-.05, .66, -.10), (-.16, .88, -.14)], [.012, .012], 5), P); g.add(tube([(-.16, .88, -.14), (-.165, .90, -.15), (-.18, .93, -.165)], [.02, .10, .115], 12), P)                                            # and the pan
     g.add(tube([(.05, .62, -.10), (.09, .96, -.16)], [.018, .016], 5), W); g.add(tube([(.09, .96, -.16), (.10, 1.02, -.17), (.11, 1.06, -.175)], [.03, .055, .02], 7), W)                                             # and the spoon
@@ -20,7 +20,7 @@ def _(g):
 def _(g):
     """A house door. The knocker still works."""
     W = g.st('board#463828'); D = g.st('beam#33271a'); K = g.st('blackiron#34343a'); R = g.st('rust#6e3a1c'); r0 = np.random.default_rng(6)
-    for i, x in enumerate((-.30, -.18, -.06, .06, .18, .30)): a, b = r0.random() * .05, 1.22 - r0.random() * .09 - (.12 if i == 5 else 0); g.add(box((.112, b - a, .040)), W, at=(x, (a + b) / 2, r0.random() * .008))
+    for i, x in enumerate((-.30, -.18, -.06, .06, .18, .30)): a, b = r0.random() * .05, 1.22 - r0.random() * .09 - (.12 if i == 5 else 0); g.add(box((.104, b - a, .040)), W, at=(x, (a + b) / 2, r0.random() * .008))
     for y in (.24, .62, .98): g.add(box((.70, .085, .030)), D, at=(0, y, -.036))
     for y in (.24, .98): g.add(box((.52, .055, .014)), K, at=(-.09, y, .028)); g.add(tube([(.17, y, .03), (.24, y, .03), (.27, y + .03, .03)], [.028, .02, .004], 6), K)
     g.add(tube([(0, .70, .03), (0, .70, .055)], [.055, .04], 9), R); g.add(tube([(.07 * S_(a), .63 + .07 * C(a), .065) for a in np.linspace(0, TURN, 13)], .013, 5, cap=False), R)                                              # knock, knock
@@ -30,10 +30,9 @@ def _(g):
 @thing('band_hatch')
 def _(g):
     """A cellar door, with what was behind it still on it."""
-    W = g.st('board#3c3d34'); D = g.st('beam#2b2a22'); K = g.st('blackiron#34343a'); R = g.st('rust#6e3a1c'); r0 = np.random.default_rng(6)
+    W = g.st('oak#3c3d34'); D = g.st('beam#2b2a22'); K = g.st('blackiron#34343a'); R = g.st('rust#6e3a1c'); r0 = np.random.default_rng(6)
     for i, x in enumerate((-.30, -.18, -.06, .06, .18, .30)): a, b = r0.random() * .05, 1.22 - r0.random() * .09 - (.12 if i == 5 else 0); g.add(box((.112, b - a, .040)), W, at=(x, (a + b) / 2, r0.random() * .008))
     for y in (.24, .62, .98): g.add(box((.70, .085, .030)), D, at=(0, y, -.036))
-    for sg in (-1, 1): g.add(tube([(sg * .31, .16, .034), (0, .61, .036), (-sg * .31, 1.06, .034)], [.034, .034, .034], 4, flat=.4), K)
     for y in (.24, .98): g.add(box((.52, .055, .014)), K, at=(-.09, y, .028)); g.add(tube([(.17, y, .03), (.24, y, .03), (.27, y + .03, .03)], [.028, .02, .004], 6), K)
     g.add(tube([(0, .70, .03), (0, .70, .055)], [.055, .04], 9), R); g.add(tube([(.07 * S_(a), .63 + .07 * C(a), .065) for a in np.linspace(0, TURN, 13)], .013, 5, cap=False), R)                                              # knock, knock
     for x, y in ((-.24, .24), (-.05, .24), (.11, .24), (-.24, .98), (-.05, .98), (.11, .98)): g.add(tube([(x, y, .03), (x, y, .046)], [.018, .008], 6), K)
@@ -76,7 +75,7 @@ def _(g):
 @thing('band_crown')
 def _(g):
     """Tin. He made it himself, and everybody has said how well it suits him."""
-    T = g.st('iron#77746a'); K = g.st('rust#6a3a1e')
+    T = g.st('iron#77746a'); K = g.st('iron#3a3630')
     for i in range(9):
         a = i / 9 * TURN; h = (.20, .13, .17)[i % 3]; x, z = S_(a), C(a); g.add(tube([(.15 * x, .02, .165 * z), (.158 * x, .07, .174 * z), (.175 * x, h, .19 * z)], [.054, .042, .006], 5, flat=.42), T if i % 4 else K)
     g.add(hoop(.152, .02, .016, 18, 5, 1.1), K)

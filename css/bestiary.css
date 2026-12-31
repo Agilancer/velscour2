@@ -1,0 +1,11 @@
+/* The bestiary (bestiary.html): what it has beside the armoury, whose sheet (css/armoury.css) lays out the rest. */
+.be-face { overflow: visible; } .be-face img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: cover; border-radius: 50%; }
+.be-find { flex: none; width: 100%; min-height: 44px; margin: 0; padding: 4px 12px; font: 400 17px/1.2 'Alegreya Sans', sans-serif; color: var(--bone); background: #0a0605; border: 5px solid transparent; border-image: url(../assets/ui/frame/chip.webp) 9 / 6px stretch; background-clip: padding-box; border-radius: 0; appearance: none; -webkit-appearance: none; user-select: text; -webkit-user-select: text; }
+.be-find::placeholder { color: #b39c78; opacity: 1; } .be-find:focus { outline: 2px solid var(--gold); outline-offset: -3px; } .be-find[hidden] { display: none; }
+.ar-in.foe { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); } .ar-tile img { position: absolute; inset: 7%; width: 86%; height: 86%; object-fit: cover; } .be-lord .cell { --q: #a9702f; }
+.be-other { top: calc(66px + var(--st)); } .be-left { left: calc(10px + var(--sl)); top: calc(50% - var(--sheet) / 2 - 20px); } .be-right { right: calc(10px + var(--sr)); top: calc(50% - var(--sheet) / 2 - 20px); }
+.bare .be-left, .bare .be-right { top: 46%; }
+:root { --sheet: calc(clamp(284px, 43vh, 430px) + var(--sb)); }
+@media (min-aspect-ratio: 1/1) { .be-left, .be-right { top: calc(50% - 40px); } .be-right { right: calc(var(--wide) + 12px + var(--sr)); } .bare .be-right { right: calc(12px + var(--sr)); } }
+@media (min-aspect-ratio: 1/1) and (min-height: 640px) { .ar-in.foe { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 16px 8px; } }
+@media (min-aspect-ratio: 1/1) and (min-height: 640px) { .ar-seg { max-height: 31vh; overflow-y: auto; } }

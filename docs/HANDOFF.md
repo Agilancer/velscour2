@@ -142,6 +142,8 @@ Everything is started from the root of the repository. Each file begins with a c
 ### Seeing (`tools/review`)
 **The armoury** (`armoury.html`, `src/ui/armoury.js`, `css/armoury.css`) is the owner's own way of looking: every hero, suit (whole or piece by piece), weapon and move on the game's bodies, rigs and materials, from the front, the side, near the face, either hand, the boots, or as in the game. **What it shows is kept in the address**: `armoury.html#hero=monk&suit=mendicant&move=swing1&t=0.300&at=handR&light=temple`. If the owner sends such a link, open the very same picture with it first. A skill is named in `move=` by its name (`move=Weeping Sky`). It shows how the body moves, not the lights and blasts of a skill (`fx.js`, `skills.sh` do that). A new class, suit, weapon or skill appears in it by itself, out of `classes.js`, `items.js`, `hands.js`, `skills.js`; a new kind of clip gets a plain name in its lists `FIGHT` and `HURT`. It keeps six suits nobody wears and lets go of the rest (`forget` in `core/glb.js`), or a phone would run full.
 
+**The bestiary** (`bestiary.html`, `src/ui/bestiary.js`, `css/bestiary.css`) is the same for the enemies: whom one meets, land by land, and every clip each of them has. The list is written by `node tools/bestiary.mjs` into `src/data/bestiary.js` (`--check` says whether it is up to date), the portraits by `node tools/review/foefaces.js` into `assets/ui/foes`. **After a new or a changed foe run both.** `src/ui/foeshow.js` puts an ordinary foe on the floor (its land's code through `bring()`, the crews of the siege and the sky with their coats, the Dead Rider with his rider); `src/ui/lordshow.js` lets the six great lords play their own fight scripts (`src/quest/great`) in a world where nothing answers. The address keeps enemy, move, moment, light and angle: `bestiary.html#foe=mourner&move=c_atk&t=0.310`. Keys: space, arrows (left and right the move, up and down the enemy), comma and full stop, H. Test: `bestiary.js`.
+
 | Tool | For |
 |---|---|
 | `judge.js <out> <model or class> ... [suit=] [clips=a,b\|none] [hands=1]` | **What the critics see**: four sides, face, game camera, phone size, walk, run, every deed in eight moments |
@@ -293,6 +295,8 @@ The owner looked at him in the before/after viewer (`node tools/review/compare.m
 Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's boot (`loll` in `rig.js`), seat before back, no weapon under a skull (`shove` in `body.js`). Still open from it: left haft over his mouth in `swing2`, Howl and Taunt alike, Grim Ward, Earthquake and Leap Attack alike, one leg in the air after Boulder Toss and Double Throw, the zigzag at the start of `swing5`, `guard` crosses only from in front.
 
 ## 10. Where everything stands
+
+**31 December, the bestiary** (`claude/adoring-euler-hzob4e`). `bestiary.html`, a page beside the game: 470 enemies and 7,989 moves (section 6). In the game itself two things were changed: `BOOK` in `src/world/shipyard.js` is exported, and the Kneeler and the Veil of Skin no longer throw when their plain `die` is played, as `unit.js` does when one of them is taken away dead (`src/lands/altar_beneath/beasts.js`). Not in it: effects, sounds, and the parts of four lair guardians that are built into their lairs (`MORE` in `bestiary.js` says so on the page).
 
 **31 December, the game goes on while it is hidden.** `src/away.js` is the whole of it; read [ENGINE.md](ENGINE.md#nobody-looks) before touching the loop, the sound's sleep or `stage.lost`. Test: `away.js` (parts side by side). Next: ask the owner how it went on the iPhone, for ten minutes with the phone locked. On WebGPU (`away.js part=desk gpu=webgpu`) everything is counted here but the brightness on return: the cloud container's software WebGPU draws the scene black from the first picture on, with the code before this work too, so that one reading wants a machine with a real card.
 
@@ -524,6 +528,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**The Deck Wraith is 19 cm high.** (31 December) `assets/models/v_keel_wraith.glb` measures 0.19 m from top to bottom and is drawn at that size in the game; everybody else of its kind is 40 cm or more. Found in the bestiary (`bestiary.html#foe=v_keel_wraith`). Look at `size` and `high` in `tools/blend/dawnwake.py` first. Not cured.
+
 **Hidden play (31 December):** not tried on a real phone. If iOS stops it all the same: look first whether `APP.away.lantern.e.paused` is true after leaving and whether `APP.audio.ac.state` is `interrupted`. A phone may still throw the page away for its memory; then it begins at the last save, at most twelve seconds old. After a gap of more than five seconds in which the page was stopped, that time is not made up.
 
 **The gestures of the Hollow are not approved.** (31 December) Round 32 sent most of them back; the cures were made and measured, round 33 was stopped before a verdict. Whoever goes on: hold round 33 with four critics, the physiologist among them, on fresh sheets. Not cured from round 32: Bastian sitting shows a dark hole in the red tabard (the model). `unique.mjs --all` says the same 66411 as on `main` (below).
@@ -740,6 +746,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**31 December, the bestiary.** The owner: "Could you please make an app I can run on my phone that will allow me to view every enemy in the game and every animation they have." Done (6 and 10). **Open:** nobody has tried it on a real phone; the Deck Wraith (11).
 
 **30 and 31 December, the people of the Hollow.** The owner: "Go through all the NPCs in Herrington Hollow, and add additional animations to them, especially the ones the main character interacts with. Make sure the animations have smooth transitions between them", a welcome by Homunculus for "the new adventurer to wake up without a memory" with "a bit more of an excited (good) conversation", "Use critics", "add the recordings to the NPCs if you can!", "Make sure you have a human physiology and movement critic look at these animations as well", then "Push PR and merge when done". Done (10) but for the critics' last word (11).
 

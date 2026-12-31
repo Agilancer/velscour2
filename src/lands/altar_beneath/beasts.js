@@ -30,7 +30,7 @@ export class Dragger extends Walker {
     this.fidget(dt, mw, st); this.act(dt, mw); const kk = this.k, r = ci.root * 3, i0 = id.hips * 3; this.jv += (-this.jerk * 130 - this.jv * 11 - kk[0] * .5) * h; this.jerk = clamp(this.jerk + this.jv * h, -14, 14);
     tp[i0] = cur[r] + this.dir[0] * this.lag; tp[i0 + 1] = cur[r + 1]; tp[i0 + 2] = cur[r + 2] + this.dir[1] * this.lag; const sl = ci.slab * 3; qEuler(this.lq, i0 / 3 * 4, cur[sl] + cur[ci.hips * 3], cur[sl + 1] + cur[ci.hips * 3 + 1], cur[sl + 2] + cur[ci.hips * 3 + 2]); this.fk(id.hips);
     for (let i = 0; i < this.n; i++) { const n = this.names[i]; if (i === id.hips || this.arms.has(i)) continue; const u = n === 'chest' ? .5 : n === 'spine' ? .4 : n === 'neck' ? .35 : 0; if (n === 'hat') { this.brim(dt, i); continue; } this.eul(i, kk[0] * u, 0, kk[1] * u * 1.2); this.fk(i); }
-    const F = down(this); if (F && this.layers.at(-1).name === 'dieB') this.aside(soft(0, .9, F)); else tp[id.loin * 3 + 1] = 0; if (F) bedded(this, dt, OVER[/^die(.)/.exec(this.layers.at(-1).name)[1]] || OVER.B, soft(.1, 1, F), false); else this.bed = null;
+    const F = down(this); if (F && this.layers.at(-1).name === 'dieB') this.aside(soft(0, .9, F)); else tp[id.loin * 3 + 1] = 0; if (F) bedded(this, dt, OVER[/^die(.)/.exec(this.layers.at(-1).name)?.[1]] || OVER.B, soft(.1, 1, F), false); else this.bed = null;
     for (const f of this.feet) f.held = this.cw[f.ci] > .3; this.tread(dt, st, { off: [0, .5], duty: [.77, .77], T, lift: [.42, .42], lead: .5 }, dph, go); for (const f of this.feet) this.arm(f, dt); for (const n of ['L', 'R']) { const i = id['fing' + n]; this.eul(i); this.fk(i); } if (id.hat !== undefined) dropped(this, dt, HAT, F); this.show(st);
   }
   /** On his back: his seat gives way, both knees fall over to the same side, and only the chest stays where it was. */
@@ -165,7 +165,7 @@ export class Veil extends Beast {
     for (const [b, g, i] of this.sides) { const c = ci[this.names[b]] * 3, a = TAU * (this.cyc - i * .165 - .14) + g * .35, vy = this.ago(i * .07 + .05, 2); cur[c + 2] += g * (S(a) * FAN[i] * k + clamp(-vy * 15, -26, 44) * (1 - sl * .5) * .8); this.over(b, low * .8, 2); }
     for (const n of ['neck', 'head', 'jaw']) { const b = id[n]; this.eul(b, n === 'jaw' ? 0 : K[0] * .5, 0, K[1] * .4); this.fk(b); }
     for (const [B] of this.arms) for (const [j, b] of B.entries()) { const c = ci[this.names[b]] * 3; cur[c] -= clamp(this.ago(j * .06, 2) * -14, -20, 40) * (1 - sl * .5); this.over(b, low * .8); }
-    const F = down(this); if (F) bedded(this, dt, LEATHER[/^die(.)/.exec(this.layers.at(-1).name)[1]] || LEATHER.B, soft(.3, 1, F), false); else this.bed = null; this.sc[id.weL] = 1 - .6 * (this.layers.at(-1)?.name === 'dieS' ? F : 0) /* the corner of the hem goes under */; this.show(st);
+    const F = down(this); if (F) bedded(this, dt, LEATHER[/^die(.)/.exec(this.layers.at(-1).name)?.[1]] || LEATHER.B, soft(.3, 1, F), false); else this.bed = null; this.sc[id.weL] = 1 - .6 * (this.layers.at(-1)?.name === 'dieS' ? F : 0) /* the corner of the hem goes under */; this.show(st);
   }
   /** Turns a bone, and a little more if its end would come to lie under the floor. ax: 0 about the way across, 2 about the way ahead. Which way it gives stays as it was until the bone plainly lies on the other side; else a piece that hangs straight down flutters. */
   over(b, low, ax = 0) {

@@ -75,6 +75,7 @@ node tools/tests/graces.mjs part=1/3               # the people of the Hollow go
 node tools/tests/bounds.mjs part=1/3               # could a body do that: shoulder, elbow, wrist, back, neck, hip and knee of everybody in the Hollow, Homunculus too, in every gesture and job (human.mjs does the heroes)
 node tools/tests/town.js                          # Herrington Hollow: shut all round, every keeper trades, the visit ends by itself
 node tools/tests/armoury.js classes=monk          # the owner's viewer (armoury.html): every suit, piece, weapon and move of a hero opens without a fault; no name: all twenty, eight minutes
+node tools/tests/bestiary.js part=1/4                  # the owner's viewer of the enemies (bestiary.html): every enemy and every move of each opens without a fault; part=page: tabs, search, slider, link. After a new or changed foe: node tools/bestiary.mjs, then node tools/review/foefaces.js (its portrait; ids=... to take one anew)
 . tools/meshy/env.sh; $PY tools/tests/paint.py <model>      # is it as dark, dull, rough and light on triangles as its kind? No name: all of them, a minute
 /opt/bl/venv/bin/python tools/forge/relief.py --check   # after building a model: --add <name>, or its creases are lit inside out
 . tools/meshy/env.sh; $PY tools/forge/pack.py --check   # every model lies packed (half the room, the page may weigh 1 GB); after a merge that brought models: --all

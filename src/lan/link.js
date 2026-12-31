@@ -1,17 +1,17 @@
 // Connect only to a known local name or private address, never probe an address range.
-import { PORT, VERSION, ALIAS, address } from './protocol.js';
+import { PORT, VERSION, ALIAS, LIMIT, address } from './protocol.js';
 
-import { canHost } from './device.js';
+import { hostSeats } from './device.js';
 
 export class Link {
-  constructor(host) { this.host=host; this.players=[]; }
+  constructor(host) { this.host=host; this.players=[]; this.cap=LIMIT; }
   send(m) {
     const ws=this.ws;
     if (ws?.readyState!==1 || (ws.bufferedAmount>65536 && ['frame','input'].includes(m.type))) return false;
     ws.send(JSON.stringify(m)); return true;
   }
   async find(text) {
-    if (this.host && !canHost()) throw Error('Join a game hosted on a desktop.');
+    if (this.host && hostSeats()<LIMIT) throw Error('Open the game on the desktop that runs the helper.');
     let previous;
     try { previous=localStorage.getItem('velscour2.lan'); } catch {}
     const here=location.port===String(PORT) ? location.hostname : null;

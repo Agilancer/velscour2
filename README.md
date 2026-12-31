@@ -7,9 +7,9 @@ Twenty classes, a world of 235 areas rolled anew every time, and a great deal of
 python3 -m http.server 8123     # then open http://localhost:8123
 ```
 
-[Local Network Multiplayer and encrypted backups](docs/LAN.md) · Select **Host a game** on a desktop. Up to seven guests can join using the code or QR invite.
+[Local Network Multiplayer and encrypted backups](docs/LAN.md) · Select **Host a game** on a desktop (8 players) or on an iPhone or iPad (4 players). Friends join using the code or QR invite.
 
-[Online Multiplayer](docs/ONLINE.md) · [Create an account or sign in](https://agilancer.github.io/velscour2/#online) to play solo, host a private or public party on desktop, join from any device or back up offline heroes.
+[Online Multiplayer](docs/ONLINE.md) · [Create an account or sign in](https://agilancer.github.io/velscour2/#online) to play solo, host a private or public party on a desktop, iPhone or iPad, join from any device or back up offline heroes.
 
 **Multiplayer reference** · [Player guide and troubleshooting](docs/ONLINE.md) · [Hosting and recovery](docs/online/OPERATIONS.md) · [Accounts and saves](docs/online/SAVES.md) · [Networking](docs/online/NETWORK.md) · [API](docs/online/API.md) · [Tests](docs/online/TESTING.md)
 

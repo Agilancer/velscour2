@@ -1,4 +1,4 @@
-// Guests render the desktop's world. Move immediately under a thumb, then ease toward
+// Guests render the host's world. Move immediately under a thumb, then ease toward
 // confirmed positions. A late packet replaces the previous target, never queues a simulation.
 import { SKILLS } from '../data/skills.js';
 import { EL } from '../data/elements.js';

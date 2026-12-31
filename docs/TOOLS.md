@@ -787,6 +787,13 @@ The browser here cannot be minimized, so the page is told that it is hidden: no 
 NOT tested by this, and by nothing else here: that iOS and Android really leave the page running. That needs a telephone.
 ```
 
+### `tools/tests/badge.js`
+
+```text
+The party badge in play lies on nothing: name, gauge, map, seals, sticks, dock and a guardian's bar, at nine sizes, with the longest name, eight players, a slow connection and a message.
+  node tools/tests/badge.js [out]     half a minute; with a folder it also takes pictures
+```
+
 ### `tools/tests/bal.sh`
 
 ```text
@@ -1517,6 +1524,18 @@ Measures how the pets move, in the running rig: node tools/tests/pets.mjs [only=
   pop    the fastest any limb turns from one sixtieth to the next, in degrees, through every gait, start, stop, turn, clip and blow (over 60 is a jump cut)
   sunk   how deep the lowest point of the body goes into the ground, and floats: how high above it it hangs while it should lie or stand on it, cm
   ms     what one update costs, thousandths of a second
+```
+
+### `tools/tests/phone-host.js`
+
+```text
+An iPhone or an iPad hosts four, against the local PHP service (needs php; docs/online/TESTING.md).
+  node tools/tests/phone-host.js part=hall|fight|room [device=iphone|ipad|land] [area=ruined_temple] [shots=<dir>]     each about a minute; run them side by side; with shots= it also takes pictures, and the hall then takes minutes
+  hall    the real menus: both offer hosting for four, the invitation goes out by the share sheet, the screen stays on, a page hidden in the hall keeps its room, three guests sit down and a fourth is turned away
+  fight   four heroes in one land; hidden it fights on and the guests go on getting pictures by the relay; whoever "Waits" tells the guests; what a step of the game costs with four heroes and with one
+  room    the room runs out while the phone sleeps: it stands open again under the same code, and somebody comes back in the middle of the fight
+The guests are real links with thumbs, without a page of their own (a guest's page: lan-lobby.js --online).
+NOT tested by this: that iOS keeps the page running behind another app, heat, Safari itself. That needs a telephone.
 ```
 
 ### `tools/tests/pickup.js`

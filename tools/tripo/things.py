@@ -86,11 +86,11 @@ def censer(b):
     return [IRON(), GOLD(), stuff('coals', (.85, .16, .02), (1., .48, .10), .9, 0, scale=(20, 20, 20), bump=.5)]
 
 
-def greataxe(b):
+def greataxe(b, low=-.85):
     """The gardener's axe: he was sent in with it to cut the hedge back, and the hedge has it now."""
-    P = crook(-.85, 1.15, 1.6); tube(b, P, np.linspace(.026, .032, 14), 9, mat=0)
+    P = crook(low, 1.15, 1.6); tube(b, P, np.linspace(.026, .032, 14), 9, mat=0)
     for s in (1, -1): o = [(s * .03, .74), (s * .10, .77), (s * .20, .72), (s * .33, .60), (s * .40, .66), (s * .425, .78), (s * .42, .92), (s * .385, 1.04), (s * .32, 1.12), (s * .20, 1.01), (s * .10, .96), (s * .03, .98)]; slab(b, o if s > 0 else o[::-1], .050, 1, bevel=.10)
-    turned(b, [(.034, .70), (.050, .72), (.052, .99), (.036, 1.02)], 10, 1); tube(b, [(0, 0, 1.12), (0, 0, 1.2), (.0, 0, 1.36)], [.03, .022, .002], 6, mat=1); L = wound(P, .040, 4.5, -.60, .72, 46); tube(b, L, [.011] * 47, 5, mat=2); thorns(b, L, .045, 3, 2)
+    turned(b, [(.034, .70), (.050, .72), (.052, .99), (.036, 1.02)], 10, 1); tube(b, [(0, 0, 1.12), (0, 0, 1.2), (.0, 0, 1.36)], [.03, .022, .002], 6, mat=1); L = wound(P, .040, 4.5, max(-.60, low + .1), .72, 46); tube(b, L, [.011] * 47, 5, mat=2); thorns(b, L, .045, 3, 2)
     return [WOOD(), stuff('rust', (.030, .018, .013), (.19, .105, .060), .72, .45, scale=(5, 5, 5), bump=.6), stuff('briar', (.012, .012, .008), (.060, .055, .030), .85, 0, scale=(9, 9, 3), bump=.6)]
 
 
@@ -132,7 +132,7 @@ def thighsabre(b):
     tube(b, [(.03, 0, .27), (.12, 0, .22), (.150, 0, .06), (.125, 0, -.12), (.05, 0, -.24)], [.016, .015, .014, .014, .012], 6, mat=1, flat=1.6); return [BONE(), IRON(stain=((.10, .050, .024), .95, .30)), stuff('tar', (.010, .008, .007), (.055, .042, .032), .75, 0, scale=(20, 20, 20), bump=.7)]
 
 
-def anchor(b):
+def anchor(b, links=4):
     """A ship's anchor, and he swings it by the shank: two flukes, an oak stock, shells, a few links of what held it."""
     tube(b, [(0, 0, -.62), (0, 0, -.30), (0, 0, .30), (0, 0, .90), (0, 0, 1.30)], [.034, .032, .034, .046, .062], 8, mat=0)
     for s in (1, -1):
@@ -140,7 +140,7 @@ def anchor(b):
     tube(b, [(0, -.40, -.42), (0, -.22, -.42), (0, 0, -.42), (0, .22, -.42), (0, .40, -.42)], [.030, .044, .052, .044, .030], 7, mat=1)
     for y in (-.24, .24): tube(b, [(0, y - .02, -.42), (0, y + .02, -.42)], [.052, .052], 8, mat=0)
     tube(b, [(.075 * math.cos(a), 0, -.68 + .075 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 13)], [.016] * 13, 5, mat=0)
-    for i in range(4): c = Vector((.01 * i, .02 * i, -.79 - i * .085)); e = i % 2; tube(b, [c + Vector((.030 * math.cos(q) * (1 - e), .030 * math.cos(q) * e, .056 * math.sin(q))) for q in np.linspace(0, 2 * math.pi, 9)], [.011] * 9, 4, mat=0)
+    for i in range(links): c = Vector((.01 * i, .02 * i, -.79 - i * .085)); e = i % 2; tube(b, [c + Vector((.030 * math.cos(q) * (1 - e), .030 * math.cos(q) * e, .056 * math.sin(q))) for q in np.linspace(0, 2 * math.pi, 9)], [.011] * 9, 4, mat=0)
     g = np.random.default_rng(8)
     for i in range(16): a = g.uniform(-1.5, 1.5); r = g.uniform(.018, .034); p = Vector((.60 * math.sin(a), g.choice([-1, 1]) * .045, .74 + .58 * math.cos(a))) if i < 11 else Vector((g.choice([-1, 1]) * .036, g.uniform(-.02, .02), g.uniform(.35, 1.1))); turned(b, [(r, p.z - .012), (r * .8, p.z + .010), (r * .3, p.z + .018)], 6, 2, x=p.x, y=p.y)
     return [stuff('searust', (.022, .014, .011), (.17, .085, .045), .8, .35, scale=(5, 5, 5), bump=.8), WOOD(), stuff('shell', (.13, .125, .10), (.42, .40, .33), .85, 0, scale=(12, 12, 12), bump=.6)]
@@ -175,11 +175,11 @@ def spade(b):
     return [WOOD(), IRON(stain=((.060, .036, .018), 1.20, 1.48)), GOLD()]
 
 
-def feller(b):
+def feller(b, low=-.95):
     """The axe he came with. The handle has taken root in him since, and the blade has bark on its cheeks."""
-    P = [(.05 * math.sin((z + .95) * 1.35) * (1 if z > -.4 else 1.0), .012 * math.sin(z * 4), z) for z in np.linspace(-.95, 1.22, 16)]; tube(b, P, np.linspace(.034, .040, 16), 9, mat=0); x0 = P[-3][0]
+    P = [(.05 * math.sin((z + .95) * 1.35) * (1 if z > -.4 else 1.0), .012 * math.sin(z * 4), z) for z in np.linspace(low, 1.22, 16)]; tube(b, P, np.linspace(.034, .040, 16), 9, mat=0); x0 = P[-3][0]
     o = [(x0 + .02, .86), (x0 + .14, .87), (x0 + .28, .78), (x0 + .44, .62), (x0 + .52, .66), (x0 + .565, .82), (x0 + .57, 1.00), (x0 + .53, 1.18), (x0 + .46, 1.31), (x0 + .36, 1.22), (x0 + .24, 1.12), (x0 + .12, 1.10), (x0 + .02, 1.13)]; slab(b, o, .070, 1, bevel=.12); slab(b, [(x0 - .02, .88), (x0 - .02, 1.12), (x0 - .15, 1.10), (x0 - .17, 1.0), (x0 - .15, .90)], .095, 1, bevel=.10); turned(b, [(.044, .84), (.058, .86), (.058, 1.14), (.044, 1.16)], 9, 1, x=x0)
-    for k, (tw, z0, z1, r) in enumerate(((2.6, -.70, .80, .014), (-2.1, -.55, 1.05, .011), (1.7, .10, 1.24, .012))): L = wound(P, .046, tw, z0, z1, 30); L = [Vector(p) + Vector((.006 * math.sin(i * 1.7 + k), .006 * math.cos(i * 2.1), 0)) for i, p in enumerate(L)]; tube(b, L, np.linspace(r, r * .55, 31), 5, mat=2)
+    for k, (tw, z0, z1, r) in enumerate(((2.6, -.70, .80, .014), (-2.1, -.55, .84, .011), (1.7, .10, .82, .012))): L = wound(P, .043, tw, max(z0, low + .06), z1, 30); L = [Vector(p) + Vector((.006 * math.sin(i * 1.7 + k), .006 * math.cos(i * 2.1), 0)) for i, p in enumerate(L)]; tube(b, L, np.linspace(r, r * .55, 31), 5, mat=2)
     for k in range(5): z = .90 + .055 * k; s = 1 if k % 2 else -1; tube(b, [(x0 + .01, s * .045, z), (x0 + .13, s * .046, z + .015 * (k - 2)), (x0 + .24 + .02 * k, s * .040, z + .035 * (k - 2)), (x0 + .32 + .02 * k, s * .028, z + .05 * (k - 2))], [.013, .011, .008, .001], 4, mat=2)
     return [WOOD(), stuff('axerust', (.026, .018, .014), (.155, .10, .068), .7, .5, scale=(5, 5, 5), bump=.7), stuff('root', (.022, .014, .009), (.105, .070, .042), .9, 0, scale=(9, 9, 3), bump=.8)]
 
@@ -271,12 +271,72 @@ def tail_blade(b, a, z, long, wide, mat='iron'):
     b.faces.new(L[0][::-1]); b.faces.new(L[2]); tube(b, [B_((a[0], a[1], a[2] + .10)), B_((a[0], a[1], a[2] - .06))], [.030, .034], 8, mat=1); return [KINDS[mat](), KINDS['rope']()]
 
 
-BUILT = dict(peel=peel, crozier=crozier, censer=censer, greataxe=greataxe, oathsword=oathsword, mothstaff=mothstaff, halberd=halberd, thighsabre=thighsabre, anchor=anchor, stormlamp=stormlamp, slate=slate, spade=spade, feller=feller, spikes=spikes, coils=coils, horns=horns, disc=disc, candles=candles, tail_blade=tail_blade)
+SACK = lambda **k: stuff('sacking', (.060, .046, .030), (.27, .215, .140), .95, 0, scale=(26, 26, 9), bump=.55, **k)
+ROPE = lambda: stuff('hemp', (.055, .038, .020), (.24, .175, .100), .9, 0, scale=(30, 30, 30), bump=.8)
+ringed = lambda b, z, rx, ry, r, mat, cx=0., cy=0., n=18, wob=.0: tube(b, [(cx + rx * math.cos(2 * math.pi * k / n), cy + ry * math.sin(2 * math.pi * k / n), z + wob * math.sin(2 * math.pi * k / n + 1)) for k in range(n + 1)], [r] * (n + 1), 5, cap=False, mat=mat)
 
 
-def taken(name, long):
+def swaddled(b, up=1, sling=(-.36, .36), high=.27):
+    """Somebody sewn into sacking and tied round, who was not dead long: bare feet out at one end, the head a tied bag at the other. Lies along z, head up; the toes look to -y. up: which side (x) the ropes go up on, sling: where they hold."""
+    P = [(-.70, .070, .060), (-.62, .090, .080), (-.48, .112, .098), (-.30, .108, .100), (-.20, .130, .112), (0, .175, .135), (.12, .188, .140), (.26, .165, .125), (.42, .200, .140), (.54, .215, .132), (.62, .150, .110), (.67, .072, .070), (.72, .088, .092), (.80, .112, .120), (.88, .108, .118), (.94, .075, .085), (.975, .030, .035)]
+    n = 16; L = []
+    for i, (z, rx, ry) in enumerate(P): sag = .035 * math.cos((z - .05) * 3.6); L.append([b.verts.new((-up * sag + rx * math.cos(a) * w, ry * math.sin(a) * w, z)) for a, w in ((2 * math.pi * k / n, 1 + .045 * math.sin(k * 2.4 + i * 1.3) + .03 * math.sin(k * 5 + i * 2.2)) for k in range(n))])
+    for r, s in zip(L, L[1:]):
+        for k in range(n): f = b.faces.new((r[k], r[(k + 1) % n], s[(k + 1) % n], s[k])); f.smooth = True
+    for r, w in ((L[0], -1), (L[-1], 1)): b.faces.new(r if w < 0 else r[::-1])
+    for z, rx, ry in ((-.60, .098, .088), (-.565, .100, .090), (-.24, .122, .110), (.18, .184, .140), (.215, .180, .137), (.575, .200, .132), (.668, .080, .078), (.688, .080, .078)): ringed(b, z, rx, ry, .011, 1, cx=-up * .035 * math.cos((z - .05) * 3.6), wob=.012)
+    for z in sling: ringed(b, z, high * .5 + .11, .165, .014, 1, cx=up * (high * .5 - .06), wob=.02); ringed(b, z + .03, high * .5 + .11, .163, .012, 1, cx=up * (high * .5 - .06), wob=-.015)
+    for s in (-1, 1):                                                       # the feet, one fallen outwards more than the other
+        x = s * .045; o = s * (.030 if s > 0 else .055); tube(b, [(x, 0, -.64), (x * 1.1, .004, -.73), (x * 1.15, .022, -.785)], [.040, .031, .034], 9, mat=2); tube(b, [(x * 1.15, .038, -.785), (x * 1.15 + o * .2, -.02, -.792), (x * 1.15 + o * .6, -.085, -.785), (x * 1.15 + o, -.130, -.778)], [.026, .033, .034, .026], 9, mat=2)
+        for k in range(5): q = (k - 2) * .0125; a = x * 1.15 + o + q; tube(b, [(a, -.125, -.780 + .003 * abs(k - 2)), (a + q * .25, -.152 + .005 * abs(k - (0 if s > 0 else 4)), -.779), (a + q * .35, -.170 + .006 * abs(k - (0 if s > 0 else 4)), -.783)], [.0095, .0090, .0060], 5, mat=2)
+    return [SACK(stain=((.050, .012, .008), .60, 1.05)), ROPE(), stuff('coldskin', (.085, .082, .086), (.31, .275, .245), .55, 0, scale=(9, 9, 9), bump=.25)]
+
+
+def fringe(b, rows, mat='moss', seed=4):
+    """Rags on a hem, told in metres of the body: rows of (y, rx, rz, z of the middle, how many, how long, how wide, [from, to in degrees, 0 ahead]). Each hangs from the skin as a strip that tapers, frayed, no two of one length."""
+    q = np.random.default_rng(seed)
+    for y, rx, rz, cz, n, long, wide, *arc in rows:
+        a0, a1 = arc[0] if arc else (0, 360)
+        for k in range(n):
+            a = math.radians(a0 + (a1 - a0) * (k + q.uniform(.2, .8)) / n); d = np.array([math.sin(a), 0, math.cos(a)]); e = np.array([math.cos(a), 0, -math.sin(a)]); c = np.array([0, y, cz]) + d * [rx, 0, rz]; l = long * q.uniform(.45, 1.15); w = wide * q.uniform(.6, 1.25); L = []
+            for t, g in ((0, 1.), (.35, .95), (.7, .62), (1., .12)): m = c + d * (.012 + .020 * math.sin(t * 2.6)) + e * (w * .5 * q.uniform(-.35, .35) * t) - [0, l * t, 0]; L.append([b.verts.new(B_(m - e * w * g / 2)), b.verts.new(B_(m + d * .010)), b.verts.new(B_(m + e * w * g / 2)), b.verts.new(B_(m - d * .006))])
+            for r, s in zip(L, L[1:]):
+                for i in range(4): f = b.faces.new((r[i], r[(i + 1) % 4], s[(i + 1) % 4], s[i])); f.smooth = True
+            b.faces.new(L[-1]); b.faces.new(L[0][::-1])
+    return [dict(moss=lambda: stuff('hangmoss', (.020, .026, .012), (.105, .120, .050), .95, 0, scale=(30, 30, 6), bump=.9), rag=lambda: stuff('hangrag', (.020, .015, .011), (.12, .090, .062), .95, 0, scale=(24, 24, 7), bump=.8), root=lambda: stuff('hangroot', (.028, .018, .011), (.13, .090, .055), .9, 0, scale=(20, 20, 5), bump=.9))[mat]()]
+
+
+def strands(b, lines, mat='root', sides=6):
+    """Roots, canes or cords that lie on a body, told in metres of the body: lines of (points, thick at the start, thick at the end). bone='skin': they bend with what they lie on."""
+    for P, r0, r1 in lines: tube(b, [B_(p) for p in P], np.linspace(r0, r1, len(P)), sides, mat=0)
+    return [dict(root=lambda: stuff('paleroot', (.050, .036, .024), (.32, .255, .175), .92, 0, scale=(9, 9, 9), bump=.9), cane=lambda: stuff('cane', (.012, .012, .008), (.070, .058, .032), .85, 0, scale=(9, 9, 9), bump=.7))[mat]()]
+
+
+def deadtree(b, k=1., seed=7):
+    """A dead tree that has come up out of somebody's back: a trunk as thick as an arm, forked once, bare, and the last few leaves are red."""
+    q = np.random.default_rng(seed); ends = []
+    def limb_(P, r): P = [Vector(p) * k for p in P]; tube(b, P, r, 8 if r[0] > .06 else 5, mat=0); return P
+    T = limb_([(0, .04, -.22), (0, 0, 0), (.035, .02, .32), (.10, 0, .66), (.075, -.03, .98), (.10, 0, 1.16)], [.21, .165, .130, .118, .112, .100])
+    A = limb_([(.09, 0, 1.08), (.22, .02, 1.34), (.27, .07, 1.66), (.41, .04, 1.98), (.44, .10, 2.28), (.56, .08, 2.55)], [.088, .076, .058, .044, .028, .006]); B = limb_([(.10, 0, 1.06), (-.05, .03, 1.30), (-.20, -.02, 1.52), (-.25, .05, 1.84), (-.42, .02, 2.10), (-.45, .06, 2.40)], [.092, .078, .060, .044, .028, .006])
+    for P, w in ((A, 1), (B, -1)):
+        ends.append(P[-1])
+        for i, side in ((2, 1), (2, -1), (3, 1), (4, -1)):
+            a = P[i]; d = Vector((side * q.uniform(.5, .9), q.uniform(-.7, .7), q.uniform(.25, .75))); m = a + d * .22 * k; e = m + Vector((d.x * .15, d.y * .2, q.uniform(.18, .36))) * k; tube(b, [a, m, e], [.026, .017, .004], 4, mat=0); ends.append(e); f = m + Vector((d.x * .25, d.y * .1, .06)) * k; tube(b, [m, f], [.012, .003], 4, mat=0); ends.append(f)
+    a = T[3]; tube(b, [a, a + Vector((.22, .05, .05)) * k, a + Vector((.30, .06, .24)) * k], [.05, .032, .02], 6, mat=0)          # a bough that somebody has broken off
+    for i, e in enumerate(ends):
+        if i % 2 and i > 4: continue
+        for j in range(2 if i % 3 else 1):
+            d = Vector((q.uniform(-1, 1), q.uniform(-1, 1), q.uniform(-1.2, .1))).normalized(); s = d.cross(Vector((.3, 1, .2))).normalized(); n = d.cross(s); l = q.uniform(.10, .16) * k; c = [e, e + d * l * .4 + s * l * .42, e + d * l, e + d * l * .4 - s * l * .42]; V = [b.verts.new(x) for x in c]; u, v = b.verts.new(e + d * l * .45 + n * .012), b.verts.new(e + d * l * .45 - n * .006)
+            for h in range(4): b.faces.new((V[h], V[(h + 1) % 4], u)).material_index = 1; b.faces.new((V[(h + 1) % 4], V[h], v)).material_index = 1
+    return [stuff('deadbark', (.045, .034, .024), (.29, .235, .170), .93, 0, scale=(9, 9, 2.4), bump=1.), stuff('redleaf', (.10, .008, .006), (.42, .040, .020), .8, 0, scale=(9, 9, 9), bump=.3)]
+
+
+BUILT = dict(strands=strands, deadtree=deadtree, swaddled=swaddled, fringe=fringe, peel=peel, crozier=crozier, censer=censer, greataxe=greataxe, oathsword=oathsword, mothstaff=mothstaff, halberd=halberd, thighsabre=thighsabre, anchor=anchor, stormlamp=stormlamp, slate=slate, spade=spade, feller=feller, spikes=spikes, coils=coils, horns=horns, disc=disc, candles=candles, tail_blade=tail_blade)
+
+
+def taken(name, long, pose=None):
     """One of the game's own models, with its three pictures; grip where the game holds it."""
-    sys.path[:0] = [os.path.join(ROOT, 'tools', 'meshy'), os.path.join(ROOT, 'tools', 'borrow')]; import monsters; m = monsters.fetch(name); V, UV, F = m['V'], m['UV'] % 1.0000001, m['F']; ex = next((z['extras'] for z in m['G'].g['nodes'] if 'extras' in z), {}); F = F[:ex['lods'][0][1] // 3] if ex.get('lods') else F; use = np.unique(F); mp = np.full(len(V), -1); mp[use] = np.arange(len(use)); V, UV, F = V[use], UV[use], mp[F]; k = long / np.ptp(V[:, 1]) if long else 1.; me = bpy.data.meshes.new(name); me.from_pydata((V @ np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]]) * k).tolist(), [], F.tolist()); me.uv_layers.new(name='u'); me.uv_layers[0].data.foreach_set('uv', np.column_stack([UV[:, 0], 1 - UV[:, 1]])[F.reshape(-1)].astype(np.float32).reshape(-1)); me.polygons.foreach_set('use_smooth', np.ones(len(F), bool))
+    sys.path[:0] = [os.path.join(ROOT, 'tools', 'meshy'), os.path.join(ROOT, 'tools', 'borrow')]; import monsters; m = monsters.fetch(name); V, UV, F = m['V'], m['UV'] % 1.0000001, m['F']; V = beastthings.limp(m, pose) if pose else V; ex = next((z['extras'] for z in m['G'].g['nodes'] if 'extras' in z), {}); F = F[:ex['lods'][0][1] // 3] if ex.get('lods') else F; use = np.unique(F); mp = np.full(len(V), -1); mp[use] = np.arange(len(use)); V, UV, F = V[use], UV[use], mp[F]; k = long / np.ptp(m['V'][:, 1]) if long else 1.; me = bpy.data.meshes.new(name); me.from_pydata((V @ np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]]) * k).tolist(), [], F.tolist()); me.uv_layers.new(name='u'); me.uv_layers[0].data.foreach_set('uv', np.column_stack([UV[:, 0], 1 - UV[:, 1]])[F.reshape(-1)].astype(np.float32).reshape(-1)); me.polygons.foreach_set('use_smooth', np.ones(len(F), bool))
     mt = bpy.data.materials.new(name); mt.use_nodes = True; t = mt.node_tree; p = t.nodes['Principled BSDF']; B, O, H = monsters.paper(m, 1024)
     def pic(a, tag, space):
         im = bpy.data.images.new(name + tag, 1024, 1024, float_buffer=False); im.colorspace_settings.name = space; im.pixels.foreach_set(np.dstack([a[::-1], np.ones((1024, 1024, 1), np.float32)]).astype(np.float32).reshape(-1)); im.update(); n = t.nodes.new('ShaderNodeTexImage'); n.image = im; return n
@@ -287,10 +347,14 @@ def place(t):
     """The thing of one line of the book, where it belongs, light and heavy (the light one is the same body without its fine relief)."""
     if 'make' in t:
         me = bpy.data.meshes.new(t['make']); b = bmesh.new(); mats = BUILT[t['make']](b, **t.get('args', {})); b.normal_update(); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(me); b.free(); [me.materials.append(m) for m in mats]
-    else: me = taken(t['take'], t.get('long'))
+    else: me = taken(t['take'], t.get('long'), t.get('pose'))
     up = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float); g = lambda v: Vector(up @ np.array(v, float)); z = g(t['along']).normalized(); f = g(t.get('face', (0, 0, 1))); y = -(f - z * f.dot(z)).normalized(); x = y.cross(z); k = t.get('scale', 1.); M = Matrix((( *(x * k), 0), (*(y * k), 0), (*(z * k), 0), (0, 0, 0, 1))).transposed(); M.translation = g(t['at']); out = []
     for tag in ('heavy', 'light'):
         q = me.copy() if tag == 'light' else me; o = bpy.data.objects.new(f"{t.get('make', t.get('take'))}_{tag}", q); bpy.context.collection.objects.link(o)
         if tag == 'light' and t.get('tris') and len(q.polygons) > t['tris']: d = o.modifiers.new('d', 'DECIMATE'); d.ratio = t['tris'] / len(q.polygons); bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.modifier_apply(modifier='d')
         o.data.transform(M) if tag == 'light' else setattr(o, 'matrix_world', M); out.append(o)
     return out
+
+
+import beastthings  # noqa: E402  what the beasts carry is written down there; it uses the tools of this page
+BUILT.update(beastthings.BUILT)

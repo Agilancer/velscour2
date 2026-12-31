@@ -17,7 +17,7 @@ export const FOES = foes({
 export const moves = people({
   v_keel_plank: { gait: 'burden', idle: 'heavy', R: 'cleaver', atk: 'chop', atk2: 'bash', cast: 'slam', weight: 1, feel: 'heavy', hurts: 'load' },
   v_keel_topman: { gait: 'scuttle', idle: 'twitch', R: 'hook', L: 'hook', atk: 'rake', atk2: '~hew', cast: 'leap', weight: 0, feel: 'lithe', hurts: 'whip', rise: 'drag' },
-  v_keel_marrow: { gait: 'march', idle: 'proud', R: 'sword', L: 'swing', atk: 'hew', atk2: '~mow', cast: 'call', weight: 2, feel: 'iron', hurts: 'heavy', boss: 1, skirt: 1, rise: 'plank' },
+  v_keel_marrow: { gait: 'march', idle: 'proud', R: 'sword', L: 'swing', atk: '~heave+~war1@1.03', atk2: 'knee+war2@.83', cast: 'call', weight: 2, feel: 'iron', hurts: 'heavy', boss: 1, skirt: 1, rise: 'plank', falls: 'B B3,F F4,S3 S2' },
 }, quick({ v_keel_wraith: ghost({ temper: 'heavy', speed: 3, atk: 'claw', atk2: 'reach', cast: 'gather' }) }));
 export const VOICES = voices({ keel_plank: 'man deep rough slow wood', keel_wraith: 'ghost low wet soft water', keel_topman: 'man high dry quick wind', keel_marrow: 'giant hollow loud rough bone fire' });
 export const ONLY = rule({ guns: { kind: 'thing', of: 'smoke', does: 'sweep', by: ['v_keel_gun'], n: 9, r: 5.5, min: 2, rest: 16, good: [.35, 1.2, .7], edge: [2.6, 1.5, .6], says: ['Your gun. Their problem'] } }, { says: ['He breaks his own leg for you, and drinks it', 'Both ships are firing. He gave the order'] });

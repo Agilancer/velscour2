@@ -329,14 +329,14 @@ def closed(V, F, gone):
 
 
 def chained(V, W, bn, at, kin, tips, own, L):
-    """What hangs gets bones of its own: {name: dict(on=the bone it hangs from, line=[root, ..., end], box=((x0, x1), (y0, y1), (z0, z1)) or own=n, soft=metres over which it takes over)}; the bones are hng<name>1.. (hangs of quickfolk.js)."""
+    """What hangs gets bones of its own: {name: dict(on=the bone it hangs from, line=[root, ..., end], box=((x0, x1), (y0, y1), (z0, z1)) or own=n, soft=metres over which it takes over, rear=((y, z), ...): only what lies behind this line, bow=and so much further forward for every metre to the side, ease=it shares with its neighbours to both sides, so far)}; the bones are hng<name>1.. (hangs of quickfolk.js)."""
     for n, c in L.items():
         P = [np.array(p, float) for p in c['line']]; k = len(P) - 1; names = [f'hng{n}{i + 1}' for i in range(k)]
         for i, b in enumerate(names): bn.append(b); at[b] = P[i]; kin[b] = names[i - 1] if i else c['on']
         tips[names[-1]] = P[-1]; W = np.column_stack([W, np.zeros((len(V), k))]); s = np.r_[0, np.cumsum([np.linalg.norm(b - a) for a, b in zip(P, P[1:])])]; best, u = np.full(len(V), 9.), np.zeros(len(V))
         for i in range(k): d = P[i + 1] - P[i]; t = np.clip((V - P[i]) @ d / (d @ d), 0 if i else -9, 1 if i < k - 1 else 9); e = np.linalg.norm(V - P[i] - d * np.clip(t, 0, 1)[:, None], axis=1); m = e < best; best[m], u[m] = e[m], (s[i] + t * (s[i + 1] - s[i]))[m]
         if 'own' in c: m = own == c['own'] + 1; g = np.where(m, 1., 0.)
-        else: b = np.array(c['box'], float); m = (own == 0) & (V > b[:, 0]).all(1) & (V < b[:, 1]).all(1) & (best < c.get('r', 9)); g = np.where(m, np.clip(u / c.get('soft', .12), 0, 1), 0.); g = g * g * (3 - 2 * g)
+        else: b = np.array(c['box'], float); m = (own == 0) & (V > b[:, 0]).all(1) & (V < b[:, 1]).all(1) & (best < c.get('r', 9)); m = m & (V[:, 2] < np.interp(V[:, 1], *np.array(c['rear'], float).T) + c.get('bow', 0) * np.abs(V[:, 0])) if 'rear' in c else m; g = np.where(m, np.clip(u / c.get('soft', .12), 0, 1), 0.); g = g * g * (3 - 2 * g); g = g * np.clip((c['ease'] - np.abs(V[:, 0] - P[0][0])) / c['ease'] * 2, 0, 1) if 'ease' in c else g
         z = np.clip(np.interp(u, (s[:-1] + s[1:]) / 2, np.arange(k)), 0, k - 1); a = np.floor(z).astype(int); r = z - a; W[:, :-k] *= 1 - g[:, None]; j = np.arange(len(V)); W[j, len(bn) - k + a] += g * (1 - r); W[j, len(bn) - k + np.minimum(a + 1, k - 1)] += g * r; print(f'  {n}: {int(m.sum())} corners on {k} bones of their own')
     return W
 
@@ -364,18 +364,39 @@ def shaped(V, N, W, bn, at, kin, tips, S):
     return X, M / (np.linalg.norm(M, axis=1, keepdims=True) + 1e-9), new, {b: new[b] + k[b] * (p - at[b]) for b, p in tips.items()}
 
 
+def moved(V, N, own, L):
+    """A part set right before anything gets bones: tusks shortened and turned out, antlers made larger, a belly drawn out. Each: where (box ((x0, x1), (y0, y1), (z0, z1)) or egg ((x, y, z), (rx, ry, rz)), soft), about which point, turn (degrees about x, y, z), k (larger by, one number or three), shift, point (axis, from, to, k): the other two axes narrow to k from here to there; both: the right side too, in the mirror; own: which things, one or a list (0: the body)."""
+    st = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a + 1e-9), 0, 1))
+    for t in L:
+        for g in ((1, -1) if t.get('both') else (1,)):
+            m, s = np.array([g, 1., 1.]), t.get('soft', .04); X = V * m; w = np.isin(own, t.get('own', 0)).astype(float)
+            if 'box' in t:
+                for i, (a, b) in enumerate(t['box']): w *= st(a - s, a + s, X[:, i]) * st(b + s, b - s, X[:, i])
+            if 'egg' in t: w *= st(1 + t.get('soft', .25), 1, np.linalg.norm((X - t['egg'][0]) / t['egg'][1], axis=1))
+            c, k = np.array(t['about'], float), np.ones(3) * t.get('k', 1); q = X - c; kk = np.tile(k, (len(V), 1))
+            if 'point' in t: ax, a, b, e = t['point']; f = 1 + (e - 1) * st(a, b, X[:, ax]); kk[:, [i for i in range(3) if i != ax]] *= f[:, None]
+            R = about(*t.get('turn', (0, 0, 0))); P = c + (q * kk) @ R.T + np.array(t.get('shift', (0, 0, 0)), float); M = (N * m / kk) @ R.T; M /= np.linalg.norm(M, axis=1, keepdims=True) + 1e-9
+            V = V + w[:, None] * (P * m - V); N = N + w[:, None] * (M * m - N); N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9
+    return V, N
+
+
 def make(name, r=None):
     from bodies import BODIES
     r = r or BODIES[name]; d = dict(np.load(os.path.join(RAW, r.get('from', name), 'low.npz'))); V, N, UV, F = d['V'].astype(float), d['N'].astype(float), d['UV'].astype(float), d['F']; d.setdefault('own', np.zeros(len(V), int)); S = d['base'].shape[0]; V, N = yaw(V, r['turn']), yaw(N, r['turn']); d['norm'] = yaw(d['norm'].astype(float).reshape(-1, 3), r['turn']).reshape(S, S, 3)
     V0 = V.copy()
-    for (x0, x1), (y0, y1), (z0, z1), to, *ax in r.get('press', ()): ax = ax[0] if ax else 1; m = (V > (x0, y0, z0)).all(1) & (V < (x1, y1, z1)).all(1); V[m, ax] = to + (V[m, ax] - to) * .08          # what a beast need not show
-    Sh = sheets(d, S, V, N, UV, F); two = r['kind'] == 'man'; many = r['kind'] == 'crawler'; bird = r['kind'] == 'flyer'; bn, at, kin, tips, W, spec = hold(name, V, F[(own := d['own'])[F[:, 0]] == 0], lambda Fl: crawl(r['crawler'], V) if many else fly(r['flyer'], V) if bird else (man if two else quad)(r[r['kind']] if two else easy(r['quad'], V, F), Fl)); th = r.get('things', ())
+    for (x0, x1), (y0, y1), (z0, z1), to, *ax in r.get('press', ()): ax = ax[0] if ax else 1; m = (d['own'] == 0) & (V > (x0, y0, z0)).all(1) & (V < (x1, y1, z1)).all(1); V[m, ax] = to + (V[m, ax] - to) * .08          # what a beast need not show
+    Sh = sheets(d, S, V, N, UV, F); V, N = moved(V, N, d['own'], r['moved']) if 'moved' in r else (V, N); two = r['kind'] == 'man'; many = r['kind'] == 'crawler'; bird = r['kind'] == 'flyer'; bn, at, kin, tips, W, spec = hold(name, V, F[(own := d['own'])[F[:, 0]] == 0], lambda Fl: crawl(r['crawler'], V) if many else fly(r['flyer'], V) if bird else (man if two else quad)(r[r['kind']] if two else easy(r['quad'], V, F), Fl)); th = r.get('things', ())
     th = [dict(t, bone='load') if t['bone'][:5] == 'load:' else t for t in th]; back = [t['bone'][5:] for t in r.get('things', ()) if t['bone'][:5] == 'load:']          # 'load:chest': what comes off when he falls (src/anim/load.js) has one bone of its own, in the middle of all such things
     if back: m = np.isin(own, [i + 1 for i, t in enumerate(th) if t['bone'] == 'load']); at['load'] = (V[m].min(0) + V[m].max(0)) / 2; tips['load'] = at['load'] + [0, .1, 0]; kin['load'] = back[0]; bn = [*bn, 'load']; W = np.column_stack([W, np.zeros(len(V))])
     for i, t in enumerate(th): W[own == i + 1] = grown(V, F, W, own, i + 1, t['bone'] == 'root') if t['bone'] in ('root', 'skin') else np.eye(len(bn))[bn.index(t['bone'])]
+    for i, t in enumerate(th):
+        if 'but' in t: m = np.flatnonzero(own == i + 1); no = [j for j, b in enumerate(bn) if b.startswith(tuple(t['but'].split()))]; w = W[m]; w[:, no] = 0; w[w.sum(1) < .02, bn.index(t.get('else', 'spine'))] = 1; W[m] = w / w.sum(1, keepdims=True)          # a cloth that hangs beside a leg does not walk with it
     for (x0, x1), (y0, y1), (z0, z1), b in r.get('stiff', ()): m = (own == 0) & (V > (x0, y0, z0)).all(1) & (V < (x1, y1, z1)).all(1); W[m] = 0; W[m, bn.index(b)] = 1          # a shell, a tower on the back, an oven: no bone bends them
+    for t in r.get('spare', ()): (x0, x1), (y0, y1), (z0, z1) = t['box']; e = t.get('soft', .10); m = (own == 0) * np.prod([np.clip((V[:, i] - a) / e + .5, 0, 1) * np.clip((b - V[:, i]) / e + .5, 0, 1) for i, (a, b) in enumerate(t['box'])], 0); no = [j for j, b in enumerate(bn) if b.startswith(tuple(t['but'].split()))]; g = W[:, no] * m[:, None]; W[:, no] -= g; W[:, bn.index(t['to'])] += g.sum(1)          # a belly does not walk with the leg beside it: what legs hold there goes to the trunk
     if r.get('drape'): W = drape(V, F, W, bn, at, r)
     if 'chains' in r: W = chained(V, W, bn, at, kin, tips, own, r['chains'])
+    for i, t in enumerate(th):
+        if t.get('late'): W[own == i + 1] = grown(V, F, W, own, i + 1, t['bone'] == 'root')          # what is tied into something that hangs goes with it: it is asked once more, after that has its bones
     if 'apart' in r: W, F = apart(V, F, W, bn, at, tips, own, r['apart'])
     aim = {**(even(bn, at, kin, tips, r.get('swing', 1.)) if not two and not many and not bird and r.get('even', 1) else {}), **(planted(r['crawler'], at, tips) if many else {}), **r.get('aim', {})}; V, N, at, tips = bent(V, N, W, bn, at, kin, tips, r.get('pose', {}), aim, {t['bone']: yaw(np.array([t.get('grip', t['along'])], float), r['turn'])[0] for t in th if t['bone'][:4] == 'hand'}); [hang(V, N, own == i + 1, at[t['bone']], t['hang']) for i, t in enumerate(th) if 'hang' in t]; V, N, at, tips = shaped(V, N, W, bn, at, kin, tips, r['shape']) if 'shape' in r else (V, N, at, tips); V, at, tips = planted4(V, W, bn, at, tips) if r['kind'] == 'quad' and r.get('plant', 1) else (V, at, tips); feet = [b for b in at if (b[:3] == 'leg' and b[-1] == 'c' and int(b[3:-1]) > 2 * r['crawler'].get('carry', 0) if many else b[:-1] in ('foot', 'paw'))]; c = at['hips'] - np.array([0, *r['aloft']]) if bird else np.array([at['hips'][0], V[:, 1].min(), np.mean([at[b][2] for b in feet])]); V -= c; at = {b: p - c for b, p in at.items()}; tips = {b: p - c for b, p in tips.items()}; ex = {}; kind = np.zeros(len(V))
     if two:

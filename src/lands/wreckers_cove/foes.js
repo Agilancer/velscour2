@@ -16,7 +16,7 @@ export const FOES = foes({
 }, DEEDS);
 export const moves = people({
   v_cove_lured: { gait: 'wade', idle: 'lean', R: 'lantern', L: 'wheel', atk: '~bash', atk2: 'claw', cast: 'whirl', weight: 1, feel: 'lax', hurts: 'heavy', rise: 'heave' },
-  v_cove_liar: { gait: 'stalk', idle: 'watch', R: 'anchor', L: 'lamp', atk: 'hew', atk2: 'sweep', cast: 'raise', weight: 2, feel: 'heavy', hurts: 'heavy', boss: 1, skirt: 1, rise: 'heave' },
+  v_cove_liar: { gait: 'stalk', idle: 'watch', R: 'anchor', L: 'lamp', atk: 'flick+drive@.86', atk2: 'uplift+pommel@.61', cast: 'kneel+uplift@.98', weight: 2, feel: 'heavy', hurts: 'heavy', boss: 1, skirt: 1, rise: 'heave', falls: 'B2 S,F F2,S2 S', own: { flat: .5 } },
 }, quick({ v_cove_limpets: crawler({ like: 'spider', temper: 'twitchy', speed: 4, atk: 'bite', atk2: 'pounce', cast: 'drum' }), v_cove_crab: crawler({ like: 'crab', temper: 'heavy', weight: 1, speed: 3, atk: 'slam', atk2: 'sweep', cast: 'drum' }) }));
 export const VOICES = voices({ cove_limpets: 'insect high dry quick bone', cove_lured: 'man wet low slow sobbing', cove_crab: 'stone deep hollow slow wood', cove_liar: 'man deep old soft glass water' });
 export const ONLY = rule({ lamps: { kind: 'nest', of: 'brine', c: [.88, .88, .26], edge: [1.4, 1.35, .3], by: ['v_cove_false'], calls: 'v_cove_lured', every: 9, most: 2, body: 'flame', size: .55, n: 5, gives: .08, says: ['A ship has seen that lamp. She has struck', 'That one is out'] } }, { says: ['Green glass. Somebody out there turns his wheel', 'He breaks his own light. Mind what floats'] });

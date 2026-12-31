@@ -17,7 +17,7 @@ export const FOES = foes({
 export const moves = people({
   v_buoy_oarsman: { gait: 'wade', idle: 'lean', R: 'oar', atk: 'mow', atk2: 'sweep', cast: 'whirl', weight: 1, feel: 'heavy', hurts: 'heavy', skirt: 1 },
   v_buoy_cone: { gait: 'glide', idle: 'sway', R: 'club', L: 'chain', atk: 'bash', atk2: '~sweep', cast: 'stomp', weight: 2, feel: 'iron', hurts: 'stiff', skirt: 1 },
-  v_buoy_eater: { gait: 'burden', wide: .46, idle: 'heavy', R: 'low', L: 'swing', atk: 'bash', atk2: '~butt', cast: 'drink', weight: 2, feel: 'fat', hurts: 'heavy', boss: 1, skirt: 1, rise: 'heave' },
+  v_buoy_eater: { gait: 'burden', wide: .46, idle: 'heavy', R: 'low', L: 'swing', atk: 'heave+pommel@.80', atk2: '~butt', cast: 'drink', weight: 2, feel: 'fat', hurts: 'heavy', boss: 1, skirt: 1, rise: 'heave', falls: 'B B2,F F5,S2 S3', own: { flat: .8 } },
 }, quick({ v_buoy_harpy: flyer({ like: 'bird', temper: 'mad', speed: 4.6, atk: 'peck', atk2: 'dive', cast: 'shriek' }) }));
 export const VOICES = voices({ buoy_oarsman: 'man hollow slow soft water', buoy_harpy: 'bird shrill loud rough wings', buoy_cone: 'man deep slow metal bell', buoy_eater: 'giant wet deep slow breath fire' });
 export const ONLY = rule({ beam: { kind: 'dark', of: 'smoke', every: 34, good: [2.6, 1.6, .5], says: ['The beam has gone round. Stay in what light there is', 'The fog is aboard', 'It comes round again'] } }, { says: ['He has put it out. Only his breathing is left', 'It shines out of his mouth'] });

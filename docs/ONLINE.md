@@ -43,8 +43,8 @@ Select **Forgot username or password?** and verify the original email. You will 
 | iPhone or iPad, in any browser | 4 |
 | Android phone or tablet, touch-first PC, console | Joining only |
 
-1. Open **Online Multiplayer**. Leave the public-list box clear to play by invitation. For a public game, check **Show my party in the public list**. For either kind, put a password in **Party password** before hosting if you want one.
-2. Select **Host a game**. The party opens while you choose your hero. Select **Invite** at the top of the screen for the eight-character code, QR code, **Copy invite link** and player list. On an iPhone or iPad, **Send invite** opens the share sheet, so you can message friends without leaving the game.
+1. Open **Online Multiplayer**. Leave the public-list box clear to play by invitation. For a public game, check **Show my party in the public list**. For either kind, put a password in the password field before hosting if you want one.
+2. Select **Host a game**. The party opens while you choose your hero. Select **Invite** (in play: **Party**) at the top of the screen for the eight-character code, QR code, **Copy invite link** and player list. On an iPhone or iPad, **Send invite** opens the share sheet, so you can message friends without leaving the game.
 3. Send your friends the invitation and tell them any party password separately. The link contains just the party code. Anyone with that code can try to join an unlocked, unlisted party.
 4. Choose a hero and start playing. Ready guests enter with you. Late arrivals can join while you play until the party fills or you lock it. Leave the game open and in front.
 

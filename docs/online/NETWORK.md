@@ -123,7 +123,9 @@ Guests predict their own directional movement, ease toward the latest confirmed 
 | A full party leaves the public list | `OnlineLink.sync` sends `listed: false` at `cap` | The service only hides rooms of eight. Freeing a seat lists it again. |
 | The screen stays on | `awake.js`, from the tap on **Host a game** to the end of the party | Safari may ask for a touch before it grants a wake lock and takes it back when the page is hidden. It is asked for again on return and on the next touch. |
 | The room is kept while hidden | `Away.hosts`, `OnlineLink.nudge` | A host who is writing to a friend from the hall has no fight that would keep the page alive. |
-| An expired room opens again | `OnlineLink.reopen`, on a 404 to the host | Same code, listing and password, new owner key. All guest seats are emptied, because their proofs belong to the old key and the service has turned them out. Works for desktops too. |
+| An expired room opens again | `OnlineLink.reopen`, on a 404 to the host | Same code, listing and password, new owner key. All guest seats are emptied, because their proofs belong to the old key and the service has turned them out. If the answer is lost, our own orphan holds the code for up to 45 seconds, so the host keeps trying for about 90 before it gives up. Works for desktops too. |
+| Sleep is not failure | `OnlineLink.tried` | The half minute without the service counts only while the host is really trying, so one bad request on waking does not end the party. |
+| A pause is the last word | `Channel.send` | A picture still waiting is dropped, or it would arrive behind the pause and clear "Host paused" at once. |
 | Thirty pictures a second under strain | `Party.ease`, `calm` in `main.js` | Each guest costs the host about 1.2 ms of script a step (measured in Chromium in a cloud container, 16 foes: 4.4 ms alone, 6.4 with one guest, 7.6 with three). Over 12 ms for five seconds on end, a phone draws 30 a second until the guests have gone. |
 | Parties don’t move the quality ladder | `verdict` in `main.js` | How a phone does with a party says nothing about how it does alone. |
 

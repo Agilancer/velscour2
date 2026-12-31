@@ -55,7 +55,7 @@ node tools/tests/badge.js
 | LAN lobby | Desktop hosts directly from the gallery. The simulated Android phone has no host button. It waits for the desktop and both enter the same world with their chosen heroes. |
 | Online lobby | Two test email accounts, public listing, rejection of a wrong party password, waiting guest, matching world seed, isolated online saves, empty local rosters, frame and input delivery, removal and lock. The expected 403 for the wrong password is part of the test. |
 | Phone host | An emulated iPhone or iPad offers hosting for four in both menus, sends the invitation by the share sheet, holds the wake lock until the party ends, keeps its room while hidden, seats three and turns a fourth guest away. Hidden in a fight it plays on and relayed guests keep receiving frames. An expired room reopens under its code. With `shots=<dir>` it takes pictures. |
-| Party badge | In play it lies on no part of the interface at eight sizes. |
+| Party badge | In play it lies on no part of the interface at nine sizes. |
 | Solo online | Encrypt and store a device roster, restore copies only to offline slots, start a separate online hero, save 73 gold, return to the title and reopen the same online character. |
 
 The lobby checks control animation scheduling and advance selected updates manually. They are not performance measurements. A slow software renderer may need several minutes. Keep the first browser error and the failing action when reporting timeouts.

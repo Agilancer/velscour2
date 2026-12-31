@@ -790,7 +790,7 @@ NOT tested by this, and by nothing else here: that iOS and Android really leave 
 ### `tools/tests/badge.js`
 
 ```text
-The party badge in play lies on nothing: name, gauge, map, seals, sticks, dock and a guardian's bar, at eight sizes, with the longest name, eight players, a slow connection and a message.
+The party badge in play lies on nothing: name, gauge, map, seals, sticks, dock and a guardian's bar, at nine sizes, with the longest name, eight players, a slow connection and a message.
   node tools/tests/badge.js [out]     half a minute; with a folder it also takes pictures
 ```
 

@@ -1181,6 +1181,20 @@ Every hand can play: two thumbs on the sticks, a finger that taps, a controller,
 Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. feel: the first moment after a hand comes or goes (the blow waits for its direction, a short press is one blow, Auto waits for a new hold, a card is taken when the finger lifts, a held skill comes again), and the hero is never behind the controls. tap: the floor and the foe. pad: title, hall, town, fight, questions. menus: the panels, the map, an unknown controller, and how one changes hands. reach: from the first thing in each panel the cross must lead to every other thing in it.
 ```
 
+### `tools/tests/hands.js`
+
+```text
+Every hand can play: two thumbs on the sticks, a finger that taps, a controller, in the fight and in every panel.   node tools/tests/hands.js [part=glass|feel|tap|pad|menus|reach] [shots=<dir>]
+Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. feel: the first moment after a hand comes or goes (the blow waits for its direction, a short press is one blow, Auto waits for a new hold, a card is taken when the finger lifts, a held skill comes again), and the hero is never behind the controls. tap: the floor and the foe. pad: title, hall, town, fight, questions. menus: the panels, the map, an unknown controller, and how one changes hands. reach: from the first thing in each panel the cross must lead to every other thing in it.
+```
+
+### `tools/tests/hands.js`
+
+```text
+Every hand can play: two thumbs on the sticks, a finger that taps, a controller, in the fight and in every panel.   node tools/tests/hands.js [part=glass|feel|tap|pad|menus|reach] [shots=<dir>]
+Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. feel: the first moment after a hand comes or goes (the blow waits for its direction, a short press is one blow, Auto waits for a new hold, a card is taken when the finger lifts, a held skill comes again), and the hero is never behind the controls. tap: the floor and the foe. pad: title, hall, town, fight, questions. menus: the panels, the map, an unknown controller, and how one changes hands. reach: from the first thing in each panel the cross must lead to every other thing in it.
+```
+
 ### `tools/tests/heard.js`
 
 ```text
@@ -1514,6 +1528,13 @@ The way out waits for an answer: a hero who stands in the open portal must not b
 ```text
 How well does a hero pose? What docs/style/posing.md asks for, measured without a browser: weight on one leg, hips against shoulders, a bend from the foot to the head, the face up to the game's camera, and what is held seen beside the body and not in front of it.
   node tools/tests/poses.mjs [heroes] [blows=1: the picture of the hit in every blow too] [faces=1: who looks at the floor after a blow, a skill, a sign] [v=1: both hands and the worst side] [try="{keys:[...]}": another poise than the written one]      about 2 s a hero
+```
+
+### `tools/tests/push.js`
+
+```text
+Does the first blow go where the thumb points, however slow the thumb is? Every hero, an enemy on the right, a push to the left.   node tools/tests/push.js [ranger,vampire] [part=1/3]
+The strike does not wait for the thumb longer than 90 ms, but until it falls it turns to it (src/game/hero.js, late). A made-up finger, exact to the picture, says where: at once, after 60 ms, two pictures after the blow has begun, and never (a tap: the nearest, and at once). Asked is where the blow falls and who is hurt by it, not where it was meant to go.
 ```
 
 ### `tools/tests/quests.js`

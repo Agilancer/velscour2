@@ -74,7 +74,7 @@ export async function ground({ A, Q, stage, get }) {
     update(dt, x, z, herds) {
       const h = { x, z }; near = pools.map((p) => [Math.hypot(p.x - h.x, p.z - h.z) - p.R, p]).filter((q) => q[0] < 19).sort((a, b) => a[0] - b[0]).slice(0, N).map((q) => q[1]);
       for (let i = 0; i < N; i++) if (slots[i] && !near.includes(slots[i].p)) { slots[i] = null; U.uPool.value[i].z = 0; } for (const p of near) if (!slots.some((s) => s?.p === p)) { const i = slots.indexOf(null); if (i < 0) break; slots[i] = { p, old: 9 }; U.uPool.value[i].set(p.x, p.z, p.R, 1); }
-      t += dt; if (t > .2) { t = 0; for (let k = 0; k < N; k++) { const i = (turn + k) % N, s = slots[i]; if (!s || (s.old += .2 * N) < (s.shots > 2 ? 6 : 1)) continue; glass.take(i, s.p.x, s.p.z, s.p.R, herds); s.old = 0; s.shots = (s.shots || 0) + 1; turn = i + 1; break; } }
+      t += dt; if (t > .2 && !stage.lost) { t = 0; for (let k = 0; k < N; k++) { const i = (turn + k) % N, s = slots[i]; if (!s || (s.old += .2 * N) < (s.shots > 2 ? 6 : 1)) continue; glass.take(i, s.p.x, s.p.z, s.p.R, herds); s.old = 0; s.shots = (s.shots || 0) + 1; turn = i + 1; break; } }
       for (let i = 0; i < N; i++) U.uDry.value[i] = slots[i]?.p.gone || 0; U.uDryV?.value.fromArray(U.uDry.value);
       const L = cans.map((l) => [Math.hypot(l.x - h.x, l.z - h.z), l]).filter((q) => q[0] < 15 && !q[1].gone).sort((a, b) => a[0] - b[0]); for (let i = 0; i < C; i++) { const l = L[i]?.[1]; l ? U.uCan.value[i].set(l.x, l.z, l.y, .55) : U.uCan.value[i].set(0, 0, 0, 0); }
     },

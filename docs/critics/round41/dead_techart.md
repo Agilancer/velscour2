@@ -140,3 +140,89 @@ Last time's must: skirt through the apron: CURED (all sixteen pictures).
 1. [should] veil: one stiff black slab that turns with the skull: it stands up over the corpse like a wing (`dieB` 1.67, 1.93; `dieS` 1.67, 1.93), hides the whole face from the side in walk and run. → Lower half on two bones that hang plumb; front edges 6 cm back; albedo .03 instead of 0, a grey hem, so that folds are seen.
 2. [should] a white tip of the cap comes through the veil at the nape (walk, run, looks row 4, 7th). → Cap 1 cm in, or cut it off under the veil.
 3. [should] skirt: blue-white slits of lining (walk 3, run 1, `atk` .21 to .50); `cast` .87 to 1.19 the hem as a plank with a hole. → Lining dark; weights as with dead_nurse.
+
+## Third look
+The eleven of round 40. All sheets are from 06:36 or 06:40, none is older, so all eleven are judged.
+
+### dead_abbess: 8 APPROVE
+Works: long veil, one arm out, one green light at the end of it: told at phone size by the lamp alone.
+Last time's must: lamp held by nobody: CURED (the ring hangs on the hooked fingers in looks row 1, walk 7, run 7, `atk` .22, `cast` .24 and 1.12, rows 4 and 5).
+1. [should] black threads under the hem lie level in the air from shin to shin (walk 7, run 7, `cast` 1.12). → To `sk` alone, or cut them off at the hem.
+2. [should] pale blue lining of the veil beside the ribs (walk 7, run 7, looks row 1, side). → Dark, as on the king.
+3. [should] `dieF` 1.37: the lamp stands upright on her open hand when she lies. → Let it fall on its side.
+
+### dead_buoyed: 8 APPROVE
+Works: red buoy with a burning lamp on a drowned fat man: outline, colour and light nobody else has.
+Last time's must: `dieF` wound into a drum: CURED (he lies on the belly, whole, the buoy on his back).
+1. [should] `dieB` and `dieS` 1.93: no head to be seen, the belly in upright wooden streaks. → Belly to `spine` alone, head out to the side.
+2. [should] `cast` 1.11 and 1.37: the coat under the raised right arm is a smooth blurred bulge as large as his head. → Side of the coat to `chest` by 70 per cent, not to the upper arm.
+3. [should] both ropes end cut off in the air (looks row 1, side; `cast` 1.11). → Ends into the skin or into a knot.
+
+### dead_dryking: 8 APPROVE
+Works: crown, long pale collar, dark torn gown, scythe taller than he is: the best outline of the eleven.
+Last time's must: none.
+1. [should] looks row 1, back: the hand lies flat and open against the haft. → Four fingers round it, 70 to 90 degrees, thumb across.
+2. [should] `dieF` 1.93: the gown stands up behind him like a fan. → `sk` down to the floor in the last two keys.
+3. [should] `dieB` 1.93: one foot stands up, a scrap of the gown lies apart. → Foot down; scrap to the hem or away.
+
+### dead_fork: 8 APPROVE
+Works: straw hat, haft out of the back, three white tines out of the breast: run through from behind, understood at once.
+Last time's must: no tine before him, haft over the hat: CURED standing, walking and from the game camera (looks row 4, 3rd; walk 3). In the run it is only half so, point 1.
+1. [should] run 1 to 8 and `atk2` .72 to .88: he bends so far that the tines point at the floor and the haft at the sky. → Fork bone counter-turned by half the bend of the spine, or the trunk 15 degrees higher.
+2. [should] `dieB` 1.15: the fork hangs level in the air, a metre above him. → It falls with him and is on the floor by 1.15.
+3. [should] the hat is by far the lightest thing on him. → A step darker, one side soaked.
+
+### dead_glutton: 8 APPROVE
+Works: belly, split flank, small mean head; cream skin against a dark shirt.
+Last time's must: `dieF` wound into a drum and smeared: CURED (1.15 to 1.93 he lies on the belly, arms and head out in front, shirt whole).
+1. [should] `dieS` 1.93: the belly in upright wooden streaks, no head; `dieB` 1.93 without a head too. → Belly to `spine` alone, head out to the side.
+2. [should] from behind (row 5, 3rd and 4th) an ochre sack of one lightness. → Dark wet stripe down the spine, one tear with skin.
+
+### dead_groom: 8 APPROVE
+Works: white shirt, red breast, a spear through him from back to front: read from every side, and he runs with it.
+Last time's must: none.
+1. [should] looks row 1, front, and row 5, 1st: the blade lies before cheek and breast, dark on dark. → 10 degrees further out, a light edge.
+2. [should] `dieB` 1.15: the shaft stands a metre straight up out of a folded man. → Bend of the spine under 60 degrees there.
+
+### dead_hatchet: 8 APPROVE
+Works: the hatchet in the skull gives him an outline of his own, and he throws it: one idea, carried through.
+Last time's must: none.
+1. [should] looks row 1, front and face; row 5, 3rd: the heel of the blade stands beside the skull like a cat's ear. → Blade 4 cm deeper and heel into the bone.
+2. [should] `cast` .65 to .84: the hatchet goes from the skull to nowhere, one never sees it in the hand. → Three pictures in the fist before it flies.
+
+### dead_husk: 8 APPROVE
+Works: the driest thing in the game: skull, collar bones, a waist for two hands.
+Last time's must: skirt a stiff bucket in `cast`: CURED in the main (the cloth lies on the thigh, the knee comes out below it, no hole seen from the front); a remainder is point 1.
+1. [should] `cast` 1.05 and 1.25, `atk2` .86 and 1.02: along the outer side of the thigh a narrow stiff frame of cloth still stands off, with a black slot behind it. → These two rows of vertices to the same `thigh` as the cloth beside them.
+2. [should] threads and dots at wrist and hem lie loose in the air (run 4, looks row 1, front). → Pieces under 60 triangles away.
+3. [should] one honey brown from skull to toes. → Sockets, mouth and ribs burnt brown (.05 to .08).
+
+### dead_icicle: 7.5 REJECT
+Works: a crown of spikes on a bent man frozen white: an outline nobody else has; the skin has rime now and he is cold at phone size.
+Last time's must: not ice: (a) round lumps in salmon and coral: CURED. (b) matter of the spikes: STILL, point 1.
+1. [must] STILL: the spikes (looks row 1, back and face; row 5, 2nd and 4th) carry a cloudy blot of light and dark from root to tip, matt, without glint or depth: painted malachite; and four or five of them are cream yellow, warmer than his skin: torn paper between the stones. → The picture off the spikes altogether; one ramp along each: `#0f3a48` at the root, `#4f9fb4` in the middle, `#d8f0f6` in the last tenth and along the edges; the cream ones the same ramp, one step lighter; roughness .12 to .18, normals per face so that each face takes the light by itself; faint blue emissive (.15) in the lower third.
+2. [should] STILL: one small shard hangs free in the air beside his left shoulder, a hand from the body (looks row 1, back; row 4, 1st and 4th; row 5, 4th). → Delete it, or root it in the shoulder.
+3. [should] `dieB` and `dieS` 1.93: the crown is gone into the floor, a grey man is left. → Lay him on the side, spikes along the floor.
+
+### dead_leechmother: 7.5 REJECT
+Works: weight, hair down to the waist, black leeches on breast and shoulder; skirt whole in walk, run and both blows.
+Last time's must: skirt as boards in `dieS`: STILL, point 1.
+1. [must] STILL: `dieS` 1.15 to 1.93: between hip, knee and foot the cloth is stretched to a smooth board with pale level streaks, in the middle of the picture, and so she stays lying; `dieB` 1.41 to 1.93 shows the same board in front of her. → In the last four keys of both, thighs no more than 40 degrees apart and both knees to the same side; below the knee no more than 25 per cent of the skirt to either shin, the rest to `sk`, and `sk` laid down on the floor. Test: `webs.mjs` over `dieS` and `dieB` at 1.41 and 1.93.
+2. [should] leeches (face picture): matt, edged, tail cut off square, standing off the skin. → 12 sides, one ring more at the tail, roughness .2, bent along the skin.
+3. [should] a scrap hangs under the hem by itself (`cast` .87, `atk2` .30). → To the hem or away.
+
+### dead_legless: 8 APPROVE
+Works: arms wide, skull low, a red rope of gut behind: read at once at phone size; the arms carry the weight.
+Last time's must: dies on his head: CURED (`dieS` and `dieF` end flat, stump and gut on the floor; `dieB` too at 1.47).
+1. [should] `dieB` 1.07 and 1.27: on the way there the gut still stands up a metre like a cobra, and at 1.47 one forearm stays straight up. → `tail1` to `tail4` never above the hips; forearm down in the last key.
+2. [should] face: a third of the density of the arms. → Twice the room on the sheet.
+
+## Across all of them
+1. **Skirts and hems hang on both legs at once.** Purser, shroud, nurse and leechmother fail by it, slagback, rimewalker, wife and husk show it in small: a flat board from knee to knee, a box with a black hole over a raised thigh. → One rule in `deadbook.py`: above the knee at most 70 per cent to the thigh of its own side, nothing to the shins, the rest to `sk`; no vertex to both legs; `webs.mjs` over every clip.
+2. **What hangs or falls has no weight.** Rope of the noose, veil of the wife, lid's coffin, fork in `dieB`, gut of the legless, threads of the abbess. → Every loose bone drawn towards world-down, damped .4 s; what falls is on the floor with its man.
+3. **Hands lie open on hafts.** Slagback fails by it; rimewalker and dryking the same. → The closed fist of dead_digger for all; `hafts.mjs`.
+4. **Things put on are poorer than the body that wears them.** Heads of the potter, bands of the webbed, spikes of the icicle, leeches, caps of Wednesday, candles of the tallow: blurred, few sides, or not of the matter they are meant to be. → 12 sides or more, the same density as the skin, their own roughness and no picture borrowed from cloth or skin.
+5. **Fat bodies die without a head, the belly in wooden streaks** (`dieB`, `dieS`: buoyed, glutton; heaps without a head: sergeant, smelter, open, potter). `dieF` is cured by the new clip; the other two want the same. → Belly to `spine` alone, spine and chest together under 60 degrees, head out to the side.
+6. **Light that does not light.** The tallow's flames are as pale as his wax. → Emissive only on the flame, the matter round it darker, a small warm lamp.
+7. **Pale linings left:** abbess, lurker, sleeper, stoker, shambler, wife. → Dark, as on the king.
+8. **Loose pieces in the air:** shroud (hands), icicle (shard), husk, leechmother, dryking. → Everything under 60 triangles that touches nothing away, in every level.

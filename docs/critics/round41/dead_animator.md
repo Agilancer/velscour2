@@ -155,3 +155,68 @@ Musts: staff bearer's walk cured. The skirt in rise is not.
 6. **What he holds under the floor or over it** (smelter; stoker's shovel when dead).
 7. **`stomp` has its event before the sole falls**: do not use it where the floor is to feel it.
 8. **atk of sleeper, tuesday, webbed is one stroke** (`~rake+claw`), idle elbow up behind the back in all of them.
+
+## Third look
+
+Judged against my round 40 on the sheets of `courtz/moves`, all eleven drawn at 06:36 or later. The log says FAILED twice for `dead_buoyed`; its sheet is nevertheless the new one (06:34 in `judge`, and its dieF shows the new fall). All cures are proposals, none of them tried.
+
+### dead_abbess: 7.5 REJECT
+Works: the lamp hangs and lags in the walk; the sign has a beginning and an end.
+1. [must] STILL. Walk 5-7, run 6-8, cast .94-1.12, first pictures of dieB and dieS: four or five black slats lie level between the shins, and a thin bent black wire stands before the shin → no word of quickfolk.js cures this, it is in the weights. `split` in `tools/borrow/deadbook.py` is already on for her and leaves them: it only takes triangles that lie wholly below the knee (`low[F].all(1)`), so I suspect these reach above it (not measured). Let it reach to mid-thigh for her, or give each strip wholly to one leg; take the wire off.
+2. [should] cast .24: the lamp flies out level → `drag: 4` in her `hangs`.
+3. [should] rise .30-.52: small shards of hem on the floor → the `sunk` line in rig.js, as with nurse and wife.
+
+### dead_buoyed: 8 APPROVE
+Works: the must is cured: the buoy lies beside him in all three deaths, and dieF is a fall on the side instead of a smear.
+1. [should] cast 1.11 and 1.37: the flank is drawn up into a sheet under the raised right arm → less upper arm in the weights of the flank.
+2. [should] dieS end: a heap without a head, the belly smeared in streaks → head out to the side in the last key.
+3. [should] walk and run: the upper body is one block, the right arm bent back and still.
+
+### dead_dryking: 8 APPROVE
+Works: the must is cured: he lies in dieB, dieF and dieS, the scythe beside him.
+1. [should] atk .91-1.12: his back is to the player when it counts → `lay: { atk: { turn: 45 } }`.
+2. [should] dieB 1.41 rags stand up, dieS 1.15-1.67 small shreds float free of him.
+3. [should] walk: the shaft crosses the face.
+
+### dead_fork: 8 APPROVE
+Works: the must is cured: cast .86-1.26 is a charge, shaft level, tines ahead of the breast, face to the foe.
+1. [should] dieB 1.15: the fork hangs a metre above him → let it fall with the chest.
+2. [should] cast .86-1.26: three equal pictures → chest 6 degrees lower and one more step in the last key.
+
+### dead_glutton: 8 APPROVE
+Works: the must is cured: both arms wide at .33-.82, everything comes down at 1.07.
+1. [should] the wind-up stands still for three pictures → let it go on rising to .8.
+2. [should] dieS 1.41-1.93: a heap without a head, the belly smeared.
+3. [should] walk and run: the upper body is one block.
+
+### dead_groom: 8 APPROVE
+Works: the must is cured: arms swept back, the spear leads out of the breast (.80-1.17); the dead lie flat with it standing in them.
+1. [should] cast .98-1.17: the point aims at the ground and the face is hidden → in `lay` chest 18 instead of 24, head -20.
+2. [should] cast .43-.62: the knee comes up too high for a dead man's charge.
+
+### dead_hatchet: 8 APPROVE
+Works: the axe comes out of the skull as the arm flies out (.84-1.22); nobody else does that.
+1. [should] atk2 .92: ends on one leg, twin of the icicle's atk → `atk2: 'hook'`.
+2. [should] cast .65: the hand is at the breast while the axe is still in the head → hand to the haft in that key.
+
+### dead_husk: 8 APPROVE
+Works: cast has its own beginning now: hands ahead at .47-.66, then sunk and empty.
+1. [should] rise .33-.82: pale and dark shards on the floor → the `sunk` line in rig.js.
+2. [should] atk2 .54: both forearms cross the face.
+
+### dead_icicle: 8 APPROVE
+Works: the must is cured: he lies flat in dieB and dieS.
+1. [should] atk .79-.92: on one leg, twin of the hatchet's atk2 → `atk: 'maul'` (change one of the two).
+2. [should] cast: the hands clap to the front, which says nothing of ice → `cast: 'hunch+open@.84'`.
+
+### dead_leechmother: 8 APPROVE
+Works: the skirt follows better in walk and run; the sleeves hang in cast.
+1. [should] dieS 1.41-1.93: the seat stays up, the cloth is stretched smooth from knee to knee → knees apart and hips lower in the last key.
+2. [should] atk2 .95-1.17: only hair is seen → `atk2: 'maul'`.
+3. [should] atk .70, cast .87: the brown lozenge between the knees is smaller, not gone.
+
+### dead_legless: 8 APPROVE
+Works: the must is cured where it hurt: dieS lies flat with the guts on the floor (1.01-1.38), no headstand.
+1. [should] dieB 1.07-1.27: the guts stand up like a snake for a moment; they are down at 1.47, but his left forearm stands plumb to the end → `half.js`, dieB: turn the sign of the first tail joint from 1.05 on, hand on the floor in the last two keys.
+2. [should] rise .07-.50: two fingertips for half a second → cut .3 s.
+3. [should] hurt, cast, tap and gape hardly move.

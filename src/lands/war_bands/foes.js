@@ -53,7 +53,7 @@ export const moves = people({
   band_tunneler: { gait: 'stalk', idle: 'weary', R: 'pick', atk: 'chop', atk2: 'hook', cast: 'heave+cleave@.7', weight: 1, feel: 'heavy', hurts: 'load', rise: 'heave' },
   band_doorman: { gait: 'wade', idle: 'guard', R: 'axe', L: 'shield', atk: 'chop', atk2: 'bash', cast: 'thump+shove@.82', weight: 1, feel: 'heavy', hurts: 'guard', rise: 'drag' },
   band_fuse: { gait: 'stagger', idle: 'twitch', R: 'torch', atk: 'lash', atk2: 'stomp', cast: 'scoop+toss@.8', weight: 0, feel: 'loose', hurts: 'crawl', rise: 'drag' },
-  band_nightram: { gait: 'stride', idle: 'heavy', R: 'greataxe', atk: 'mow', atk2: 'split', cast: 'uplift+sunder@.95', weight: 2, feel: 'heavy', hurts: 'heavy', rise: 'heave' },
+  band_nightram: { gait: 'stride', idle: 'heavy', R: 'greataxe', atk: 'mow', atk2: 'split', cast: 'round+cleave@.95', weight: 2, feel: 'heavy', hurts: 'heavy', rise: 'heave' },
   band_piper: { gait: 'glide', idle: 'calm', R: 'staff', atk: 'backhand', atk2: 'knee', cast: 'brood+exalt@.9', weight: 1, feel: 'calm', hurts: 'stiff', rise: 'throne/2.2', is: { drift: 0 } },
   band_gilded: { gait: 'wade', idle: 'proud', R: 'maul', atk: 'split', atk2: 'sweep', cast: 'gather+crush@.95', weight: 2, feel: 'heavy', hurts: 'stiff', rise: 'throne' },
   band_templebuck: { gait: 'march', idle: 'watch', R: 'staff', L: 'shield', atk: 'lunge', atk2: 'bash', cast: 'heave+lance@.86', weight: 1, feel: 'iron', hurts: 'guard', rise: 'plank' },

@@ -133,3 +133,82 @@ Works: the living pretty face is gone (must cured): white eyes, grey skin, black
 2. [must] flowers, looks row 1 pictures 1 to 4, row 4 pictures 3 to 7: many-sided red and white pebbles in a row, some free in front of the cloth: beads of a carnival crown → a wreath of dried roses, five or six, brown-black and bent, on one twisted twig that touches the veil all round; or away with them.
 3. [should] mouth, looks row 1 picture 4: a black smear beside the lips, only paint → a jaw dropped 3 to 4 cm; her deed is that she opens it.
 4. [should] inside of the skirt, walk 2, 3 and 7: still smooth blue-white → lightness .1.
+
+## Third look
+
+### dead_abbess: 7.5 REJECT
+Works: must 1 is cured: the ring hangs over the fingers and goes with the hand in every clip; veil, face and one yellow light remain the best of the women.
+1. [must] STILL, hem, moves walk 5 to 8, run 5 to 8, dieB .10 to .88, dieS .10 to .88, looks row 1 pictures 1 and 2: four or five black bars lie level between the shins like rungs, and one thin hook runs from the hem to the ankle and back → select every triangle below the knee that has weights of both legs or is longer than twice its rest length in walk 7, and delete it; what is left wholly to the nearer leg.
+2. [should] lining of the veil, walk and run, looks row 1 picture 2: still blue-white, the brightest patch → .4 of the colour.
+3. [should] rise .30 to 1.17: still a heap of cloth without a head → neck up 30 degrees.
+
+### dead_buoyed: 7 REJECT
+Works: must 3 is cured enough: the red is darker and eaten by rust, the band dirty; lamp, barnacles and weed make him at phone size; the buoy lies on the floor in dieF and nearly so in dieS.
+1. [must] STILL, right arm, moves walk and run, all pictures: the upper arm goes back and the hand stands behind the shoulder in front of the buoy like a broken wing → shoulder of this clip 60 degrees forward and down, hand on the belly or closed round the rope.
+2. [must] STILL, rope, looks row 1 pictures 1 to 3, row 5, moves walk all: on the belly two loose bars that begin and end in the air (blunt ends at hip and hand), at the back two pieces that do not reach each other, one stands stiffly past the lamp; the buoy touches him with one edge → two closed turns round belly AND buoy, no end to be seen but one knot, pressed 1 to 2 cm into the fat; buoy 10 to 15 cm deeper into the back.
+3. [should] dieS 1.15: the buoy is in the air beside him, .3 s later it lies → on 0 cm with the body.
+
+### dead_dryking: 7.5 REJECT
+Works: crown, crossed bands and scythe: a king at any size; dark lining and quiet skin as last time.
+1. [must] STILL, right hand, looks row 1 pictures 1 to 3, row 2 picture 1, row 5 picture 3, moves hurt all: the hand is flat, four straight fingers stick out on the far side of the haft, the haft leans on the wrist → haft into the palm (4 to 6 cm towards the fingers), each finger joint 60 to 90 degrees round it, thumb over them; as a fixed pose of the finger bones over all clips.
+2. [should] haft before the face in walk, run and hurt → a hand's breadth outward.
+3. [should] dieF 1.41 to the end: the skirt stands up behind him like a fan → down to 0 cm.
+
+### dead_fork: 8 APPROVE
+Works: as last time, all is there: hat, shaft, bloody tines; dieF now lies down properly.
+1. [should] hat: still yellow with burnt stripes and level wooden boards, like a tub → a third darker and greyer, straw plait.
+2. [should] dieB 1.15: the pole flies free over him; dieF, dieS: it lies beside him → on the chest bone.
+3. [should] run: the shaft stands upright over the hat → 30 degrees flatter.
+
+### dead_glutton: 8 APPROVE
+Works: a mountain of fat with lobes welling out of the flank; the torn blood on arm and shoulder is good, hands on the belly in the walk.
+1. [should] dieS 1.41 to the end, dieF: still a ball without a head, belly drawn into streaks → half the bend of the back, head out to one side.
+2. [should] head, looks row 4 pictures 1 and 8: still lost in the breast → neck up 15 degrees.
+3. [should] split only at the side → 30 cm across the front.
+
+### dead_groom: 8 APPROVE
+Works: dead face with white eyes, bloody shirt front, spear level in the run; wound at the back where the shaft goes in.
+1. [should] spear in front, looks row 1 pictures 1, 2 and 4: comes out beside the collar and passes a finger from the cheek, the blood sits a hand lower on the breastbone → lower the spear 12 cm to where the stain is, torn cloth round it.
+2. [should] shaft at the back: orange → grey-brown, lightness .25.
+3. [should] still nothing of a bridegroom → withered favour, torn neckcloth.
+
+### dead_hatchet: 8 APPROVE
+Works: both musts are cured: one corner of the blade instead of two ears, blood on iron, brow and hood, and the wound stays when the axe is out (cast .84 to 1.42); the haft makes him at phone size.
+1. [should] blade, looks row 1 pictures 1 and 4: more than half stands clear above the hood → 4 to 5 cm deeper, the hood torn along the edge.
+2. [should] brow: the wound is an even red patch → a black cleft 1.5 cm wide with bone at its edges.
+3. [should] loins at the back: still the largest red patch of the figure → half of it brown-black.
+
+### dead_husk: 8 APPROVE
+Works: the driest and thinnest of the row, skull, ribs and torn skirt read at once; quiet browns.
+1. [should] dieS 1.41 to the end: the foot still lies alone before the body → shin visible up to the knee, or the foot under the skirt.
+2. [should] loose rags at the left hip (looks row 1 picture 1) and on the back in dieB 1.67 to 1.93 → sew on or delete.
+3. [should] still nothing sandy → pale sand in folds, eye sockets and on the shoulders.
+
+### dead_icicle: 7 REJECT
+Works: the pebbles round the head are gone; the frost now leaves trousers and boots brown; the crown of spikes makes the outline.
+1. [must] STILL, ice, looks row 1 all, row 5 all: opaque turquoise with moss-like clouds, between them cream splinters like plaster; at phone size a bunch of painted leaves → one material: dark blue-grey (saturation below .3, lightness .15 to .3), cloud picture off, roughness .08 to .2, white only along edges and at the foot, a third see-through at the tips; the cream ones the same.
+2. [must] splinters free in the air, looks row 1 picture 3 (left of the shoulder), row 2 pictures 1 and 5 to 8, row 3 picture 8, moves walk 4 and run 4 (behind the hip) → delete, or root them 5 cm deep in shoulder and hip with the weights of the skin there.
+3. [should] frost on breast and hood: blue cloud pattern → grey-white, on upper sides only.
+
+### dead_leechmother: 7.5 REJECT
+Works: heavy body, hair over the face, belly with its hole; the red rings are gone and the leeches are dark.
+1. [must] STILL, skirt, moves dieS 1.15 to the end, dieB 1.41 to the end: a smeared smooth board from shin to shin, brightest spot of the corpse; in dieB it stands open like a box → weights to the nearer leg only, split front and back up to the knee, hem to 0 cm in the last .3 s.
+2. [must] STILL in part, leeches, looks row 1 pictures 1 and 4: smooth faceted boats with a flat brown stripe, two of them lie on the breast without biting, like mussels → 15 to 22 cm, S-bent, 12 rings in the relief, wet (roughness .15 to .25), one end thin and sunk 1 cm in the skin with a red rim.
+3. [should] back at the waist, looks row 1 picture 3: the seam still runs in steps → smooth it or lay the belt over it.
+
+### dead_legless: 8 APPROVE
+Works: must 1 is cured, in dieS he lies flat with the stump on the floor; must 2 is cured where it counts: at the end of dieB the bowels lie; bloody stump and long arms make him from above.
+1. [should] dieB 1.07 to 1.27: for .2 s and more the bowels still stand upright like a third arm → no higher than 25 cm.
+2. [should] dieB 1.47: the left forearm stands plumb with a spread hand when he is dead → let it fall by .3 s later.
+3. [should] mouth, looks row 1 pictures 1 and 4: still pale blue inside → black-red.
+
+## Across all of them
+
+1. Cloth weighted to both legs: boards, bars and smears between the shins (shroud, slagback, abbess, leechmother, softer in rimewalker) → one rule for all: below the knee no vertex with both legs, triangles over twice their rest length deleted, skirts split.
+2. Added things that do not touch or do not end: rope of the noose, silk of the webbed, splinters at the shroud's wrists, shards of the icicle, rope of the buoyed, flowers of the wife → root 1 to 5 cm in the skin, take the skin's weights there, no open ends, delete islands.
+3. Added things too clean, too bright, too smooth: caps of wednesday, cap of the nurse, hat of purser and fork, heads of the potter, ice, leeches, buoy → colour of the body's own dirt, saturation below .35, relief and blood where they meet the body.
+4. Hanging things without weight, dead most of all: noose, the wife's veil, dryking's hem, fork's pole → plumb when standing, 0 cm in the last .3 s of each death.
+5. Hands that do not hold: dryking (flat on the haft), buoyed (hand behind the shoulder) → closed finger pose, haft in the palm.
+6. Blood as an even red patch with a sharp edge: open, noose, shambler, tuesday, hatchet → dark centre, brown rim, runs downward, bone or teeth left pale.
+7. Linings and mouths pale blue: abbess, legless and others → .4 of the colour, mouths black-red.
+8. Corpses as a ball without a head (glutton, groom, abbess in rise) → half the bend of the back, head out to one side.

@@ -14,26 +14,26 @@ BODIES = {
             fore=dict(L=[(.07, .92, .20), (.11, .74, .32), (.10, .56, .235), (.11, .22, .24), (.12, .07, .25), (.18, .02, .33)], R=[(-.20, .92, .24), (-.18, .74, .47), (-.18, .56, .40), (-.17, .22, .41), (-.17, .07, .43), (-.15, .02, .53)]),
             hind=dict(L=[(-.04, .85, -.42), (.01, .60, -.36), (.03, .35, -.56), (.045, .09, -.54), (.07, .02, -.43)], R=[(-.24, .85, -.36), (-.28, .60, -.29), (-.32, .35, -.43), (-.33, .09, -.38), (-.34, .02, -.24)]),
             ears=dict(L=[(.25, 1.10, .48), (.29, 1.18, .50)], R=[(.30, 1.09, .67), (.35, 1.19, .70)]), tail=[(-.13, .95, -.55), (-.13, .94, -.70)]),
-        paint=dict(light=.92, sat=.95, own=.7, blood=.15, relief=.8)),
+        paint=dict(rough=-0.05, light=.92, sat=.95, own=.7, blood=.15, relief=.8)),
     'v_char_cinderhand': dict(h=2.5, tris=23000, bake=-90, turn=0, kind='man', fist='L',
         man=dict(mid=.065, at=dict(hips=(.065, 1.30, .08), spine=(.065, 1.52, .09), chest=(.065, 1.80, .08), neck=(.065, 2.07, .12), head=(.065, 2.19, .17), top=(.065, 2.40, .17), clavL=(.17, 1.99, .08), armL=(.42, 1.92, .05), foreL=(.69, 1.61, .03), handL=(.845, 1.38, .20), knuckleL=(.89, 1.23, .33),
             armR=(-.32, 1.92, .06), foreR=(-.62, 1.44, .16), handR=(-.77, .80, .37), knuckleR=(-.80, .42, .43), thighL=(.22, 1.20, .06), shinL=(.40, .68, .0), footL=(.515, .16, -.03), toeL=(.57, .04, .24)),
             also=dict(chest=[((-.45, 2.12, -.26), (.60, 2.12, -.26), .06)])),
         things=[dict(make='peel', bone='handL', at=(.870, 1.278, .313), along=(-.15, .70, .70), face=(.5, -.5, .5))],
-        aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.26, .05), handR=(-.35, -.28, .06)), paint=dict(light=1.08, sat=.95, own=.7, blood=.12, relief=.8, glow=((1., .36, .06), .30, 1.1))),
+        aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.26, .05), handR=(-.35, -.28, .06)), paint=dict(rough=-0.05, light=1.2, sat=.95, own=.7, blood=.12, relief=.8, glow=((1., .36, .06), .30, 1.1))),
     # on four legs, the short way: (z, y) off the side view, trunk hips spine spine2 chest neck neck2 head
     'v_tom_dog': dict(h=1.27, tris=15000, bake=-90, turn=0, kind='quad', s=.9, press=[((-.10, .10), (.44, .60), (-.27, -.02), .60)],
         quad=dict(side=1, trunk=[(-.38, .84), (-.20, .83), (0, .81), (.20, .82), (.37, .90), (.47, .99), (.57, 1.06)], nose=(.84, 1.02), fore=[(.24, .88), (.40, .70), (.36, .50), (.42, .19), (.48, .07), (.60, .02)], hind=[(-.38, .76), (-.27, .52), (-.50, .27), (-.46, .08), (-.36, .03)], ears=(1.16, .44, .66), tail=[(-.47, .83), (-.60, .80), (-.73, .84), (-.85, .90)]),
         paint=dict(light=1., sat=.95, own=.7, blood=.2, relief=.8)),
     'v_trek_jackal': dict(h=1.15, tris=14500, bake=-90, turn=0, kind='quad', s=.75,
         quad=dict(side=1, trunk=[(-.16, .82), (-.04, .84), (.10, .84), (.25, .82), (.38, .84), (.47, .89), (.55, .94)], nose=(.74, .81), fore=[(.24, .84), (.34, .68), (.33, .53), (.34, .21), (.37, .07), (.44, .02)], hind=[(-.15, .77), (-.08, .52), (-.23, .28), (-.20, .08), (-.14, .02)], ears=(1.0, .50, .72), tail=[(-.26, .84), (-.42, .82), (-.58, .81), (-.74, .76)]),
-        paint=dict(light=.95, sat=.95, own=.7, blood=.2, relief=.8)),
+        paint=dict(light=0.84, sat=.95, own=.7, blood=.2, relief=.8)),
     'v_trial_alpha': dict(h=3.05, tris=22000, bake=-90, turn=0, kind='quad', s=2., height=3.05,
         quad=dict(side=1, trunk=[(-.88, 2.15), (-.42, 2.16), (.10, 2.12), (.66, 2.10), (1.10, 2.25), (1.40, 2.38), (1.66, 2.42)], nose=(2.27, 2.17), fore=[(.78, 2.15), (1.08, 1.72), (1.04, 1.22), (1.29, .45), (1.45, .15), (1.70, .06)], hind=[(-.86, 1.95), (-.62, 1.30), (-1.22, .78), (-1.06, .20), (-.82, .06)], ears=(2.78, 1.6, 2.1), tail=[(-1.15, 2.32), (-1.50, 2.36), (-1.85, 2.28), (-2.28, 2.18)]),
-        paint=dict(light=.90, sat=.95, own=.7, blood=.2, relief=.8)),
+        paint=dict(light=0.78, sat=.95, own=.7, blood=.2, relief=0.7)),
     'v_court_hart': dict(h=4.82, tris=24000, bake=-90, turn=0, kind='quad', s=2.4, drape=1,
         quad=dict(side=1, clean=.42, trunk=[(-1.28, 2.30), (-.75, 2.32), (-.15, 2.36), (.42, 2.45), (.80, 2.85), (1.02, 3.22), (1.18, 3.55)], nose=(1.74, 3.32), fore=[(.45, 2.60), (.80, 2.05), (.62, 1.50), (.84, .75), (.92, .22), (1.18, .06)], hind=[(-1.30, 2.15), (-1.12, 1.55), (-1.62, .98), (-1.62, .28), (-1.38, .14)], tail=[(-1.52, 2.15), (-1.62, 1.85)]),
-        paint=dict(light=.95, sat=.95, own=.7, blood=.15, relief=.8, glow=((1., .72, .34), .22, .8, 3.75))),
+        paint=dict(light=0.82, sat=.95, own=.7, blood=.15, relief=.8, glow=((1., .72, .34), .22, .8, 3.75))),
     'v_wood_thornback': dict(h=3.42, tris=23000, bake=-90, turn=0, kind='quad', s=2.1,
         quad=dict(side=1, clean=.60, trunk=[(-1.35, 1.62), (-.85, 1.74), (-.30, 1.85), (.25, 1.88), (.70, 1.85), (.95, 1.78), (1.15, 1.72)], nose=(1.80, 1.50), fore=[(.22, 2.15), (.45, 1.55), (.42, .95), (.80, .38), (1.02, .16), (1.42, .05)], hind=[(-1.35, 1.42), (-1.12, .86), (-1.64, .30), (-1.40, .12), (-1.06, .05)], tail=[(-1.62, 1.62), (-1.74, 1.50)]),
         paint=dict(light=1.05, sat=.95, own=.7, blood=.2, relief=.8)),
@@ -45,7 +45,7 @@ BODIES = {
         paint=dict(light=1.7, sat=.95, own=.7, blood=.2, relief=.8)),
     'v_court_hound': dict(h=1.36, tris=15000, bake=-90, turn=90, kind='quad', s=.85,          # it came looking to its left
         quad=dict(side=1, clean=.52, trunk=[(-.15, 1.02), (-.02, 1.03), (.14, 1.0), (.36, .98), (.02, 1.06, .52), (.08, 1.15, .60), (.15, 1.22, .67)], nose=(.42, 1.10, .68), fore=[(.36, 1.0), (.50, .80), (.50, .62), (.55, .22), (.57, .07), (.66, .02)], hind=[(-.15, .95), (-.13, .62), (-.38, .33), (-.34, .08), (-.25, .02)], tail=[(-.33, 1.0), (-.50, .95), (-.65, .93), (-.80, .97)]),
-        paint=dict(light=.92, sat=.95, own=.7, blood=.15, relief=.8)),
+        paint=dict(light=0.76, sat=.95, own=.7, blood=.15, relief=.8)),
     # on many legs: legs from the front backwards, shoulder knee ankle tip, the left side
     'v_hunt_tick': dict(h=.85, tris=14500, bake=-90, turn=0, kind='crawler', s=.6,
         crawler=dict(hips=(.10, .36), head=(.34, .36), nose=(.50, .33), jaw=[(.48, .34), (.80, .30)], tail=[(-.12, .42), (-.76, .42)], body=[((.02, .42), (.26, .36), .17)], also=dict(tail1=[((-.14, .44), (-.52, .44), .26)]),
@@ -55,10 +55,10 @@ BODIES = {
         crawler=dict(hips=(-.15, .50), head=(.12, .62), nose=(.36, .64), carry=1, body=[((-.40, .55), (.02, .55), .34)],
             legs=[dict(L=[(.24, .45, .12), (.38, .38, .27), (.36, .28, .36), (.10, .12, .46)], R=[(-.26, .47, .12), (-.37, .42, .28), (-.36, .32, .45), (.03, .15, .66)]), [(.19, .47, -.12), (.50, .49, -.05), (.60, .22, .08), (.54, 0, .14)], [(.17, .50, -.36), (.56, .69, -.41), (.74, .28, -.36), (.73, .15, -.35)]]),
         paint=dict(light=.90, sat=.95, own=.7, blood=.15, relief=.8)),
-    'v_root_mole': dict(h=2.2, tris=17500, bake=-90, turn=0, kind='man', bare=1,
+    'v_root_mole': dict(limb=(.20, .20, .17, .17, .62, .08), h=2.2, tris=17500, bake=-90, turn=0, kind='man', bare=1,
         man=dict(at=dict(hips=(0, .95, -.08), spine=(0, 1.15, -.08), chest=(0, 1.42, -.08), neck=(0, 1.66, .03), head=(0, 1.76, .14), top=(0, 2.05, .18), clavL=(.14, 1.60, -.08), armL=(.42, 1.54, -.10), foreL=(.72, 1.22, -.02), handL=(.87, 1.02, .12), knuckleL=(.93, .80, .23),
             thighL=(.22, .88, -.10), shinL=(.36, .48, -.04), footL=(.42, .13, -.13), toeL=(.45, .04, .18))),
-        aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05)), paint=dict(light=.95, sat=.95, own=.7, blood=.15, relief=.8)),
+        aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05)), paint=dict(light=1.22, sat=.95, own=.7, blood=.15, relief=.8)),
     'v_tom_black': dict(h=2.75, tris=23800, bake=-90, turn=0, kind='man', bare=1, fist='LR',
         man=dict(at=dict(hips=(0, 1.30, .02), spine=(0, 1.55, .03), chest=(0, 1.85, .05), neck=(0, 2.14, .10), head=(0, 2.26, .16), top=(0, 2.48, .18), clavL=(.15, 2.05, .04), armL=(.40, 1.98, .02), foreL=(.74, 1.70, .08), handL=(.93, 1.58, .22), knuckleL=(1.02, 1.50, .29),
             thighL=(.20, 1.20, .04), shinL=(.36, .68, .06), footL=(.47, .17, .0), toeL=(.54, .04, .30))),
@@ -66,15 +66,15 @@ BODIES = {
         aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05)), paint=dict(light=1., sat=.95, own=.7, blood=.12, relief=.8, glow=((1., .42, .08), .45, 1.2))),
     'v_hedge_lion': dict(h=1.72, tris=16500, bake=-90, turn=0, kind='quad', s=1.1,
         quad=dict(side=1, clean=.55, trunk=[(-.42, 1.18), (-.20, 1.20), (.10, 1.18), (.50, 1.15), (.75, 1.25), (.90, 1.33), (1.02, 1.36)], nose=(1.38, 1.20), fore=[(.48, 1.35), (.62, .95), (.55, .62), (.58, .25), (.62, .10), (.78, .03)], hind=[(-.42, 1.02), (-.30, .62), (-.58, .32), (-.54, .10), (-.28, .03)], tail=[(-.60, 1.32), (-.85, 1.31), (-1.10, 1.34), (-1.30, 1.18)]),
-        paint=dict(light=.66, sat=.72, own=.7, blood=.12, relief=.8)),
+        paint=dict(light=0.84, sat=.72, own=.7, blood=.12, relief=.8)),
     'v_wisp_toad': dict(h=1.40, tris=15500, bake=-90, turn=0, kind='quad', s=1.1, press=[((-9, 9), (.60, 1.12), (-9, -.50), -.50, 2)],          # toads have no tail; this one came with one
         quad=dict(side=1, clean=.42, trunk=[(-.30, .85), (-.10, .88), (.10, .90), (.32, .88), (.50, .86), (.60, .86), (.70, .86)], nose=(1.18, .84), fore=[(.32, .98), (.46, .68), (.34, .38), (.52, .14), (.60, .07), (.76, .03)], hind=[(-.28, .74), (-.20, .50), (-.50, .26), (-.42, .08), (-.20, .03)]),
         paint=dict(light=1.05, sat=.95, own=.7, blood=.15, relief=.8)),
     'v_crater_scorpion': dict(h=1.10, tris=15500, bake=-90, turn=0, kind='crawler', s=.8, twins=[dict(box=((.255, 9), (-1, .6), (-.52, -.17)), about=(.24, -.22), turn=18, shift=(0, 0, .04))],          # it came one pair of legs short
         crawler=dict(hips=(-.15, .27), head=(.14, .28), nose=(.32, .22), carry=1, body=[((-.42, .27), (.06, .28), .18)], tail=[(0, .27, -.50), (-.13, .52, -.71), (-.12, .80, -.71), (-.02, 1.02, -.48), (.14, .93, -.16)], also=dict(tail4=[((.14, .92, -.18), (.12, .64, -.20), .04)]),
             legs=[[(.12, .28, .14), (.38, .28, .27), (.42, .24, .42), (.12, .17, .80)], [(.10, .27, .06), (.43, .41, .10), (.60, .17, .33), (.64, 0, .41)], [(.10, .27, -.04), (.45, .42, -.11), (.70, .17, .07), (.74, 0, .15)], [(.10, .27, -.16), (.47, .41, -.22), (.71, .17, -.17), (.77, 0, -.13)], [(.10, .27, -.26), (.46, .41, -.33), (.70, .17, -.41), (.76, 0, -.42)]]),
-        paint=dict(light=1.25, sat=1., own=.75, blood=.1, relief=.8, glow=((1., .42, .14), .34, 1.1))),
-    'v_hedge_minotaur': dict(h=2.62, tris=18500, bake=-90, turn=0, kind='man', fist='LR', bare=1,
+        paint=dict(rough=0.15, light=1.25, sat=1.4, own=.75, blood=.1, relief=.8, glow=((1., .42, .14), .34, 1.1))),
+    'v_hedge_minotaur': dict(limb=(.20, .20, .17, .17, .72, .10), h=2.62, tris=18500, bake=-90, turn=0, kind='man', fist='LR', bare=1,
         man=dict(at=dict(hips=(0, 1.25, -.05), spine=(0, 1.48, -.03), chest=(0, 1.78, -.05), neck=(0, 2.12, .05), head=(0, 2.25, .20), top=(0, 2.50, .15), clavL=(.18, 2.05, -.08), armL=(.50, 1.98, -.12), foreL=(.80, 1.58, -.08), handL=(.93, 1.30, .02), knuckleL=(.97, 1.10, .07),
             thighL=(.22, 1.15, -.05), shinL=(.40, .74, .02), footL=(.49, .25, -.20), toeL=(.52, .04, .10))),
         things=[dict(make='greataxe', bone='handR', at=(-.955, 1.135, .08), along=(.20, .15, .96), face=(.87, -.45, -.11), scale=1.12, rad=.034)],
@@ -89,11 +89,11 @@ BODIES = {
             thighL=(.14, 1.25, .05), shinL=(.25, .75, .02), footL=(.31, .22, -.06), toeL=(.39, .03, .30))),
         things=[dict(make='mothstaff', bone='handR', at=(-.93, 1.555, .48), along=(0, .28, .96), face=(-.6, -.68, .42), scale=1.05)],
         aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05)), paint=dict(light=.80, sat=.95, own=.7, blood=.10, relief=.8)),
-    'v_wood_horned': dict(h=2.02, tris=15500, bake=-90, turn=0, kind='man', bare=1,
+    'v_wood_horned': dict(limb=(.10, .095, .085, .09, .44, .11), h=2.02, tris=15500, bake=-90, turn=0, kind='man', bare=1,
         man=dict(at=dict(hips=(0, .92, -.07), spine=(0, 1.06, -.08), chest=(0, 1.22, -.05), neck=(0, 1.42, -.02), head=(0, 1.50, .06), top=(0, 1.62, .12), clavL=(.07, 1.37, -.06), armL=(.20, 1.32, -.08), foreL=(.40, 1.16, -.07), handL=(.55, .98, .05), knuckleL=(.60, .90, .10),
             thighL=(.12, .88, -.05), shinL=(.17, .50, .0), footL=(.21, .11, -.09), toeL=(.25, .03, .08))),
         aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05)), paint=dict(light=.92, sat=.9, own=.7, blood=.15, relief=.8, glow=((1., .62, .18), .30, 1.1))),
-    'v_court_knight': dict(h=2.50, tris=16500, bake=-90, turn=0, kind='man', fist='LR', bare=1,
+    'v_court_knight': dict(limb=(.15, .15, .12, .15, .98, .085), pose=dict(footL=(-32, 0, 0), footR=(-32, 0, 0)), h=2.50, tris=16500, bake=-90, turn=0, kind='man', fist='LR', bare=1,
         man=dict(at=dict(hips=(0, 1.20, .0), spine=(0, 1.40, .0), chest=(0, 1.68, .0), neck=(0, 1.98, .03), head=(0, 2.09, .09), top=(0, 2.30, .08), clavL=(.12, 1.90, -.02), armL=(.32, 1.86, -.05), foreL=(.56, 1.62, .0), handL=(.72, 1.42, .11), knuckleL=(.78, 1.32, .18),
             thighL=(.20, 1.12, .0), shinL=(.27, .80, .09), footL=(.38, .17, .15), toeL=(.42, .03, .28))),
         things=[dict(make='halberd', bone='handR', at=(-.775, 1.33, .17), along=(.12, .20, .97), face=(.88, -.45, -.10), scale=1.08)],
@@ -102,7 +102,7 @@ BODIES = {
         man=dict(at=dict(hips=(0, 1.50, -.02), spine=(0, 1.74, -.02), chest=(0, 2.05, -.03), neck=(0, 2.46, .02), head=(0, 2.60, .08), top=(0, 2.95, .08), clavL=(.13, 2.42, -.04), armL=(.42, 2.35, -.08), foreL=(.74, 2.02, -.07), handL=(1.0, 1.75, .08), knuckleL=(1.09, 1.56, .18),
             thighL=(.22, 1.42, .0), shinL=(.30, .88, .02), footL=(.40, .18, -.06), toeL=(.45, .04, .25))),
         things=[dict(make='thighsabre', bone='handR', at=(-1.025, 1.555, .19), along=(0, .22, .975), face=(.85, -.50, .10), scale=1.30, rad=.05)],
-        aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05)), paint=dict(light=.90, sat=.88, own=.7, blood=.15, relief=.8)),
+        aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05)), paint=dict(light=1.14, sat=.88, own=.7, blood=.15, relief=.8)),
     'v_cove_liar': dict(h=3.15, tris=23200, bake=-90, turn=0, kind='man', fist='LR', bare=1,
         man=dict(at=dict(hips=(0, 1.38, .0), spine=(0, 1.62, .0), chest=(0, 2.0, -.02), neck=(0, 2.50, .10), head=(0, 2.66, .20), top=(0, 3.05, .22), clavL=(.20, 2.48, -.05), armL=(.62, 2.40, -.10), foreL=(1.0, 1.98, .05), handL=(1.15, 1.56, .25), knuckleL=(1.22, 1.32, .38),
             thighL=(.28, 1.25, -.05), shinL=(.38, .72, -.05), footL=(.48, .20, -.15), toeL=(.50, .05, .20))),
@@ -111,24 +111,25 @@ BODIES = {
     'v_mire_mother': dict(h=4.35, tris=24500, bake=-90, turn=0, kind='quad', s=2.6,
         quad=dict(side=1, clean=1.15, trunk=[(-1.70, 2.35), (-.90, 2.40), (-.05, 2.40), (.85, 2.35), (1.45, 2.65), (1.75, 2.78), (2.02, 2.80)], nose=(2.78, 2.05), fore=[(.80, 2.75), (1.05, 1.85), (.98, 1.25), (1.22, .38), (1.30, .18), (1.82, .05)], hind=[(-1.95, 2.05), (-1.80, 1.35), (-2.25, .60), (-2.20, .20), (-1.50, .08)]),
         paint=dict(light=1.4, sat=.85, own=.7, blood=.12, relief=.8)),
-    'v_silk_duchess': dict(h=3.90, tris=25500, bake=-90, turn=0, kind='crawler', s=2.6,
-        crawler=dict(hips=(.12, 1.45), head=(.28, 2.02), nose=(.36, 3.35), body=[((-.05, 1.35), (.35, 1.55), .30)], tail=[(-.12, 1.85), (-1.30, 2.35)], also=dict(tail1=[((0, 2.3, -.5), (0, 2.1, -1.0), .75)], head=[((0, 2.6, .30), (.75, 2.25, .45), .14), ((0, 2.6, .30), (-.75, 2.25, .45), .14)]),
+    'v_silk_duchess': dict(stiff=[((-.6, .6), (3.17, 9), (-.4, 1), 'head')], h=3.90, tris=25500, bake=-90, turn=0, kind='crawler', s=2.6,
+        crawler=dict(hips=(.12, 1.45), on='neck', head=(.30, 3.24), nose=(.16, 3.72), body=[((-.05, 1.35), (.35, 1.70), .10)], tail=[(-.12, 1.85), (-1.30, 2.35)], also=dict(tail1=[((0, 2.3, -.45), (0, 2.1, -.95), .20)], head=[((0, 3.35, .34), (0, 3.60, .12), .045)], chest=[((0, 2.45, .42), (0, 2.85, .40), .03)]),
+            more={'chest': ('hips', (0, 2.30, .42), 'neck'), 'neck': ('chest', (0, 3.02, .33), 'head'), 'arm*': ('chest', (.26, 2.92, .30), 'fore*'), 'fore*': ('arm*', (.56, 2.58, .36), 'hand*'), 'hand*': ('fore*', (.86, 2.28, .46), (1.02, 2.16, .52))},
             legs=[[(.30, 1.32, .45), (.61, 1.52, .92), (.77, 1.05, 1.28), (.78, 0, 1.37)], [(.40, 1.45, .30), (1.00, 1.72, .73), (1.24, 1.09, 1.05), (1.33, .05, 1.13)], [(.45, 1.28, .05), (1.46, 1.96, .35), (1.80, 1.28, .60), (1.92, .27, .68)], [(.26, 1.20, -.25), (1.27, 1.57, -.90), (1.48, 1.18, -1.09), (1.62, .42, -1.22)]]),
         paint=dict(light=1.3, sat=.95, own=.72, blood=.12, relief=.8)),
     'v_buoy_eater': dict(h=3.15, tris=24500, bake=-90, turn=0, kind='man', fist='LR', bare=1,
         man=dict(at=dict(hips=(0, 1.05, -.10), spine=(0, 1.40, -.10), chest=(0, 1.95, -.12), neck=(0, 2.55, -.05), head=(0, 2.66, .02), top=(0, 3.08, .0), clavL=(.20, 2.42, -.20), armL=(.60, 2.32, -.25), foreL=(1.05, 1.90, -.15), handL=(1.31, 1.62, .04), knuckleL=(1.42, 1.42, .15),
             thighL=(.30, .98, -.12), shinL=(.48, .60, -.14), footL=(.58, .22, -.22), toeL=(.66, .05, .10)), fat=.07),
-        aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05)), paint=dict(light=.62, sat=.62, own=.7, blood=.12, relief=.8)),
+        aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05)), paint=dict(light=.84, sat=.60, own=.7, blood=.12, relief=.8)),
     'v_mercy_tallyman': dict(h=3.20, tris=23600, bake=-90, turn=0, kind='man', fist='LR', bare=1,
         man=dict(at=dict(hips=(0, 1.62, -.02), spine=(0, 1.86, -.02), chest=(0, 2.15, -.03), neck=(0, 2.60, .02), head=(0, 2.73, .08), top=(0, 3.0, .06), clavL=(.10, 2.52, -.02), armL=(.28, 2.45, -.05), foreL=(.66, 2.10, -.02), handL=(.93, 1.70, .12), knuckleL=(1.02, 1.50, .23),
             thighL=(.15, 1.55, -.02), shinL=(.24, .95, -.05), footL=(.30, .20, -.13), toeL=(.36, .04, .20))),
         things=[dict(make='slate', bone='handR', at=(-1.027, 1.485, .24), along=(0, .15, .99), face=(.85, -.50, .10), scale=1.15)],
-        aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05)), paint=dict(light=.92, sat=.80, own=.7, blood=.12, relief=.8)),
+        aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05)), paint=dict(light=1.22, sat=0.95, own=.7, blood=.12, relief=.8)),
     'v_root_sexton': dict(h=3.10, tris=23800, bake=-90, turn=0, kind='man', fist='LR', bare=1,
         man=dict(at=dict(hips=(0, 1.55, .05), spine=(0, 1.78, .05), chest=(0, 2.05, .04), neck=(0, 2.40, .08), head=(0, 2.52, .15), top=(0, 2.80, .12), clavL=(.09, 2.32, .03), armL=(.24, 2.26, .02), foreL=(.72, 1.98, .0), handL=(1.02, 1.74, .06), knuckleL=(1.13, 1.64, .15),
             thighL=(.14, 1.48, .04), shinL=(.30, .90, .02), footL=(.46, .18, -.05), toeL=(.52, .04, .28)), arms2=[(.22, 1.98, .0), (.58, 1.62, -.05), (.86, 1.32, -.05), (.95, 1.20, -.02)]),
         things=[dict(make='spade', bone='handR', at=(-1.115, 1.652, .13), along=(-.10, .12, .98), face=(.80, -.58, .10), scale=1.15)],
-        aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05), hngA1=(.86, .22, -.10), hngA2=(.42, -.18, .82), hngA3=(.10, -.20, .95), hngB1=(-.86, .22, -.10), hngB2=(-.42, -.18, .82), hngB3=(-.10, -.20, .95)), paint=dict(light=1.10, sat=.90, own=.7, blood=.12, relief=.8)),
+        aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05), hngA1=(.86, .22, -.10), hngA2=(.42, -.18, .82), hngA3=(.10, -.20, .95), hngB1=(-.86, .22, -.10), hngB2=(-.42, -.18, .82), hngB3=(-.10, -.20, .95)), paint=dict(light=1.28, sat=.90, own=.7, blood=.12, relief=.8)),
     'v_heart_warden': dict(h=3.20, tris=23800, bake=-90, turn=0, kind='man', fist='LR', bare=1,
         man=dict(at=dict(hips=(0, 1.52, .0), spine=(0, 1.80, .0), chest=(0, 2.10, .0), neck=(-.03, 2.55, .02), head=(-.04, 2.68, .10), top=(-.04, 3.05, .08), clavL=(.16, 2.45, -.05), armL=(.50, 2.35, -.08), foreL=(.80, 1.98, -.02), handL=(.98, 1.72, .12), knuckleL=(1.05, 1.55, .21),
             thighL=(.22, 1.42, .0), shinL=(.38, .80, .0), footL=(.50, .20, -.05), toeL=(.60, .04, .25), shinR=(-.46, .82, .02), footR=(-.60, .17, -.10), toeR=(-.64, .04, .20))),
@@ -144,12 +145,12 @@ BODIES = {
     'v_chitin_emperor': dict(h=3.40, tris=24000, bake=-90, turn=0, kind='crawler', s=2.2, twins=[dict(tip=(1.68, .25, .62), reach=2.35, about=(.70, 0), turn=-74, shift=(0, 0, -.60))],          # it came with four legs; the third pair is its second one, turned
         crawler=dict(hips=(-.20, 1.55), head=(.75, 1.60), nose=(1.45, 1.50), body=[((-.95, 2.0), (.20, 1.9), .30)],
             legs=[[(.50, 1.42, .35), (1.02, 1.50, .74), (.91, .45, 1.09), (1.09, 0, 1.39)], [(.70, 1.46, -.02), (1.33, 1.72, .39), (1.48, .69, .47), (1.68, .25, .62)], [(.70, 1.46, -.62), (1.25, 1.72, -1.10), (1.37, .69, -1.22), (1.57, .25, -1.37)]]),
-        paint=dict(light=1.10, sat=.95, own=.72, blood=.08, relief=.8)),
+        paint=dict(rough=0.05, light=1.10, sat=.95, own=.72, blood=.08, relief=.8)),
     'v_azimuth_mantis': dict(h=2.0, tris=16000, bake=-90, turn=0, kind='crawler', s=1.0,
         crawler=dict(hips=(-.05, 1.0), head=(.06, 1.42), nose=(.42, 1.62), carry=1, body=[((-.06, .98), (.04, 1.32), .05)], tail=[(-.10, .98), (-.35, .65), (-.55, .25)],
             legs=[[(.09, 1.15, .13), (.27, 1.52, .48), (.28, 1.22, .58), (.25, .82, .45)], [(.15, .84, -.01), (.57, .96, .26), (.75, .41, .36), (.84, 0, .42)], [(.14, .88, -.06), (.54, .80, -.39), (.69, .41, -.52), (.80, 0, -.61)]]),
         paint=dict(light=.95, sat=.80, own=.72, blood=.06, relief=.8)),
-    'v_heart_hart': dict(h=3.35, tris=24500, bake=-90, turn=21, kind='quad', s=2.0,
+    'v_heart_hart': dict(h=3.35, tris=20500, bake=-90, turn=21, kind='quad', s=2.0,
         quad=dict(side=1, clean=1.10, trunk=[(-.95, 1.85), (-.60, 1.88), (-.20, 1.88), (.20, 1.88), (-.15, 2.02, .50), (.05, 2.25, .72), (.20, 2.45, .92)], nose=(.40, 1.93, 1.18), fore=[(.30, 1.95), (.55, 1.60), (.42, 1.30), (.43, .75), (.47, .20), (.90, .03)], hind=[(-1.0, 1.75), (-.80, 1.25), (-1.28, .95), (-1.28, .22), (-1.0, .04)], tail=[(-1.15, 2.06), (-1.32, 2.02), (-1.50, 1.95)]),
         paint=dict(light=.80, sat=.88, own=.7, blood=.2, relief=.8)),
     'v_hexen_cat': dict(h=1.90, tris=16000, bake=-90, turn=12, kind='quad', s=1.2,
@@ -174,7 +175,7 @@ BODIES = {
     'v_char_golem': dict(h=2.14, tris=16500, bake=-90, turn=0, kind='man', skirt=0, fist='LR', stiff=[((-.44, .44), (.80, 1.52), (-9, 9), 'spine')],
         man=dict(at=dict(hips=(0, .86, -.05), spine=(0, 1.08, -.08), chest=(0, 1.48, -.08), neck=(0, 1.80, .02), head=(0, 1.88, .05), top=(0, 2.12, .10), clavL=(.18, 1.66, -.08), armL=(.46, 1.56, -.08), foreL=(.70, 1.28, -.03), handL=(.87, 1.05, .05), knuckleL=(.97, .86, .10),
             thighL=(.28, .78, -.05), shinL=(.37, .50, -.03), footL=(.44, .20, -.08), toeL=(.50, .05, .20))),
-        aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05)), paint=dict(light=1.25, sat=1.0, own=.75, blood=.06, relief=.8, glow=((1., .36, .05), .26, 1.2))),
+        aim=dict(armL=(.37, -.26, 0), foreL=(.35, -.25, .05), handL=(.35, -.25, .05), armR=(-.37, -.26, 0), foreR=(-.35, -.25, .05), handR=(-.35, -.25, .05)), paint=dict(rough=-0.05, light=1.25, sat=1.0, own=.75, blood=.06, relief=.8, glow=((1., .36, .05), .26, 1.2))),
     'v_grate_gnawer': dict(h=1.15, tris=14500, bake=-90, turn=0, kind='quad', s=.9,
         quad=dict(side=1, clean=.36, trunk=[(-.15, .72), (.08, .74), (.32, .74), (.55, .74), (.72, .76), (.80, .78), (.90, .80)], nose=(1.25, .82), jaw=[(.92, .67), (1.15, .56)], fore=[(.58, .72), (.68, .55), (.58, .42), (.68, .20), (.76, .07), (.94, .02)], hind=[(-.12, .62), (.0, .42), (-.33, .25), (-.15, .06), (.06, .02)], tail=[(-.45, .86), (-.70, .84), (-.95, .82), (-1.28, .83)]),
         aim=dict(jaw=(0, -.14, 1)), paint=dict(light=.75, sat=.75, own=.7, blood=.30, relief=.8)),
@@ -188,5 +189,57 @@ BODIES = {
         aim=dict(tail1=(0, -.15, -1.), tail2=(0, -.22, -1., 90), tail3=(0, -.10, -1.)), paint=dict(light=1.0, sat=.85, own=.72, blood=.12, relief=.8)),
     'v_cure_cow': dict(h=1.90, tris=16500, bake=-90, turn=0, kind='quad', s=1.5,
         quad=dict(side=1, clean=.60, trunk=[(-.85, 1.35), (-.50, 1.35), (-.10, 1.35), (.25, 1.35), (.60, 1.40), (.74, 1.42), (.88, 1.42)], nose=(1.30, 1.22), fore=[(.22, 1.10), (.28, .90), (.14, .72), (.28, .40), (.35, .15), (.52, .03)], hind=[(-.95, 1.15), (-.88, .78), (-1.17, .50), (-1.15, .15), (-.98, .04)], tail=[(-1.20, 1.60), (-1.28, 1.30), (-1.30, .90), (-1.28, .50), (-1.28, .20)]),
-        paint=dict(light=.72, sat=.85, own=.7, blood=.25, relief=.8)),
+        paint=dict(light=0.64, sat=.85, own=.7, blood=.25, relief=.8)),
 }
+
+# ---- kin: another beast out of a body that is here already ("palette swap the skins and change them a bit", the owner, 31 December 2026). Never the paint alone: every one of them has another outline too, by `shape` and by what grew on it,
+# so that nobody takes it for its sister at game distance. Everything not said here is the sister's.
+AT = dict(at=(0, 0, 0), along=(0, 1, 0)); grew = lambda make, bone='root', **a: dict(make=make, args=a, bone=bone, **AT)
+LONG = lambda k, t=1.: {'fore': (1, k, 1), 'hand': (1, k, 1), 'shin': (1, k, 1), 'hock': (1, k, 1), 'thigh': (t, 1 + (k - 1) * .5, t), 'arm': (t, 1 + (k - 1) * .5, t)}
+KIN = {
+    # the canyon: hairless and red as its clay, tied up in the ropes the dead were let down on, a blade on the end of its tail; it cuts
+    'v_gulch_jackal': dict(like='v_trek_jackal', shape={**LONG(1.18), 'ear': .62, 'tail*': (1, 1, 1.25)}, things=[
+        grew('coils', 'skin', mat='rope', rad=.017, hoops=[dict(at=(0, .87, .43), axis=(0, .5, .85), out=.35, turns=3, go=.09), dict(at=(0, .78, .12), axis=(0, .1, 1), out=.4, turns=2, go=.055, start=1.), dict(at=(0, .78, -.07), axis=(0, -.12, 1), out=.4, turns=2, go=.055)]),
+        grew('horns', 'chest', mat='rope', twin=0, sides=6, L=[dict(p=((.05, .80, .47), (.09, .62, .60), (.05, .36, .50)), r=.016, prof='cord'), dict(p=((-.04, .80, .47), (-.08, .70, .55), (-.07, .52, .47)), r=.015, prof='cord')]),
+        grew('tail_blade', 'tail3', a=(0, .765, -.70), z=(1., -.12), long=.44, wide=.15)],
+        paint=dict(hue=((1.75, .72, .46), .62), sat=1.0, light=.62, blood=.35)),
+    # the barrens under the full moon: legs like a deer, silver, with the salt of the desert grown out of its back
+    'v_ebb_jackal': dict(like='v_trek_jackal', shape={**LONG(1.5, .92), 'neck*': (1, 1.22, 1.22), 'ear': (.8, 1.35, .8), 'spine*': (.86, .92, 1.06)}, things=[
+        grew('spikes', mat='salt', rows=[dict(a=(0, .42), b=(0, -.26), n=12, long=[.13, .34, .30, .36, .12], thick=.10, lean=.55), dict(a=(.05, .30), b=(.05, -.16), n=6, long=[.12, .20, .10], thick=.12, lean=.6), dict(a=(-.05, .27), b=(-.05, -.19), n=6, long=[.10, .20, .12], thick=.12, lean=.6)], sides=5)],
+        paint=dict(hue=((.80, .98, 1.30), .85), sat=.35, light=1.02, rough=-.30, blood=.12)),
+    # the temple without a sun: it is mostly ears; polished black, with the gold of the god it was made for
+    'v_lapis_ear': dict(like='v_trek_jackal', shape={**LONG(1.12, .95), 'ear': (1.7, 2.5, 1.35), 'neck*': (.95, 1.2, 1.05), 'spine*': (.88, .90, 1.08)}, things=[
+        grew('coils', 'skin', mat='gilt', rad=.012, hoops=[dict(at=(0, .86, .41), axis=(0, .45, .9), out=.35, wide=.075), dict(at=(0, .90, .485), axis=(0, .6, .8), out=.3, wide=.030), dict(at=(0, .78, .06), axis=(0, .1, 1), out=.4, wide=.045), dict(at=(0, .78, -.03), axis=(0, .05, 1), out=.4, wide=.020)])],
+        paint=dict(hue=((.42, .62, 1.9), .80), sat=.55, light=.40, rough=-.32, blood=.10)),
+    # the trial glades: hardly anything of it but legs, teeth and light
+    'v_trial_wolf': dict(like='v_wood_wolf', bake=0, turn=0, shape={**LONG(1.34, .88), 'spine*': (.78, .84, 1), 'hips': (.86, .92, 1), 'ear': 1.25}, things=[
+        grew('spikes', mat='moon', rows=[dict(a=(-.10, .16), b=(-.13, -.46), n=10, long=[.18, .36, .30, .14], thick=.085, lean=.6)], sides=5),
+        grew('horns', 'head', mat='moon', twin=0, sides=7, L=[dict(p=((.235, 1.10, .50), (.29, 1.36, .20), (.42, 1.66, .50)), r=.034), dict(p=((.265, 1.10, .64), (.42, 1.36, .94), (.50, 1.66, .66)), r=.034)])],
+        paint=dict(hue=((.84, .98, 1.22), .85), sat=.30, light=1.75, blood=.10, glow=((.45, .72, 1.), .22, 1.15))),
+    # the barrow: they did not want to kill the dog, so they made one
+    'v_king_hound': dict(like='v_tom_dog', shape={**LONG(1.08, .85), 'spine*': (.80, .88, 1.10), 'neck*': (.9, 1.1, 1.1), 'tail*': (.8, .8, 1.4)}, things=[
+        grew('coils', 'skin', mat='rust', rad=.0085, barbs=3, hoops=[dict(at=(0, .80, z), axis=(0, .1 * (-1) ** i, 1), out=.45, turns=2.5, go=.11, start=i, tilt=.03) for i, z in enumerate((-.27, -.13, .02, .16, .29))] + [dict(at=(0, .95, .42), axis=(0, .55, .8), out=.35, turns=4, go=.15), dict(at=(0, 1.035, .70), axis=(0, -.15, 1), out=.25, turns=2, go=.06, rad=.0065)]),
+        grew('spikes', mat='rust', rows=[dict(a=(0, .44), b=(0, -.42), n=15, long=[.22, .30, .26, .34, .18], thick=.045, lean=.35, loose=.035, bow=.5)], sides=4)],
+        paint=dict(hue=((.92, 1.02, .86), .70), sat=.45, light=.55, rough=-.10, blood=.30)),
+    # the red erg: he sat on it, a long time ago
+    'v_erg_king': dict(like='v_crater_scorpion', tris=20500, size=2.45, shape={'tail*': (1.25, 1.42, 1.42), 'leg1?': 1.15}, things=[
+        dict(take='p_throne', long=.62, tris=3000, at=(0, .30, -.10), along=(0, 1, -.10), face=(0, .1, 1), bone='hips'),
+        grew('spikes', mat='bone', rows=[dict(a=(.17, .10), b=(.17, -.42), n=6, long=[.10, .17, .10], thick=.17, lean=.45, back=(.5, 0, -.8)), dict(a=(-.17, .10), b=(-.17, -.42), n=6, long=[.10, .17, .10], thick=.17, lean=.45, back=(-.5, 0, -.8))])],
+        paint=dict(hue=((1.9, .72, .38), .72), sat=1.1, light=1.55, rough=.20, glow=((1., .50, .14), .55, .8))),
+    # the great pyramid: somebody has to roll it
+    'v_khep_khepra': dict(like='v_chitin_emperor', tris=21500, size=.80, shape={'leg*': (1.12, 1.12, 1.12)}, things=[
+        grew('disc', 'head', at=(0, 3.42, .62), r=.66, thick=.16, rays=16, tilt=.12), grew('horns', 'head', mat='gilt', ridges=.10, L=[dict(p=((.30, 2.25, .62), (1.22, 2.55, .55), (.66, 3.62, .60)), r=.13)])],
+        paint=dict(hue=((.30, 1.12, 1.35), .66), sat=.95, light=1.25, rough=-.10, glow=((1., .50, .10), .40, 1.2))),
+    # the swamp abbey: a coffin and nine candles, and it has carried them so long that nobody dares to take them off
+    'v_abbey_mule': dict(like='v_mire_pony', size=.92, shape={'spine*': (1.12, 1.04, 1), 'neck*': (1.08, .92, .92), **LONG(.94, 1.1)}, things=[
+        dict(take='l_small_coffin', long=1.42, tris=900, at=(0, 1.66, -.92), along=(0, .03, 1), face=(0, 1, 0), bone='spine'),
+        grew('candles', 'spine', pts=[(.11, .22, 1.93), (-.10, .28, 1.93), (.02, .06, 1.95), (.14, -.10, 1.94), (-.13, -.05, 1.94), (.05, -.30, 1.94), (-.09, -.38, 1.93), (.09, -.56, 1.92), (-.03, -.70, 1.91)]),
+        grew('coils', 'skin', mat='rope', rad=.020, hoops=[dict(at=(0, 1.45, z), axis=(0, 0, 1), out=.6, turns=2, go=.06) for z in (.10, -.45)]),
+        grew('horns', 'head', mat='hide', twin=0, sides=8, L=[dict(p=((-.055, 2.20, .97), (-.03, 2.46, 1.02), (.02, 2.72, 1.10)), r=.062, prof='leaf', flat=.45), dict(p=((-.105, 2.20, .86), (-.13, 2.46, .80), (-.20, 2.70, .72)), r=.062, prof='leaf', flat=.45)])],
+        paint=dict(hue=((1.06, 1., .94), .80), sat=.55, light=.95, blood=.15, glow=((1., .42, .06), .60, 1.2))),
+    # the charcoal burners' camp: she still lays
+    'v_char_hen': dict(like='v_beak_crow', size=.60, height=1.1, shape={'wing*': (.74, 1, .92), 'chest': (1.35, 1.35, 1.15), 'hips': (1.42, 1.42, 1.15), 'neck': (.85, 1, 1.1)}, things=[
+        grew('spikes', 'head', mat='ember', rows=[dict(a=(.0, .10), b=(.0, .46), y=2.02, n=6, long=[.16, .30, .30, .16], thick=.20, lean=.2, back=(0, .62, -.78), **{'from': (0, .74, .67)})], sides=6)],
+        paint=dict(land=('ember', .95), light=.60, sat=.5, blood=.15, glow=((1., .42, .06), .50, 1.2))),
+}
+for n, k in KIN.items(): b = BODIES[k['like']]; BODIES[n] = {**b, 'things': (), **k, 'paint': {**b.get('paint', {}), **k.get('paint', {})}, 'twins': b.get('twins', ())}

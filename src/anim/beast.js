@@ -84,7 +84,7 @@ export class Beast {
 
   /** How it moves, seen from itself: speed, how fast it turns, how hard it pushes off. */
   sense(dt, st) {
-    const s = this.st, sc = st.scale || 1, cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), vx = ((st.vx || 0) * cy - (st.vz || 0) * sy) / sc, vz = ((st.vx || 0) * sy + (st.vz || 0) * cy) / sc; this.fresh = s.yaw0 === undefined; this.t += dt * (this.def.tempo || 1); this.events.length = 0;
+    this.dt_ = dt; const s = this.st, sc = st.scale || 1, cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), vx = ((st.vx || 0) * cy - (st.vz || 0) * sy) / sc, vz = ((st.vx || 0) * sy + (st.vz || 0) * cy) / sc; this.fresh = s.yaw0 === undefined; this.t += dt * (this.def.tempo || 1); this.events.length = 0;
     this.yv = this.fresh || dt <= 1e-4 ? 0 : clamp(wrap(st.yaw - s.yaw0) / dt, -12, 12); s.yaw0 = st.yaw; this.vx = vx; this.vz = vz; this.sp = Math.hypot(vx, vz); const A = this.acc, h = Math.min(dt, .034), k = 1 - Math.exp(-7 * h); if (this.fresh) { A[0] = vx; A[1] = vz; A[2] = A[3] = 0; this.bend[0] = this.bend[1] = 0; }
     A[2] += ((vx - A[0]) - A[2]) * (1 - Math.exp(-14 * h)); A[3] += ((vz - A[1]) - A[3]) * (1 - Math.exp(-14 * h)); A[0] += (vx - A[0]) * k; A[1] += (vz - A[1]) * k; const Q = this.bend; Q[1] += ((this.yv - Q[0]) * 90 - Q[1] * 17) * h; Q[0] += Q[1] * h;                         // the turn, as the spine feels it
     if (st.look !== null && st.look !== undefined && !st.still) { const a = wrap(st.look - st.yaw), m = Math.abs(a) > 2.4 ? 0 : clamp(a, -1.25, 1.25) / DEG; this.look += (m - this.look) * (1 - Math.exp(-6 * dt)); } else this.look *= Math.exp(-3 * dt);
@@ -138,7 +138,7 @@ export class Beast {
 
   /** One spring bone: its end is a weight with inertia that wants to be where the pose says. */
   dangle(S, dt) {
-    const li = this.limp || 0, SK = S.k * (1 - .85 * li), SG = S.g + 2.2 * li, cs = li ? Math.cos(Math.min(1.35, Math.acos(S.cs) + .7 * li)) : S.cs, sn = li ? Math.sqrt(1 - cs * cs) : S.sn;                                             // limp, when it lies dead: nothing holds the tail or the ears up any more
+    const li = Math.max(this.limp || 0, this.slack || 0), SK = S.k * (1 - .85 * li), SG = S.g + 2.2 * li, cs = li ? Math.cos(Math.min(1.35, Math.acos(S.cs) + .7 * li)) : S.cs, sn = li ? Math.sqrt(1 - cs * cs) : S.sn;                                             // limp, when it lies dead: nothing holds the tail or the ears up any more
     const { wq, wp, lq, st } = this, i = S.i, p = this.par[i], q = i * 4, sc = st.scale, cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), LS = S.L * sc, P = S.p, Q = S.q; const up = this.sprOf[p] >= 0 ? this.kq : wq; qMul(this.kq, q, up, p * 4, lq, q); qRot(T, 20, this.kq, q, S.v[0], S.v[1], S.v[2]);   // wants what the pose wants, not what its shaken parent does: a chain of springs that follow each other is a whip
     const ox = wp[i * 3], oy = wp[i * 3 + 1], oz = wp[i * 3 + 2], bx = st.x + (ox * cy + oz * sy) * sc, by = st.y + oy * sc, bz = st.z + (oz * cy - ox * sy) * sc, dx = T[20] * cy + T[22] * sy, dy = T[21], dz = T[22] * cy - T[20] * sy;
     if (!S.on || (P[0] - bx) ** 2 + (P[1] - by) ** 2 + (P[2] - bz) ** 2 > (LS * 3 + .3) ** 2) { S.on = true; S.b = [bx, by, bz]; P[0] = bx + dx * LS; P[1] = by + dy * LS; P[2] = bz + dz * LS; Q[0] = Q[1] = Q[2] = 0; } const N = dt > .02 ? 2 : 1, h = Math.min(dt, .05) / N, dr = Math.exp(-S.d * h), B = S.b, u = 1 / Math.max(dt, 1e-4), vx = (bx - B[0]) * u, vy = (by - B[1]) * u, vz = (bz - B[2]) * u, w = wob(this.t * .9 + i * .13) * S.wind * LS * (1 - li);

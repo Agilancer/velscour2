@@ -183,8 +183,95 @@ def feller(b):
     for k in range(5): z = .90 + .055 * k; s = 1 if k % 2 else -1; tube(b, [(x0 + .01, s * .045, z), (x0 + .13, s * .046, z + .015 * (k - 2)), (x0 + .24 + .02 * k, s * .040, z + .035 * (k - 2)), (x0 + .32 + .02 * k, s * .028, z + .05 * (k - 2))], [.013, .011, .008, .001], 4, mat=2)
     return [WOOD(), stuff('axerust', (.026, .018, .014), (.155, .10, .068), .7, .5, scale=(5, 5, 5), bump=.7), stuff('root', (.022, .014, .009), (.105, .070, .042), .9, 0, scale=(9, 9, 3), bump=.8)]
 
+# ---- grown onto a beast: these are told in metres of the body itself (x to its left, y up, z forward) and find its skin by rays. In the book: at=(0, 0, 0), along=(0, 1, 0), args=dict(...), bone='root' (each piece goes with
+# the skin it stands in) or bone='skin' (every point goes with the skin under it).
+SKIN = None
+B_ = lambda p: Vector((p[0], -p[2], p[1])); G_ = lambda v: np.array([v[0], v[2], -v[1]])
 
-BUILT = dict(peel=peel, crozier=crozier, censer=censer, greataxe=greataxe, oathsword=oathsword, mothstaff=mothstaff, halberd=halberd, thighsabre=thighsabre, anchor=anchor, stormlamp=stormlamp, slate=slate, spade=spade, feller=feller)
+
+def ray(p, d):
+    """Where a line from p along d meets the skin, and how the skin lies there."""
+    q = SKIN.ray_cast(B_(p), B_(d).normalized()); return (G_(q[0]), G_(q[1])) if q[0] is not None else None
+
+
+KINDS = dict(bone=lambda: BONE(), iron=lambda: IRON(), gilt=lambda: GOLD(), rope=lambda: stuff('rope', (.050, .030, .016), (.30, .20, .105), .9, 0, scale=(9, 9, 22), bump=.9), salt=lambda: stuff('salt', (.16, .24, .36), (.66, .80, .95), .22, 0, scale=(5, 5, 2), bump=.3), moon=lambda: stuff('moon', (.20, .46, 1.), (.48, .76, 1.), .35, 0, scale=(4, 4, 2), bump=.25),
+    ember=lambda: stuff('ember', (.62, .10, .01), (1., .42, .06), .7, 0, scale=(6, 6, 2), bump=.5), sun=lambda: stuff('sun', (.70, .20, .02), (1., .58, .12), .5, .2, scale=(5, 5, 5), bump=.5), hide=lambda: stuff('hide', (.030, .022, .018), (.135, .10, .080), .88, 0, scale=(9, 9, 4), bump=.7), wax=lambda: stuff('wax', (.34, .25, .13), (.68, .58, .39), .55, 0, scale=(5, 5, 2), bump=.5), rust=lambda: stuff('rust', (.035, .014, .008), (.24, .095, .035), .85, .35, scale=(7, 7, 7), bump=.7))
+
+
+def spikes(b, rows, mat='bone', sides=6, seed=1):
+    """Rows of horns out of the skin: from (x, z) to (x, z), how many, how long at the start, middle and end, how thick, how far they lean back, and from which side the skin is looked for."""
+    g = np.random.default_rng(seed)
+    for r in rows:
+        (x0, z0), (x1, z1), n = r['a'], r['b'], r['n']; far = np.array(r.get('from', (0, 1, 0)), float); L = r['long']; back = np.array(r.get('back', (0, 0, -1)), float)
+        for k in range(n):
+            t = k / max(1, n - 1); p = np.array([x0 + (x1 - x0) * t, r.get('y', 0), z0 + (z1 - z0) * t]) + g.normal(0, r.get('loose', .008), 3) * (1, 0, 1); h = ray(p + far * r.get('reach', 4), -far)
+            if h is None: continue
+            q, nn = h; nn = nn * .5 + far * .5; l = np.interp(t, np.linspace(0, 1, len(L)), L) * g.uniform(.8, 1.15); d = nn / np.linalg.norm(nn) + back * r.get('lean', .5); d /= np.linalg.norm(d); w = r.get('thick', .13) * l; s = np.linspace(0, 1, 6); bow = back * r.get('bow', .25) + g.normal(0, .06, 3)
+            tube(b, [B_(q - d * w * .9 + d * l * i + bow * l * i * i) for i in s], [w * (1 - i) ** .75 + .0015 for i in s], sides, mat=0)
+    return [KINDS[mat]()]
+
+
+def coils(b, hoops, rad=.012, mat='iron', barbs=0, flat=1., seed=2):
+    """Something wound round it: each hoop has a middle, an axis, how far out it may lie, how many turns and how far they travel along the axis."""
+    g = np.random.default_rng(seed)
+    for h in hoops:
+        c0, ax = np.array(h['at'], float), np.array(h['axis'], float); ax /= np.linalg.norm(ax); u = np.cross(ax, (0, 1, 0) if abs(ax[1]) < .8 else (0, 0, 1)); u /= np.linalg.norm(u); v = np.cross(ax, u); turns, go, out = h.get('turns', 1), h.get('go', 0), h['out']; n = int(26 * turns); R, C, D = [], [], []; tilt = h.get('tilt', 0)
+        for k in range(n + 1): a = 2 * math.pi * k / 26 + h.get('start', 0); d = u * math.cos(a) + v * math.sin(a); c = c0 + ax * go * (k / n - .5) + ax * tilt * math.sin(a); q = ray(c + d * out, -d); C.append(c); D.append(d); R.append(np.linalg.norm(q[0] - c) if q is not None and (q[0] - c) @ d > 0 else np.nan)
+        R = np.array(R); ok = np.isfinite(R)
+        if ok.sum() < 4: continue
+        R = np.interp(np.arange(len(R)), np.flatnonzero(ok), R[ok]); W = np.array([max(R[max(0, i - 2):i + 3]) for i in range(len(R))]); R = np.maximum(R, np.convolve(np.pad(W, 2, 'edge'), np.ones(5) / 5, 'valid') * .96); w = h.get('rad', rad); wide = h.get('wide', 0); P = [B_(c + d * (r + w * .55)) for c, d, r in zip(C, D, R)]
+        if wide:                                                          # a band, not a cord
+            L = [[b.verts.new(B_(c + ax * s * wide / 2 + d * (r + e))) for s, e in ((-1, -w * .4), (-1, w), (-.7, w * 1.5), (.7, w * 1.5), (1, w), (1, -w * .4))] for c, d, r in zip(C, D, R)]
+            for i in range(len(L) - 1):
+                for k in range(5): f = b.faces.new((L[i][k], L[i + 1][k], L[i + 1][k + 1], L[i][k + 1])); f.smooth = True
+        else: tube(b, P, [w * g.uniform(.9, 1.1) for _ in P], h.get('sides', 6))
+        if barbs:
+            for i in range(1, len(P) - 1, barbs): d = B_(D[i]); s = Vector(g.normal(size=3)); e = (d + s * .35).normalized(); tube(b, [P[i] - e * w, P[i] + e * w * 2.6, P[i] + e * w * 6.5], [w * .9, w * .6, .001], 4)
+    return [KINDS[mat]()]
+
+
+def horns(b, L, mat='bone', ridges=0, sides=8, twin=1):
+    """Horns, ears, a crescent: each a bow through three points, thick at the root as said; the same on the right side in the mirror about x = mid."""
+    for h in L:
+        for s in ((1, -1) if twin else (1,)):
+            P = np.array(h['p'], float); m = h.get('mid', 0); P[:, 0] = m + (P[:, 0] - m) * s; T = np.linspace(0, 1, h.get('n', 12)); C = [P[0] * (1 - q) ** 2 + 2 * P[1] * q * (1 - q) + P[2] * q * q for q in T]; r = h['r']; prof = h.get('prof', 'horn')
+            R = [r * (1 if prof == 'cord' else (1 - q) ** .8 * (1 + ridges * (i % 2)) if prof == 'horn' else math.sin(math.pi * min(1, .16 + q * .86)) ** .8) + .002 for i, q in enumerate(T)]; tube(b, [B_(c) for c in C], R, sides, flat=h.get('flat', 1.))
+    return [KINDS[mat]()]
+
+
+def disc(b, at, r, thick=.06, rays=0, tilt=0.):
+    """The sun, as a round plate with a rim, and tongues round it if asked."""
+    c = np.array(at, float); f = np.array([0, math.sin(tilt), math.cos(tilt)]); u = np.array([1., 0, 0]); v = np.cross(f, u); n = 40; prof = [(.0, .8), (.55, .9), (.84, .65), (.88, 1.15), (.97, 1.15), (1., .4)]; L = []
+    for s in (1, -1): L.append([[b.verts.new(B_(c + (u * math.cos(a) + v * math.sin(a)) * r * max(k, .02) + f * s * thick / 2 * h)) for a in (2 * math.pi * i / n for i in range(n))] for k, h in prof])
+    for G in L:
+        for j, (p, q) in enumerate(zip(G, G[1:])):
+            for i in range(n): fa = b.faces.new((p[i], p[(i + 1) % n], q[(i + 1) % n], q[i])); fa.material_index = 1 if j > 1 else 0; fa.smooth = True
+        fa = b.faces.new(G[0])
+    for i in range(n): fa = b.faces.new((L[0][-1][i], L[0][-1][(i + 1) % n], L[1][-1][(i + 1) % n], L[1][-1][i])); fa.material_index = 1
+    for i in range(rays): a = 2 * math.pi * (i + .5) / rays; d = u * math.cos(a) + v * math.sin(a); l = r * (.42 if i % 2 else .26); tube(b, [B_(c + d * (r * .96 + l * k)) for k in (0, .5, 1)], [r * .085, r * .05, .002], 6, mat=1)
+    return [KINDS['sun'](), GOLD()]
+
+
+def candles(b, pts, seed=5):
+    """Candles burnt down unevenly, each on the skin under (x, z) or at its own height, with a flame."""
+    g = np.random.default_rng(seed)
+    for p in pts:
+        x, z = p[0], p[1]; q = ray((x, 5, z), (0, -1, 0)); y = p[2] if len(p) > 2 else q[0][1]; h, r = g.uniform(.13, .30), g.uniform(.026, .038); P = [(x + math.sin(i * 2) * .004, y - .05 + (h + .05) * i, z + math.cos(i * 3) * .004) for i in np.linspace(0, 1, 6)]; tube(b, [B_(c) for c in P], [r * 1.7, r * 1.25, r * 1.05, r, r * .97, r * .85], 9, mat=0)
+        for k in range(3): a = g.uniform(0, 6.28); d = np.array([math.cos(a), 0, math.sin(a)]); l = h * g.uniform(.3, .7); c = np.array([x, y + h, z]); tube(b, [B_(c + d * r * .85 - (0, l * i, 0)) for i in (0, .5, 1)], [.004, .008, .010], 5, mat=0)
+        c = np.array([x, y + h, z]); tube(b, [B_(c + (0, i, 0)) for i in (-.005, .012, .035, .075)], [.004, .013, .010, .001], 7, mat=1)
+    return [KINDS['wax'](), KINDS['ember']()]
+
+
+def tail_blade(b, a, z, long, wide, mat='iron'):
+    """A blade bound to the end of a tail, edge down."""
+    o = [(-.5, 0), (-.62, .25), (-.5, .7), (0, 1.0), (.18, .66), (.30, .30), (.22, 0)]; P = [B_((a[0] + s * .012, a[1] + x * wide - t * long * z[1], a[2] - t * long * z[0])) for s in (0,) for x, t in o]
+    L = [[b.verts.new(p + Vector((s * w, 0, 0))) for p in P] for s, w in ((-1, .004), (0, .013), (1, .004))]; n = len(P)
+    for p, q in zip(L, L[1:]):
+        for k in range(n): b.faces.new((p[k], p[(k + 1) % n], q[(k + 1) % n], q[k]))
+    b.faces.new(L[0][::-1]); b.faces.new(L[2]); tube(b, [B_((a[0], a[1], a[2] + .10)), B_((a[0], a[1], a[2] - .06))], [.030, .034], 8, mat=1); return [KINDS[mat](), KINDS['rope']()]
+
+
+BUILT = dict(peel=peel, crozier=crozier, censer=censer, greataxe=greataxe, oathsword=oathsword, mothstaff=mothstaff, halberd=halberd, thighsabre=thighsabre, anchor=anchor, stormlamp=stormlamp, slate=slate, spade=spade, feller=feller, spikes=spikes, coils=coils, horns=horns, disc=disc, candles=candles, tail_blade=tail_blade)
 
 
 def taken(name, long):
@@ -199,7 +286,7 @@ def taken(name, long):
 def place(t):
     """The thing of one line of the book, where it belongs, light and heavy (the light one is the same body without its fine relief)."""
     if 'make' in t:
-        me = bpy.data.meshes.new(t['make']); b = bmesh.new(); mats = BUILT[t['make']](b); b.normal_update(); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(me); b.free(); [me.materials.append(m) for m in mats]
+        me = bpy.data.meshes.new(t['make']); b = bmesh.new(); mats = BUILT[t['make']](b, **t.get('args', {})); b.normal_update(); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(me); b.free(); [me.materials.append(m) for m in mats]
     else: me = taken(t['take'], t.get('long'))
     up = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], float); g = lambda v: Vector(up @ np.array(v, float)); z = g(t['along']).normalized(); f = g(t.get('face', (0, 0, 1))); y = -(f - z * f.dot(z)).normalized(); x = y.cross(z); k = t.get('scale', 1.); M = Matrix((( *(x * k), 0), (*(y * k), 0), (*(z * k), 0), (0, 0, 0, 1))).transposed(); M.translation = g(t['at']); out = []
     for tag in ('heavy', 'light'):

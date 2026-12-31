@@ -66,7 +66,7 @@ def unwrap(q, S, rounds=6):
     N = unit(N); E = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); A = coo_matrix((np.ones(len(E)), (E[:, 0], E[:, 1])), (len(V),) * 2).tocsr(); A = ((A + A.T) > 0).astype(float); M = diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A; U = V / np.ptp(V[:, 2])
     for _ in range(rounds): U = U + .6 * (M @ U - U); U = U - .45 * (M @ U - U)
     at = xatlas.Atlas(); at.add_mesh(U.astype(np.float32), F.astype(np.uint32)); co = xatlas.ChartOptions(); co.max_iterations = 2; co.max_cost = 8.; co.normal_seam_weight = 0.; po = xatlas.PackOptions(); po.resolution = S; po.padding = 4; po.bilinear = True; po.create_image = False; at.generate(co, po)
-    for _ in range(16):
+    for _ in range(40):
         if at.atlas_count == 1 and max(at.width, at.height) <= S: break
         po.texels_per_unit = at.texels_per_unit * (.96 if at.atlas_count == 1 and max(at.width, at.height) < S * 1.1 else .93); at.generate(co, po)
     vm, fi, uv = at[0]; assert at.atlas_count == 1 and max(at.width, at.height) <= S, 'the sheet is too small'; print(f'sheet: {at.chart_count} islands, {len(V)} points, {len(vm)} corners', flush=True); return V[vm], N[vm], np.asarray(uv, float) * [at.width / S, at.height / S], fi.astype(np.int64)
@@ -107,7 +107,7 @@ def srgb(x): x = np.clip(x, 0, 1); return np.where(x <= .0031308, x * 12.92, 1.0
 def run(src, dst, h=1.8, tris=15000, size=1024, turn=0., keep=.0015, ao=1, reach=.03, things=(), twin=()):
     t = time.time(); o = heavy(src, h, turn); crumbs(o, keep); twins(o, twin); q = light(o, int(tris)); more = []; ends = [len(q.data.vertices)]
     if things:
-        import things as T; pairs = [T.place(k) for k in things]; more = [a for a, _ in pairs]; bpy.ops.object.select_all(action='DESELECT'); [bpy.context.view_layer.objects.active.select_set(False)]
+        import things as T; from mathutils.bvhtree import BVHTree; T.SKIN = BVHTree.FromObject(o, bpy.context.evaluated_depsgraph_get()); pairs = [T.place(k) for k in things]; more = [a for a, _ in pairs]; bpy.ops.object.select_all(action='DESELECT'); [bpy.context.view_layer.objects.active.select_set(False)]
         for _, b in pairs: bm = bmesh.new(); bm.from_mesh(b.data); bmesh.ops.triangulate(bm, faces=bm.faces); bm.to_mesh(b.data); bm.free(); ends.append(ends[-1] + len(b.data.vertices)); b.select_set(True)
         q.select_set(True); bpy.context.view_layer.objects.active = q; bpy.ops.object.join()
     P = np.zeros(len(q.data.vertices) * 3); q.data.vertices.foreach_get('co', P); P = P.reshape(-1, 3); V, N, UV, F = unwrap(q, int(size)); bpy.data.objects.remove(q, do_unlink=True); low = told(V, N, UV, F); R = rays(o, low, int(size), reach * h, bool(ao), more=more)
@@ -120,4 +120,4 @@ if __name__ == '__main__':
     if sys.argv[1].endswith('.glb'): run(sys.argv[1], sys.argv[2], **{k: float(v) for k, v in (a.split('=') for a in sys.argv[3:])})
     else:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from bodies import BODIES; D = os.environ.get('TRIPO', '/ext/tripo')
-        for n in sys.argv[1:]: r = BODIES[n]; run(f'{D}/{n}/plain.glb', f'{D}/{n}/low.npz', h=r['h'], tris=r['tris'], turn=r.get('bake', 0), things=r.get('things', ()), twin=r.get('twins', ()), **{k: r[k] for k in ('keep', 'reach', 'size') if k in r})
+        for n in sys.argv[1:]: r = BODIES[n]; os.makedirs(f'{D}/{n}', exist_ok=True); run(f"{D}/{r.get('like', n)}/plain.glb", f'{D}/{n}/low.npz', h=r['h'], tris=r['tris'], turn=r.get('bake', 0), things=r.get('things', ()), twin=r.get('twins', ()), **{k: r[k] for k in ('keep', 'reach', 'size') if k in r})

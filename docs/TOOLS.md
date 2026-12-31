@@ -1181,20 +1181,6 @@ Every hand can play: two thumbs on the sticks, a finger that taps, a controller,
 Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. feel: the first moment after a hand comes or goes (the blow waits for its direction, a short press is one blow, Auto waits for a new hold, a card is taken when the finger lifts, a held skill comes again), and the hero is never behind the controls. tap: the floor and the foe. pad: title, hall, town, fight, questions. menus: the panels, the map, an unknown controller, and how one changes hands. reach: from the first thing in each panel the cross must lead to every other thing in it.
 ```
 
-### `tools/tests/hands.js`
-
-```text
-Every hand can play: two thumbs on the sticks, a finger that taps, a controller, in the fight and in every panel.   node tools/tests/hands.js [part=glass|feel|tap|pad|menus|reach] [shots=<dir>]
-Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. feel: the first moment after a hand comes or goes (the blow waits for its direction, a short press is one blow, Auto waits for a new hold, a card is taken when the finger lifts, a held skill comes again), and the hero is never behind the controls. tap: the floor and the foe. pad: title, hall, town, fight, questions. menus: the panels, the map, an unknown controller, and how one changes hands. reach: from the first thing in each panel the cross must lead to every other thing in it.
-```
-
-### `tools/tests/hands.js`
-
-```text
-Every hand can play: two thumbs on the sticks, a finger that taps, a controller, in the fight and in every panel.   node tools/tests/hands.js [part=glass|feel|tap|pad|menus|reach] [shots=<dir>]
-Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. feel: the first moment after a hand comes or goes (the blow waits for its direction, a short press is one blow, Auto waits for a new hold, a card is taken when the finger lifts, a held skill comes again), and the hero is never behind the controls. tap: the floor and the foe. pad: title, hall, town, fight, questions. menus: the panels, the map, an unknown controller, and how one changes hands. reach: from the first thing in each panel the cross must lead to every other thing in it.
-```
-
 ### `tools/tests/heard.js`
 
 ```text
@@ -1323,7 +1309,7 @@ Does he stand when he has struck? Every blow, skill and sign from the hit on: ho
 
 ```text
 Is the breaking of things explained (src/live/lesson.js)? A new hero, the first quiet moment: a ring and a hand on something that breaks, the hero on Auto waits for it, a real tap breaks it; then the sweep, with a real finger drawn over the rest; after that it is never shown again. Nobody who does nothing is held up for long.
-node tools/tests/lesson.js [size=390x844] [by=touch|keys] [area=forsaken_wilds] [class=paladin] [shots=<folder>] [gpu=webgl]
+node tools/tests/lesson.js [size=390x844|844x390|1280x720] [by=touch|keys] [area=forsaken_wilds] [class=paladin] [shots=<folder>] [gpu=webgl]
 ```
 
 ### `tools/tests/lib.js`
@@ -1384,7 +1370,7 @@ Measured as ears weigh it (K-weighting), the loudest fifth of a second; the airs
 
 ```text
 Madness and what else came back from the first Velscour: does it fill, is it let out only by a hand, is a blow worth two and are the legs twice as fast, does it end; do ambushes arrive in all four ways and
-die like anybody else; does a cursed chest hold for three waves and then pay; has every trait of a pack its trick.   node tools/tests/madness.js part=mad|ways|curse|traits gpu=webgl   shots=<folder>: pictures
+die like anybody else; does a cursed chest hold for three waves and then pay; has every trait of a pack its trick.   node tools/tests/madness.js part=mad|ways|full|curse|traits gpu=webgl   shots=<folder>: pictures
 ```
 
 ### `tools/tests/mobile.js`
@@ -1711,6 +1697,13 @@ Whoever has only built a land need not wait for two hundred others; whoever has 
 
 ```text
 The soundtrack in the running game: every place has its song and every song a place; from one to the next they cross without a hole, a guardian cuts in and lets go, a song begins again after its end, and a missing one is replaced.   node tools/tests/songs.js
+```
+
+### `tools/tests/soon.js`
+
+```text
+How soon is it explained that things break (src/live/lesson.js)? Several first walks on Auto, each with a player who taps the jar 1.2 s after being shown it: when the tap was shown, when the sweep, and what lay in the rings. Fails when one never comes within five minutes of the game, when the middle time is over two minutes, or when the sweep is no wider than its own rings.
+node tools/tests/soon.js [size=390x844] [walks=6] [from=0] [area=ruined_temple] [class=paladin] [secs=300]        ten seconds a walk; it is chance who comes along, so one late walk says nothing and the middle of many does. Before 30 December 2026: 287 s in the middle, and 11 of 24 never
 ```
 
 ### `tools/tests/sounds.js`

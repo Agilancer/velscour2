@@ -12,7 +12,7 @@ Check: `node tools/tests/scale.mjs` (curves), `tools/tests/balance.js` / `bal.sh
 ## Nights, traits and ambushes (`src/data/nights.js`, `src/game/laws.js`, `src/game/traits.js`, `src/live/arrivals.js`)
 A place walked again is its next **Night**: foes a few levels up (`night()` in scale.js), more packs with a trait, more ambushes, and a guardian who has learnt something (`BOSS`: great blows that land twice from the third Night, a court, a floor that turns, a second life, fire). Nobody chooses modifiers and nothing is rolled for: the Laws that did that were taken out on 29 December 2026 because the owner does not want a roguelite.
 **Traits**, from the first game: one pack in six at first, never more than half (`odds`), is *Hunting*, *Hulking*, *Hexfire*, *Phasing* or *Burrowing*. The name is said once, the pack is tinted, and each one is met differently. Not below level 4, not with champions.
-**Ambushes**, from the first game: a stretch of the way where they come out of the ground. A new trait or a new way of arriving: a line in the table and its work beside it.
+**Ambushes**, from the first game: a stretch of the way where they come out of the ground. As many come as are announced: in a full place whole packs asleep out of sight step back for them, and where all sleep near by, those wake. A new trait or a new way of arriving: a line in the table and its work beside it.
 
 ## The Duel (`game.js` `duel()`)
 Against a guardian: half as much again for whoever dares to stand within 2.3 m, and it **hardens** against a skill that lands again and again (fades in seconds), so a rotation beats one button. `DUEL` in scale.js evens out the classes.
@@ -35,8 +35,8 @@ A small thing every ten or twenty seconds, a choice every minute, something odd 
 | Souls, the last blow, the parry, the stopped heart, the one that got away (`fight.js`) | in the fight itself |
 | Black candles, the cursed chest (`rites.js`) | things that stand and wait. A cursed chest calls three waves, then opens |
 | The Unseen Hand (`hand.js`) | every 24 dead pay for one grab, three at most; press on an enemy, drag it through the others, let it fly. Heavy ones hang low, guardians are slapped. Left alone with three, it helps itself |
-| Things that break (`wreck.js`, `lesson.js`) | a tap breaks a jar, a crate, a tombstone; a held finger sweeps through all of them; three in a row are a rampage and feed Madness. The first quiet moment in a land shows it once, with a hand and a ring on a real jar; glints mark what breaks |
-How often they ask is an option (often, seldom, never). Check: `node tools/tests/vigil.js`, `madness.js`, `critters.js`, `lesson.js`.
+| Things that break (`wreck.js`, `lesson.js`) | a tap breaks a jar, a crate, a tombstone; a held finger sweeps through all of them; three in a row are a rampage and feed Madness. The first quiet moment in a land shows it, with a hand and a ring on a real jar, and the sweep right after it; on Auto the hero takes the few steps to where such things stand together and waits for the finger, unless a foe is near. Each half until it was done, three times at most; glints mark what breaks |
+How often they ask is an option (often, seldom, never). Check: `node tools/tests/vigil.js`, `madness.js`, `critters.js`, `lesson.js`, `soon.js`.
 
 ## Quests (`src/quest/`, `src/data/quests/`)
 Fourteen books, one a land and one for the main story *Let It Be Me*; how a quest is written down: [`QUESTS.md`](QUESTS.md). The save keeps `tales`: what is open and at which step, what is done and how one chose, flags, names on the tablecloth, letters, how many places have been finished since.

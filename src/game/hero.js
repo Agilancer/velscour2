@@ -181,6 +181,7 @@ export class Hero extends Unit {
     const arm = !this.controls && G.wild?.fetch(this); if (arm?.still) return this.holds();                                                          // in a shelter he stays where he is, and strikes from there
     if (arm) return this.toward(arm);                                                                                                 // a spear to throw back stands close by (live/wilds.js)
     const near = G.around(this, this.x, this.z, 12).filter((u) => !u.asleep || this.dist(u) < 8.5);
+    if (!this.controls && G.wreck?.lesson?.holds && !near.some((u) => !u.asleep && this.dist(u) < 7)) { this.stopped = true; this.tgt = null; G.aim = 'Look: this breaks'; return null; }     // it is shown how things break: whoever sleeps, or is still far off, can wait those few seconds (live/lesson.js)
     const pl = !this.controls && G.quests?.pull; if (pl) { if (Math.hypot(pl.x - this.x, pl.z - this.z) > pl.r && (this.pulled = (this.pulled || 0) + dt) < 6) return this.toward(pl); if (this.pulled >= 6 && (this.pulled += dt) > 9) this.pulled = 0; } else this.pulled = 0;     // a foe with a rule: to the lamp, or to what he is tied to (quest/traits.js)
     // badly hurt, nobody awake: a breath before the next door, never more than seven seconds of it
     if (this.pauseT > 0 && !near.some((u) => !u.asleep)) { this.pauseT -= dt; this.stopped = true; return null; } this.pauseT = 0;

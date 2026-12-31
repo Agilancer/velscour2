@@ -113,6 +113,7 @@ export class Mirror {
       if (what==='warn') { G.warn(id); continue; }
       const h=this.player(id), k=SKILLS[key];
       if (!h || h.dead || !h.netPose) continue;
+      if (what==='turn') { G.caster.turn(h,x,z,this.foes.get(target)); continue; }
       if (k && k.cls===h.cls) {
         h.busy=G.caster.start(h,h.way(k),Math.max(1,h.rank(k)),x,z,this.foes.get(target));
         if (h===G.hero) G.speaker?.cast(k);

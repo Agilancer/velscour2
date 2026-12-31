@@ -39,10 +39,12 @@ BANDS = {
     'band_nanny': R('goatman_white', 1.98, ((1.02, 1., .94), .40), {**GOAT, 'arm': (.88, 1.10), 'fore': (.90, 1.18), 'chest': .94, 'thigh': (.94, 1.0), 'neck': (1, 1.16)}, HUNCH, [S('v_abbey_basket', 'load:chest', (0, -.24, -.30), (-10, 0, 4), .56, 700), D.G('skull', 'load:chest', (.07, .10, -.30), (20, 40, 0), .24, 300), D.G('guts', 'load:chest', (-.08, .06, -.30), (0, 0, 0), .34, 500), S('w_censer', 'handR', ('grip', .10), (90, 0, 0), .74, 900)], lash=[('chest', .0, 12, 6)], sat=.5, light=.88, blood=.75),
 }
 D.DEAD.clear(); D.DEAD.update(BANDS)
-if __name__ == '__main__':
+def run(book):
+    """The command line of every book of this kind."""
     import os, sys; a = sys.argv[1:]; jobs = 3
     if '--out' in a: i = a.index('--out'); D.FG.OUT = os.path.abspath(a[i + 1]); del a[i:i + 2]
     if '--jobs' in a: i = a.index('--jobs'); jobs = int(a[i + 1]); del a[i:i + 2]
     from multiprocessing import get_context
     with get_context('fork').Pool(jobs) as p:
-        for x in p.imap_unordered(D.dead, a or list(BANDS)): print(x, flush=True)
+        for x in p.imap_unordered(D.dead, a or list(book)): print(x, flush=True)
+if __name__ == '__main__': run(BANDS)

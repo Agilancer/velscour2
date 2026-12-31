@@ -56,6 +56,7 @@ def peel(b):
     return [WOOD(stain=((.018, .015, .014), .55, 1.25)), stuff('charred', (.010, .009, .009), (.060, .048, .042), .9, 0, scale=(9, 9, 2), bump=.8), IRON()]
 
 
+OLDGOLD = lambda **k: stuff('oldgilt', (.022, .012, .006), (.27, .165, .055), .50, .80, scale=(9, 9, 9), bump=.6, **k)
 GOLD = lambda **k: stuff('gilt', (.075, .040, .012), (.42, .27, .085), .42, .85, scale=(5, 5, 5), bump=.35, **k)
 BONE = lambda **k: stuff('bone', (.16, .12, .075), (.55, .46, .33), .7, 0, scale=(7, 7, 2), bump=.5, **k)
 turned = lambda b, prof, n=14, mat=0, x=0., y=0.: tube(b, [(x, y, z + i * 1e-4) for i, (r, z) in enumerate(prof)], [max(r, .002) for r, z in prof], n, mat=mat)          # off the lathe: (radius, height)
@@ -67,15 +68,15 @@ def thorns(b, line, long, every, mat, seed=3):
     for i in range(1, len(line) - 1, every): p = Vector(line[i]); d = (Vector(line[i + 1]) - Vector(line[i - 1])).normalized(); s = Vector(g.normal(size=3)); s = (s - d * s.dot(d)).normalized(); l = long * g.uniform(.6, 1.2); tube(b, [p, p + s * l * .5 + d * l * .1, p + s * l + d * l * .35], [long * .22, long * .13, .001], 4, mat=mat)
 
 
-def crozier(b):
-    """The bishop's crook, and it was somebody's once: black pole, gilt knob, a scroll with a hook in it."""
-    P = crook(-1.05, .95, .5); tube(b, P, [.022] * 14, 10, mat=0); turned(b, [(.030, .90), (.040, .93), (.026, .96), (.052, 1.0), (.058, 1.03), (.050, 1.06), (.026, 1.10), (.036, 1.13), (.024, 1.16)], 12, 1); turned(b, [(.004, -1.17), (.016, -1.10), (.027, -1.04), (.027, -1.0)], 9, 1)
+def crozier(b, low=-1.05, old=0):
+    """The bishop's crook, and it was somebody's once: black pole, gilt knob, a scroll with a hook in it. low: where the pole ends below the hand; old: the gilt nearly gone."""
+    P = crook(low, .95, .5); tube(b, P, [.022] * 14, 10, mat=0); turned(b, [(.030, .90), (.040, .93), (.026, .96), (.052, 1.0), (.058, 1.03), (.050, 1.06), (.026, 1.10), (.036, 1.13), (.024, 1.16)], 12, 1); turned(b, [(.004, low - .12), (.016, low - .05), (.027, low + .01), (.027, low + .05)], 9, 1)
     a = np.linspace(0, 1, 34); L = [(0, 0, 1.14), (.004, 0, 1.24)] + [(.165 - (.165 - .118 * u) * math.cos(u * 8.6) + .02 * u, 0, 1.33 + (.170 - .120 * u) * math.sin(u * 8.6)) for u in a]; tube(b, L, [.024, .024, *np.linspace(.024, .010, 34)], 8, mat=1)
     for i in range(4, 24, 3): p = Vector(L[i]); c = Vector((.17, 0, 1.33)); d = (p - c).normalized(); tube(b, [p, p + d * .035, p + d * .060 + Vector((0, 0, .012))], [.015, .013, .002], 5, mat=1)
-    return [stuff('ebony', (.010, .008, .008), (.055, .040, .030), .6, 0, bump=.4), GOLD()]
+    return [stuff('ebony', (.010, .008, .008), (.055, .040, .030), .6, 0, bump=.4), OLDGOLD() if old else GOLD()]
 
 
-def censer(b):
+def censer(b, old=0):
     """Three chains, a pierced lid, a pot of coals. It is made hanging: along points down."""
     n = 9; q = .040
     for i in range(n): c = Vector((0, 0, .02 + i * q)); e = i % 2; tube(b, [c + Vector(((.013 * math.cos(t)) * e, (.013 * math.cos(t)) * (1 - e), .026 * math.sin(t))) for t in np.linspace(0, 2 * math.pi, 9)], [.0048] * 9, 4, mat=0)
@@ -83,7 +84,7 @@ def censer(b):
     for k in range(3): t = k * 2.0944; tube(b, [(.03 * math.cos(t), .03 * math.sin(t), z), (.075 * math.cos(t), .075 * math.sin(t), z + .13), (.108 * math.cos(t), .108 * math.sin(t), z + .27)], [.0055] * 3, 5, mat=0)
     turned(b, [(.004, z + .06), (.012, z + .075), (.020, z + .09), (.010, z + .11), (.030, z + .13), (.052, z + .17), (.090, z + .215), (.110, z + .25), (.114, z + .262)], 14, 1); turned(b, [(.100, z + .258), (.102, z + .285)], 14, 2); turned(b, [(.112, z + .280), (.118, z + .30), (.108, z + .35), (.075, z + .40), (.030, z + .425), (.024, z + .445), (.055, z + .462), (.050, z + .472)], 14, 1)
     for k in range(6): t = k * 1.0472 + .5; tube(b, [(.107 * math.cos(t), .107 * math.sin(t), z + .30), (.127 * math.cos(t), .127 * math.sin(t), z + .325), (.104 * math.cos(t), .104 * math.sin(t), z + .352)], [.010, .013, .008], 5, mat=2)
-    return [IRON(), GOLD(), stuff('coals', (.85, .16, .02), (1., .48, .10), .9, 0, scale=(20, 20, 20), bump=.5)]
+    return [IRON(), OLDGOLD() if old else GOLD(), stuff('coals', (.85, .16, .02), (1., .48, .10), .9, 0, scale=(20, 20, 20), bump=.5)]
 
 
 def greataxe(b, low=-.85):
@@ -312,6 +313,29 @@ def strands(b, lines, mat='root', sides=6):
     return [dict(root=lambda: stuff('paleroot', (.050, .036, .024), (.32, .255, .175), .92, 0, scale=(9, 9, 9), bump=.9), cane=lambda: stuff('cane', (.012, .012, .008), (.070, .058, .032), .85, 0, scale=(9, 9, 9), bump=.7))[mat]()]
 
 
+def mitreback(b, mid=.125, rx=.172, rz=.205, band=2.43, peak=2.735):
+    """The back half of a mitre, told in metres of the body: a second horn as high as the one in front, dark cloth folded between the two, and two lappets down the neck."""
+    rim = lambda z: 2.505 + (z + .07) * .60; n = 24; A = [math.radians(x) for x in np.linspace(78, 282, n + 1)]; O, I_ = [], []
+    for a in A:
+        s, c = math.sin(a), math.cos(a); u = max(0, -math.cos(a)) ; y1 = max(rim(mid + rz * c) + .012, peak - (peak - 2.60) * (abs(math.degrees(a) - 180) / 92) ** 1.15); y0 = min(band + (mid + rz * c) * .22, y1 - .06); o, k = [], []
+        for t in (0, .33, .66, 1.): w = 1.03 + .05 * math.sin(t * 2.4) - .10 * t * t; y = y0 + (y1 - y0) * t; z = mid + rz * c * w + .035 * t * t * u; o.append(b.verts.new(B_((rx * s * w, y, z)))); k.append(b.verts.new(B_((rx * s * (w - .07), y - (.006 if t == 1 else 0), mid + rz * c * (w - .07) + .035 * t * t * u))))
+        O.append(o); I_.append(k)
+    q = lambda v, m: setattr(b.faces.new(v), 'material_index', m)
+    for i in range(n):
+        for j in range(3): q((O[i][j], O[i + 1][j], O[i + 1][j + 1], O[i][j + 1]), 1 if j == 0 else 0); q((I_[i][j], I_[i][j + 1], I_[i + 1][j + 1], I_[i + 1][j]), 2)
+        q((O[i][3], O[i + 1][3], I_[i + 1][3], I_[i][3]), 1); q((O[i][0], I_[i][0], I_[i + 1][0], O[i + 1][0]), 1)
+    for i, f in ((0, 1), (n, -1)):
+        for j in range(3): v = (O[i][j], O[i][j + 1], I_[i][j + 1], I_[i][j]); q(v[::f], 1)
+    m = 20; R = [[b.verts.new(B_((rx * .94 * k * math.sin(a), rim(mid + rz * .92 * k * math.cos(a)) - .010 + .045 * (1 - k) - .012 * (i % 2) * k, mid + rz * .92 * k * math.cos(a)))) for i, a in enumerate(np.linspace(0, 2 * math.pi, m + 1)[:-1])] for k in (1., .5)]; c = b.verts.new(B_((0, rim(mid) + .036, mid)))
+    for i in range(m): q((R[0][i], R[0][(i + 1) % m], R[1][(i + 1) % m], R[1][i]), 2); q((R[1][i], R[1][(i + 1) % m], c), 2)
+    for s in (1, -1):
+        L = [(s * .055, 2.45, -.075), (s * .060, 2.38, -.075), (s * .066, 2.31, -.095), (s * .074, 2.22, -.135), (s * .080, 2.12, -.180)]; V = [[b.verts.new(B_((x + e, y, z - g))) for e, g in ((-.030, 0), (.030, 0), (.030, .010), (-.030, .010))] for x, y, z in L]
+        for k, (r_, t_) in enumerate(zip(V, V[1:])):
+            for j in range(4): q((r_[j], r_[(j + 1) % 4], t_[(j + 1) % 4], t_[j]), 1 if k == 3 else 0)
+        q(V[-1], 1); q(V[0][::-1], 0)
+    return [stuff('mitrecloth', (.085, .070, .050), (.50, .45, .36), .9, 0, scale=(10, 10, 10), bump=.6), stuff('braid', (.035, .022, .010), (.22, .145, .060), .7, .3, scale=(26, 26, 26), bump=.8), stuff('lining', (.008, .005, .007), (.050, .024, .034), .95, 0, scale=(9, 9, 9), bump=.6)]
+
+
 def deadtree(b, k=1., seed=7):
     """A dead tree that has come up out of somebody's back: a trunk as thick as an arm, forked once, bare, and the last few leaves are red."""
     q = np.random.default_rng(seed); ends = []
@@ -331,7 +355,7 @@ def deadtree(b, k=1., seed=7):
     return [stuff('deadbark', (.045, .034, .024), (.29, .235, .170), .93, 0, scale=(9, 9, 2.4), bump=1.), stuff('redleaf', (.10, .008, .006), (.42, .040, .020), .8, 0, scale=(9, 9, 9), bump=.3)]
 
 
-BUILT = dict(strands=strands, deadtree=deadtree, swaddled=swaddled, fringe=fringe, peel=peel, crozier=crozier, censer=censer, greataxe=greataxe, oathsword=oathsword, mothstaff=mothstaff, halberd=halberd, thighsabre=thighsabre, anchor=anchor, stormlamp=stormlamp, slate=slate, spade=spade, feller=feller, spikes=spikes, coils=coils, horns=horns, disc=disc, candles=candles, tail_blade=tail_blade)
+BUILT = dict(mitreback=mitreback, strands=strands, deadtree=deadtree, swaddled=swaddled, fringe=fringe, peel=peel, crozier=crozier, censer=censer, greataxe=greataxe, oathsword=oathsword, mothstaff=mothstaff, halberd=halberd, thighsabre=thighsabre, anchor=anchor, stormlamp=stormlamp, slate=slate, spade=spade, feller=feller, spikes=spikes, coils=coils, horns=horns, disc=disc, candles=candles, tail_blade=tail_blade)
 
 
 def taken(name, long, pose=None):

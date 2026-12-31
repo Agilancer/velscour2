@@ -1,8 +1,9 @@
 // The gallery is the lobby. Host selection starts the world for all waiting guests.
 import { dialog } from '../ui/storage.js';
 import { Link } from './link.js';
-import { PORT, address, loopback } from './protocol.js';
-import { canHost } from './device.js';
+import { LIMIT, PORT, address, loopback } from './protocol.js';
+import { hostSeats } from './device.js';
+import { stayAwake } from './awake.js';
 import { readCode, formatCode } from './discovery.js';
 import { CLASSES } from '../data/classes.js';
 
@@ -33,15 +34,20 @@ function members(link,el) {
     el.append(row);
   }
 }
+// The way out stays in sight while the rest of a long panel scrolls behind it.
+function foot(d,...buttons) {
+  const f=document.createElement('div'); f.className='v2foot';
+  f.append(...buttons); d.append(f);
+}
 const addresses=link=>link.host ? link.ips.map(ip=>'http://'+ip+':'+PORT).join('\n') : link.addr+':'+PORT;
 
-function onlineMenu(desktop) {
+function onlineMenu(seats) {
   return dialog('Online Multiplayer',`
-    <p class="v2intro">${desktop?'Host a party or join one. Up to 8 players.':'Join a desktop player from anywhere.'}</p>
+    <p class="v2intro">${seats?`Host a party of up to ${seats}, or join one.`:'Join a friend’s party from anywhere.'}</p>
     <button class="act dim solo">Play solo online</button>
-    ${desktop?`<button class="act host">Host a game</button>
+    ${seats?`<button class="act host">Host a game</button>
       <label class="v2check"><input type="checkbox" class="listed">Show my party in the public list</label>`:''}
-    <input type="password" aria-label="Party password" placeholder="Party password (optional)" maxlength="64" autocomplete="off" class="pin">
+    <input type="password" aria-label="Party password" placeholder="Password, to host or join (optional)" maxlength="64" autocomplete="off" class="pin">
     <div class="v2row">
       <input class="code" aria-label="Party code" placeholder="Party code" autocapitalize="characters" spellcheck="false" autocomplete="off" maxlength="12">
       <button class="act join">Join</button>
@@ -80,17 +86,17 @@ export async function lobby(app,proceed,returning,code=null,online=false) {
       return;
     }
   }
-  const desktop=canHost();
-  const d=online?onlineMenu(desktop):dialog('Local Network Multiplayer',`
-    <p class="v2intro">${desktop?'Play together on the same Wi-Fi. Up to 8 players.':'Join a desktop player on the same Wi-Fi.'}</p>
-    ${desktop?'<button class="act host">Host a game</button>':''}
+  const seats=hostSeats();
+  const d=online?onlineMenu(seats):dialog('Local Network Multiplayer',`
+    <p class="v2intro">${seats?`Host a party of up to ${seats} on the same Wi-Fi, or join one.`:'Join a friend’s party on the same Wi-Fi.'}</p>
+    ${seats?'<button class="act host">Host a game</button>':''}
     <div class="v2row">
       <input aria-label="Party code or host IP" placeholder="Party code or host IP" autocapitalize="characters" spellcheck="false" autocomplete="off" maxlength="64">
       <button class="act join">Join</button>
     </div>
-    <button class="act dim find" ${desktop?'':'autofocus'}>Automatically connect to host</button>
+    <button class="act dim find" ${seats?'':'autofocus'}>Automatically connect to host</button>
     <p class="v2hint">${localPage()?'Ask the host for the address shown in their game.':'You can also scan the host’s QR code with your camera.'}</p>`);
-  d.classList.add('v2lobby');
+  d.classList.add('v2lobby'); foot(d,d.querySelector('.cancel'));
   const q=s=>d.querySelector(s), status=q('[role=status]'), field=q(online?'.code':'input');
   let link, committed=false, working=false;
   function busy(on) {
@@ -98,7 +104,7 @@ export async function lobby(app,proceed,returning,code=null,online=false) {
     for (const el of d.querySelectorAll('button:not(.cancel),input')) el.disabled=on;
   }
   async function connect(host,text='') {
-    if (working || (host && !canHost())) return;
+    if (working || (host && !seats)) return;
     const value=text.trim(), key=readCode(value);
     let ip;
     if (online && !host && !key) {
@@ -109,6 +115,7 @@ export async function lobby(app,proceed,returning,code=null,online=false) {
       catch { status.textContent='Enter the 8-character party code or the host’s IP.'; field.focus(); return; }
     }
     busy(true);
+    if (host && seats<LIMIT) stayAwake(true);      // while the finger is still on the button: a phone asks for that
     status.textContent=host?'Creating your party…':'Looking for the party…';
     try {
       const {Party}=await import('./party.js');
@@ -137,12 +144,13 @@ export async function lobby(app,proceed,returning,code=null,online=false) {
       if (online) app.useRoster(remote);
       committed=true; d.close(); proceed(returning?'load':'new');
     } catch(e) {
+      if (d.open) stayAwake(false);      // cancelled: somebody may be hosting anew by now
       link?.close(); link=null; busy(false);
       if (online && e.status===403) q('.pin').focus();
       status.textContent=e.message||'Couldn’t join. Check your Wi-Fi and try again.';
     }
   }
-  if (desktop) q('.host').onclick=()=>connect(true);
+  if (seats) q('.host').onclick=()=>connect(true);
   if (online) {
     if (remote.username) {
       const name=document.createElement('p');
@@ -172,7 +180,7 @@ export async function lobby(app,proceed,returning,code=null,online=false) {
           if (!readCode(room.code)) continue;
           const join=document.createElement('button');
           join.className='act dim'; join.disabled=working;
-          join.textContent=formatCode(room.code)+' · '+room.size+'/8 · '+(room.playing?'Playing':'Waiting')+(room.secured?' · Password':'');
+          join.textContent=formatCode(room.code)+' · '+room.size+(room.size===1?' player · ':' players · ')+(room.playing?'Playing':'Waiting')+(room.secured?' · Password':'');
           join.onclick=()=>{
             field.value=formatCode(room.code);
             if (room.secured && !q('.pin').value) {
@@ -190,7 +198,7 @@ export async function lobby(app,proceed,returning,code=null,online=false) {
   } else q('.find').onclick=()=>connect(false);
   q('.join').onclick=()=>field.value.trim()?connect(false,field.value):field.focus();
   field.onkeydown=e=>{ if (e.key==='Enter') q('.join').click(); };
-  d.addEventListener('close',()=>{ if (!committed) link?.close(); });
+  d.addEventListener('close',()=>{ if (!committed) { stayAwake(false); link?.close(); } });
   if (code) {
     field.value=formatCode(code); q('.join').focus();
     q('.v2intro').textContent='You’re invited. Tap Join to pick your character.';
@@ -235,12 +243,19 @@ export function badge(party) {
   let panel;
   const update=()=>{
     const message=link.reason || (link.lost?'Reconnecting…':!link.players.find(p=>!p.id)?.online?'Waiting for host…':party.status);
-    const count=link.players.length+'/8', code=link.code && formatCode(link.code);
-    if (link.host) {
+    const count=link.players.length+'/'+link.cap, code=link.code && formatCode(link.code);
+    const full=link.players.length>=link.cap, playing=!b.classList.contains('v2selecting');
+    b.classList.toggle('v2says',!!message);
+    if (message) b.textContent=message;
+    else if (playing) {
+      // Among the bars of a fight there is no room for the code: a touch shows it.
+      const ms=document.createElement('small'); ms.textContent=link.ms===undefined?'':link.ms<1000?link.ms+' ms':(link.ms/1000).toFixed(1)+' s';
+      b.replaceChildren('Party '+count,ms);
+    } else if (link.host) {
       const address=link.ips[0]||'Invite';
-      b.textContent=message || (code?'Invite · '+code:address)+' · '+count;
-      b.title='Show invite and party members';
-    } else b.textContent=message || 'Party '+count+(link.ms!==undefined?' · '+link.ms+' ms':'');
+      b.textContent=full?'Party full · '+count:(code?'Invite · '+(code+' · '+count).replaceAll(' ','\u00a0'):address+' · '+count);
+    } else b.textContent='Party '+count+(link.ms!==undefined?' · '+link.ms+' ms':'');
+    b.title=link.host?'Show invite and party members':'Show party members';
     if (link.done && !link.host && !party.waiting && !app.played) b.hidden=false;
     if (party.waiting?.open) {
       const d=party.waiting;
@@ -253,6 +268,8 @@ export function badge(party) {
       d.querySelector('[role=status]').textContent=link.lost?'Reconnecting…':'';
     }
     if (panel?.open) {
+      const share=panel.querySelector('.v2share');
+      if (share) { share.disabled=full; share.textContent=full?'Party full':'Send invite'; share.classList.toggle('dim',full); }
       panel.querySelector('.addresses').textContent=code || addresses(link);
       const ip=panel.querySelector('.v2ip');
       ip.textContent=code && link.ips[0]?'Host IP · '+link.ips[0]:'';
@@ -268,18 +285,18 @@ export function badge(party) {
     }
   };
   b.onclick=()=>{
-    panel=dialog(link.host?'Invite players':'Your party',`
+    panel=dialog('Your party',`
       <strong class="addresses"></strong><div class="v2ip"></div>
-      ${link.host?'<canvas class="v2qr" hidden aria-label="Scan to join this party"></canvas><button class="act dim v2copy">Copy invite link</button>':''}
+      ${link.host?'<canvas class="v2qr" hidden aria-label="Scan to join this party"></canvas><div class="v2row">'+(navigator.share && link.cap<LIMIT?'<button class="act v2share">Send invite</button>':'')+'<button class="act dim v2copy">Copy invite link</button></div>':''}
       ${link.online && link.host?'<div class="v2row"><button class="act dim lock"></button><button class="act dim publish"></button></div><p class="v2hint">Removing a player also locks the party.</p>':''}
       <ul class="v2players"></ul>
-      <p>${link.host?(app.played?'Keep this tab open. Leaving ends the party.':'Choose your character to start playing. Waiting players join automatically.'):'The host leads travel and quests. Your hero keeps XP and gold.'}</p>
+      <p>${link.host?(app.played?link.cap<LIMIT?'Keep the game on screen. If you leave it for more than half a minute, the party may close.':'Keep this tab open. Leaving ends the party.':'Choose your character to start playing. Waiting players join automatically.'):'The host leads travel and quests. Your hero keeps XP and gold.'}</p>
       <button class="act leave">${link.host?'End party':'Leave party'}</button>`);
     const current=panel, back=current.querySelector('.cancel');
     back.classList.remove('dim');
     back.textContent=app.inHall?'Choose character':'Return to game';
-    current.insertBefore(back,current.querySelector('.leave'));
     current.querySelector('.leave').classList.add('dim');
+    foot(current,back,current.querySelector('.leave')); current.classList.add('v2invite');
     if (link.host) {
       if (link.online) {
         panel.querySelector('.lock').onclick=()=>{link.locked=!link.locked; link.schedule(0); update();};
@@ -287,6 +304,8 @@ export function badge(party) {
       }
       const url=link.code?invite(link):addresses(link).split('\n')[0];
       const copy=panel.querySelector('.v2copy');
+      const share=panel.querySelector('.v2share');
+      if (share) share.onclick=()=>navigator.share({title:'Velscour 2',text:'Join my party in Velscour 2: '+formatCode(link.code),url}).catch(e=>{ if (e.name!=='AbortError') copy.click(); });
       if (!url) copy.hidden=true;
       else {
         qr(panel.querySelector('canvas'),url).catch(()=>{});

@@ -25,6 +25,6 @@ export const moves = people({
   v_king_guard: { gait: 'march', idle: 'guard', R: 'spear', L: 'shield', atk: 'thrust', atk2: 'bash', cast: 'raise', weight: 2, feel: 'heavy', skirt: 1, hurts: 'guard', die: 'back', rise: 'claw' },
   v_king_axe: { gait: 'prowl', idle: 'lean', R: 'axe', L: 'clasp', atk: 'hew', atk2: 'whirl', cast: 'shoot', weight: 2, feel: 'loose', skirt: 1, hurts: 'heavy', die: 'knees', rise: 'heave' },
   v_king_cup: { gait: 'glide', idle: 'calm', R: 'low', L: 'clasp', atk: 'lash', cast: 'stir', weight: 0, skirt: 1, die: 'side', rise: 'plank' },
-  v_king_hollow: { gait: 'glide', idle: 'proud', R: 'ready', atk: 'sweep', atk2: 'thrust', cast: 'summon', weight: 2, feel: 'ghost', skirt: 1, boss: 1, die: 'slow', rise: 'throne' },
+  v_king_hollow: { gait: 'march', idle: 'proud', R: 'ready', atk: 'sweep', atk2: 'thrust', cast: '~gather+~exalt@.93', weight: 2, feel: 'ghost', skirt: 1, boss: 1, falls: 'B3 B4,F F2,S2 S', own: { flat: .28 }, rise: 'throne' },
 }, quick({ v_king_rider: quad({ like: 'horse', temper: 'heavy', speed: 6.2, atk: 'ram', atk2: 'stomp', cast: 'stamp' }), v_king_hound: quad({ like: 'hound', temper: 'twitchy', speed: 6.6, atk: 'bite', atk2: 'pounce', cast: 'howl' }) }));
 export const VOICES = voices({ king_guard: 'man deep dry hollow metal', king_axe: 'giant dry rough loud wood', king_cup: 'woman low hollow soft slow water', king_rider: 'horse dry hollow rough bone', king_hound: 'hound high shrill dry quick metal', king_hollow: 'man deep hollow slow loud bell wind' });

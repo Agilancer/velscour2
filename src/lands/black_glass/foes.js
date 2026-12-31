@@ -1,5 +1,5 @@
 // Who is about in the Black Glass Desert: a bare draft, three and the guard who was on watch when it fell.
-import { M } from '../../render/fx.js'; import { acts, foes, rule, voices } from '../quick.js'; import { people } from '../../anim/quickfolk.js'; import { beasts as quick, crawler, worm } from '../../anim/quickbeasts.js';
+import { M } from '../../render/fx.js'; import { MAKE } from '../../anim/beasts.js'; import { acts, foes, rule, voices } from '../quick.js'; import { people } from '../../anim/quickfolk.js'; import { beasts as quick, crawler, worm } from '../../anim/quickbeasts.js';
 const GREEN = { c: [.70, 1.35, .85], d: [.10, .24, .15], edge: [1.3, 2.4, 1.6] }, WHITE = { c: [1.4, 1.6, 1.45], d: [.30, .40, .34], edge: [2.2, 2.4, 2.2] };
 export const DEEDS = acts({
   crater_sting: { shape: 'line', of: 'glass', l: 5.5, w: .5, v: 16, tell: .9, dmg: .8, bleed: .5, ...GREEN },
@@ -15,10 +15,12 @@ export const FOES = foes({
   v_crater_tear: { name: 'Glass Tear', role: 'heavy', acts: ['crater_burst'], voice: 'crater_tear', blow: .54, r: .8, blood: .5 },
   v_crater_guard: { name: 'The Obsidian Guard', title: 'He was on watch when it fell', role: 'guardian', acts: ['crater_split', 'crater_seven', 'crater_tick'], stages: [0, 1, 2], r: 1.2, voice: 'crater_guard', stands: 18, blow: .68, blood: .8 },
 }, DEEDS);
+// the tail comes over the whole of it and unrolls: the sting is what arrives first
+const STING = MAKE.K([[0, {}], [.24, { root: [0, -.06, -.16], hips: [-5, 0, 0], tail1: [-16, 0, 0], tail2: [-12, 0, 0], tail3: [-10, 0, 0], jaw: 16, pF: [.34, .34, .02] }, 'o'], [.40, { root: [0, -.10, -.22], hips: [-6, 0, 3], tail1: [-22, 0, 0], tail2: [-16, 0, 0], tail3: [-12, 0, 0], jaw: 26, pF: [.46, .42, .04] }], [.50, { root: [0, -.12, .18], hips: [13, 0, 0], tail1: [44, 0, 0], tail2: [4, 0, 0], tail3: [-22, 0, 0], tail4: [-40, 0, 0], jaw: 40, pF: [.50, .10, .20] }, 'i'], [.60, { root: [0, -.13, .19], hips: [14, 0, 0], tail1: [46, 0, 0], tail2: [6, 0, 0], tail3: [-24, 0, 0], tail4: [-36, 0, 0], jaw: 34, pF: [.48, .08, .20] }], [.84, { root: [0, -.10, .06], hips: [5, 0, 0], tail1: [18, 0, 0], tail2: [4, 0, 0], tail3: [-8, 0, 0], tail4: [-14, 0, 0], jaw: 16, pF: [.28, .10, .10] }], [1.25, {}]], { ev: [[.42, 'whoosh'], [.50, 'cast']] });
 export const moves = people({
   v_crater_drover: { gait: 'stagger', idle: 'weary', R: 'swing', atk: 'lash', atk2: 'backhand', cast: 'throw', weight: 0, feel: 'loose', skirt: 1, hurts: 'whip', die: 'slow' },
   v_crater_guard: { gait: 'march', idle: 'guard', R: 'greatsword', atk: 'hew', atk2: 'sweep', cast: 'slam', weight: 2, feel: 'iron', skirt: 1, boss: 1, rise: 'plank', hurts: 'guard' },
-}, quick({ v_crater_scorpion: crawler({ like: 'crab', temper: 'twitchy', speed: 4.4, atk: 'stab', atk2: 'sweep', cast: 'spit' }), v_crater_tear: worm({ like: 'leech', temper: 'heavy', atk: 'crush', atk2: 'lash', cast: 'spit' }) }));
+}, quick({ v_crater_scorpion: crawler({ like: 'crab', temper: 'twitchy', speed: 4.4, atk: 'stab', atk2: 'sweep', cast: 'tailsting', clips: { cast: STING } }), v_crater_tear: worm({ like: 'leech', temper: 'heavy', atk: 'crush', atk2: 'lash', cast: 'spit' }) }));
 export const VOICES = voices({ crater_scorpion: 'insect high clean glass quick', crater_drover: 'man hollow dry old fire', crater_tear: 'slime low clean slow glass', crater_guard: 'giant deep hollow slow glass metal' });
 /** The tick: every twelve seconds one white ring runs outwards under the glass. It hurts nobody; it only says what time it is. */
 const tick = (R, dt) => {

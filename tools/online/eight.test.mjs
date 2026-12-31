@@ -82,3 +82,48 @@ test('eight online seats over the local PHP relay, resume and host controls',asy
   host.close();
   await until(()=>guests.every(g=>g.done),'party failed to close');
 });
+
+test('a phone hosts four: hidden when full, and the room comes back under its code',async t=>{
+  const site=await fixture();
+  const fetchLocal=globalThis.fetch.bind(globalThis);
+  let trouble=0;
+  t.mock.method(globalThis,'fetch',async(_url,options)=>{
+    const send=body=>fetchLocal(site.url,{...options,body,headers:{Origin:'https://agilancer.github.io'}});
+    const r=await send(options.body), m=JSON.parse(options.body);
+    // The first room that is opened again is opened, but nobody hears of it. It is gone by the next try.
+    if (m.action!=='create' || !trouble) return r;
+    trouble--;
+    const {owner}=await r.json(); await send(JSON.stringify({action:'close',code:m.code,owner}));
+    throw Error('lost');
+  });
+  const was=Object.getOwnPropertyDescriptor(globalThis,'navigator');
+  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{platform:'iPhone',userAgent:'iPhone',maxTouchPoints:5}});
+  const links=[];
+  t.after(async()=>{ for (const l of links) l.close(); Object.defineProperty(globalThis,'navigator',was); await sleep(150); site.close(); });
+  const {api}=await import('../../src/lan/service.js');
+  const {OnlineLink,rooms}=await import('../../src/lan/online.js');
+  const email='phone@example.invalid', {challenge}=await api('request',{email});
+  await api('verify',{challenge,pin:site.pin(email)});
+  const add=async()=>{ const g=new OnlineLink(false); links.push(g); await g.find(host.code,{password:'bone',relayOnly:true}); return g; };
+  const host=new OnlineLink(true); links.push(host);
+  await host.find(null,{listed:true,password:'bone',relayOnly:true});
+  await add(); await add();
+  let list=[];
+  const listed=async n=>{ const end=performance.now()+12000; do { await sleep(250); list=await rooms(); } while (list.length!==n && performance.now()<end); assert.equal(list.length,n); };
+  await until(()=>host.seats.size===3,'three seats'); await listed(1);
+  const third=await add();
+  assert.equal(third.cap,4); await listed(0);
+  await assert.rejects(add(),/party is full/);
+  third.close(); await until(()=>host.seats.size===3,'seat not freed'); await listed(1);
+
+  // The service forgets a room it has not heard of for 45 seconds.
+  const {code,owner}=host;
+  trouble=1;
+  await api('close',{code,owner});
+  await until(()=>host.owner!==owner,'the room did not open again');
+  assert.equal(trouble,0); assert.equal(host.done,undefined); assert.equal(host.code,code);
+  await until(()=>links.slice(1,3).every(g=>g.done),'old guests still hold on');
+  await assert.rejects(api('join',{code}),e=>e.status===403,'the password is still asked for');
+  const again=await add(); assert.equal(again.id,1);
+  await until(()=>host.seats.size===2,'nobody could come back');
+});

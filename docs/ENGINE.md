@@ -6,7 +6,7 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 |---|---|
 | `src/main.js` | the app: title, hall of heroes, loop, saves (`localStorage`, key `velscour2.1`) |
 | `src/away.js` | the game while it is hidden: who goes on, the clock without pictures, the return |
-| `src/lan` | [Party simulation, WebRTC, relay and snapshot layout](online/NETWORK.md). The desktop hosts both local and online parties. |
+| `src/lan` | [Party simulation, WebRTC, relay and snapshot layout](online/NETWORK.md). A desktop hosts 8, an iPhone or iPad 4 (`hostSeats` in `device.js`), local and online. |
 | `src/ui/account.js`, `roster.js`, `vault.js` | [Account and device rosters](online/SAVES.md), save retries, offline backup format and restore rules |
 | `tools/online` | [IONOS service](../tools/online/README.md) and [HTTP API](online/API.md). The PHP backend deploys separately from the game. |
 | `src/core` | `glb.js` loader (it also sets the ankles of a hero's suit into its boots: `ankles`), `math.js` (seeded random, noise, quaternions), `outfit.js` dressing, `measure.js` how much room somebody takes up in the picture |
@@ -144,7 +144,9 @@ Standing is what the player sees most of, so whoever stands has a line of his ow
 | Beasts | `src/anim/beast.js` | `src/anim/beasts.js`, `wilds.js` |
 
 - **Breath and small deeds** for all of them: `src/anim/stir.js`, called by `rig.js`. The shoulders' part of a breath fades while somebody walks or strikes, or it moves the weapon.
-- **Fields of a rig are shared by the whole class**: `air` and `sunk` were each used for two things, and one of the two made the Font's belly crash whenever it stood. Look a name up in `rig.js` before you give it to something new.
+- **Fields of a rig are shared by the whole class**: `air` and `sunk` were each used for two things, and one of the two made the Font's belly crash whenever it stood. Look a name up in `rig.js` before you give it to something new, methods too: a field called `under` hid the method of that name for an hour on 31 December 2026, and nobody could walk.
+- **The dead**: `limp()` in `foes_rig.js` lays them on the floor. `flat: .8` in a foe's line (quickfolk) for the fat and the armoured: the torso is then measured after it has been laid down, up to .8 of a man's scale, instead of before. `load.js`: a bone called `load` comes loose when its bearer falls, tips to its flat side and lies beside him. `corpse.js` (`lies`): beasts and crawlers go slack from the joints outwards.
+- **Guests**: `src/lands/walking_dead/guests.js` has parties for forty-six kits; `visit(kit, seed)` in `bring.js` puts two of them among the land's own packs before the land is made.
 - **Checks without a browser**: `node tools/tests/stands.mjs lands=1` (every foe: width, pitch, two arms alike, boots that skate; seven seconds) and `node tools/tests/paws.mjs` (beasts). They find what is broken, not what is ugly: look at the front view, large.
 
 ## Pets and servants
@@ -205,5 +207,6 @@ A hidden page gets no pictures, and its own clocks beat once a second or once a 
 - **The clock.** A helper (`core/heart.js`, `core/heartbeat.js`) beats fifteen times a second; each beat makes up the time since the last one in steps of a thirtieth of a second: `steer`, `G.update`, `party.frame`, `stage.age`. No camera, no picture, no `hud.frame`. At most six tenths of the time is spent on it; a machine that cannot keep up plays slower.
 - **So nothing the game waits for may be moved on by the picture.** Whatever `hud.frame`, a CSS transition or `requestAnimationFrame` does must not hold up `G.update`. For "the next picture" in game code use `soon(f)` from `core/heart.js`. `away.js part=long` finds who stands about.
 - **The page stays alive** by its sound: iOS stops a hidden page that plays nothing. WebKit lets the sound engine go on in the background when `navigator.audioSession.type` is `playback` (`AudioContext::shouldOverrideBackgroundPlaybackRestriction`), which `audio.start` sets. `audio/lantern.js` is the second rope: a plain player with a hum at -69 dB, lit by the first touch on a phone.
+- **A host's room** outlives the game's own waiting: in the hall, behind an open panel or with Auto off the fight stands still, but the heart and the lantern go on (`Away.hosts`) and each beat calls `link.nudge()`, because a hidden page's own clocks are too slow for the relay. On leaving, the guests are told "Host paused"; the next picture of the fight takes that away again. A visible phone that hosts holds a wake lock (`lan/awake.js`).
 - **Sound** sleeps and wakes through `audio.sleep()` and `audio.wake()`; nobody else listens for `visibilitychange` there.
 - **The card of a phone is shut** (`stage.close`): `stage.lost` is true, as after a lost context, so whoever asks `lost` before touching the card is safe. Pictures that are read meanwhile are let go at once and noted (`PICTURES.owed`); moods, the picture book and blood wait. `stage.reopen` lays it all on the card on return. New code that draws or uploads outside `stage.render` must ask `stage.lost`; `away.js part=travel to=<place>` counts every call.

@@ -75,7 +75,7 @@ A pet is never brighter than its master and never stands in front of him for lon
 
 ## How it is made
 
-Kitbash first (nothing): a body that exists, cut, grafted, given another head, other gear, another skin, until its outline is its own. `tools/forge/graft.py`, `armourer.py`, `touch.py`, `tools/borrow/bring.py`. **A recolour is not a new foe.** Then Meshy (47 credits, three views; no names, no gory words in the prompt; the gore is painted by our tools).
+Kitbash first (nothing): a body that exists, cut, grafted, given another head, other gear, another skin, until its outline is its own. `tools/forge/graft.py`, `armourer.py`, `touch.py`, `tools/borrow/bring.py`. **A recolour alone is not a new foe**; a bought body may serve several, each with a new skin and a changed outline (the owner, 31 December 2026). Then Tripo Studio (`tools/tripo/`) or Meshy (47 credits, three views; no names, no gory words in the prompt; the gore is painted by our tools).
 
 ```
 model → src/data/foes.js (or your land's own file, registered as brood.js is) → src/anim/<land>.js: stance, gait, chains, ≥2 attacks, 2 deaths, a stagger, its deed

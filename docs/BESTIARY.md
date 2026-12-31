@@ -948,6 +948,135 @@ Hungry Lid `v_tenfold_lid` (a coffin on six arms, snatches), Waiting Line `v_ten
 
 **Left out**: nine of the ten kings as bodies of their own, the draw of four, the two kings and the border of day and night, the last act in which the hero wears the crown, the shadow that points, the lids that snatch. One body stands in for all ten. **Known to be wrong**: a wizard dies six times on auto-play (two are allowed), and the guardian stands him 128 s; a paladin arrived, but only after 58 minutes (the other places take him ten to thirteen) and once stood still for 27 s (25 are allowed): why is not known; the dial floor is pale. *No critic has seen this place.*
 
+## The walking dead: plain people who did not stay buried
+
+Forty-one of them, and no land of their own: they get up wherever somebody has dug. `src/lands/walking_dead/` has them (`foes.js` who they are and what they do, `half.js` the two that go without legs, `guests.js` where they turn up); `tools/borrow/deadbook.py` is the book of their bodies. On every visit two of a land's parties are there and the seed says which, so the same road is never walked by the same dead twice running, and a phone never carries more than a handful of them.
+
+They are slow, and they are many. Two or three of them run, and those are the ones people talk about. What killed them is still in them; what they carried comes off when they fall (`src/anim/load.js`) and lies beside them. **No children, ever** (the owner, 31 December 2026).
+
+| Who | What one sees | Rank | What it does |
+|---|---|---|---|
+| **Tuesday's Burial** `dead_tuesday` | A plain man in what he was buried in, ribs open on one side, one arm off at the elbow. | grunt | Throws up the earth they put on him, in a line. |
+| **Wednesday's Burial** `dead_wednesday` | The same grave a day later: taller, mouldy, the other arm gone. | ambusher | Goes back down and comes up nearer. |
+| **Pauper** `dead_sleeper` | A pauper: bald, bent, thin as a rake. Nobody paid for his coffin. | swarm | Nothing but teeth; they come by the half dozen. |
+| **Open Casket** `dead_open` | The belly was opened and never shut again. | grunt | Throws you what is inside. |
+| **Half of Him** `dead_barrowman` | The upper half. The lower one is still on the barrow. Walks on his hands, belly up behind him. | swarm | Claws, bites. Slow, low, always two or three. |
+| **The Rest of Him** `dead_legless` | Cut off at the waist the other way round, older, drags what trails after him. | swarm | The same, from the other hand. |
+| **Coffin Bearer to Himself** `dead_lid` | Carries his coffin on his back, lid and all. | guard | Brings the lid down on you. |
+| **Forked Farmhand** `dead_fork` | A farmhand with the fork through him, from the back to the front. | runner | Runs head down, tines first. |
+| **Hatchet Head** `dead_hatchet` | The hatchet is still in his head. | grunt | Takes it out, throws it, catches it, puts it back. |
+| **Cut Down Too Soon** `dead_noose` | Hanged, neck too long, the rope still on. | grunt | Catches you with the other end. |
+| **Speared Bridegroom** `dead_groom` | A groom in shirt and waistcoat with a spear through him, back to front. | runner | Runs you through with it. |
+| **Churchyard Widow** `dead_wife` | His widow, in what is left of the dress. | caster | Opens her mouth. Flies. |
+| **Third Helping** `dead_glutton` | Fat, yellow, split. He ate at his own funeral. | heavy | Is sick, widely. |
+| **Butcher's Apprentice** `dead_butcher` | Apron, hood of somebody's skin, a cleaver of bone. | bruiser | Three cuts: neck, loin, shank. |
+| **Stone Bearer** `dead_bearer` | Two and a half metres, a gravestone on his back. | heavy | Drops it. Here lies. |
+| **The Potter's Field** `dead_potter` | Three metres of several people from the potter's field. | heavy | Hands come out of the ground where he points. |
+| **Mill-race Drowner** `dead_drowner` | Green, swollen, reeds in his back. | grunt | A wave of all he has swallowed. |
+| **Mother Superior of the Weir** `dead_abbess` | Under a wet veil with a lamp in her hand. | caster | The lights go ahead and look for a sister. |
+| **Leech Mother** `dead_leechmother` | A fat old woman under wet hair, leeches wherever she has room. | healer | Feeds the others: they heal. |
+| **The Ship's Purser** `dead_purser` | Hat, waistcoat, belly, barefoot. Went down with the money. | bruiser | Pays the crew: coins from above. |
+| **Buoyed Up** `dead_buoyed` | The glutton's brother from the sea, lashed to a channel buoy whose lamp still burns. | heavy | The bilge comes up, all round him. |
+| **Leaf-bed Sleeper** `dead_lurker` | Roots and leaves with somebody inside; antlers of branches. | ambusher | Makes the floor soft: roots hold you. |
+| **The Crow's Landlord** `dead_shambler` | A scarecrow the crows have moved into, arrows in his back. | grunt | One bird goes ahead and looks for both. |
+| **Kept for Later** `dead_webbed` | Wrapped by a spider to be kept. | grunt | Passes the silk on. |
+| **Last Shift** `dead_stoker` | Cap, apron, a furnace shovel as long as he is. | bruiser | A shovelful of coals. |
+| **Cinder Man** `dead_cinder` | Black, cracked, burning in the cracks. | runner | Falls apart a little, hot all round. |
+| **Slag-fed** `dead_smelter` | Fat, slag-crusted, the ladle in his hand. | heavy | Strikes the floor: a cross of fire. |
+| **Dried Man** `dead_husk` | Brown leather over bones, four hundred years dry. | grunt | Breathes sand. |
+| **King of a Dry Well** `dead_dryking` | A crown, a scythe, a gown in strips. | heavy | Calls everybody to him, and then lets go. |
+| **Driftling** `dead_driftling` | White, furred with snow, small. | grunt | Brings the weather he died of. |
+| **Picket Without Relief** `dead_rimewalker` | A soldier in a frozen coat with a lance, on guard. | guard | A line of ice. |
+| **Thawed by Mistake** `dead_icicle` | The hanged one, thawed: ice grows out of his back. | grunt | Shakes it off, all round. |
+| **Under the Rockfall** `dead_slagback` | Armoured, humped, rock on his shoulders, a pick. | heavy | Coughs, and the roof comes down. |
+| **Gnawer** `dead_gnawer` | Naked, bent double, long hands. | runner | Eats the fallen and heals. |
+| **Shroud-eater** `dead_shroud` | Bent, in half a shroud. He has eaten the other half. | ambusher | Leaps, and wraps you. |
+| **Gravecaller** `dead_caller` | A monk's hood, a skull, a little bell on a chain. | caster | One stroke, and two more get up. |
+| **The Miller's Man** `dead_miller` | White with flour from head to foot, a sack on his shoulder. | bruiser | Claps: a cloud in which you see nothing. |
+| **Night Nurse** `dead_nurse` | A woman in an apron with too much on it. | healer | There, there: heals one of them well. |
+| **Colour Sergeant** `dead_sergeant` | Fat, in plate, a flail of a mace. | guard | Close up! The ones round him take a third less. |
+| **Gravedigger's Mate** `dead_digger` | Pick, rags, long hair. He dug it himself. | bruiser | Digs two pits and waits. |
+| **Candle-head** `dead_tallow` | A thin one with candles burning on his head and shoulders. | caster | Four flames go round him. |
+
+## The war bands: whoever comes through while nobody is looking
+
+Seventeen goblins, kobolds and goat-men, and no land of their own. `src/lands/war_bands/` has them, `tools/borrow/bandbook.py` is the book of their bodies, `guests.js` says whose land they come through. Goblins take, or burn what they cannot take. Kobolds were here first, and lower down. The goat-men come when somebody has called, and nobody will say who it was.
+
+| Who | What one sees | Rank | What it does |
+|---|---|---|---|
+| **Toll Snatcher** `band_snatcher` | A small green goblin under a sack twice as wide as he is. | runner | Runs past you, and something of yours goes along. |
+| **Borrowed Plate** `band_pike` | Green, in stolen plate, behind a house door with the knocker still on it. | guard | Prods from behind the door. |
+| **The Tin King's Bailiff** `band_bailiff` | The tall one with the tin crown and the studded mace. | heavy | Collects: a round blow that throws and stuns. |
+| **Barn Burner** `band_burner` | Red-brown and burnt, a keg on his back, a torch in his fist. | caster | Three fires over your head. |
+| **Stovepipe Spearman** `band_javeliner` | Thin, a stovepipe full of javelins on his back. | caster | Three at once, spread. |
+| **Tooth Reader** `band_toothreader` | A crone hung with other people's teeth; an antler staff, a green lamp at the hip. | caster | Reads you: you hit softer for a while. |
+| **Door Knocker** `band_knocker` | A heavy goblin with a tree on his shoulder. | bruiser | Comes in with the tree first. |
+| **Banner Rat** `band_standard` | A goblin with a red banner on his back. | guard | As long as the banner stands, less hurts them. |
+| **Wick** `band_wick` | A lean kobold with six candles on his head and a cage of light in his hand. | swarm | Hot wax goes round him. |
+| **Cellar Knock** `band_tunneler` | A kobold with a pick, and everything he found on his back. | ambusher | Goes under the floor and comes up beneath you. |
+| **The Doorman** `band_doorman` | A pale kobold behind a cellar door. | guard | Shuts it: a wall for some seconds. |
+| **Short Fuse** `band_fuse` | A kobold between two powder kegs, with a torch. | grunt | Leaves three small ones lying. |
+| **Night Ram** `band_nightram` | A grey goat-man with an axe longer than he is. | bruiser | Once along, once across. |
+| **The Pied Buck** `band_piper` | Dark, with a crook, a war horn and a string of teeth. | caster | A tune that goes outward as smoke and makes you run. |
+| **The Gilded Buck** `band_gilded` | The biggest of them, with gilt in his hide and a morning star. | heavy | Jumps, and lands on whoever stands there. |
+| **Temple Buck** `band_templebuck` | A fair goat-man with a crimson spear and a shield of boards. | guard | Three rays, like the ones in the window. |
+| **Nanny** `band_nanny` | A white goat with a basket of what was left, and a censer. | healer | Feeds the others until they are well. |
+
+## The household: whoever is still at work
+
+Twenty-one people who kept a great house running and have not been told that it is over. `src/lands/household/`, bodies `tools/borrow/housebook.py`. One meets them wherever there was a master once: throne halls, chapels, cellars, observatories. They are not wild. They are busy, and you are in the way.
+
+| Who | What one sees | Rank | What it does |
+|---|---|---|---|
+| **The Binder** `house_binder` | Broad, hooded, bales of paper on his shoulders and back. | heavy | His volumes circle him. |
+| **Captain of the Gate** `house_captain` | Black iron, an iron crown, a lance for the gate. | guard | One long thrust. |
+| **The Clockmaker** `house_clockmaker` | Bones and brass, and a hammer for the bell. | caster | A ring of cog teeth with gaps in it. |
+| **The Distiller** `house_distiller` | Wine-red hood, a gourd of green at his throat, a ladle. | caster | Three splashes that go on eating. |
+| **The Duchess at Home** `house_duchess` | Red and white, a crown like a hedge, a thin sword. | runner | Asks you to dance, once, straight through you. |
+| **The Feast That Walks** `house_feast` | A crowned cook as wide as his kitchen door. | heavy | Serves: a blow all round him. |
+| **The Framer** `house_framer` | A bent skeleton whose head hangs in a gilded frame. | bruiser | Puts a wall where you wanted to go. |
+| **The Duchess in the Glass** `house_glass` | The same duchess in silver. | ambusher | Two cuts of glass, crossed. |
+| **The Great Work** `house_greatwork` | Two men sewn into one: a yellow half and a red half. | heavy | The red half jumps. |
+| **The Indexer** `house_indexer` | A skull between two fans of file cards, a pen behind it. | caster | Enters you: you hit softer. |
+| **Mother of Jars** `house_jarmother` | Huge, a jar on her head and more on her back. | heavy | Puts three where you will step. |
+| **Keeper of the Chains** `house_keeper` | Moss-green, antlered, with an iron maul. | heavy | A chain brings you back. |
+| **The Kennelmaster** `house_kennelmaster` | A man under the head of his own bear hound. | bruiser | Whistles, and you run. |
+| **The Drowned Lector** `house_lector` | Sea-green and swollen, the book still open. | caster | Puts the floor under water. |
+| **The Old Marshal** `house_marshal` | Grey plate, a plume, an executioner's sword. | guard | The line holds: less hurts them. |
+| **The Matron** `house_matron` | Bird-faced, two heads of brood on her shoulders, a crook. | caster | Sends the little ones after you. |
+| **The Portrait Painter** `house_painter` | A round helmet with one lens, a brush, a pot. | caster | A sweep of red. |
+| **The Quartermaster** `house_quartermaster` | Rust-brown armour without a head in it. | heavy | Everything in the stores comes down. |
+| **The Regulator** `house_regulator` | Blue iron with a dial for a halo and a measuring staff. | guard | One ray, swept from side to side. |
+| **The Star Reader** `house_starreader` | Violet, horned, very thin. | caster | Pulls the stars down in a spiral. |
+| **The Hour Striker** `house_striker` | Green bronze with bells for forearms. | heavy | Strikes three. |
+
+## The Long Watch: who was never relieved
+
+Twenty who were posted before dawn, and nobody came. `src/lands/long_watch/`, bodies `tools/borrow/watchbook.py`. Each has turned into what he was posted with. One meets them wherever something was once guarded: walls, bridges, cells, bell towers, shores. They do not hate you. You are the first who has come past since, and they have orders.
+
+| Who | What one sees | Rank | What it does |
+|---|---|---|---|
+| **Rampart Roost** `watch_bastion` | Grey, stooped, a beak, and a fan of spikes behind the head. | caster | Whatever slept on the wall gets up at once: feathers from above. |
+| **The Bridgeman** `watch_bridge` | Black plate, a rusted bucket for a helmet, a pike. | guard | The bridge is up: an iron wall. |
+| **The Pickled Ensign** `watch_brine` | A skull under a bell jar, bones, a trident. | caster | Pools of brine that slow. |
+| **The Bell for a Head** `watch_chime` | Plate, a purple sash, and a bronze bell where a face was. | bruiser | He strikes the hour with it: a ring with gaps. |
+| **Low-Tide Sentry** `watch_crab` | A swollen skull, crabs on both shoulders, a claw of its own. | grunt | Three crabs that come after you. |
+| **Sand Runner** `watch_dune` | A fox in rags with a blade of rib. | runner | Straight through you, in sand. |
+| **The Splintered Guard** `watch_facet` | Ice-blue splinters in the shape of a man. | heavy | He bursts, all round. |
+| **The Lion-Mask** `watch_garrow` | A gilded lion's face, a red cowl, a sword of nails. | bruiser | A howl that frightens. |
+| **Jack of the Watch** `watch_jack` | Cap and bells, a painted face, two knives, thin as a rake. | runner | A fan of nails. Pick a card. |
+| **The Lookout** `watch_lens` | A purple coat with a spyglass for a head. | caster | A sweeping ray. |
+| **The Blind Clerk** `watch_lockbook` | Green and hunched, a book as big as his chest. | caster | He reads your name: chains. |
+| **Three Faces** `watch_maskduke` | Blue steel, a high collar, a gold mask, a red rapier. | ambusher | A cross of steel. |
+| **Dog Feeder** `watch_meat` | Pelts, a wolf's skull over his own, a cleaver. | bruiser | Throws joints of meat. |
+| **The Night Orderly** `watch_orderly` | A pale smock, a black beak, goggles, a needle. | healer | Everybody lies still, and gets up again better. |
+| **Brass Fledgling** `watch_pinion` | A diver's helmet with teeth, on a body that has not grown yet. | swarm | A leap that shakes the floor. |
+| **The Sinker** `watch_sinker` | Mossy, barnacled, with an iron ball for each hand. | heavy | Throws the lead and hauls you in. |
+| **The Turnkey** `watch_turnkey` | Dull red leather, a barred visor, a mace. | guard | Everybody back to his cell: wards the others. |
+| **The Eye at the Door** `watch_varnish` | A sack of a man with one green eye as big as his face. | caster | A look that weakens. |
+| **Muzzled Warden** `watch_warden` | A cage round his head, a red apron, a chain axe. | heavy | Three irons at once. |
+| **The Warrant** `watch_warrant` | Blue plate, a skull's face, a white plume, a mace. | guard | Seals that fall in a line. |
+
 ## Rules for new ones
 
 - **Source:** its first-game sprite and name. If it has none, it needs a reason to exist that the land's story gives it.

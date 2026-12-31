@@ -76,6 +76,7 @@ node tools/tests/hammers.js part=none,fire         # the Paladin's storm of hamm
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
 python3 tools/tests/skins.py                      # every model's skeleton and weights are whole (`. tools/meshy/env.sh` first)
 node tools/tests/graces.mjs part=1/3               # the people of the Hollow go from one gesture to the next without a jerk, and whoever sits stays seated; new gestures: src/anim/manners.js, look: node tools/review/bench.mjs out npc_weapons flow=1 rows=none
+node tools/tests/manner.mjs part=1/3               # nobody in the Hollow treads on the spot, holds a straight arm out or cups the wrong place for his ear
 node tools/tests/bounds.mjs part=1/3               # could a body do that: shoulder, elbow, wrist, back, neck, hip and knee of everybody in the Hollow, Homunculus too, in every gesture and job (human.mjs does the heroes)
 node tools/tests/town.js                          # Herrington Hollow: shut all round, every keeper trades, the visit ends by itself
 node tools/tests/armoury.js classes=monk          # the owner's viewer (armoury.html): every suit, piece, weapon and move of a hero opens without a fault; no name: all twenty, eight minutes
@@ -95,6 +96,7 @@ node tools/tests/again.js                         # Continue after a game online
 node tools/tests/wreck.mjs; node tools/tests/smash.js                                  # things that break: every model cuts, every land has them; a finger breaks them, loot reaches the bag
 node tools/tests/first.js out paladin             # somebody new: title, hall, Herrington Hollow, and out into the first land by themselves
 node tools/tests/hands.js                         # two thumbs, a tapping finger and a controller play, and the cross reaches every button; part=glass|feel|tap|pad|menus|reach; node tools/tests/push.js part=1/2: the first blow of all twenty goes where the thumb points, however slow the thumb
+node tools/tests/phone-host.js part=hall          # an iPhone or iPad hosts four, against a local copy of the service (needs php); part=fight|room, device=ipad|land; node tools/tests/badge.js: the party badge lies on nothing
 node tools/tests/panels.js size=390x844           # from every panel to every other one: nothing is left behind
 node tools/tests/alone.js part=button              # Auto pressed in the town with a full bag: sells, buys, hammers, promises, leaves; part=road area=gallows_road class=wizard: a land, and nobody stands about
 node tools/tests/name.js                          # a new hero is named by the player: rules, keyboard, die, renaming; part=rules|play

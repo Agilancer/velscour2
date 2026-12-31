@@ -1,0 +1,1430 @@
+{
+  "asset": "barbarian",
+  "notes": [
+    {
+      "id": "n_cafb3b4dd470",
+      "kind": "pin",
+      "text": "The axe is hitting the target with the side of the axe head instead of hitting them with the blade, like you're supposed to use an axe to attack enemies.",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:23:12+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          -0.0011,
+          1.0691,
+          1.4117
+        ],
+        "normal": [
+          0.9079,
+          0.0835,
+          0.4108
+        ],
+        "point_blender": [
+          -0.0011,
+          -1.4117,
+          1.0691
+        ],
+        "normal_blender": [
+          0.9079,
+          -0.4108,
+          0.0835
+        ],
+        "object": "w_pit_axe",
+        "mesh": "w_pit_axe",
+        "material": "w_pit_axe",
+        "bone": null,
+        "face": 1040,
+        "region": "middle height, front (-Y), centre",
+        "node": "w_pit_axe_1",
+        "local": [
+          -0.0646,
+          0.6303,
+          0.0162
+        ]
+      },
+      "camera": {
+        "position": [
+          0.7072,
+          3.0021,
+          4.3147
+        ],
+        "target": [
+          0.0007,
+          0.9716,
+          0.0809
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          0.7072,
+          -4.3147,
+          3.0021
+        ],
+        "target_blender": [
+          0.0007,
+          -0.0809,
+          0.9716
+        ]
+      },
+      "view": {
+        "crop": [
+          0.2085,
+          0.063,
+          0.7713,
+          0.9608
+        ],
+        "detail": {
+          "position": [
+            0.2338,
+            1.7103,
+            2.3746
+          ],
+          "target": [
+            -0.0011,
+            1.0691,
+            1.4117
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_cafb3b4dd470.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_cafb3b4dd470_detail.webp",
+      "thread": []
+    },
+    {
+      "id": "n_cafb772d455b",
+      "kind": "pin",
+      "text": "His arm is all kinds of messed up.  Fix it.",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:23:27+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          -0.0595,
+          1.2433,
+          0.5599
+        ],
+        "normal": [
+          -0.4098,
+          0.7983,
+          0.4414
+        ],
+        "point_blender": [
+          -0.0595,
+          -0.56,
+          1.2433
+        ],
+        "normal_blender": [
+          -0.4098,
+          -0.4414,
+          0.7983
+        ],
+        "object": "barbarian_pitborn",
+        "mesh": "barbarian_pitborn",
+        "material": "barbarian_pitborn",
+        "bone": "tw1R",
+        "face": 13838,
+        "region": "middle height, front (-Y), centre",
+        "node": "tw1R",
+        "local": [
+          -0.089,
+          -0.1512,
+          0.0448
+        ]
+      },
+      "camera": {
+        "position": [
+          0.7072,
+          3.0021,
+          4.3147
+        ],
+        "target": [
+          0.0007,
+          0.9716,
+          0.0809
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          0.7072,
+          -4.3147,
+          3.0021
+        ],
+        "target_blender": [
+          0.0007,
+          -0.0809,
+          0.9716
+        ]
+      },
+      "view": {
+        "crop": [
+          0.2085,
+          0.063,
+          0.7713,
+          0.9608
+        ],
+        "detail": {
+          "position": [
+            0.1552,
+            1.7357,
+            1.6111
+          ],
+          "target": [
+            -0.0595,
+            1.2433,
+            0.5599
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_cafb772d455b.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_cafb772d455b_detail.webp",
+      "thread": []
+    },
+    {
+      "id": "n_cafd153d70d4",
+      "kind": "pin",
+      "text": "This is an axe swing, why aren't you hitting the target with your axe blade?  Your just punching it seems like.  Come on, you're dual wielding hatchets.",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:25:13+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          -0.2449,
+          1.5025,
+          0.9812
+        ],
+        "normal": [
+          -0.4616,
+          0.5484,
+          0.6973
+        ],
+        "point_blender": [
+          -0.245,
+          -0.9811,
+          1.5025
+        ],
+        "normal_blender": [
+          -0.4616,
+          -0.6973,
+          0.5484
+        ],
+        "object": "barbarian_pitborn",
+        "mesh": "barbarian_pitborn",
+        "material": "barbarian_pitborn",
+        "bone": "fingL",
+        "face": 24226,
+        "region": "top, front (-Y), -X side",
+        "node": "fingL",
+        "local": [
+          0.0167,
+          -0.005,
+          0.0492
+        ]
+      },
+      "camera": {
+        "position": [
+          -4.19,
+          2.7935,
+          1.3715
+        ],
+        "target": [
+          0.0007,
+          0.9716,
+          0.0809
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          -4.19,
+          -1.3715,
+          2.7935
+        ],
+        "target_blender": [
+          0.0007,
+          -0.0809,
+          0.9716
+        ]
+      },
+      "view": {
+        "crop": [
+          0.2239,
+          0.0658,
+          0.7948,
+          0.9765
+        ],
+        "detail": {
+          "position": [
+            -1.3619,
+            1.868,
+            1.0917
+          ],
+          "target": [
+            -0.2449,
+            1.5025,
+            0.9812
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_cafd153d70d4.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_cafd153d70d4_detail.webp",
+      "thread": []
+    },
+    {
+      "id": "n_cafdf2ef8d1e",
+      "kind": "pin",
+      "text": "Another axe blade not hitting the target",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:26:10+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          -0.2685,
+          1.1927,
+          0.7559
+        ],
+        "normal": [
+          -0.1517,
+          0.8241,
+          0.5457
+        ],
+        "point_blender": [
+          -0.2686,
+          -0.7559,
+          1.1927
+        ],
+        "normal_blender": [
+          -0.1517,
+          -0.5457,
+          0.8241
+        ],
+        "object": "w_pit_axe",
+        "mesh": "w_pit_axe",
+        "material": "w_pit_axe",
+        "bone": null,
+        "face": 1255,
+        "region": "middle height, front (-Y), -X side",
+        "node": "w_pit_axe_1",
+        "local": [
+          -0.14,
+          0.5971,
+          -0.0156
+        ]
+      },
+      "camera": {
+        "position": [
+          -2.5185,
+          2.8145,
+          3.6592
+        ],
+        "target": [
+          0.0007,
+          0.9716,
+          0.0809
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          -2.5185,
+          -3.6592,
+          2.8145
+        ],
+        "target_blender": [
+          0.0007,
+          -0.0809,
+          0.9716
+        ]
+      },
+      "view": {
+        "crop": [
+          0.2105,
+          0.0597,
+          0.7964,
+          0.9943
+        ],
+        "detail": {
+          "position": [
+            -0.93,
+            1.6695,
+            1.6094
+          ],
+          "target": [
+            -0.2685,
+            1.1927,
+            0.7559
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_cafdf2ef8d1e.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_cafdf2ef8d1e_detail.webp",
+      "thread": []
+    },
+    {
+      "id": "n_cafe1ece1740",
+      "kind": "pin",
+      "text": "And what the fuck is this supposed to be hitting?",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:26:21+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          0.7114,
+          1.2164,
+          0.323
+        ],
+        "normal": [
+          -0.1887,
+          0.9662,
+          0.1756
+        ],
+        "point_blender": [
+          0.7113,
+          -0.323,
+          1.2165
+        ],
+        "normal_blender": [
+          -0.1887,
+          -0.1756,
+          0.9662
+        ],
+        "object": "w_pit_axe",
+        "mesh": "w_pit_axe",
+        "material": "w_pit_axe",
+        "bone": null,
+        "face": 1192,
+        "region": "middle height, front (-Y), +X side",
+        "node": "w_pit_axe",
+        "local": [
+          -0.1549,
+          0.6229,
+          -0.0112
+        ]
+      },
+      "camera": {
+        "position": [
+          -2.5185,
+          2.8145,
+          3.6592
+        ],
+        "target": [
+          0.0007,
+          0.9716,
+          0.0809
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          -2.5185,
+          -3.6592,
+          2.8145
+        ],
+        "target_blender": [
+          0.0007,
+          -0.0809,
+          0.9716
+        ]
+      },
+      "view": {
+        "crop": [
+          0.2105,
+          0.0597,
+          0.7964,
+          0.9943
+        ],
+        "detail": {
+          "position": [
+            -0.065,
+            1.6006,
+            1.1249
+          ],
+          "target": [
+            0.7114,
+            1.2164,
+            0.323
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_cafe1ece1740.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_cafe1ece1740_detail.webp",
+      "thread": []
+    },
+    {
+      "id": "n_cafeb2266d7b",
+      "kind": "pin",
+      "text": "Janky arm",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:26:59+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          -0.1817,
+          1.3519,
+          0.5077
+        ],
+        "normal": [
+          -0.0187,
+          0.6589,
+          0.752
+        ],
+        "point_blender": [
+          -0.1816,
+          -0.5076,
+          1.3518
+        ],
+        "normal_blender": [
+          -0.0187,
+          -0.752,
+          0.6589
+        ],
+        "object": "barbarian_pitborn",
+        "mesh": "barbarian_pitborn",
+        "material": "barbarian_pitborn",
+        "bone": "tw1L",
+        "face": 13246,
+        "region": "top, front (-Y), centre",
+        "node": "tw1L",
+        "local": [
+          0.0992,
+          -0.199,
+          0.0713
+        ]
+      },
+      "camera": {
+        "position": [
+          -1.4821,
+          4.0359,
+          3.3913
+        ],
+        "target": [
+          0.0007,
+          0.9716,
+          0.0809
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          -1.4821,
+          -3.3913,
+          4.0359
+        ],
+        "target_blender": [
+          0.0007,
+          -0.0809,
+          0.9716
+        ]
+      },
+      "view": {
+        "crop": [
+          0.2112,
+          0.0221,
+          0.8018,
+          0.9644
+        ],
+        "detail": {
+          "position": [
+            -0.5517,
+            2.1156,
+            1.3282
+          ],
+          "target": [
+            -0.1817,
+            1.3519,
+            0.5077
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_cafeb2266d7b.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_cafeb2266d7b_detail.webp",
+      "thread": []
+    },
+    {
+      "id": "n_caff57ae0e34",
+      "kind": "pin",
+      "text": "What in the fuck is going on here?",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:27:41+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          -0.327,
+          1.1935,
+          0.9803
+        ],
+        "normal": [
+          -0.4186,
+          0.8854,
+          -0.2021
+        ],
+        "point_blender": [
+          -0.3271,
+          -0.9803,
+          1.1935
+        ],
+        "normal_blender": [
+          -0.4186,
+          0.2021,
+          0.8854
+        ],
+        "object": "w_pit_axe",
+        "mesh": "w_pit_axe",
+        "material": "w_pit_axe",
+        "bone": null,
+        "face": 1604,
+        "region": "middle height, front (-Y), -X side",
+        "node": "w_pit_axe",
+        "local": [
+          0.0252,
+          0.4483,
+          -0.0138
+        ]
+      },
+      "camera": {
+        "position": [
+          -1.3647,
+          4.0009,
+          3.473
+        ],
+        "target": [
+          0.0007,
+          0.9716,
+          0.0809
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          -1.3647,
+          -3.473,
+          4.0009
+        ],
+        "target_blender": [
+          0.0007,
+          -0.0809,
+          0.9716
+        ]
+      },
+      "view": {
+        "crop": [
+          0.2133,
+          0.0248,
+          0.8009,
+          0.9623
+        ],
+        "detail": {
+          "position": [
+            -0.6415,
+            2.0442,
+            1.7357
+          ],
+          "target": [
+            -0.327,
+            1.1935,
+            0.9803
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_caff57ae0e34.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_caff57ae0e34_detail.webp",
+      "thread": []
+    },
+    {
+      "id": "n_cafffbcaf83e",
+      "kind": "pin",
+      "text": "What are these even hitting?!",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:28:23+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          0.1029,
+          0.946,
+          1.0006
+        ],
+        "normal": [
+          -0.7534,
+          0.615,
+          0.2325
+        ],
+        "point_blender": [
+          0.103,
+          -1.0007,
+          0.946
+        ],
+        "normal_blender": [
+          -0.7534,
+          -0.2325,
+          0.615
+        ],
+        "object": "w_pit_axe",
+        "mesh": "w_pit_axe",
+        "material": "w_pit_axe",
+        "bone": null,
+        "face": 1149,
+        "region": "middle height, front (-Y), centre",
+        "node": "w_pit_axe_1",
+        "local": [
+          -0.0979,
+          0.5202,
+          -0.0116
+        ]
+      },
+      "camera": {
+        "position": [
+          -2.2715,
+          3.4827,
+          3.4093
+        ],
+        "target": [
+          0.0007,
+          0.9716,
+          0.0809
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          -2.2715,
+          -3.4093,
+          3.4827
+        ],
+        "target_blender": [
+          0.0007,
+          -0.0809,
+          0.9716
+        ]
+      },
+      "view": {
+        "crop": [
+          0.2037,
+          0.0324,
+          0.8036,
+          0.9895
+        ],
+        "detail": {
+          "position": [
+            -0.56,
+            1.6542,
+            1.6731
+          ],
+          "target": [
+            0.1029,
+            0.946,
+            1.0006
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_cafffbcaf83e.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_cafffbcaf83e_detail.webp",
+      "thread": []
+    },
+    {
+      "id": "n_cb0113ded9d8",
+      "kind": "pin",
+      "text": "WHAT THE FUCK EVEN IS THIS?",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:29:35+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          0.3388,
+          1.5852,
+          0.1985
+        ],
+        "normal": [
+          -0.6058,
+          0.3653,
+          0.7068
+        ],
+        "point_blender": [
+          0.3389,
+          -0.1985,
+          1.5852
+        ],
+        "normal_blender": [
+          -0.6058,
+          -0.7068,
+          0.3653
+        ],
+        "object": "barbarian_pitborn",
+        "mesh": "barbarian_pitborn",
+        "material": "barbarian_pitborn",
+        "bone": "tw1L",
+        "face": 12901,
+        "region": "top, mid depth, +X side",
+        "node": "tw1L",
+        "local": [
+          0.0278,
+          -0.1528,
+          0.0421
+        ]
+      },
+      "camera": {
+        "position": [
+          -0.2092,
+          4.6583,
+          3.0662
+        ],
+        "target": [
+          0.0007,
+          0.9716,
+          0.0809
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          -0.2092,
+          -3.0662,
+          4.6583
+        ],
+        "target_blender": [
+          0.0007,
+          -0.0809,
+          0.9716
+        ]
+      },
+      "view": {
+        "crop": [
+          0.244,
+          0.051,
+          0.77,
+          0.8902
+        ],
+        "detail": {
+          "position": [
+            0.1862,
+            2.441,
+            0.9971
+          ],
+          "target": [
+            0.3388,
+            1.5852,
+            0.1985
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_cb0113ded9d8.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_cb0113ded9d8_detail.webp",
+      "thread": []
+    },
+    {
+      "id": "n_cb015263e1ff",
+      "kind": "pin",
+      "text": "WHAT ARE YOU EVEN HITTING?  WHY IS IT POINTED THAT WAY?!",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:29:51+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          1.1698,
+          1.6447,
+          0.4209
+        ],
+        "normal": [
+          -0.1892,
+          0.9786,
+          -0.0807
+        ],
+        "point_blender": [
+          1.1699,
+          -0.421,
+          1.6447
+        ],
+        "normal_blender": [
+          -0.1892,
+          0.0807,
+          0.9786
+        ],
+        "object": "w_pit_axe",
+        "mesh": "w_pit_axe",
+        "material": "w_pit_axe",
+        "bone": null,
+        "face": 1098,
+        "region": "top, front (-Y), +X side",
+        "node": "w_pit_axe",
+        "local": [
+          -0.0816,
+          0.6324,
+          0.0165
+        ]
+      },
+      "camera": {
+        "position": [
+          -0.2092,
+          4.6583,
+          3.0662
+        ],
+        "target": [
+          0.0007,
+          0.9716,
+          0.0809
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          -0.2092,
+          -3.0662,
+          4.6583
+        ],
+        "target_blender": [
+          0.0007,
+          -0.0809,
+          0.9716
+        ]
+      },
+      "view": {
+        "crop": [
+          0.2938,
+          0.051,
+          0.8199,
+          0.8902
+        ],
+        "detail": {
+          "position": [
+            0.7859,
+            2.4836,
+            1.1573
+          ],
+          "target": [
+            1.1698,
+            1.6447,
+            0.4209
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_cb015263e1ff.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_cb015263e1ff_detail.webp",
+      "thread": []
+    },
+    {
+      "id": "n_cb01cdb224cf",
+      "kind": "pin",
+      "text": "AXE NOT HITTING WITH BLADE AGAIN",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:30:22+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          0.1411,
+          1.2277,
+          1.4506
+        ],
+        "normal": [
+          0.8076,
+          0.4969,
+          0.3177
+        ],
+        "point_blender": [
+          0.141,
+          -1.4505,
+          1.2277
+        ],
+        "normal_blender": [
+          0.8076,
+          -0.3177,
+          0.4969
+        ],
+        "object": "w_pit_axe",
+        "mesh": "w_pit_axe",
+        "material": "w_pit_axe",
+        "bone": null,
+        "face": 1047,
+        "region": "middle height, front (-Y), centre",
+        "node": "w_pit_axe_1",
+        "local": [
+          -0.0945,
+          0.6439,
+          0.0158
+        ]
+      },
+      "camera": {
+        "position": [
+          1.1308,
+          2.9917,
+          4.3218
+        ],
+        "target": [
+          -0.2281,
+          1.0441,
+          0.2099
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          1.1308,
+          -4.3218,
+          2.9917
+        ],
+        "target_blender": [
+          -0.2281,
+          -0.2099,
+          1.0441
+        ]
+      },
+      "view": {
+        "crop": [
+          0.2523,
+          0.0812,
+          0.8186,
+          0.9847
+        ],
+        "detail": {
+          "position": [
+            0.4737,
+            1.8206,
+            2.4156
+          ],
+          "target": [
+            0.1411,
+            1.2277,
+            1.4506
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_cb01cdb224cf.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_cb01cdb224cf_detail.webp",
+      "thread": []
+    },
+    {
+      "id": "n_cb01efb7c62b",
+      "kind": "pin",
+      "text": "Janky gimp arm",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:30:31+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          -0.0369,
+          1.2578,
+          0.6182
+        ],
+        "normal": [
+          0.0128,
+          0.7924,
+          0.6098
+        ],
+        "point_blender": [
+          -0.037,
+          -0.6183,
+          1.2578
+        ],
+        "normal_blender": [
+          0.0128,
+          -0.6098,
+          0.7924
+        ],
+        "object": "barbarian_pitborn",
+        "mesh": "barbarian_pitborn",
+        "material": "barbarian_pitborn",
+        "bone": "tw3R",
+        "face": 13450,
+        "region": "middle height, front (-Y), centre",
+        "node": "tw3R",
+        "local": [
+          0.0479,
+          0.0683,
+          0.0463
+        ]
+      },
+      "camera": {
+        "position": [
+          1.1308,
+          2.9917,
+          4.3218
+        ],
+        "target": [
+          -0.2281,
+          1.0441,
+          0.2099
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          1.1308,
+          -4.3218,
+          2.9917
+        ],
+        "target_blender": [
+          -0.2281,
+          -0.2099,
+          1.0441
+        ]
+      },
+      "view": {
+        "crop": [
+          0.2523,
+          0.0812,
+          0.8186,
+          0.9847
+        ],
+        "detail": {
+          "position": [
+            0.2872,
+            1.7391,
+            1.6462
+          ],
+          "target": [
+            -0.0369,
+            1.2578,
+            0.6182
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_cb01efb7c62b.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_cb01efb7c62b_detail.webp",
+      "thread": []
+    },
+    {
+      "id": "n_cb02c0f05417",
+      "kind": "pin",
+      "text": "WHY IN THE FUCK DO YOU HAVE SO MANY ATTACKS ENDING WITH THE HATCHET BLADE FACING THE WRONG FUCKING WAY?!",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:31:25+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          0.4296,
+          0.7924,
+          1.2561
+        ],
+        "normal": [
+          0.219,
+          0.8255,
+          0.5202
+        ],
+        "point_blender": [
+          0.4296,
+          -1.2561,
+          0.7924
+        ],
+        "normal_blender": [
+          0.219,
+          -0.5202,
+          0.8255
+        ],
+        "object": "w_pit_axe",
+        "mesh": "w_pit_axe",
+        "material": "w_pit_axe",
+        "bone": null,
+        "face": 1299,
+        "region": "middle height, front (-Y), +X side",
+        "node": "w_pit_axe_1",
+        "local": [
+          -0.1314,
+          0.6474,
+          -0.0161
+        ]
+      },
+      "camera": {
+        "position": [
+          2.4891,
+          2.3271,
+          3.8865
+        ],
+        "target": [
+          -0.2281,
+          1.0441,
+          0.2099
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          2.4891,
+          -3.8865,
+          2.3271
+        ],
+        "target_blender": [
+          -0.2281,
+          -0.2099,
+          1.0441
+        ]
+      },
+      "view": {
+        "crop": [
+          0.2614,
+          0.1095,
+          0.8196,
+          1.0
+        ],
+        "detail": {
+          "position": [
+            1.0909,
+            1.2852,
+            2.1007
+          ],
+          "target": [
+            0.4296,
+            0.7924,
+            1.2561
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_cb02c0f05417.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_cb02c0f05417_detail.webp",
+      "thread": []
+    },
+    {
+      "id": "n_cb02eb1c26ba",
+      "kind": "pin",
+      "text": "WHAT THE FUCK GIMPY ARM",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:31:35+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          0.2488,
+          1.12,
+          0.5663
+        ],
+        "normal": [
+          -0.1408,
+          0.4525,
+          0.8806
+        ],
+        "point_blender": [
+          0.2488,
+          -0.5663,
+          1.12
+        ],
+        "normal_blender": [
+          -0.1408,
+          -0.8806,
+          0.4525
+        ],
+        "object": "barbarian_pitborn",
+        "mesh": "barbarian_pitborn",
+        "material": "barbarian_pitborn",
+        "bone": "tw1R",
+        "face": 13838,
+        "region": "middle height, front (-Y), +X side",
+        "node": "tw1R",
+        "local": [
+          -0.0942,
+          -0.135,
+          0.0266
+        ]
+      },
+      "camera": {
+        "position": [
+          2.0171,
+          3.1363,
+          3.8333
+        ],
+        "target": [
+          -0.2281,
+          1.0441,
+          0.2099
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          2.0171,
+          -3.8333,
+          3.1363
+        ],
+        "target_blender": [
+          -0.2281,
+          -0.2099,
+          1.0441
+        ]
+      },
+      "view": {
+        "crop": [
+          0.2502,
+          0.0734,
+          0.831,
+          1.0
+        ],
+        "detail": {
+          "position": [
+            0.7427,
+            1.6831,
+            1.4786
+          ],
+          "target": [
+            0.2488,
+            1.12,
+            0.5663
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_cb02eb1c26ba.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_cb02eb1c26ba_detail.webp",
+      "thread": []
+    },
+    {
+      "id": "n_cb03921f9305",
+      "kind": "pin",
+      "text": "FUCKING CHRIST GO BACK AND MAKE SURE THE AXE IS FACING THE RIGHT FUCKING WAY.  FOR THE LOVE OF FUCKING GOD WHY CANT YOU GET THIS RIGHT?!",
+      "status": "open",
+      "by": "user",
+      "created": "2026-12-31T07:32:18+00:00",
+      "version": {
+        "variant": "final",
+        "file": "barbarian/barbarian_final.glb",
+        "hash": "fabcf0f7af12"
+      },
+      "anchor": {
+        "point": [
+          -0.0691,
+          1.5284,
+          1.2234
+        ],
+        "normal": [
+          0.811,
+          0.4936,
+          0.3139
+        ],
+        "point_blender": [
+          -0.069,
+          -1.2234,
+          1.5284
+        ],
+        "normal_blender": [
+          0.811,
+          -0.3139,
+          0.4936
+        ],
+        "object": "w_pit_axe",
+        "mesh": "w_pit_axe",
+        "material": "w_pit_axe",
+        "bone": null,
+        "face": 1966,
+        "region": "top, front (-Y), centre",
+        "node": "w_pit_axe_1",
+        "local": [
+          0.013,
+          0.6583,
+          0.0356
+        ]
+      },
+      "camera": {
+        "position": [
+          0.9781,
+          3.0952,
+          4.3191
+        ],
+        "target": [
+          -0.2281,
+          1.0441,
+          0.2099
+        ],
+        "fov": 35,
+        "aspect": 2.127,
+        "position_blender": [
+          0.9781,
+          -4.3191,
+          3.0952
+        ],
+        "target_blender": [
+          -0.2281,
+          -0.2099,
+          1.0441
+        ]
+      },
+      "view": {
+        "crop": [
+          0.2526,
+          0.0775,
+          0.8172,
+          0.9783
+        ],
+        "detail": {
+          "position": [
+            0.272,
+            2.0387,
+            2.2317
+          ],
+          "target": [
+            -0.0691,
+            1.5284,
+            1.2234
+          ],
+          "fov": 35.0
+        }
+      },
+      "shot": ".kiln-studio/assets/barbarian/shots/n_cb03921f9305.webp",
+      "detail": ".kiln-studio/assets/barbarian/shots/n_cb03921f9305_detail.webp",
+      "thread": []
+    }
+  ]
+}

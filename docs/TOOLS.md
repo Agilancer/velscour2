@@ -4,6 +4,14 @@ Written by `python3 tools/index.py` from the words at the head of each file; do 
 
 ## At the top (`tools`)
 
+### `tools/bestiary.mjs`
+
+```text
+Writes src/data/bestiary.js: every enemy of the game under the place where one first meets it, for the page that shows them all (bestiary.html). The page opens at once with this list and fetches a land only when somebody of it is looked at.
+  node tools/bestiary.mjs            writes the list (two seconds)      node tools/bestiary.mjs --check    says whether it is up to date, and who has no home or no portrait
+Run it after a foe, a land or a guardian is added; then the portraits: node tools/review/foefaces.js
+```
+
 ### `tools/glb.mjs`
 
 ```text
@@ -251,6 +259,14 @@ Where is the sharp side? Every axe by itself, seen from its flat and from above,
 
 ```text
 node tools/review/film.js <out.png> <model> "walk:0,walk:.25,swing1:.1,sword/slash:.6" [yaw=60] [cols=8] [cell=230x270] [more query]      a strip of moments, to judge a move
+```
+
+### `tools/review/foefaces.js`
+
+```text
+The portraits of the bestiary (bestiary.html): one small picture of every enemy, assets/ui/foes/<name>.webp, taken from the page itself. Only those that are missing are made; a changed model needs its name said.
+  node tools/review/foefaces.js [ids=mourner,uc_rider | all=1] [part=1/4] [out=assets/ui/foes] [size=132]
+A second or two for each; all of them: four at a time, part=1/4 ... part=4/4, three minutes. Afterwards look at them: sheet=<file.png> lays all there are side by side.
 ```
 
 ### `tools/review/forms.html`
@@ -781,6 +797,13 @@ it goes with him over stairs, into another suit, into death and back; a conversa
 The phone's own measure (`?bench`, src/render/bench.js) runs here: every part of a picture gets a number, none fails, and the game goes on afterwards at the size it had.
   node tools/tests/bench.js [gpu=webgl2|webgpu] [q=high] [size=440x956]
 The milliseconds are those of a machine without a card and mean nothing; that every row is there and whole is what is tested.
+```
+
+### `tools/tests/bestiary.js`
+
+```text
+node tools/tests/bestiary.js [part=1/4] [ids=mourner,uc_rider]     the bestiary (bestiary.html): every enemy opens, and every move of each runs from first to last without an error, a number that is no number or a body that flies apart; the list and the portraits are whole.
+All of them: part=1/4 ... part=4/4 side by side, two to three minutes. The page alone (tabs, search, slider, the next enemy, a link that is opened again): part=page, a quarter of a minute.
 ```
 
 ### `tools/tests/bloom.js`

@@ -43,9 +43,9 @@ function strike(G, c, o, p, u, id) {
   if (id !== 'big' || o.t < o.blast) return; o.blast = o.t + .16; const { x, z } = u;
   o.S.m.land?.(o.S, x, z, 1.7, 1); G.circle(c, x, z, 1.7, (v) => { if (v !== u) G.hurt(v, share(o.H, HAMMER.blast), v.x - x, v.z - z); });
 }
-/** A patch of burning floor where a hammer has just been, unless it burns there already. However many a foe stands in, he burns once. */
+/** A patch of burning floor where a hammer has just been, unless it burns there already or he stands there himself. However many a foe stands in, he burns once. */
 function ignite(G, c, E, o, p, caster) {
-  const x = p.x, z = p.z; E.fires = E.fires.filter((f) => f.t > G.t); if (E.fires.length >= PATCHES || !G.floorAt(x, z) || E.fires.some((f) => Math.hypot(f.x - x, f.z - z) < APART)) return;
+  const x = p.x, z = p.z; E.fires = E.fires.filter((f) => f.t > G.t); if (E.fires.length >= PATCHES || Math.hypot(x - c.x, z - c.z) < 1.2 || !G.floorAt(x, z) || E.fires.some((f) => Math.hypot(f.x - x, f.z - z) < APART)) return;
   const dur = HAMMER.burns, f = { x, z, r: PATCH, t: 0, dur, i: E.fires.length, n: PATCHES }, H = share(o.H, HAMMER.fire, { el: 'fire' }), F = caster.part(o.S), tick = F.m.field?.(F, f); E.fires.push({ x, z, t: G.t + dur });
   G.during(dur, (dt) => { f.t += dt; tick?.(dt, f.t); }, () => F.end(.5));
   G.every(dur, .5, () => G.circle(c, x, z, PATCH, (u) => { if ((E.burnt.get(u) || 0) > G.t) return; E.burnt.set(u, G.t + .45); G.hurt(u, H, 0, 0); }));

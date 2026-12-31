@@ -367,6 +367,8 @@ Use `node tools/tests/title_render.js 390 844 low`, `844 390 low` and `1280 720 
 In the order in which to go on.
 
 ### 10.0 Begin here
+**The Paladin's storm of hammers** (31 December 2026, finished): what a skill can be turned into stands in `src/data/mods.js` (only Blessed Hammer has any; another skill needs its lines there, its rule in its own file and its look in its book), the flight in `src/game/hammers.js`, the look in `src/skills/paladin.js`, the choice on the card in `src/ui/hud.js`. A skill marked `chant` in `skilldata.js` has no wait, repeats while held, and Auto throws it whenever nothing better is ready. [`SYSTEMS.md`](SYSTEMS.md), "What a skill can be turned into".
+
 **State, 29 December 2026: the twenty heroes were judged twice more (rounds 4 and 5 of the two critics, on sheets made in Blender from the game's own motion). Their stands pass, 19 of 20; not one book of skills does.** The list of what to do, hero by hero, the faults the tests name, and what was the sheets' fault and not the heroes': the last chapter of [`briefs/poses_state.md`](briefs/poses_state.md). That list comes before the foes.
 
 **State, 28 December 2026: the motion tests are green over all twenty but for the short list at the end of [`poses_state.md`](briefs/poses_state.md); next are the foes ([`poses/foes.md`](briefs/poses/foes.md)). All twenty heroes are finished from zero (Dragoon, Barbarian, Paladin, Rogue, Slime Lord, Gunner, Lancer, Wizard, Totem Master, Ranger, Dragon Knight, Death Knight, Necromancer, Arcane Sorcerer, Boomerang Knight, Vampire, Carrion Witch, Monk, Ninja, Bard).** **In work since 28 December 2026: everybody stands and moves anew, from zero, at the owner's word** (branch `claude/pose-overhaul`). What is wanted, how it is done, what is finished, what is open, in which order to go on: [`briefs/poses_state.md`](briefs/poses_state.md). Read that before you touch any pose.
@@ -523,6 +525,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 **Equipment and crafting, 28 December.** Equip Best is manual in the lands; in a town a hero on Auto does the same by themselves (30 December). Bag → Forge and Bag → Chests share the inventory panel. The full sheet opens from the three statistics beneath the hero. The container limits and boss sources are in SYSTEMS.md.
 
 ## 11. The list of known faults
+
+**The storm of hammers (31 December), wishes left open, none a must:** the soot under the flames is hardly seen, and the flames are smooth at the tip (artist); `wrists.mjs` finds the backhand's wrist bent 33 degrees on the way home (weapon master); `sense.mjs` finds the shield behind him while he holds the end of the forehand. Not tried on a real phone nor with `gpu=webgpu`. A `glb:` shape in an effect used to be drawn in all three detail levels at once, in every class; cured in `solid()` of `src/skills/books.js`, looked at for the Paladin and the Rogue; `looks.js` finds nothing wrong with the Barbarian, Lancer and Necromancer, whom nobody has looked at, and the Dragoon has had neither. `hands.js part=pad` fails with "A does not trade" and "B does not leave the shop", the same without this work.
 
 **Hidden play (31 December):** not tried on a real phone. If iOS stops it all the same: look first whether `APP.away.lantern.e.paused` is true after leaving and whether `APP.audio.ac.state` is `interrupted`. A phone may still throw the page away for its memory; then it begins at the last save, at most twelve seconds old. After a gap of more than five seconds in which the page was stopped, that time is not made up.
 
@@ -740,6 +744,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**31 December, the hammers.** The owner: "Make the Paladin's hammer ability more like the Paladin from Diablo 3, where he constantly uses it over and over again to make his whole bunch of small hammers tornado out of him", with "lightning from the hammers to the Paladin", "leaving flame effects on the ground from different modifications", "and other stuff like that!" Done (10.0). **Open:** the owner has not seen it. If they like the choices, the other skills could have them too, one hero at a time.
 
 **30 and 31 December, the people of the Hollow.** The owner: "Go through all the NPCs in Herrington Hollow, and add additional animations to them, especially the ones the main character interacts with. Make sure the animations have smooth transitions between them", a welcome by Homunculus for "the new adventurer to wake up without a memory" with "a bit more of an excited (good) conversation", "Use critics", "add the recordings to the NPCs if you can!", "Make sure you have a human physiology and movement critic look at these animations as well", then "Push PR and merge when done". Done (10) but for the critics' last word (11).
 

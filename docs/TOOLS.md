@@ -919,7 +919,7 @@ face: seen from where the game's camera stands (35 degrees to his left, 52 up) o
 
 ```text
 The critters (src/live/vermin.js, species.js, made.js): every kind comes, crosses, is caught, gives something and is in the book; rats run out of a broken crate and away from a guardian who rises; small copies of a mad hero;
-enough of them are seen in a walk; the Treasure Imp and Velscour's dare (part=old, happenings.js). node tools/tests/critters.js [part=kinds|herds|seen|old] [third=1/3] [class=paladin] [area=forsaken_wilds] [shots=<folder>] [gpu=webgl]
+enough of them are seen in a walk; the Treasure Imp and Velscour's dare (part=old, happenings.js). node tools/tests/critters.js [part=kinds|doe|walls|herds|seen|old] [third=1/3] [class=paladin] [area=forsaken_wilds] [shots=<folder>] [gpu=webgl]
 ```
 
 ### `tools/tests/cull.js`

@@ -4,7 +4,7 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
-**New bodies for the ugliest enemies, and forty-one walking dead** (31 December). 46 enemies and guardians have a new body from the owner's Tripo Studio, with skeleton, paint and three levels of detail; 41 zombies, each with a name, a deed, a voice and a place of their own, come wherever somebody has dug. **War bands of goblins, kobolds and goat-men (17) and a household that is still at work (21) come through other people's lands too.** Three critics judge every body from sixteen sides: 29 of the first 87 are approved by all three. The others are in the game all the same, because they are better than what stood there before; they are being cured and will be judged again. Which ones, and what is wrong with them: [MONSTERS.md](MONSTERS.md).
+**New bodies for the ugliest enemies, and forty-one walking dead** (31 December). 46 enemies and guardians have a new body from the owner's Tripo Studio, with skeleton, paint and three levels of detail; 41 zombies, each with a name, a deed, a voice and a place of their own, come wherever somebody has dug. **War bands of goblins, kobolds and goat-men (17) and a household that is still at work (21) come through other people's lands too.** Three critics judge every body from sixteen sides: 45 of the 125 are approved by all three. The others are in the game all the same, because they are better than what stood there before; they are being cured and will be judged again. Which ones, and what is wrong with them: [MONSTERS.md](MONSTERS.md).
 
 | New bodies | Artist | Animator | Technical art |
 |---|---|---|---|

@@ -95,6 +95,7 @@ node tools/tests/hands.js                         # two thumbs, a tapping finger
 node tools/tests/panels.js size=390x844           # from every panel to every other one: nothing is left behind
 node tools/tests/alone.js part=button              # Auto pressed in the town with a full bag: sells, buys, hammers, promises, leaves; part=road area=gallows_road class=wizard: a land, and nobody stands about
 node tools/tests/name.js                          # a new hero is named by the player: rules, keyboard, die, renaming; part=rules|play
+node tools/tests/deaths.js area=amber_wastes class=barbarian seed=3 lvl=30     # whole walks on Auto: how often he dies, by whom, and the last seconds of each death. One run says little: take four seeds or more
 node tools/tests/guardian.js area=forsaken_wilds class=barbarian     # round after round with one guardian: how long each takes, and does anybody ever just stand there
 node tools/tests/walk.js area=forsaken_wilds class=wizard            # one whole walk on auto-play
 node tools/review/ui.js out size=390x844           # every screen of the interface, as a picture

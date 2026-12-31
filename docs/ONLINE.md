@@ -136,6 +136,7 @@ The host controls combat. The service checks save ownership and limits implausib
 | I need to… | Read |
 | --- | --- |
 | Deploy, recover player data or troubleshoot mail on IONOS | [Operations and recovery](online/OPERATIONS.md) |
+| Publish the game itself at velscour.com/v2 | [Hosting](online/HOSTING.md) |
 | Understand sign-in, character separation, backup format or conflicts | [Accounts and saves](online/SAVES.md) |
 | Change networking, party rules, guest rewards or performance | [Party simulation and networking](online/NETWORK.md) |
 | Check a request, response, size limit or error | [HTTP API reference](online/API.md) |

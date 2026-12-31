@@ -1,0 +1,43 @@
+# The server's rules for velscour.com/v2/ and nothing else. Published as /v2/.htaccess by tools/ship/v2.mjs; why each is here: docs/online/HOSTING.md
+# There is no RewriteEngine here on purpose: it would switch off the rules of the site above, the way to https among them.
+
+# One address. www would be a second game to the browser, with saves of its own.
+<If "%{HTTP_HOST} =~ /^www\.velscour\.com$/i">
+  RedirectMatch 302 ^(.*)$ https://velscour.com$1
+</If>
+
+# The list of what was published, and what is still on its way
+<IfModule mod_alias.c>
+  RedirectMatch 404 "^/v2/(?:.*/)?\.(?:published\.json|incoming)"
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType text/javascript .js
+  AddType application/manifest+json .webmanifest
+  AddType application/json .json
+  AddType model/gltf-binary .glb
+  AddType application/octet-stream .bin
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType audio/mpeg .mp3
+</IfModule>
+
+# Models, music and pictures are packed already; packing them again costs time, and hides the size sw.js asks for
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/manifest+json application/json
+  </IfModule>
+</IfModule>
+
+# The date alone says whether a file is still the same: Apache's own mark changes when it packs, and then nothing is ever "the same"
+FileETag None
+
+# Code and pages: ask every time (a short answer when nothing changed). Things: ten minutes, as on GitHub Pages
+<IfModule mod_headers.c>
+  Header always unset Cache-Control
+  Header set Cache-Control "no-cache"
+  Header set X-Content-Type-Options "nosniff"
+  <FilesMatch "\.(?:glb|bin|mp3|webp|png|woff2)$">
+    Header set Cache-Control "public, max-age=600"
+  </FilesMatch>
+</IfModule>

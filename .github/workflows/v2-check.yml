@@ -1,0 +1,34 @@
+# Tries the upload and the server's rules on a throwaway folder and a throwaway Apache. Needs no login and reaches nothing of velscour.com.
+name: Check the way to velscour.com/v2
+on:
+  pull_request:
+    paths: ['tools/ship/**', 'tools/tests/v2ship.mjs', '.github/workflows/v2-*.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/tests/v2ship.mjs
+      - run: node tools/ship/v2.mjs plan
+      - name: An Apache with the rules
+        run: |
+          set -euo pipefail
+          command -v apache2 >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q apache2; } >/dev/null
+          sudo mkdir -p /srv/site/v2/.incoming
+          sudo cp -r assets css src vendor *.html *.webmanifest sw.js /srv/site/v2/
+          sudo cp tools/ship/v2.htaccess /srv/site/v2/.htaccess
+          echo '{}' | sudo tee /srv/site/v2/.published.json >/dev/null
+          printf 'RewriteEngine On\nRewriteRule ^v2/above$ /v2/index.html [R=302,L]\n' | sudo tee /srv/site/.htaccess >/dev/null
+          printf 'Listen 8088\n<VirtualHost *:8088>\nDocumentRoot /srv/site\n<Directory /srv/site>\nAllowOverride All\nRequire all granted\n</Directory>\n</VirtualHost>\n' | sudo tee /etc/apache2/sites-available/v2.conf >/dev/null
+          sudo a2enmod -q headers rewrite deflate filter expires mime alias && sudo a2ensite -q v2 && sudo apache2ctl configtest && sudo systemctl restart apache2
+          node tools/ship/v2.mjs check http://localhost:8088/v2/
+          to=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H 'Host: www.velscour.com' 'http://localhost:8088/v2/map.html?a=1'); echo "www: $to"; [ "$to" = '302 https://velscour.com/v2/map.html?a=1' ]
+          up=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8088/v2/above); echo "the rules above still count: $up"; [ "$up" = 302 ]

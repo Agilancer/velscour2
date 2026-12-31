@@ -4,6 +4,8 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
+**The way to velscour.com/v2 is built, and nothing is live there** (31 December). GitHub Pages is full, so the game will be played from the owner's IONOS webspace while the code stays on GitHub. A workflow sends only what changed and only when the owner starts it; it needs a login that is not entered yet. Tested on a throwaway folder; the real server has not been tried. [How, and what the owner does](online/HOSTING.md).
+
 **Outlines in twenty colours** (31 December). The hero's outline is royal purple. In Settings, under Outline colours, the player picks one of twenty for the hero, other players, pets, townsfolk, enemies, champions, loot and vermin; it shows at once and is remembered. Tested by reading every colour on every kind back from the picture, on WebGL2 and WebGPU; looked at in 390x844, 844x390 and 1280x720. Not tried on a real phone.
 
 **Armour pieces sit in their places** (31 December). The owner saw heroes who seemed to wear new armour over their old body, and one without half a leg. All 180 suits were gone over in Blender (`tools/forge/hale.py`): each of the six pieces has only what is its own (no second pair of shoulders on a breastplate, no strip of coat on a boot), and legs a coat had hidden are there. When a model came back after a lost graphics device, the bare body was drawn under the suit: cured in `src/game/body.js`. The item pictures were taken again. **Not done:** no critics have judged it; the last pass was looked at on a few suits, not on all mixed outfits; `armoury.js` was not run. Small scraps may be left at a few ankles.

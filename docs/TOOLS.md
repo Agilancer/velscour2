@@ -86,6 +86,19 @@ The pack is what the voice studio delivers: Characters/<class>.zip (60 spoken li
 Checked before anything is written: the sums in SHA256SUMS.txt, and that every clip a manifest names is there. The WAV masters stay with the owner; the game gets the MP3s. Afterwards: node tools/tests/voices.mjs. Some seconds.
 ```
 
+## Publishing (`tools/ship`)
+
+### `tools/ship/v2.mjs`
+
+```text
+Sends the game to velscour.com/v2/ over SFTP: only what changed, the pages last. How it is set up and used: docs/online/HOSTING.md
+  node tools/ship/v2.mjs plan               what the public game consists of and weighs; with the login set, also what would be sent. Changes nothing
+  node tools/ship/v2.mjs publish            sends it. Meant for the workflow "Publish to velscour.com/v2", not for a desk
+  node tools/ship/v2.mjs check <address>    does the server hand the files out as it should
+Login, from the environment: V2_HOST V2_USER V2_DIR (ends in /v2), V2_KNOWN_HOSTS (a file), V2_KEY (a file) or SSHPASS, and V2_PORT if it is not 22.
+What was sent is written in .published.json on the server, path by path with Git's own fingerprint. Only files named there are ever replaced or removed.
+```
+
 ## Seeing (`tools/review`)
 
 ### `tools/review/arch.js`
@@ -2006,6 +2019,12 @@ played and compared as well, with each other and with all skills; a book without
 ```text
 Does anybody crouch? The owner: "NONE OF THE CHARACTERS SHOULD BE CROUCHING LIKE THAT." Nobody stands, walks or runs with bent knees and low hips; a deep pose belongs to a blow and is over with it.
   node tools/tests/upright.mjs [heroes] [v=1]        browserless; for each hero the height of the hips (share of what they are with straight legs) and the bend of the straighter knee, standing, walking and running
+```
+
+### `tools/tests/v2ship.mjs`
+
+```text
+node tools/tests/v2ship.mjs      does the upload to velscour.com/v2/ do what it should, and never more? Against a real sftp-server on a throwaway folder: no network, no login, half a minute.
 ```
 
 ### `tools/tests/verdict.mjs`

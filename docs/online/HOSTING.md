@@ -1,0 +1,88 @@
+# The game at velscour.com/v2
+
+[Operations of the multiplayer service](OPERATIONS.md) · [Accounts and saves](SAVES.md) · [Upload tool](../../tools/ship/v2.mjs) · [Server rules](../../tools/ship/v2.htaccess)
+
+GitHub Pages carries one gigabyte, and the game has reached it. So the code stays on GitHub and the game is played from the owner's IONOS webspace (358 GB, with SSH). **State on 31 December 2026: built and tested on a throwaway folder; nothing has been published, and the live server has not been tried.** The whole game (10,294 files, 990 MB) was published to a local folder and played from `/v2/` at 390x844, 844x390 and 1280x720: no file was missing and none was asked for outside `/v2/`. The server rules wait for their first run in Apache, in the pull request. Until the switch below, the game people play is the one on GitHub Pages.
+
+## How it works
+
+The workflow **Publish to velscour.com/v2** compares the commit with the list of what the server has (`.published.json`, Git's own fingerprints) and sends only the difference over SFTP, which SSH access includes.
+
+| Step | Why |
+| --- | --- |
+| New files go straight to their place | Nobody asks for them yet. A broken upload goes on where it stopped. |
+| Changed files are laid beside the game, then all moved into place | Nobody gets half a file. The time in which old and new are mixed is short, not zero. |
+| The pages go last, every time | [sw.js](../../sw.js) knows a new release by the date of the page. |
+| What the game no longer has is removed | Only files the tool put there itself. More than a fifth at once is refused. |
+
+`docs`, `tools` and `.claude` are never sent. The tool accepts only a folder named `v2`, and refuses one that holds files it did not put there. `multiplayer`, the home page and the database are outside it.
+
+## Setting it up (the owner, once)
+
+Never paste a key or a password into a chat, an issue or a file of the repository: it is public.
+
+1. **Make a key for this purpose only**, on your own computer, without a passphrase (the workflow cannot type one):
+
+   ```powershell
+   ssh-keygen -t ed25519 -N '""' -C velscour-v2 -f "$HOME\.ssh\velscour_v2"
+   ```
+
+2. **Give IONOS the public half.** Sign in with the SSH user from the IONOS control panel, then add the one line of `velscour_v2.pub` to `~/.ssh/authorized_keys` on the server (folder mode 700, file mode 600). If your package takes keys in the control panel, use that.
+3. **Find the folder.** Still signed in, go to the folder that holds `multiplayer` (the file manager calls it `public`) and type `pwd`. The value for `V2_DIR` is that answer with `/v2` behind it. Do not create `v2`: the tool does.
+4. **Fetch the server's fingerprint** and compare it with the one IONOS publishes or the one you accepted when signing in. This is what stops somebody else posing as the server:
+
+   ```powershell
+   ssh-keyscan -t ed25519,rsa,ecdsa YOUR-SSH-HOST
+   ```
+
+5. On GitHub: **Settings → Environments → New environment**, named exactly `velscour-v2`. Tick **Required reviewers** and choose yourself. Under **Deployment branches** allow only `main`.
+6. In that environment add these **secrets**:
+
+   | Secret | Value |
+   | --- | --- |
+   | `V2_HOST` | The SSH server name |
+   | `V2_USER` | The SSH user |
+   | `V2_DIR` | The answer from step 3 with `/v2` behind it |
+   | `V2_KEY` | The whole content of the file `velscour_v2` (the private half, without `.pub`) |
+   | `V2_KNOWN_HOSTS` | The lines from step 4 that do not begin with `#` |
+   | `V2_PORT` | Only if it is not 22 |
+   | `V2_PASSWORD` | Only if keys do not work. Leave `V2_KEY` empty then. |
+
+The SSH user can probably reach the whole webspace, the multiplayer database included. That is why the key belongs in the protected environment and nowhere else. If it ever leaks, delete its line from `authorized_keys`.
+
+## Publishing
+
+1. **Actions → Publish to velscour.com/v2 → Run workflow**, mode **rehearse**. It signs in, says what would be sent, and changes nothing.
+2. The same with mode **publish**. The first time sends about 1 GB in 10,000 files; how long that takes is not known yet. If it breaks off, run it again.
+3. The last step asks the server for one file of each kind and fails if type, size, packing or caching is wrong. The game is live by then: go back if it matters.
+4. Later, when it has proved itself: the repository variable `V2_AUTO` with the value `yes` publishes after every merge to `main`. With a required reviewer each one still waits for a click.
+
+**Going back:** revert the commit on `main` and publish again. **Taking it down:** delete the folder `v2` in the file manager; nothing else depends on it.
+
+## The switch from GitHub Pages
+
+Heroes kept on a device belong to the address they were played at, and do not come along. Online heroes do; their players sign in once more. So, in this order:
+
+1. Play it at velscour.com/v2 on an iPhone, an Android phone and a PC: a new hero, a land, sound, online play as host and as guest. Compare the time to the title with GitHub Pages over a phone's connection.
+2. Put a notice on the old address that shows how to take heroes along (**Characters & storage → Encrypted backup**). Not built yet.
+3. Change the links: [README](../../README.md), [ONLINE](../ONLINE.md), [OPERATIONS](OPERATIONS.md), [NETWORK](NETWORK.md), [the online landing page](../../tools/online/index.html), which is uploaded by hand.
+4. Leave the old address up for some weeks. It has to stop growing by then: it is full.
+
+The repository itself keeps growing (2.6 GB with its history on 31 December 2026). This does not cure that.
+
+## The rules of the server
+
+- `www.velscour.com` sends on to `velscour.com`: to a browser they are two games with separate saves.
+- No `RewriteEngine` in `/v2/.htaccess`: it would switch off the rules of the site above, perhaps the way to https among them.
+- Code is asked for anew each time and answered "unchanged"; models, sound and pictures keep ten minutes, as on GitHub Pages.
+- An error 500 on everything under `/v2/` means that IONOS does not allow one of the lines in `.htaccess`.
+
+## Tests
+
+```bash
+node tools/tests/v2ship.mjs        # the upload against a real sftp-server on a throwaway folder
+node tools/ship/v2.mjs plan        # what would be public, and its weight; reads the last commit
+node tools/ship/v2.mjs check https://velscour.com/v2/
+```
+
+The workflow **Check the way to velscour.com/v2** does the first two on every pull request that touches them, and tries the rules in a real Apache.

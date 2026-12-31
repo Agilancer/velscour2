@@ -36,6 +36,7 @@ A fresh machine: `bash tools/setup.sh`. **At the end of every piece of work brin
 python3 -m http.server 8123                       # from the repo root, then http://localhost:8123
 node tools/tests/syntax.mjs                       # seconds: every module parses, every import exists
 node tools/tests/style.mjs                        # seconds: colours, faces, words, links between the papers, weight
+node tools/tests/v2ship.mjs                       # seconds: the upload to velscour.com/v2 does what it should and never more (docs/online/HOSTING.md)
 node tools/tests/world.mjs                        # every area and scenario of the first game has a home
 node tools/tests/area.mjs                         # generates hundreds of areas; all must be walkable
 node tools/tests/walls.mjs                        # a wall, a low wall or a fence on every edge of every floor, and no holes in any

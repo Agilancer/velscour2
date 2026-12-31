@@ -296,6 +296,8 @@ Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's
 
 ## 10. Where everything stands
 
+**31 December, the game on velscour.com/v2** (`claude/ionos-v2`). `tools/ship/v2.mjs` and two workflows, waiting for the owner's login. Everything about it, the switch from GitHub Pages included: [`online/HOSTING.md`](online/HOSTING.md). GitHub Pages stays the address people play at until that switch.
+
 **31 December, the pieces of the suits** (`claude/hopeful-ritchie-icyn59`). `tools/forge/hale.py` has gone over all 180 suits; its head says what it does. It marks a suit (`extras.hale`) and leaves a marked one alone: to do one again, start from the suit as it was before (`--from <rev>`, the commit before this one). A whole suit keeps the bones it had, only the pieces have new ones. Next: look at mixed outfits of all twenty, front and back, run `armoury.js`, hold a critics' round.
 
 *To go on at the owner's computer (Blender and Kiln are there):* open a local session in the folder of the game, `git pull`, then
@@ -566,6 +568,10 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**`map.html` by itself does not open** (31 December, on GitHub Pages too): it has no import map, and something it loads asks for `three`. The map inside the game is not touched by this.
+
+**velscour.com/v2 has not been tried on the real server** (31 December). Not known: whether IONOS allows every line of `.htaccess`, whether its SFTP replaces a file in one step (the tool finds out first and stops if not), how fast it is beside GitHub Pages, and how long the first upload takes. Heroes kept on a device do not move to the new address by themselves; the notice that says so on the old one is not built.
+
 **After the suits were gone over** (31 December). `paint.py` counts 34 suits above 26,000 triangles, 32 before (new: Whitewyrm, Rosewindow), because legs were added. `stowed.mjs` stops with an error and `inside.mjs` fails (147 times, 146 before): both did so with the old suits too. `webs.mjs` finds as much torn cloth as before on whole suits; it does not look at mixed ones. Small scraps were seen at the shins or ankles of a few suits (Necromancer, Death Knight, Wizard, Vampire).
 
 **A phone as host has not been tried on a phone** (31 December). Not known: whether iOS lets the page run on behind another app or under the lock (if not, the guests read "Host paused" and the room opens again on return); heat and pictures a second with four heroes (here every guest costs 1.2 ms of script a step, and the iPhone spent 10 ms a picture alone in a fight); memory in Herrington Hollow with three more bodies; whether Safari grants the wake lock at the first touch. On a local network nobody can be told that the host is gone for good before 20 seconds are over. There is still no handing over of a party to another host.
@@ -814,6 +820,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**31 December, velscour.com/v2.** The owner: "The main reason is because the game is getting too big to be hosted on Github. I own velscour.com and have access to the server hosted by ionos", then "Build it", with nothing going live without their login and approval. They have SSH and 358 GB there. Next: they enter the login and start a rehearsal.
 
 **31 December, the heroes one by one, handed over.** The owner: "When you're done with the barbarian, write extremely detailed handoff notes for the next claude account that will be working on these models. Give me a .md file with absolutely everything they'd need to know as a giant prompt, push PR and then merge. Then pause". Done: [`HEROES_HANDOFF_PROMPT.md`](HEROES_HANDOFF_PROMPT.md). **The work is paused, not finished:** eighteen of twenty heroes are left, the Lancer is next; everything unfinished lies on `claude/ual-heroes`.
 

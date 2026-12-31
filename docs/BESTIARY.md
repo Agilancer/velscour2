@@ -1057,13 +1057,13 @@ Twenty who were posted before dawn, and nobody came. `src/lands/long_watch/`, bo
 | Who | What one sees | Rank | What it does |
 |---|---|---|---|
 | **Rampart Roost** `watch_bastion` | Grey, stooped, a beak, and a fan of spikes behind the head. | caster | Whatever slept on the wall gets up at once: feathers from above. |
-| **The Bridgeman** `watch_bridge` | Black plate, a red bucket for a helmet, a pike. | guard | The bridge is up: an iron wall. |
+| **The Bridgeman** `watch_bridge` | Black plate, a rusted bucket for a helmet, a pike. | guard | The bridge is up: an iron wall. |
 | **The Pickled Ensign** `watch_brine` | A skull under a bell jar, bones, a trident. | caster | Pools of brine that slow. |
 | **The Bell for a Head** `watch_chime` | Plate, a purple sash, and a bronze bell where a face was. | bruiser | He strikes the hour with it: a ring with gaps. |
 | **Low-Tide Sentry** `watch_crab` | A swollen skull, crabs on both shoulders, a claw of its own. | grunt | Three crabs that come after you. |
 | **Sand Runner** `watch_dune` | A fox in rags with a blade of rib. | runner | Straight through you, in sand. |
 | **The Splintered Guard** `watch_facet` | Ice-blue splinters in the shape of a man. | heavy | He bursts, all round. |
-| **Wolf-Mask** `watch_garrow` | A gilded beast's face, a red cowl, a sword of nails. | bruiser | A howl that frightens. |
+| **The Lion-Mask** `watch_garrow` | A gilded lion's face, a red cowl, a sword of nails. | bruiser | A howl that frightens. |
 | **Jack of the Watch** `watch_jack` | Cap and bells, a painted face, two knives, thin as a rake. | runner | A fan of nails. Pick a card. |
 | **The Lookout** `watch_lens` | A purple coat with a spyglass for a head. | caster | A sweeping ray. |
 | **The Blind Clerk** `watch_lockbook` | Green and hunched, a book as big as his chest. | caster | He reads your name: chains. |

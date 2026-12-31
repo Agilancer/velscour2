@@ -7,8 +7,9 @@ import deadbook as D
 from deadbook import S
 from wildfoes import POLE
 W = 'bm/assets/game/weapons/'
-def grip(f, size, side='R', at=.16, tris=700, turn=(90, 0, 0)): return (W + f if '/' in f else f, 'hand' + side, ('grip', at), turn, size, tris)
-def pole(f, l, k=.5, side='R', tris=700): return POLE(W + f if '/' in f else f, l, k, side, tris)
+# our own weapons (w_...) have their nought where the hand goes: they are held there and nowhere else; `at` and `k` are for the borrowed ones, whose nought is their lower end (round 47 and 48: a fist among the prongs)
+def grip(f, size, side='R', at=.16, tris=700, turn=(90, 0, 0), up=0): return (W + f if '/' in f else f, 'hand' + side, ('grip', at) if f[:2] != 'w_' else ('grip', up) if up else 'grip', turn, size, tris)
+def pole(f, l, k=.5, side='R', tris=700, up=0, as_is=0): return POLE(W + f if '/' in f else f, l, k, side, tris) if f[:2] != 'w_' or as_is else grip(f, l, side, tris=tris, up=up)
 MOSS, LIVER, RUST, HIDE = ((1.06, .98, .66), .50), ((1.10, .86, .74), .50), ((1.16, .96, .70), .52), ((1.12, 1., .80), .50)
 GOB = {'head': 1.12, 'arm': (1.02, 1.10), 'fore': (1.10, 1.20), 'hand': 1.34, 'thigh': (1.05, .88), 'shin': (1.02, .90), 'neck': (1, .92)}
 KOB = {'head': 1.10, 'arm': (1.06, 1.08), 'fore': (1.16, 1.14), 'hand': 1.38, 'thigh': (1.05, .90), 'shin': (1., .92), 'neck': (1, 1.10)}
@@ -23,7 +24,7 @@ BANDS = {
     # ---- goblins of the red sort: they burn
     'band_burner': R('goblin_red_1', 1.42, LIVER, {**GOB, 'neck': (1, 1.05)}, HUNCH, [S('band_torch', 'handR', ('grip', .24), (90, 0, 0), .98, None), S('band_keg', 'load:chest', (.0, -.20, -.30), (-8, 0, 5), .74, None)], lash=[('chest', .02, 8, 6), ('spine', .06, 4, -5)], land=('ash', .26), glow=((1., .42, .08), .35, 1.0), sat=.52),
     'band_javeliner': R('goblin_red_2', 1.46, RUST, {**GOB, 'arm': (.98, 1.18), 'fore': (1.04, 1.30), 'shin': (.98, 1.0)}, STOOP, [S('band_javelins', 'load:chest', (.06, -.20, -.21), (-10, 0, 17), 1.12, None), pole('spears/bluewrap_spear', 1.35, .45, tris=460)], lash=[('chest', .0, 14, -12)], sat=.50),
-    'band_toothreader': R('goblin_red_3', 1.40, ((1.02, .92, .84), .50), {**GOB, 'head': 1.22, 'arm': (.90, 1.10), 'fore': (.92, 1.24), 'thigh': (.94, .84), 'shin': (.92, .90)}, HUNCH, [pole('w_antler_staff', 1.72, .48, tris=900), S('band_cage', 'hang:A:2:hips', (-.21, -.42, .10), (0, 0, 0), .44, None)], lash=[('neck', -.02, 26, 0, 0, 'teeth')], sat=.42, light=1.0, glow=((.35, 1., .55), .3, .9)),
+    'band_toothreader': R('goblin_red_3', 1.40, ((1.02, .92, .84), .50), {**GOB, 'head': 1.22, 'arm': (.90, 1.10), 'fore': (.92, 1.24), 'thigh': (.94, .84), 'shin': (.92, .90)}, HUNCH, [pole('w_antler_staff', 1.72, .48, tris=900, as_is=1), S('band_cage', 'hang:A:2:hips', (-.21, -.42, .10), (0, 0, 0), .44, None)], lash=[('neck', -.02, 26, 0, 0, 'teeth')], sat=.42, light=1.0, glow=((.35, 1., .55), .3, .9)),
     'band_knocker': R('goblin_red_armored_1', 1.66, ((1.08, .94, .80), .42), {**GOB, 'head': .98, 'chest': 1.12, 'arm': (1.20, 1.05), 'fore': (1.26, 1.12), 'thigh': (1.16, .86), 'shin': (1.12, .90)}, BULL, [S('band_ram', 'load:chest', (-.28, .165, .10), (-6, -3, 0), 1.62, None)], sat=.46, rust=.4),
     'band_standard': R('goblin_red_armored_2', 1.52, ((1.06, .96, .82), .42), GOB, STOOP, [S('band_banner', 'load:chest', (.03, -.50, -.19), (-7, 8, 4), 1.90, None), grip('axes/rust_axe', .74, at=.14, tris=700)], lash=[('chest', .0, 9, 7)], sat=.46, rust=.3),
     # ---- kobolds: they were here first, and lower down

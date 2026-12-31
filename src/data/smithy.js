@@ -32,7 +32,7 @@ const UP = [0, 1, 0], flat = (h) => toolQuat(h, cross(unit(h), UP));
 export const RAG_BELT = { q: toolQuat([0, 0, 1], [0, -1, 0]), t: [-.225, 0, .085] };          // from his hips, in the way he faces
 export const REST = {
   hammer: ['anvil', (() => { const h = unit([.2, 0, 1]); return { q: toolQuat(h, [0, -1, 0]), t: [-.05 - h[0] * HAMMER.head, FORGE.face + HAMMER.face, FORGE.off - .012 - h[2] * HAMMER.head] }; })()],
-  tongs: ['fire', (() => { const tip = [FIRE.coals[0] - .02, FIRE.coals[1] + .015, FIRE.coals[2] - .05], edge = [FIRE.coals[0] - .02 + .036, FIRE.top + .014, FIRE.edge], h = unit(tip.map((v, i) => v - edge[i])); return { q: toolQuat(h, cross(UP, h)), t: tip.map((v, i) => v - h[i] * (TONGS.tip - .04)) }; })()],   // across the hearth's edge, the iron in the coals
+  tongs: ['fire', (() => { const tip = [FIRE.coals[0] - .02, FIRE.coals[1] + .015, FIRE.coals[2] - .05], edge = [FIRE.coals[0] - .02 + .036, FIRE.top + .014, FIRE.edge], h = unit(tip.map((v, i) => v - edge[i])); return { q: toolQuat(h, [0, -1, 0]) /* on their edge: laid flat they had his wrist bent through 120 degrees at the fire (tools/tests/bounds.mjs) */, t: tip.map((v, i) => v - h[i] * (TONGS.tip - .04)) }; })()],   // across the hearth's edge, the iron in the coals
   blade: ['bench', { q: flat([1, 0, 0]), t: [-.2, BENCH.top + BLADE.thick + .002, BENCH.off - .2] }], file: ['bench', { q: flat([.3, 0, 1]), t: [-.38, BENCH.top + .008, BENCH.off - .22] }],
 };
 /** The bellows' own frame: +z from the nose back towards the yard, x the hinge. */

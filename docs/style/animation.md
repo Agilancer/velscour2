@@ -108,6 +108,10 @@ node tools/tests/motion.mjs; node tools/tests/grips.js; node tools/tests/webs.mj
 
 Work of ten bodies at once: [`../briefs/animator.md`](../briefs/animator.md); where the heroes stand: HANDOFF 10.2 and the last round in [`../critics`](../critics).
 
+## People of the towns
+
+They talk with their hands; how is written in `src/anim/manners.js`. A gesture begins in about .5 s and ends slower than it began; sadness sinks for 1.1 s. A greeting never ends with a straight arm and a flat hand. A laugh of somebody old, soft or proud stays on its feet (`chuckle`). The head goes with a bent back. A hand that is meant to reach the face reaches it (`touch`). No recording twice within three gestures. Then `node tools/tests/graces.mjs` and `node tools/tests/bounds.mjs`, both 0, and look at them from the front and the side.
+
 ## Right and wrong
 
 | Right | Wrong |

@@ -4,7 +4,7 @@ from atelier import *
 @thing('dead_can')
 def _(g):
     """A can buoy, red and white, that has broken its chain. Its lamp has not been told."""
-    R = g.st('iron#8e2f1e'); W = g.st('iron#cfc4ae'); K = g.st('blackiron#2a2c30'); B = g.st('barnacle#6e6a58'); M = g.st('weed#2c3a22'); n = 16
+    R = g.st('rust#5e2416'); W = g.st('rust#8a7f68'); K = g.st('blackiron#2a2c30'); B = g.st('barnacle#6e6a58'); M = g.st('weed#2c3a22'); n = 16
     g.add(tube([(0, .02, 0), (0, .10, 0), (0, .14, 0), (0, .46, 0)], [.30, .40, .42, .42], n), R); g.add(tube([(0, .46, 0), (0, .84, 0)], .421, n), W); g.add(tube([(0, .84, 0), (0, 1.16, 0), (0, 1.20, 0), (0, 1.27, 0)], [.42, .42, .40, .28], n), R)
     for y, r, w in ((.13, .43, .022), (.65, .435, .030), (1.18, .43, .022)): g.add(tube([(r * math.sin(a), y, r * math.cos(a)) for a in np.linspace(0, 6.2832, 21)], w, 5, cap=False), K)                                              # the rims where its plates are riveted
     for i in range(3): a = i * 2.094 + .4; g.add(tube([(.26 * math.sin(a), 1.24, .26 * math.cos(a)), (.20 * math.sin(a), 1.62, .20 * math.cos(a)), (.03 * math.sin(a), 1.78, .03 * math.cos(a))], .024, 5), K)
@@ -19,7 +19,7 @@ def hoop(r, y, w, n=20, k=5, z=1.): return tube([(r * S_(a), y, r * z * C(a)) fo
 @thing('dead_hayfork')
 def _(g):
     """A hayfork. Ash, three iron tines, and it has been used for something else."""
-    A = g.st('pole#6e5638'); K = g.st('blackiron#34343a'); B = g.st('meat#5a1210')
+    A = g.st('pole#6e5638'); K = g.st('steel#77787c'); B = g.st('steel#9a9a98')
     g.add(tube([(0, 0, 0), (.012, .35, 0), (-.008, .80, .004), (0, 1.26, 0)], [.019, .021, .022, .019], 7), A); g.add(tube([(0, 1.16, 0), (0, 1.20, 0), (0, 1.34, 0)], [.024, .026, .020], 8), K)
     for x, l in ((-.105, .44), (0, .48), (.105, .43)): P = [(x * .12, 1.32, 0), (x * .75, 1.37, 0), (x, 1.46, .012), (x * 1.04, 1.32 + l * .75, .030), (x * .98, 1.32 + l, .018)]; g.add(tube(P[:4], [.013, .013, .012, .010], 6), K); g.add(tube(P[3:], [.0105, .002], 6), B); g.add(tube([P[2], P[3]], .0125, 6), B)
     g.add(hoop(.10, 0, .001, 4), K, at=(0, 1.36, 0), size=.01)
@@ -75,11 +75,10 @@ def _(g):
 @thing('dead_ice')
 def _(g):
     """He was dug out too soon. It had already grown."""
-    I_ = [g.st('ice#4f8fae'), g.st('ice#8cc4d8'), g.st('ice#2f6480')]; N = g.st('snow#c4d2da'); r = np.random.default_rng(9)
+    I_ = [g.st('ice#3d7f9c'), g.st('ice#9fd2e2'), g.st('ice#1f5570')]; r = np.random.default_rng(9)
     for i in range(23):
         big = i < 8; x, y = ((-.16 + .32 * r.random()), (.02 + .36 * r.random())) if big else ((-.27 + .54 * r.random()), (-.13 + .62 * r.random())); z = -.05 + .16 * (x / .25) ** 2; l = (.30 + .34 * r.random()) if big else (.07 + .15 * r.random()); w = l * (.135 if big else .20) + .006; e = np.array([x * 1.5, .35 + .5 * r.random() + y * .8, -1.0]); e /= np.linalg.norm(e); o = np.array([x, y, z]); k = r.random() * 9; q = r.normal(0, .02, 3) * l * 2
         g.add(tube([o - e * .05, o + e * l * .10, o + e * l * .62 + q, o + e * l], [w * .75, w, w * .66, w * .03], 5, twist=k * .1, shape=lambda a, i, k=k: 1 + .22 * C(2 * a + k)), I_[i % 3 if big else (i + 1) % 2])
-    for i in range(20): x, y = -.22 + .44 * r.random(), -.08 + .52 * r.random(); g.add(lump(.030 + .038 * r.random(), g.g, (x, y, .15 * (x / .25) ** 2 - .005), .35, 1), N if i % 3 else I_[1])
 
 @thing('dead_sack')
 def _(g):
@@ -117,7 +116,8 @@ def _(g):
 @thing('dead_leech')
 def _(g):
     """Fed."""
-    A = g.st('slime#1d0f0e'); g.add(tube([(0, 0, 0), (0, .008, .020), (.006, .012, .055), (.014, .006, .095), (.020, -.012, .130), (.018, -.040, .150)], [.013, .017, .026, .030, .021, .006], 9, flat=.78, shape=lambda a, i: 1 + .05 * C(i * 3.1)), A); g.add(tube([(.0, -.004, -.004), (0, .003, .006)], [.017, .014], 8), g.st('meat#6a1512'))
+    A = g.st('slime#0b0a08'); B = g.st('slime#1b170f'); P = [(0, 0, 0), (-.004, .012, .016), (.004, .022, .040), (.020, .020, .066), (.040, .012, .086), (.060, .003, .094), (.074, -.004, .092)]; w = [.009, .014, .019, .022, .020, .012, .004]
+    g.add(tube(P, w, 10, flat=.72, shape=lambda a, i: 1 + .04 * C(i * 3.1)), A); g.add(tube([(x, y + .006, z) for x, y, z in P[1:6]], [v * .62 for v in w[1:6]], 8, flat=.9), B)
 
 @thing('dead_rock')
 def _(g):

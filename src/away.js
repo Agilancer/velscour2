@@ -19,19 +19,21 @@ export class Away {
     on('pause', () => { this.rest = true; this.app.audio.sleep(); this.lantern.dim(); if (M) M.playbackState = 'paused'; this.app.keep(); });
     on('play', () => { this.rest = false; this.at = performance.now(); this.lantern.light(); if (!document.hidden || this.app.opts.away !== 'quiet') this.app.audio.wake(); if (M) M.playbackState = 'playing'; });
   }
+  /** Somebody hosts a party: its room and its guests are kept even in the hall or behind an open panel, where the game itself waits. */
+  get hosts() { const l = this.app.party?.link; return !!l?.host && !l.done && this.app.opts.away !== 'wait' && !this.rest; }
   /** Is there anything that may go on by itself? */
   get goes() { const a = this.app, s = a.G?.hero?.save; return a.opts.away !== 'wait' && !this.rest && !!s && a.played && !a.inHall && !a.paused && !a.failed && !a.hold && !(a.roster.online && a.roster.error) && !!(s.auto || a.party); }
   leave() {
-    const a = this.app; this.stop(); a.keep(); this.rest = false; const goes = this.goes;
+    const a = this.app; this.stop(); a.keep(); this.rest = false; const goes = this.goes, p = a.party; if (p?.link.host) p.paused(true);      // the guests read "Host paused" until the next picture of the fight reaches them: at once if it goes on, not at all if the phone stops the page
     if (a.played) a.stage.close();
     if (!goes || a.opts.away === 'quiet') a.audio.sleep();
-    if (!goes) { this.lantern.dim(); return; }
+    if (!goes && !this.hosts) { this.lantern.dim(); return; }
     if (a.hud?.lord?.on) a.hud.lord.stop();      // Velscour's line is moved on by the picture, and every conversation waits until he has done
     this.lantern.light(); this.tell(); this.debt = 0; this.at = performance.now(); this.heart.start();
   }
   async back() {
     const a = this.app, st = a.stage; this.heart.stop(); this.rest = false; a.audio.wake(); if (!st.phone || a.opts.away === 'wait') this.lantern.dim(); else if (this.lantern.e) this.lantern.light();
-    a.resetTime = true; if (a.G?.hero && !a.view) st.at.copy(st.aim); a.hud?.dirty?.(); if (a.hud?.lord?.due.length > 1) a.hud.lord.due.splice(0, a.hud.lord.due.length - 1);      // of many rises he remarks on the last
+    if (a.party?.link.host && !a.paused) a.party.paused(false); a.resetTime = true; if (a.G?.hero && !a.view) st.at.copy(st.aim); a.hud?.dirty?.(); if (a.hud?.lord?.due.length > 1) a.hud.lord.due.splice(0, a.hud.lord.due.length - 1);      // of many rises he remarks on the last
     if (st.shut) {
       const dark = st.owes && a.played && !a.going; a.recovering = true; if (dark) a.hud.fade(true, a.G.place.name);
       try {
@@ -43,7 +45,7 @@ export class Away {
     st.fit();
   }
   beat() {
-    if (!document.hidden) return; const a = this.app, G = a.G, now = performance.now(), past = now - this.at; this.at = now;
+    if (!document.hidden) return; this.app.party?.link.nudge?.(); const a = this.app, G = a.G, now = performance.now(), past = now - this.at; this.at = now;
     if (!this.goes || a.loading || !G.build || (a.going && !G.live) || past > SLEPT) { this.debt = 0; return; }
     this.debt = Math.min(MOST, this.debt + past / 1000);
     while (this.debt >= STEP) {

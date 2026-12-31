@@ -91,7 +91,7 @@ curl --fail --silent --show-error \
 | Room attempts | 12 creates and 48 joins per IP per minute, separately |
 | Names and heroes | 2–18 Unicode characters with at least two letters. Letters, combining marks, numbers, spaces, apostrophe, period and hyphen are accepted. Up to 60 heroes per account. |
 | Party password | Game input up to 64 UTF-16 code units, server limit 256 bytes |
-| Rooms and seats | At most 256 room rows. Eight players including the desktop host. |
+| Rooms and seats | At most 256 room rows. Eight players including the host. The service knows no smaller party: an iPhone or iPad seats four, answers the fifth itself with “The party is full.” and sends `listed: false` while it is full. `size` in `list` therefore comes without a maximum. |
 | Mailboxes | Up to nine active guest mailboxes for admission and reconnect overlap. A room still has seven guest seats. Each sync accepts at most nine entries. |
 | Envelope sizes | Guest data up to 8,192 bytes. Host data up to 180,000 bytes per entry. The client budgets less to allow for framing. |
 | Offline backup | 48 through 6,291,456 decoded bytes with V2B1 prefix |

@@ -17,8 +17,8 @@ export class OnlineLink extends BrowserLink {
     this.channels=new Map(); this.blocked=new Set();
   }
   async find(code,{listed=false,password='',relayOnly=false}={}) {
-    if (this.host && !canHost()) throw Error('Join a game hosted on a desktop.');
-    this.relayOnly=relayOnly; this.listed=listed;
+    if (this.host && !canHost()) throw Error('This device can join parties. Host on a desktop, iPhone or iPad.');
+    this.relayOnly=relayOnly; this.listed=listed; this.password=password;
     this.code=this.host?newCode():code;
     const room=await api(this.host?'create':'join',{code:this.code,listed,password});
     if (this.host) {
@@ -45,11 +45,23 @@ export class OnlineLink extends BrowserLink {
     s.c?.send(JSON.stringify({type:'end',reason:'The host removed you from the party.'}));
     this.remove(s); this.schedule(0);
   }
+  // The room ran out while the host's phone slept. It opens again under the same code, so that every invitation still works.
+  // Whoever was in it has been turned out by the service already and joins afresh.
+  async reopen() {
+    const {owner}=await api('create',{code:this.code,listed:this.listed,password:this.password});
+    this.owner=owner;
+    if (this.done) return this.unregister();
+    for (const s of [...this.seats.values()]) if (s.id) { this.seats.delete(s.id); clearTimeout(s.expiry); }
+    for (const c of this.channels.values()) c.close();
+    this.channels.clear(); this.reopening=0; this.list();
+  }
+  /** A hidden page's own clocks beat once a second or slower. The heart of away.js beats faster and calls this. */
+  nudge() { if (!this.done && !this.polling && this.due && time()>=this.due) { clearTimeout(this.timer); this.poll(); } }
   schedule(delay) {
     clearTimeout(this.timer);
     if (this.done) return;
     if (this.polling) { this.again=true; return; }
-    this.timer=setTimeout(()=>this.poll(),delay);
+    this.due=time()+delay; this.timer=setTimeout(()=>this.poll(),delay);
   }
   async sync() {
     const pipes=[];
@@ -58,7 +70,8 @@ export class OnlineLink extends BrowserLink {
       if (c.open || time()-c.closed<3500) pipes.push({id,data:c.packet()});
     }
     const reply=await api('sync',{code:this.code,owner:this.owner,size:this.seats.size,playing:!!this.world,
-      listed:this.listed,locked:!!this.locked,pipes:pipes.slice(-9)});
+      listed:!!this.listed && this.seats.size<this.cap,      // the service hides a room at eight; a smaller one hides itself
+      locked:!!this.locked,pipes:pipes.slice(-9)});
     if (this.done) return;
     for (const {id,data} of reply.pipes) {
       const m=unpack(data,8192);
@@ -75,13 +88,13 @@ export class OnlineLink extends BrowserLink {
   }
   async poll() {
     if (this.done) return;
-    this.polling=true;
+    this.polling=true; this.due=0;
     let delay;
     try {
       if (this.host) {
-        await this.sync();
+        if (this.reopening) await this.reopen(); else await this.sync();
         const busy=[...this.channels.values()].some(c=>c.open && !c.direct);
-        delay=busy?(this.world?55:180):this.locked || this.seats.size===8?3400:1150;
+        delay=busy?(this.world?55:180):this.locked || this.seats.size>=this.cap?3400:1150;
       } else {
         const c=this.channel;
         const reply=await api('pipe',{...this.auth,data:c.packet()});
@@ -94,7 +107,14 @@ export class OnlineLink extends BrowserLink {
       this.failure=0;
     } catch(e) {
       if (this.done) return;
-      this.failure ||= time();
+      // The reply to a reopening can be lost, and then our own orphan holds the code for 45 seconds. Patience: a dozen tries and more.
+      if (this.host && (e.status===404 || this.reopening && ![400,401].includes(e.status)) && (this.reopening=(this.reopening||0)+1)<16) {
+        if (!this.offline) { this.offline=true; this.notify?.(); }
+        delay=this.reopening===1?0:6000; return;
+      }
+      // Time asleep is no time spent trying: a phone that wakes gets its half minute afresh.
+      if (!this.failure || time()-this.tried>15000) this.failure=time();
+      this.tried=time();
       if (e.status>=400 && e.status<500 && e.status!==429 || time()-this.failure>30000) {
         this.roomClosed=e.status===404 || e.status===403;
         this.refused?.(); return this.end(e.message);

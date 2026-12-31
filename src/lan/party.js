@@ -1,4 +1,4 @@
-// The desktop's Game is the only simulation. A seat owns a Hero, not a copy of the guest's save.
+// The host's Game is the only simulation. A seat owns a Hero, not a copy of the guest's save.
 import { conditions } from '../game/afflictions.js';
 import { Hero, newSave, furnish } from '../game/hero.js';
 import { spendOn, slotsFor } from '../game/outfitting.js';
@@ -9,6 +9,8 @@ import { ORDER } from '../data/classes.js';
 import { TOP, scarFor, xpFor } from '../data/scale.js';
 import { rng } from '../core/math.js';
 import { badge, queue } from './menu.js';
+import { stayAwake } from './awake.js';
+import { LIMIT } from './protocol.js';
 import { Mirror } from './remote.js';
 
 function kit(hero,world,id) {
@@ -75,7 +77,7 @@ export class Party {
   arrived() {
     const {G,link}=this;
     G.party=this; this.active=true;
-    this.button.hidden=false; this.button.classList.remove("v2selecting");
+    this.button.hidden=false; this.button.classList.remove("v2selecting"); this.link.notify?.();
     if (!this.guest) {
       this.world={type:'world',epoch:++this.epoch,area:G.place.id,seed:G.seed,field:!!G.A.lordfield,
         level:G.hero.lvl,lvl:G.lvl,night:G.night.n};
@@ -115,7 +117,7 @@ export class Party {
     this.peers.clear(); this.visible=[]; this.events.length=0; this.scenery=0;
   }
   close() {
-    clearTimeout(this.saving); this.clear(); this.link.close(); this.button.remove(); this.G.party=null;
+    stayAwake(false); clearTimeout(this.saving); this.clear(); this.link.close(); this.button.remove(); this.G.party=null;
     this.mirror?.clear();
   }
   retire(p) {
@@ -287,4 +289,14 @@ export class Party {
     if (this.link.send(frame)) this.events.length=0;
   }
   render(dt) { this.mirror.render(dt); }
+  /** A phone that hosts thinks for everybody, about a millisecond more a step for each guest. Where that no longer fits between two pictures
+   *  for five seconds on end, it draws thirty a second instead of stumbling, until the guests have gone. ms: since the last picture; cpu: the script's share of one. */
+  ease(ms,cpu) {
+    if (this.guest || this.link.cap===LIMIT || !this.visible.length) this.hot=this.eased=0;
+    else if (!this.eased) {
+      this.hot=Math.max(0,(this.hot||0)+(cpu>12?ms:-ms));
+      if (this.hot>5000) this.eased=1;
+    }
+    return !!this.eased;
+  }
 }

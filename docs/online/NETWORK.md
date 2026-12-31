@@ -2,11 +2,11 @@
 
 [Player guide](../ONLINE.md) · [HTTP API](API.md) · [Account boundaries](SAVES.md) · [Tests](TESTING.md)
 
-A desktop runs the world and owns seat 0. Seats 1–7 are guests. Each guest connects to the host independently. A party can have direct and relayed guests at the same time. The host plays in the same tab that simulates the world.
+The host’s game runs the world and owns seat 0. Guests take seats 1–7 when a desktop hosts and 1–3 when an iPhone or iPad does. Each guest connects to the host independently. A party can have direct and relayed guests at the same time. The host plays in the same tab that simulates the world.
 
 ```mermaid
 flowchart TD
-  Pages[GitHub Pages game] --> Host[Desktop game and simulation]
+  Pages[GitHub Pages game] --> Host[Host’s game and simulation]
   Pages --> Guest[Guest browser]
   Host <-->|Account and room requests| API[IONOS PHP service]
   Guest <-->|Account and room requests| API
@@ -42,9 +42,9 @@ The public LAN page can need internet even when players share Wi-Fi. Automatic d
 
 ## From invitation to first frame
 
-1. The title recognizes `#online`, `#online=XXXXXXXX` or `#party=XXXXXXXX`. Online mode loads the account UI before creating a party. `canHost` excludes phones, tablets, iPadOS in desktop mode and coarse primary pointers.
-2. A desktop creates a room, receives the owner capability, installs seat 0 and starts polling while the gallery is open. Public listing is optional. The password never goes into the QR or link.
-3. A guest joins by code, receives a mailbox ID and proof, creates a connection ID and sends `hello`. The service checks admission. The host checks protocol version, capacity, lock state and resume credentials before returning `seat`. Racing join requests cannot increase the host’s gameplay capacity.
+1. The title recognizes `#online`, `#online=XXXXXXXX` or `#party=XXXXXXXX`. Online mode loads the account UI before creating a party. `hostSeats` answers 8 for a desktop, 4 for an iPhone or iPad (iPadOS in desktop mode and with a trackpad too) and 0 for everything else, which hides the host button.
+2. The host creates a room, receives the owner capability, installs seat 0 and starts polling while the gallery is open. Public listing is optional. The password never goes into the QR or link.
+3. A guest joins by code, receives a mailbox ID and proof, creates a connection ID and sends `hello`. The service checks admission. The host checks protocol version, capacity, lock state and resume credentials before returning `seat`. It carries `cap`, the size of this party. A guest that hears none, from an older host, takes 8. Racing join requests cannot increase the host’s gameplay capacity.
 4. The host publishes `list` on membership changes. Selecting a hero sends only name, class and build. A guest can wait in the gallery. The host starts through the normal character selection flow.
 5. On arrival the host sends `world`. The guest loads that area and seed, creates a temporary kit, then applies matching snapshots. A late joiner gets the current world after seating.
 6. Each area change increments `epoch`. The guest discards old-area state and re-creates its mirror. The host rejects commands from the old epoch. Keep the host simulation and guest visual world on the same game version.
@@ -113,7 +113,23 @@ The host batches guest mailboxes in one `sync` call. A fully relayed eight-playe
 
 Positions, rotations, velocities, scale and cooldowns are rounded in hundredths. Health rounds upward. Shots use `[x,y,z,element]` with coordinates in hundredths. Scenery transmits broken object and opened chest indices plus an optional portal point. Keep the condition mask ordering aligned with [afflictions.js](../../src/game/afflictions.js).
 
-Guests predict their own directional movement, ease toward the latest confirmed position and snap on first receipt or errors over 2.5 units. Other moving units in online play can project up to 120 ms and 0.6 world units along a clear navigable path. This is visual compensation. The desktop owns collisions, health, cooldowns, enemy behavior and death.
+Guests predict their own directional movement, ease toward the latest confirmed position and snap on first receipt or errors over 2.5 units. Other moving units in online play can project up to 120 ms and 0.6 world units along a clear navigable path. This is visual compensation. The host owns collisions, health, cooldowns, enemy behavior and death.
+
+## An iPhone or iPad as the host
+
+| What | Where | Why so |
+| --- | --- | --- |
+| Four seats | `hostSeats` in `device.js`, `BrowserLink.cap`, checked in `accept` | The client counts, so the IONOS service needs no new release. The service itself still stops at eight. |
+| A full party leaves the public list | `OnlineLink.sync` sends `listed: false` at `cap` | The service only hides rooms of eight. Freeing a seat lists it again. |
+| The screen stays on | `awake.js`, from the tap on **Host a game** to the end of the party | Safari may ask for a touch before it grants a wake lock and takes it back when the page is hidden. It is asked for again on return and on the next touch. |
+| The room is kept while hidden | `Away.hosts`, `OnlineLink.nudge` | A host who is writing to a friend from the hall has no fight that would keep the page alive. |
+| An expired room opens again | `OnlineLink.reopen`, on a 404 to the host | Same code, listing and password, new owner key. All guest seats are emptied, because their proofs belong to the old key and the service has turned them out. If the answer is lost, our own orphan holds the code for up to 45 seconds, so the host keeps trying for about 90 before it gives up. Works for desktops too. |
+| Sleep is not failure | `OnlineLink.tried` | The half minute without the service counts only while the host is really trying, so one bad request on waking does not end the party. |
+| A pause is the last word | `Channel.send` | A picture still waiting is dropped, or it would arrive behind the pause and clear "Host paused" at once. |
+| Thirty pictures a second under strain | `Party.ease`, `calm` in `main.js` | Each guest costs the host about 1.2 ms of script a step (measured in Chromium in a cloud container, 16 foes: 4.4 ms alone, 6.4 with one guest, 7.6 with three). Over 12 ms for five seconds on end, a phone draws 30 a second until the guests have gone. |
+| Parties don’t move the quality ladder | `verdict` in `main.js` | How a phone does with a party says nothing about how it does alone. |
+
+What a sleeping host’s guests see: **Host paused** at once, **Reconnecting…** after 14 seconds, and the end of the party after about 33. A host who returns before that finds everybody still seated. Whether iOS lets the page run on is not known until it is tried on a device.
 
 ## Party rules and failure cases
 
@@ -122,4 +138,5 @@ Guests predict their own directional movement, ease toward the latest confirmed 
 - The host accumulates XP, gold and kill totals for active guests. Ordinary enemies grant one gold, champions five and bosses 25. Guests apply the difference from the previous accepted totals. A replay of the same totals cannot pay twice.
 - Removing a player blocks that ticket and locks new joins. Hiding a room only removes its directory listing. Owner and guest capabilities are scoped to the room and expire with it.
 - Direct or relay interruption can first fall back, then attempt seat resume. A reload loses the connection credentials. Ending the host tab ends the party. There is no host migration or authoritative simulation on IONOS.
+- An expired online room is reopened by its host as described above. A LAN party has no room: the code stays reachable for as long as the host’s page lives.
 - Keep changes to the encoder, decoder, validations and tests together. Incompatible game packets require a deliberate version change in [protocol.js](../../src/lan/protocol.js). The game protocol version, HTTP version, SQLite schema version and backup format version are independent.

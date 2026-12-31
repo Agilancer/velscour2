@@ -1,6 +1,6 @@
 // A hero with all his moves as one plain GLB, to be looked at in Kiln Studio: there the owner stops a move, clicks on the body and writes what is wrong. It is the drawn hero, not the file: dressed, armed, with twist bones and cloth, thirty pictures a second as the game's own rig makes them.
 //   node tools/review/kiln.mjs barbarian [only=swing1,slam] [lod=0] [out=kiln-studio] [stage=final]        writes <out>/<hero>/<hero>_<stage>.glb (never committed: .gitignore). stage=original for a before: Studio shows both as steps of one model
-//   then: python <kiln>/studio/studio.py kiln-studio --asset <hero>/<hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
+//   then: python <kiln>/studio/studio.py kiln-studio --asset <hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
 import { imp, root } from './bare.mjs'; import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import os from 'node:os';
 const A = process.argv.slice(2), K = Object.fromEntries(A.filter((s) => s.includes('=')).map((s) => s.split('='))), who = A.filter((s) => !s.includes('=')), FPS = 30, THREE = await import('three');
 const urls = new Set(), get = globalThis.fetch; globalThis.fetch = (u) => { if (/\.glb$/.test(String(u))) urls.add(String(u)); return get(u); };

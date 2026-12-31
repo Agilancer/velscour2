@@ -2,23 +2,32 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {EventEmitter} from 'node:events';
 import {BrowserLink} from '../../src/lan/browser.js';
-import {canHost} from '../../src/lan/device.js';
+import {canHost,hostSeats} from '../../src/lan/device.js';
 import {newCode,formatCode,readCode,roomName} from '../../src/lan/discovery.js';
 
-test('desktop hosting and mobile join only, even on iPad with a mouse',()=>{
+test('eight seats on a desktop, four on an iPhone or iPad, joining only elsewhere',()=>{
   let coarse=false;
   globalThis.matchMedia=q=>({matches:q.includes(coarse?'coarse':'fine')});
   const device=(platform,userAgent,maxTouchPoints=0)=>{
     Object.defineProperty(globalThis,'navigator',{configurable:true,value:{platform,userAgent,maxTouchPoints}});
-    return canHost();
+    assert.equal(canHost(),hostSeats()>0);
+    return hostSeats();
   };
-  assert.ok(device('Win32','Windows NT 10.0'));
-  assert.ok(device('MacIntel','Macintosh'));
-  assert.equal(device('iPhone','Mobile'),false);
-  assert.equal(device('MacIntel','Macintosh',5),false);
-  assert.equal(device('Linux arm','Android'),false);
+  assert.equal(device('Win32','Windows NT 10.0'),8);
+  assert.equal(device('MacIntel','Macintosh'),8);
+  assert.equal(device('Linux x86_64','X11; Linux x86_64'),8);
+  assert.equal(device('MacIntel','Macintosh',5),4,'an iPad with a mouse that calls itself a Mac');
   coarse=true;
-  assert.equal(device('Win32','Windows NT',10),false);
+  assert.equal(device('iPhone','Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) Mobile/15E148 Safari/604.1',5),4);
+  assert.equal(device('iPhone','Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',5),4,'an iPhone that asks for desktop sites');
+  assert.equal(device('iPad','Mozilla/5.0 (iPad; CPU OS 16_6 like Mac OS X) CriOS/126.0 Mobile/15E148',5),4);
+  assert.equal(device('MacIntel','Macintosh',5),4);
+  assert.equal(device('Linux armv81','Mozilla/5.0 (Linux; Android 15) Mobile',5),0);
+  assert.equal(device('Linux armv81','X11; Linux x86_64',5),0,'an Android tablet that asks for desktop sites');
+  assert.equal(device('Win32','Mozilla/5.0 (Windows Phone 10.0; Android 6.0) like iPhone',5),0);
+  assert.equal(device('Win32','Windows NT',10),0);
+  assert.equal(device('Linux armv81','Macintosh; Intel Mac OS X 10_15_7',5),0,'an Android browser that calls itself a Mac');
+  assert.equal(device('iPod','iPod touch; CPU iPhone OS 15_8 like Mac OS X',5),0);
 });
 test('party codes stay legible and accept typing with or without spaces',()=>{
   for(let i=0;i<100;i++) {
@@ -85,6 +94,27 @@ test('browser host plays, guests wait, game starts, controls are checked, seat r
   assert.equal(g.id,1);assert.equal(host.players[1].online,true);
   host.close();await new Promise(ok=>setImmediate(ok));
   assert.ok(links.slice(0,7).every(p=>p.done));
+});
+
+test('a phone seats three guests, says so, and keeps a seat for whoever drops out',async t=>{
+  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{platform:'iPhone',userAgent:'iPhone',maxTouchPoints:5}});
+  const host=new BrowserLink(true),links=[];
+  host.id=0; host.code=newCode(); host.seats.set(0,{id:0,hero:null});
+  const guest=async()=>{
+    const g=new BrowserLink(false); links.push(g); g.target=roomName(host.code);
+    g.main={connect(){ const [a,b]=pair(); host.accept(a); queueMicrotask(()=>b.emit('open')); return b; }};
+    await g.dial(); return g;
+  };
+  t.after(()=>{host.close(); for(const g of links)g.close()});
+  assert.equal(host.cap,4);
+  for (let i=1;i<=3;i++) { const g=await guest(); assert.equal(g.id,i); assert.equal(g.cap,4); }
+  await assert.rejects(guest(),/full/);
+  links[1].retry=()=>{}; links[1].channel.close();
+  await assert.rejects(guest(),/full/);
+  await links[1].dial(); assert.equal(links[1].id,2);
+  links[2].send({type:'leave'}); await new Promise(ok=>setImmediate(ok));
+  assert.equal((await guest()).id,3);
+  assert.equal(host.players.length,4);
 });
 
 test('automatic matching works with a hidden private address and is optional',async()=>{

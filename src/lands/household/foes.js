@@ -55,7 +55,7 @@ export const moves = people({
   house_distiller: { gait: 'shuffle', idle: 'weary', R: 'ladle', atk: 'sweep', atk2: 'kick', cast: 'scoop+sling@.84', weight: 1, feel: 'lax', hurts: 'light', rise: 'drag', hangs: [['hngA1', [0, -.30, 0], { drag: 5, stiff: .6, grav: 14, wind: .05 }]] },
   house_duchess: { gait: 'stride', idle: 'proud', R: 'blade', atk: 'hopb+~jab@.42', atk2: 'backhand', cast: 'ward+lance@.7', weight: 0, feel: 'lithe', skirt: 1, hurts: 'light', rise: 'throne/1.8' },
   house_feast: { flat: .7, gait: 'wade', idle: 'sag', R: 'cleaver', atk: 'chop', atk2: 'butt', cast: 'exalt+quake@1.05', weight: 2, feel: 'fat', wide: .22, hurts: 'load', rise: 'heave' },
-  house_framer: { gait: 'lurch', idle: 'watch', R: 'hammer', atk: 'pommel+first@.56', atk2: 'bash', cast: 'heave+shove@.82', weight: 1, feel: 'loose', hurts: 'crawl', rise: 'drag' },
+  house_framer: { gait: 'lurch', idle: 'watch', R: 'hammer', atk: 'heave+pommel@.62', atk2: 'bash', cast: 'heave+shove@.82', weight: 1, feel: 'loose', hurts: 'crawl', rise: 'drag' },
   house_glass: { gait: 'glide', idle: 'calm', R: 'sword', atk: 'lunge', atk2: 'sweep', cast: 'exalt+sweep@.92', weight: 0, feel: 'ghost', skirt: 1, hurts: 'stiff', rise: 'plank' },
   house_greatwork: { gait: 'lurch', idle: 'bristle', atk: '~maul', atk2: 'punch', cast: 'hunch+pounce@.95', weight: 2, feel: 'heavy', hurts: 'heavy', rise: 'heave' },
   house_indexer: { gait: 'scuttle', idle: 'pray', R: 'needle', L: 'book', atk: 'flick+~jab@.39', atk2: 'shove', cast: 'gather+flick@.84', weight: 0, feel: 'loose', hurts: 'whip', rise: 'claw' },
@@ -68,7 +68,7 @@ export const moves = people({
   house_painter: { gait: 'skip', idle: 'lean', R: 'staff', atk: 'flick', atk2: 'kick', cast: 'round+rip@.8', weight: 0, feel: 'loose', skirt: 1, hurts: 'light', rise: 'drag', hangs: [['hngA1', [0, -.24, 0], { drag: 5, stiff: .6, grav: 14, wind: .05 }]] },
   house_quartermaster: { flat: .66, gait: 'march', idle: 'heavy', R: 'mace', atk: 'chop', atk2: 'thump+quake@.85', cast: 'flex+cleave@1.0', weight: 2, feel: 'iron', wide: .22, hurts: 'heavy', rise: 'heave' },
   house_regulator: { gait: 'stride', idle: 'guard', R: 'staff', atk: 'thrust', atk2: 'bash', cast: 'twirl+sweep@.95', weight: 1, feel: 'iron', hurts: 'heavy', rise: 'plank' },
-  house_starreader: { gait: 'glide', idle: 'pray', R: 'staff', atk: 'jab+third@.59', atk2: 'shove', cast: 'uplift+beckon@.9', weight: 0, feel: 'calm', skirt: 1, hurts: 'stiff', rise: 'throne/2.2' },
+  house_starreader: { gait: 'glide', idle: 'pray', R: 'staff', atk: 'hopb+lance@.46', atk2: 'shove', cast: 'uplift+beckon@.9', weight: 0, feel: 'calm', skirt: 1, hurts: 'stiff', rise: 'throne/2.2' },
   house_striker: { gait: 'burden', idle: 'heavy', atk: 'slam', atk2: 'backhand', cast: 'exalt+clap@1.05', weight: 2, feel: 'iron', wide: .22, hurts: 'heavy', rise: 'heave' },
 });
 export const VOICES = voices({

@@ -12,7 +12,7 @@ Check: `node tools/tests/scale.mjs` (curves), `tools/tests/balance.js` / `bal.sh
 ## Nights, traits and ambushes (`src/data/nights.js`, `src/game/laws.js`, `src/game/traits.js`, `src/live/arrivals.js`)
 A place walked again is its next **Night**: foes a few levels up (`night()` in scale.js), more packs with a trait, more ambushes, and a guardian who has learnt something (`BOSS`: great blows that land twice from the third Night, a court, a floor that turns, a second life, fire). Nobody chooses modifiers and nothing is rolled for: the Laws that did that were taken out on 29 December 2026 because the owner does not want a roguelite.
 **Traits**, from the first game: one pack in six at first, never more than half (`odds`), is *Hunting*, *Hulking*, *Hexfire*, *Phasing* or *Burrowing*. The name is said once, the pack is tinted, and each one is met differently. Not below level 4, not with champions.
-**Ambushes**, from the first game: a stretch of the way where they come out of the ground. A new trait or a new way of arriving: a line in the table and its work beside it.
+**Ambushes**, from the first game: a stretch of the way where they come out of the ground. As many come as are announced: in a full place whole packs asleep out of sight step back for them, and where all sleep near by, those wake. A new trait or a new way of arriving: a line in the table and its work beside it.
 
 ## The Duel (`game.js` `duel()`)
 Against a guardian: half as much again for whoever dares to stand within 2.3 m, and it **hardens** against a skill that lands again and again (fades in seconds), so a rotation beats one button. `DUEL` in scale.js evens out the classes.

@@ -556,7 +556,9 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 **The first blow of a push goes the wrong way.** (30 December) `hands.js` says "the first blow of a push does not go where it was pushed (-1.00)": with a foe on the right, a quick push of the striking stick to the left strikes to the right first. On plain `main` in five runs of six, so older than the lesson of that day. Not looked into (`strike` and `mark` in `src/game/hero.js`, `aim` and `lift` in `src/ui/hands.js`).
 
-**One ambush out of the wall in six brings nobody.** (30 December) `madness.js`: "wall: 0 came (25 foes of 26)". The place was full, low quality allows 26. The test ought to make room first.
+**Cured: foes were announced and did not come.** (30 December) At low quality (26 foes at once) one ambush in ten brought fewer than it said, now and then nobody, because packs asleep far off held the places. Now they step back for whoever is announced (`room`, `fold` in `src/game/game.js`; they are there again when somebody comes near); where all of them sleep near by, the drums wake those instead (`wave` in `src/live/arrivals.js`). 0 of 110 fell short since, 15 of 145 before; a hero loses no more life a minute than before. Check: `madness.js part=full`.
+
+**`critters.js` says now and then "The Quiet Doe: went 7 m in 5 s".** (30 December) About one run in six, on plain `main` as well. Not looked into.
 
 **Not tested on 29 December, for want of the means:** `online-solo.js` (needs PHP), `tools/lan/party.test.mjs` (needs the package `ws`), Madness and critters on a real phone (the pictures of that day come from a PC, most of them WebGPU; the candles and the gauge were looked at in both). The guests of a party see no critters and have no Madness: the Vigil runs only on the host.
 

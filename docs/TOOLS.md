@@ -1370,7 +1370,7 @@ Measured as ears weigh it (K-weighting), the loudest fifth of a second; the airs
 
 ```text
 Madness and what else came back from the first Velscour: does it fill, is it let out only by a hand, is a blow worth two and are the legs twice as fast, does it end; do ambushes arrive in all four ways and
-die like anybody else; does a cursed chest hold for three waves and then pay; has every trait of a pack its trick.   node tools/tests/madness.js part=mad|ways|curse|traits gpu=webgl   shots=<folder>: pictures
+die like anybody else; does a cursed chest hold for three waves and then pay; has every trait of a pack its trick.   node tools/tests/madness.js part=mad|ways|full|curse|traits gpu=webgl   shots=<folder>: pictures
 ```
 
 ### `tools/tests/mobile.js`

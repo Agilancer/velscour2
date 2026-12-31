@@ -1,3 +1,8 @@
 // What each class does that nobody else does: its own stance, walk, blows, guard, hurt and fall, its 36 skills and two signs. One file per class; heroes.js puts them together. Whoever is not here has not been made anew yet and stands on ../ual/base.js.
 import barbarian from './barbarian.js'; import paladin from './paladin.js';
-export const OWN = { barbarian, paladin };
+import lancer from './lancer.js';
+import dragoon from './dragoon.js';
+import death_knight from './death_knight.js';
+import dragon_knight from './dragon_knight.js';
+import rogue from './rogue.js';
+export const OWN = { barbarian, paladin, lancer, dragoon, death_knight, dragon_knight, rogue };

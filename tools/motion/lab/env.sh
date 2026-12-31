@@ -1,0 +1,2 @@
+# Where everything of the lab goes: $LAB, by itself <repository>/.lab (not in git). R=<a copy of the code> films another state. Read by the others: . "$(dirname "$0")/env.sh"
+R="${R:-$(git -C "$(dirname "${BASH_SOURCE[0]:-$0}")" rev-parse --show-toplevel)}"; command -v cygpath >/dev/null && R="$(cygpath -m "$R")"; LAB="${LAB:-$R/.lab}"; mkdir -p "$LAB"; cd "$R"; export LAB NODE_OPTIONS="" NODE_PATH="${NODE_PATH:-$(command -v cygpath >/dev/null && cygpath -w "$(npm root -g)" || npm root -g)}"; PY="${PY:-python}"

@@ -2,7 +2,7 @@
 // Who he is: the heaviest man of the twenty, and he knows it. He stands tall with his chest open and his weight on the front leg, the axes hang from straight arms because they are heavy, and nothing about him hurries until he strikes.
 // How he fights: an axe in each fist, by turns. The arm that has just struck is the guard while the other one comes; the hip of the striking side goes first, then the shoulder, then the fist, and the head of the axe last of all. No blow stops dead: it runs through, and the next is thrown out of where it ends.
 // In seven files: this one (how he stands and goes), barbarian_blows.js and barbarian_rest.js (what everybody can do), barbarian_rage.js, barbarian_skills.js (Earth and his signs) and barbarian_blood.js (what only he can), and what all are made with, barbarian_base.js.
-import { poise, fist } from './kit.js'; import { edged } from '../edge.js'; import EDGE from './barbarian_edge.js';
+import { poise, fist } from './kit.js'; import { edged } from '../edge.js'; import EDGE from './barbarian_edge.js'; import BITE from './barbarian_bite.js';
 import { m, HANG, RUN, LOOSE } from './barbarian_base.js'; import { clips } from './barbarian_blows.js'; import { rest } from './barbarian_rest.js'; import { skills, signs } from './barbarian_skills.js'; import { rage } from './barbarian_rage.js'; import { blood } from './barbarian_blood.js';
 
 export default edged({
@@ -18,4 +18,4 @@ export default edged({
   clips: { ...clips, ...rest }, skills: { ...rage, ...skills, ...blood }, signs,
   // run-easy: the jog of the library (UAL, the man's mannequin; the woman's has the very same) turned his shoulders 90 degrees from side to side. tools/motion/steady.py leaves 30 of them and brings the elbows in: yaw=.3 tuck=22 cross=18 drive=1.15. Legs and timing as recorded
   peace: { stance: { ...LOOSE, ...fist(38, 38) }, gait: { carry: null }, poise: poise(12, { root: [.11, 0, .01], hips: [-2, -5, 5], chest: [-6, 5, -5], head: [2, -4, 2] }, { root: [.03, 0, -.01], hips: [-2, -1, 1], chest: [-6, 1, -1], head: [2, 9, -2] }), moves: { idle: [m('idle')], walk: { f: m('walk'), l: m('walk-left'), r: m('walk-right') }, run: { f: m('run-easy'), b: m('k-run-back'), l: m('run-easy-left'), r: m('run-easy-right') }, keep: { arms: [.7, 0, 0], fores: [.7, 0, 0], hands: [.7, 0, 0] } } },
-}, EDGE);
+}, EDGE, BITE);

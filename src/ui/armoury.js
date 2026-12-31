@@ -125,13 +125,13 @@ class Armoury {
   long() { const c = this.body && this.clip(); return c ? (c.loop ? 2.4 : c.dur || 1) + (/^die/.test(this.at.move) ? 1.4 : TAIL) : 0; }
   go(id, turn = 0) { this.at.move = id; this.turn = turn; this.begin(); this.title(); this.note(); }
   begin() {
-    const b = this.body, m = this.move, s = b.st; if (!m) return; this.t = 0; this.ended = false; b.pickUp(); if (b.rig.layers.some((l) => l.name.startsWith('die'))) b.heal(); s.y = 0; const w = m.way; s.vx = w ? w[1] : 0; s.vz = w ? w[2] : 0; if (b.def.peace && b.rig.easy !== !!m.easy) b.peace(!!m.easy, true); if (m.clips?.some((k) => b.rig.clips[k]?.turns !== undefined)) b.calm = undefined; if (w) { b.rig.stop(.2); return; }
+    const b = this.body, m = this.move, s = b.st; if (!m) return; this.t = 0; s.yaw = 0; this.ended = false; b.pickUp(); if (b.rig.layers.some((l) => l.name.startsWith('die'))) b.heal(); s.y = 0; const w = m.way; s.vx = w ? w[1] : 0; s.vz = w ? w[2] : 0; if (b.def.peace && b.rig.easy !== !!m.easy) b.peace(!!m.easy, true); if (m.clips?.some((k) => b.rig.clips[k]?.turns !== undefined)) b.calm = undefined; if (w) { b.rig.stop(.2); return; }
     b.rig.play(m.clips[this.turn % m.clips.length], { fade: .09, hold: /^die/.test(this.at.move) });
   }
   /** One small step of time. */
   tick(dt) {
     const b = this.body, s = b.st, m = this.move, c = this.clip(); this.t += dt; if (m?.jump) { const q = (this.t - m.jump.at) / m.jump.air; s.y = q > 0 && q < 1 ? Math.sin(q * Math.PI) * m.jump.high : 0; s.air = s.y > .05; }
-    if (c?.loop && !this.ended && this.t > 2.4) { this.ended = true; b.rig.stop(.2); } s.x += s.vx * dt; s.z += s.vz * dt; b.update(dt);
+    if (/^whirl/.test(this.at.move)) s.yaw = this.ended ? 0 : this.t * 17; /* the game spins him to his left at this pace (cast.js): without it his left axe seems to cut backwards */ if (c?.loop && !this.ended && this.t > 2.4) { this.ended = true; b.rig.stop(.2); } s.x += s.vx * dt; s.z += s.vz * dt; b.update(dt);
   }
   /** Go to a moment: on from here, or once more from the start. */
   seek(t, fresh) { if (!this.long()) return; if (fresh || t < this.t - 1e-4) { const b = this.body; b.heal(); this.begin(); b.st.vx = b.st.vz = 0; } let n = 400; while (this.t < t - 1e-4 && n--) this.tick(Math.min(STEP, t - this.t)); this.clock(); }

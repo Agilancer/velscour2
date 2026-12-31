@@ -1,6 +1,6 @@
 // The Barbarian: what his blows and his skills are made with: where his axes hang, the arms that are told more than once, and the words act, told, wince, ends. Who he is: barbarian.js.
 import { D, O3, fist } from './kit.js'; import { deeds } from './deeds.js';
-export { hinge, collar, narrow, necked, faced, rolled } from './turns.js'; import { lend } from './lend.js';
+export { hinge, hipped, collar, narrow, necked, faced, rolled } from './turns.js'; import { lend } from './lend.js';
 
 export const m = (n) => (n[0] === '~' ? '~barbarian/' + n.slice(1) : 'barbarian/' + n);          // '~': the same in a mirror, his left hand does what the archive's right one did
 /** Upper arm, forearm, haft: [outwards, up, forwards] of a breast that looks ahead. */

@@ -4,6 +4,8 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
+**The first blow of a push goes where the thumb points** (30 December), also when the thumb is slower than the blow: until it falls he turns to it. A tap is as quick as before. Tested for all twenty heroes with a made-up finger (`push.js`), not yet by a hand on a phone.
+
 **The Paladin's storm of hammers** (31 December). Blessed Hammer is thrown again and again, held down or on Auto, and up to 27 small hammers spiral out of him at once. From level 3 on it can be turned into something else, one at a time, on the skill's card: Burnt Offering (the floor burns where a hammer passed), Called Home (lightning runs from the hammers to him), Cold Iron (chills and freezes), One Great Sorrow (one huge hammer), Walking Bells (hand bells that go where he goes). On Auto it takes about half of his fighting time. One foe, a second, at level 30: plain 1,100, fire 1,500, lightning 1,440, ice 1,140, great 2,000, bells 1,550. Looked at in the game at mid; the card in 390x844, 844x390 and 1280x720. **Not tried on a real phone.** [How](SYSTEMS.md), `node tools/tests/hammers.js`.
 
 | The storm of hammers | Artist | Animator | Technical art | Physiologist | Weapon master |

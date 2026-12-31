@@ -253,6 +253,10 @@ export class Party {
   cast(h,k,x,z,t) {
     if (!this.guest && this.events.length<48) this.events.push(['cast',h.seat,k?.id||'',x,z,t?.net||0]);
   }
+  /** The blow he has begun goes another way. Who plays an older copy drops this unread. */
+  turn(h,x,z,t) {
+    if (!this.guest && this.events.length<48) this.events.push(['turn',h.seat,'',x,z,t?.net||0]);
+  }
   warn(o) {
     if (!this.guest && this.events.length<48) {
       const {x,z,r,l,w,yaw,type,c,a,life,hole}=o;

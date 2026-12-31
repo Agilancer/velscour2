@@ -24,7 +24,7 @@ Auto stays what it was: whoever lets go gives the hero back, and he plays on. Th
 | `tools/ui/frames.py`, `pack.py` | the frames: `stick`, `thumb`, `grip`, `socket`, rendered in Blender like all others |
 
 ## Tested
-`tools/tests/hands.js` puts real fingers on the glass, several at once, and plugs a made-up controller in: `part=glass`, `feel` (the first moment after a hand comes or goes; the hero never behind the controls), `tap`, `pad`, `menus`, `reach` (from the first thing in every panel the cross must come to every other one). `tools/review/ui.js … hands=sticks|tap|thumbs|pad|pad.ps|pad.ni notch=1` takes the pictures.
+`tools/tests/hands.js` puts real fingers on the glass, several at once, and plugs a made-up controller in: `part=glass`, `feel` (the first moment after a hand comes or goes; the hero never behind the controls), `tap`, `pad`, `menus`, `reach` (from the first thing in every panel the cross must come to every other one). `tools/tests/push.js` asks every hero whether the first blow goes where a slow thumb points. `tools/review/ui.js … hands=sticks|tap|thumbs|pad|pad.ps|pad.ni notch=1` takes the pictures.
 
 ## Not done, and known
 - **Not approved by the critics.** Round 1: of twenty votes seven approved; every "must" point has been worked on since. Round 2 was begun and stopped, and the work merged on the owner's word (27 December: "If the controls work, go ahead"); the cures were seen by their maker only. If a second round is wanted: the wording is in `docs/briefs/critics.md`, the seven things judged are in the tables of round 1.

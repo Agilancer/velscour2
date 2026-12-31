@@ -102,7 +102,7 @@ export function loadGLB(url, { maxTex = 0, aniso = 4, crease = 1, own = false, p
 /** Let go of a model that nobody wears any more: its pictures and its corners leave the card. Whoever wants it again fetches it again. */
 export function forget(url) {
   const p = cache.get(url); if (!p) return; cache.delete(url);
-  p.then((g) => { for (const t of Object.values(g.tex)) if (t.isTexture) { t.dispose(); t.image?.close?.(); } for (const q of [g.geo, ...Object.values(g.geos || {}), ...Object.values(g.cuts || {})]) q.dispose(); }).catch(() => {});
+  p.then((g) => { for (const t of Object.values(g.tex)) if (t.isTexture) { t.dispose(); t.image?.close?.(); } for (const q of [g.geo, ...Object.values(g.geos || {}), ...Object.values(g.cuts || {})]) { q.dispose(); if (q.twist && q.twist !== q) q.twist.dispose(); } }).catch(() => {});
 }
 
 // ---- the packed geometry is unfolded by one or two helpers on other cores; where there are none, here

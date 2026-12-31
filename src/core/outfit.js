@@ -1,7 +1,7 @@
 // Dressing a hero. Every suit of armour is one dressed figure whose triangles come in six pieces (tools/meshy/intake.py, `cuts`), all on one
 // body plan, so any piece of any suit fits any hero: a worn piece keeps its own rest pose and is hung on the hero's bones.
 // The first suit of a class is the hero's own, bare-headed: its `helm` piece is the hero's face and hair.
-import * as THREE from 'three';
+import * as THREE from 'three'; import { twistOn, twisted, skeleton } from './twist.js';
 
 export const WORN = ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots'];
 
@@ -26,15 +26,15 @@ const bonesOf = (o, suit) => suit.bones.map((b) => o.byName[b.name] || o.byName.
 
 export class Outfit {
   /** o: glb.instance() of the hero; own: its model; matOf(model) makes a material for a model. */
-  constructor(o, own, matOf, low = false) { this.low = low; this.o = o; this.own = own; this.matOf = matOf; this.worn = {}; this.meshes = new Map([[own, o.mesh]]); this.mats = new Map([[own, o.mesh.material]]); }
+  constructor(o, own, matOf, low = false) { this.low = low; if (twistOn(o)) { const S = o.mesh.skeleton; o.mesh.bind(skeleton(o.bones, own.inverses, o.twist, own), new THREE.Matrix4()); S.dispose(); } this.o = o; this.own = own; this.matOf = matOf; this.worn = {}; this.meshes = new Map([[own, o.mesh]]); this.mats = new Map([[own, o.mesh.material]]); }
   put(model, slots = WORN) { for (const s of slots) this.worn[s] = model; return this; }
   take(slot) { delete this.worn[slot]; return this; }
   apply() {
     const use = new Map(); for (const s of WORN) { const m = this.worn[s] || this.own; if (!use.has(m)) use.set(m, []); use.get(m).push(s); }
     for (const [m, k] of this.meshes) if (!use.has(m)) { if (m === this.own) k.visible = false; else { k.removeFromParent(); k.skeleton.dispose(); this.meshes.delete(m); } }
     for (const [m, slots] of use) {
-      let k = this.meshes.get(m); const g = subset(m, slots, this.low); if (k) { k.geometry = g; k.visible = true; continue; }
-      if (!this.mats.has(m)) this.mats.set(m, this.matOf(m)); const h = this.o.mesh; k = new THREE.SkinnedMesh(g, this.mats.get(m)); k.bind(new THREE.Skeleton(bonesOf(this.o, m), fit(this.own, m)), new THREE.Matrix4()); k.frustumCulled = false; k.castShadow = h.castShadow; k.receiveShadow = h.receiveShadow; k.renderOrder = h.renderOrder; k.customDepthMaterial = h.customDepthMaterial; k.layers.mask = h.layers.mask; this.o.root.add(k); this.meshes.set(m, k);
+      let k = this.meshes.get(m); const g = this.o.twist ? twisted(m, subset(m, slots, this.low)) : subset(m, slots, this.low); if (k) { k.geometry = g; k.visible = true; continue; }
+      if (!this.mats.has(m)) this.mats.set(m, this.matOf(m)); const h = this.o.mesh; k = new THREE.SkinnedMesh(g, this.mats.get(m)); k.bind(skeleton(bonesOf(this.o, m), fit(this.own, m), this.o.twist, m), new THREE.Matrix4()); k.frustumCulled = false; k.castShadow = h.castShadow; k.receiveShadow = h.receiveShadow; k.renderOrder = h.renderOrder; k.customDepthMaterial = h.customDepthMaterial; k.layers.mask = h.layers.mask; this.o.root.add(k); this.meshes.set(m, k);
     }
     return this;
   }

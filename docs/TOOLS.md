@@ -146,6 +146,7 @@ The animator's bench: the same bodies, rigs and weapons as in the game under a p
   node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=twenty: how somebody stands from twenty sides, large, with outline, near views and eight moments] [rows=stand,cam,calm,ways,deeds,hands,fists,eight: stand, walk, run and clips= frozen and seen from all eight sides and from above] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [round=16: from all sixteen sides and both shoulders from near by, one row a side: how every deed is looked at, every time (the owner)] [round=1: from eight sides, one row a side] [raw=sword/*,great/slash: these recordings as they were taken, with like=slash|attack only those of that name] [rev=1b6c5ed: with the motion code of that commit, for a Before] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [peace=1: with his weapons put away] [bare=1: without weapon and shield, to see how he stands on his legs] [chain=1: each deed out of the one before it in the list, from the moment on at which the game begins the next one (perform() in src/game/cast.js: .86 of its length, or the hit * 1.9 + .15, whichever comes first), and shown as far as that] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
   node tools/review/bench.mjs <outdir> npc_weapons gest=all rows=deeds [side=1] | flow=1 rows=none     -> what somebody of the town does with his hands, and how one thing goes over into the next (anim/manners.js)
   node tools/review/bench.mjs <outdir> <class>... rows=film clips=swing1,throw [skills=Jump]   -> frame by frame, large, from the front and from his left: how every swing and stab is judged
+  node tools/review/bench.mjs <outdir> <class|foe>... rows=clay z=1.2 [suit=dawnguard]   -> the body without its paint: sixteen sides, the face in clay, with its relief and painted, shoulders, hands, hips, knees, boots: always before the critics; rows=grips: both hands large, open and closed, in clay and painted; clay=1 (or 2: with the relief) puts any other rows in clay
   node tools/review/bench.mjs <outdir> <class>... line=1    -> <outdir>/line.jpg: one row a hero, twelve pictures: stance, the same from the game camera and as a black outline, walk, run, the hits of the three blows, cast, guard: who looks like whom?
 One field of the floor is half a metre. Red frame: the moment nearest the hit. Yellow line: the way of the weapon's tip so far; blue: of the free hand. White number: the time.
 ```
@@ -358,6 +359,14 @@ Every keeper of Herrington Hollow as one sees them while trading: does the head 
   node tools/review/keepers.js 390x844 <outdir>        a minute for all eleven; prints where head, crown and panel are, in pixels
 ```
 
+### `tools/review/kiln.mjs`
+
+```text
+A hero with all his moves as one plain GLB, to be looked at in Kiln Studio: there the owner stops a move, clicks on the body and writes what is wrong. It is the drawn hero, not the file: dressed, armed, with twist bones and cloth, thirty pictures a second as the game's own rig makes them.
+  node tools/review/kiln.mjs barbarian [only=swing1,slam] [lod=0] [out=kiln-studio] [stage=final]        writes <out>/<hero>/<hero>_<stage>.glb (never committed: .gitignore). stage=original for a before: Studio shows both as steps of one model
+  then: python <kiln>/studio/studio.py kiln-studio --asset <hero>/<hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
+```
+
 ### `tools/review/land.js`
 
 ```text
@@ -405,6 +414,13 @@ The critics' sheets for motion: every hero from eight sides and from above, Afte
       <outdir>/<hero>/deeds_1.jpg ...   every blow and every other deed in ten moments          skills_1.jpg ...  the 35 skills and the two signs in ten moments
       <outdir>/<hero>/falls_1.jpg       hurt from all sides, guard, death                        hands_1.jpg       both hands from near by
    Needs Pillow; the browser comes from bench.mjs. A hero takes about a minute and a half with three jobs.
+```
+
+### `tools/review/notes.mjs`
+
+```text
+What the owner wrote on a hero in Kiln Studio, with the move and the second it was written at. Studio keeps the spot, the bone, the camera and a picture, but not which move was playing: that is found here, by asking at which moment of which move that spot of that bone was at that place in the room.
+  node tools/review/notes.mjs barbarian [all=1: closed ones too] [out=kiln-studio]        after a cure: node tools/review/kiln.mjs barbarian, then answer the note (reply_to_note, or in Studio)
 ```
 
 ### `tools/review/pairs.py`
@@ -903,7 +919,7 @@ face: seen from where the game's camera stands (35 degrees to his left, 52 up) o
 
 ```text
 The critters (src/live/vermin.js, species.js, made.js): every kind comes, crosses, is caught, gives something and is in the book; rats run out of a broken crate and away from a guardian who rises; small copies of a mad hero;
-enough of them are seen in a walk; the Treasure Imp and Velscour's dare (part=old, happenings.js). node tools/tests/critters.js [part=kinds|herds|seen|old] [third=1/3] [class=paladin] [area=forsaken_wilds] [shots=<folder>] [gpu=webgl]
+enough of them are seen in a walk; the Treasure Imp and Velscour's dare (part=old, happenings.js). node tools/tests/critters.js [part=kinds|doe|walls|herds|seen|old] [third=1/3] [class=paladin] [area=forsaken_wilds] [shots=<folder>] [gpu=webgl]
 ```
 
 ### `tools/tests/cull.js`
@@ -1231,7 +1247,7 @@ The way home: after a blow, a gesture or a sign the body goes back into its stan
 
 ```text
 Does the point of a weapon jump in one single picture? What its far end travels in a sixtieth of a second, seen from his hips, against the three pictures before and the three after: more than 14 cm and more than two and a half times its neighbours is a hop that no hand made. whips.mjs sees arms that flicker and jerk.mjs the whole man; a lance of three metres hops by a foot when the wrist jumps by eight degrees, and neither saw it (30 December 2026). No browser, about fifteen seconds a hero.
-  node tools/tests/hops.mjs [heroes: nobody named = all twenty] [only="Jump,slam"]
+  node tools/tests/hops.mjs [heroes: nobody named = all twenty] [only="Jump,slam"] [leap=33: how many cm out of line and back in one picture are too many]
 ```
 
 ### `tools/tests/how.js`
@@ -1379,6 +1395,14 @@ Measured as ears weigh it (K-weighting), the loudest fifth of a second; the airs
 ```text
 Madness and what else came back from the first Velscour: does it fill, is it let out only by a hand, is a blow worth two and are the legs twice as fast, does it end; do ambushes arrive in all four ways and
 die like anybody else; does a cursed chest hold for three waves and then pay; has every trait of a pack its trick.   node tools/tests/madness.js part=mad|ways|full|curse|traits gpu=webgl   shots=<folder>: pictures
+```
+
+### `tools/tests/manner.mjs`
+
+```text
+What the critics saw and no number did (round 33): people who tread on the spot while they talk, a greeting with a straight arm and a flat hand, a hand meant for the ear that lies on the mouth. Every gesture of everybody in Herrington Hollow, and of Homunculus, from the first picture to the last.
+  node tools/tests/manner.mjs [npc_gems folk_bess ...] [part=1/3] [v=1]      without a browser, half a minute for all
+A fault: a boot that is lifted more than 5.5 cm (a heel that comes down once when the weight goes over is 4 to 5), or wanders more than 14 cm from its place, in a gesture that does not need the legs (LEGS in anim/manners.js); an arm all but straight (under 35 degrees at the elbow) held out between level and steep for more than .4 s, one arm alone (what was called a salute lasted .7) (the first half second is still the work before it: Percy has a hand at his door); a fingertip that should be at the ear and is not on its own side of the head.
 ```
 
 ### `tools/tests/mobile.js`
@@ -2169,6 +2193,17 @@ The coarse triangles of a hero's suit made again, true to its paint: what phones
 For a figure whose sheet lies in thousands of small patches: there the usual thinner either stops or joins corners of different patches. Here a point goes to a neighbour only if every triangle round it finds one
 patch that holds all three of its corners, does not turn over, and shows there what the fine figure shows at that place. No point is moved or made, so skin, normals and shade stay; pictures and moves are not touched.
 Needs numpy, scipy and Pillow only. Foes, props and weapons (`lods`) are only looked at: their cure is tools/forge/relod.py.
+```
+
+### `tools/forge/darn.py`
+
+```text
+Small holes in a suit, darned: python tools/forge/darn.py <name>... [--fix] [wide=.09]        without --fix it only counts; no name: the first suit of every hero
+
+Found in clay on 30 December 2026: where the far level of a suit was made coarser, a triangle here and there was left out, and one looks through the fur into the dark. A hole is a closed round of three to ten open edges, not longer than `wide` metres all round.
+It is shut with the points of its own rim, so nothing moves and no new paint is needed; where the rim lies in different patches of the sheet (it would show as a barcode) the darn has the colour of one neighbour. Left alone: rims that are meant to be open (neck, wrists, hems: longer than that).
+Tried and dropped: turning round the triangles that look inwards (148 in the Barbarian's far level). It tears more than it mends, for their neighbours hang on them as they are; wide=.14 and more shuts gaps between tufts of fur that belong there.
+Each piece and the whole, near and far, by itself. Afterwards: python tools/forge/pack.py --check.
 ```
 
 ### `tools/forge/foebook.py`
@@ -3157,7 +3192,7 @@ frame.mjs <hero>...: the line of measures that deeds() wants of a hero (cm, h, z
 
 ```text
 Frees a weapon from its own man: searches the smallest turn of the recorded arm, over just the pictures where the weapon stands in him (tools/tests/flesh.mjs), that gets it out without putting a joint beyond a man's limit (tools/tests/human.mjs). It writes nothing: it prints lines to hang on the deed's `f` (src/anim/own/lend.js: turned, palm, folds), and, for what happens on the way home, which the recording has no say in, a place the arm goes by (`via`: how far along the way, where it points).
-  node tools/motion/free.mjs <hero> "<deed>" [n=0: which of a skill's versions] [side=L] [at=.93,1.08: another stretch than the test finds] [most=24: degrees] [ease=.12: seconds in and out] [fn=act: the word the deed is written with] [show=6] [wide=1: more places on the way home] [both=1: nor may it meet what the other hand holds; with at=] ["more={ tail: .5 };;{ via: [[.3, {...}]] }": tries these settings of the deed instead of searching]
+  node tools/motion/free.mjs <hero> "<deed>" [n=0: which of a skill's versions] [side=L] [at=.93,1.08: another stretch than the test finds] [most=24: degrees] [ease=.12: seconds in and out] [fn=act: the word the deed is written with] [show=6] [wide=1: more places on the way home] [both=1: nor may it meet what the other hand holds; with at=] [[hop=1: nor may it jump on the way home; tail and via are searched, or told of with more=] "more={ tail: .5 };;{ via: [[.3, {...}]] }": tries these settings of the deed instead of searching]
 ```
 
 ### `tools/motion/kine_read.py`
@@ -3317,6 +3352,7 @@ The recipes of fingers.py: which suits have new fingers, and what is theirs. '*'
 New fingers for a hand that was modelled as a claw, and a hollow palm: so that a fist goes round a haft.
 
     python tools/rig/fingers.py barbarian_pitborn [--try] [from=folder]       # --try: says what it would do and writes nothing; from=: takes the untouched model from there
+    python tools/rig/fingers.py barbarian_pitborn --grow [--try] [to=folder]       # a finished suit: the thumb grows out of the palm with a ball at its root
 
 The hands came as mittens: four fingers that run together into one point, the palm as thick as the fingers are long. Closed, all four met in the middle of the haft and nothing went round it. Here the old fingers are cut off at the
 knuckles, clean along a line, and four new ones are set in, side by side across the whole hand, each a tube with two joints that lie where the bones fing and tip lie; the palm is pressed in (HOLLOW) so that a haft has room between it and

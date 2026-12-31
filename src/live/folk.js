@@ -336,8 +336,8 @@ export class Town {
     else Q.say([
       { say: "You walked in! On your own two feet! Oh, that's marvellous!", act: 'cheer' },
       ['hero', "Have we met?"],          // they have. He cannot lie, so he says who he is instead
-      { say: "Homunculus the Proud, blacksmith and paladin! The Light hasn't said no.", act: 'cap' },
-      { say: "And you're our new adventurer! Welcome to Herrington Hollow!", act: 'sweep' },
+      { say: "Homunculus the Proud, blacksmith and paladin! The Light hasn't said no.", act: 'talk' },
+      { say: "And you're our new adventurer! Welcome to Herrington Hollow!", act: 'wave' },
       ['hero', "I woke up without a memory. I'd have remembered that scarf."],
       { say: "Then it's all news to you! The bread, the forge, me. Start with me.", act: 'both' },
       ['hero', "Are you this pleased to see everyone?"],

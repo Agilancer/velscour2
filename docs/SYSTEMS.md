@@ -18,6 +18,7 @@ A place walked again is its next **Night**: foes a few levels up (`night()` in s
 Against a guardian: half as much again for whoever dares to stand within 2.3 m, and it **hardens** against a skill that lands again and again (fades in seconds), so a rotation beats one button. `DUEL` in scale.js evens out the classes.
 Goal: 60 to 110 seconds at any level, on any Night, for all twenty.
 Whoever dies carries a **Grudge**: for half a minute after getting up, more damage dealt and less taken, a step more for every further death in the same place (`fallen()`, `revive()`), so auto-play never stands before a wall.
+Whoever is hurt (under four fifths) and has a skill that gives life back with what it strikes uses it first on Auto, and saves the mana for it while it comes round again (`choices()` in hero.js).
 Those who fight from afar step out of what is drawn on the floor (`under()` knows lanes, wedges and rings), give ground when they are crowded, and get their breath back before the next pack (`escape`, `aside`, `wayOut` in hero.js). Why somebody dies: `node tools/tests/how.js`.
 
 ## The Horde

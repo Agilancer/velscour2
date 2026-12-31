@@ -1,4 +1,4 @@
-// The company of twenty. Numbers are the first game's; `lore` is what the class screen says.
+// The company of twenty. Numbers are the first game's, but for the Barbarian's life (110 there: the first page says that nobody has more, and he fell more often than anybody); `lore` is what the class screen says.
 import { VAMPIRE_TREES } from './vampire.js';
 import { TREE4_NAMES } from './skilltrees4.js';
 const C = (name, title, el, life, mana, str, dex, int, col, lore, trees) => ({ name, title, el, life, mana, str, dex, int, col, lore, trees });
@@ -7,7 +7,7 @@ export const CLASSES = {
   ranger: C('Ranger', 'Of the Long Dark', 'phys', 92, 45, 18, 28, 14, '#9ad06a', 'She has never missed. She has only ever been early.', ['Marksmanship', 'The Wilds', 'Traps & Tricks']),
   wizard: C('Wizard', 'Cartographer of Fire', 'fire', 86, 70, 12, 16, 30, '#ff9a4a', 'He is mapping the abyss by setting it alight, one room at a time.', ['Fire', 'Frost', 'Storm']),
   necromancer: C('Necromancer', 'Archivist of the Dead', 'shadow', 88, 66, 14, 14, 30, '#9be2b0', 'Nobody is lost. They are only filed under his name.', ['Bone & Blood', 'Summoning', 'Curses & Plague', 'Skeletal Legion']),
-  barbarian: C('Barbarian', 'Born in the Pit', 'phys', 110, 30, 32, 16, 8, '#ff7a5a', 'He was told the gods are deep below. He intends to complain in person.', ['Rage', 'Warcries', 'Earthshaker']),
+  barbarian: C('Barbarian', 'Born in the Pit', 'phys', 130, 30, 32, 16, 8, '#ff7a5a', 'He was told the gods are deep below. He intends to complain in person.', ['Rage', 'Warcries', 'Earthshaker']),
   dragoon: C('Dragoon', 'The Falling Star', 'fire', 88, 42, 24, 22, 12, '#ffa05a', 'What goes up comes down spear first.', ['Lancework', 'Sky Dive', 'Wyrmblood', 'Spearstorm']),
   totem_master: C('Totem Master', 'Carver of Storms', 'light', 92, 60, 16, 16, 26, '#7ad8d0', 'He plants old faces in new soil, and the old faces remember.', ['Totems', 'Ancestors', 'Earth & Storm']),
   death_knight: C('Death Knight', 'The Honour Guard', 'cold', 98, 44, 28, 14, 18, '#8fd0ff', 'He died at his post. He saw no reason to leave it.', ['Frost', 'Unholy', 'Blood']),

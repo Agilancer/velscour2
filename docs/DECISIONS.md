@@ -19,6 +19,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **O** Auto wears its upgrades where it finds them, and the road and the enemies are evened out (30 December 2026). **S** So a place is never more than one level under or over the hero, and rises with them: before, the first temple gave nine levels and its guardian fell in a quarter of a minute. The price: an area takes longer, for packs are bigger at a higher level. The player can pin a piece ("Keep this on").
 - **S** Death costs a Grudge and half a minute, no walk, no loss: a game one watches must not punish watching.
 - **S** Nothing is sold for money, nothing waits for a clock.
+- **S** The Barbarian has 130 life at the start, not the 110 of the first game (30 December 2026). The class screen says that nobody has more life, and of those who fight hand to hand nobody withstood less at level 30.
 
 ## Making things
 - **O** Every place of the world first gets a version one can play, then the critics go through them one by one (27 December 2026; `briefs/quick_land.md`). A quick place is merged with the sentence that no critic has seen it.

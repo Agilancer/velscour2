@@ -86,8 +86,8 @@ export class Hands {
   steer(I) {
     const now = performance.now(), P = this.pad, W = this.walk, H = this.hit, x = W.x || P.x, y = W.y || P.y; if (x || y) { const l = hyp(x, y), k = (.34 + .66 * l) / l, p = this.floor(x * k, y * k); I.mx = p.x; I.mz = p.z; }
     const ax = H.x || P.ax, ay = H.y || P.ay; if (ax || ay) { const p = this.floor(ax, ay), l = hyp(p.x, p.z) || 1; I.dir = { x: p.x / l, z: p.z / l }; this.last = { ...I.dir, t: now }; } else I.dir = null;
-    /* a push has no direction in its first picture: the blow waits for it, 90 ms at most. What was aimed at last still counts for a skill, .45 s long */
-    if (I.struck) { H.done = true; H.tap = 0; I.struck = false; } const late = now < (H.tap || 0); I.was = this.last && now - this.last.t < 450 ? this.last : null; if (late && H.led && !I.dir) I.dir = I.was; I.fire = late || P.fire || (H.id !== null && (H.m > 0 || now - H.t > 90));
+    /* a push has no direction in its first picture: the blow waits for it, 90 ms at most, and one that has begun by then still turns to it (hero.js, late). Auto begins nothing of its own in the meantime (held). What was aimed at last still counts for a skill, .45 s long */
+    if (I.struck) { H.done = true; H.tap = 0; I.struck = false; } const late = now < (H.tap || 0); I.was = this.last && now - this.last.t < 450 ? this.last : null; if (late && H.led && !I.dir) I.dir = I.was; I.held = H.id !== null; I.fire = late || P.fire || (H.id !== null && (H.m > 0 || now - H.t > 90));
     /* a skill that stays pressed comes again as soon as it can */
     const g = this.grasp, h = this.app.G.hero; if (g && now - g.t > 350 && h && h.busy <= 0 && !I.cast && !I.next) { const k = SKILLS[h.save.slots[g.i]]; if (k && h.ready(k)) I.cast = k; }
   }

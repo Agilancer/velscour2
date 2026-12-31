@@ -919,7 +919,7 @@ face: seen from where the game's camera stands (35 degrees to his left, 52 up) o
 
 ```text
 The critters (src/live/vermin.js, species.js, made.js): every kind comes, crosses, is caught, gives something and is in the book; rats run out of a broken crate and away from a guardian who rises; small copies of a mad hero;
-enough of them are seen in a walk; the Treasure Imp and Velscour's dare (part=old, happenings.js). node tools/tests/critters.js [part=kinds|herds|seen|old] [third=1/3] [class=paladin] [area=forsaken_wilds] [shots=<folder>] [gpu=webgl]
+enough of them are seen in a walk; the Treasure Imp and Velscour's dare (part=old, happenings.js). node tools/tests/critters.js [part=kinds|doe|walls|herds|seen|old] [third=1/3] [class=paladin] [area=forsaken_wilds] [shots=<folder>] [gpu=webgl]
 ```
 
 ### `tools/tests/cull.js`
@@ -937,6 +937,14 @@ Says how many were chosen, how many of them only for their shadow, and how many 
 ```text
 What the saw (src/live/cut.js) makes of a model, and how long it takes: triangles before and after, how many of them are raw, six times by the clock, how long the edges of the model are.
   node tools/tests/cutcost.mjs t_crate t_urn        a second a model
+```
+
+### `tools/tests/deaths.js`
+
+```text
+Who kills the hero on whole walks, and why: Auto goes through a land hands off, area after area on the same ground, for so many minutes of the game; for every death the last seconds of it.
+  node tools/tests/deaths.js area=amber_wastes class=barbarian seed=3 lvl=30 [mins=20] [last=6: seconds told of each death] [v=1: every blow of them] [quiet=1: only the sum] [old=origin/main: the same walk with every changed file of src as it was there] [if='C.life = 150': a line tried before he sets out; C his row in classes.js, h he, G the area, D scale.js]        a minute or two; two at once, no more
+share: lives lost in a minute; by: who took how much of that, in lives; guardian: seconds each one stood; low: share of the time under two fifths of life. fight.js does not show this: there nobody walks from pack to pack with half his flasks gone.
 ```
 
 ### `tools/tests/dialogue.js`
@@ -1325,7 +1333,7 @@ Does he stand when he has struck? Every blow, skill and sign from the hit on: ho
 
 ```text
 Is the breaking of things explained (src/live/lesson.js)? A new hero, the first quiet moment: a ring and a hand on something that breaks, the hero on Auto waits for it, a real tap breaks it; then the sweep, with a real finger drawn over the rest; after that it is never shown again. Nobody who does nothing is held up for long.
-node tools/tests/lesson.js [size=390x844] [by=touch|keys] [area=forsaken_wilds] [class=paladin] [shots=<folder>] [gpu=webgl]
+node tools/tests/lesson.js [size=390x844|844x390|1280x720] [by=touch|keys] [area=forsaken_wilds] [class=paladin] [shots=<folder>] [gpu=webgl]
 ```
 
 ### `tools/tests/lib.js`
@@ -1386,7 +1394,7 @@ Measured as ears weigh it (K-weighting), the loudest fifth of a second; the airs
 
 ```text
 Madness and what else came back from the first Velscour: does it fill, is it let out only by a hand, is a blow worth two and are the legs twice as fast, does it end; do ambushes arrive in all four ways and
-die like anybody else; does a cursed chest hold for three waves and then pay; has every trait of a pack its trick.   node tools/tests/madness.js part=mad|ways|curse|traits gpu=webgl   shots=<folder>: pictures
+die like anybody else; does a cursed chest hold for three waves and then pay; has every trait of a pack its trick.   node tools/tests/madness.js part=mad|ways|full|curse|traits gpu=webgl   shots=<folder>: pictures
 ```
 
 ### `tools/tests/mobile.js`
@@ -1530,6 +1538,13 @@ The way out waits for an answer: a hero who stands in the open portal must not b
 ```text
 How well does a hero pose? What docs/style/posing.md asks for, measured without a browser: weight on one leg, hips against shoulders, a bend from the foot to the head, the face up to the game's camera, and what is held seen beside the body and not in front of it.
   node tools/tests/poses.mjs [heroes] [blows=1: the picture of the hit in every blow too] [faces=1: who looks at the floor after a blow, a skill, a sign] [v=1: both hands and the worst side] [try="{keys:[...]}": another poise than the written one]      about 2 s a hero
+```
+
+### `tools/tests/push.js`
+
+```text
+Does the first blow go where the thumb points, however slow the thumb is? Every hero, an enemy on the right, a push to the left.   node tools/tests/push.js [ranger,vampire] [part=1/3]
+The strike does not wait for the thumb longer than 90 ms, but until it falls it turns to it (src/game/hero.js, late). A made-up finger, exact to the picture, says where: at once, after 60 ms, two pictures after the blow has begun, and never (a tap: the nearest, and at once). Asked is where the blow falls and who is hurt by it, not where it was meant to go.
 ```
 
 ### `tools/tests/quests.js`
@@ -1706,6 +1721,13 @@ Whoever has only built a land need not wait for two hundred others; whoever has 
 
 ```text
 The soundtrack in the running game: every place has its song and every song a place; from one to the next they cross without a hole, a guardian cuts in and lets go, a song begins again after its end, and a missing one is replaced.   node tools/tests/songs.js
+```
+
+### `tools/tests/soon.js`
+
+```text
+How soon is it explained that things break (src/live/lesson.js)? Several first walks on Auto, each with a player who taps the jar 1.2 s after being shown it: when the tap was shown, when the sweep, and what lay in the rings. Fails when one never comes within five minutes of the game, when the middle time is over two minutes, or when the sweep is no wider than its own rings.
+node tools/tests/soon.js [size=390x844] [walks=6] [from=0] [area=ruined_temple] [class=paladin] [secs=300]        ten seconds a walk; it is chance who comes along, so one late walk says nothing and the middle of many does. Before 30 December 2026: 287 s in the middle, and 11 of 24 never
 ```
 
 ### `tools/tests/sounds.js`

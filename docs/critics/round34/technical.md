@@ -76,3 +76,33 @@ Still the clearest outlines of all; coat, cuffs and purse hold with both arms ov
 ## Across group B
 1. [should] An amount under 1 on a gesture that must arrive somewhere (`face*.8`) stops the hand short of it → scale the bend of the back, never the arm.
 2. [should] Mirrored touches (`sniff` on Wren) are only looked at on the bench unmirrored → photograph them as the town plays them.
+
+# Group C, the townsfolk, and Malakor
+
+Looked at: `court8/malakor_body`, `keepers/npc_infernal`, `pages/page1` to `page8`, six single sheets (Bastian, Zebulon, Ilse, Bjorn, Agnes, Halric), with crops. Pictures only. The townsfolk are shown from one side only, at a third to the front.
+
+| Who | Must of round 33 or of group B | Cured? |
+|---|---|---|
+| Malakor | the pack bends like cloth in `sag` | Yes. Side view 1.01 to 2.64: a straight board from end to end, no bow, no hole, also in the full `sag`; in `sag@.8*.4` it stays upright and the face is free |
+| Twelve townsfolk | `hail`, the straight-armed salute | Yes. Every greeting on the pages has a bent elbow; the arm is stretched for one picture on its way down, falling outwards. From the side I know the recording only from group B |
+| Bastian | the dark panel through the tabard when he sits | Yes. Red from belt to hem in every picture I enlarged, nothing dark before it, nothing gapes |
+| Zebulon | the brim over the whole face in `hear` | Yes. Row 2, pictures 2 to 8: he turns aside, hand at the chin, nose and cheek stay visible; the eyes lie in the shadow of the brim, as a hat does |
+
+Boots: no sole leaves its place while they stand. Finn's legs are whole in the deep knee bend of `glad`.
+
+### Malakor (npc_infernal): 8 APPROVE
+Works: pack, bars and lanterns are one stiff thing now, `beckon` and `scales` stand clear of the body.
+1. [should] STILL `agree/B@.8` as a greeting (row 1, pictures 2 to 9): nothing visible happens for 2.4 s → `beckon` alone.
+2. [should] `hear` and `idle` (rows 2 and 5) are one outline at 120 pixels → in `idle` one hand to the lantern string, outside the shoulder.
+
+### The 47 townsfolk (folk_*): 8 APPROVE as a whole, 45 of them 8 or more
+Works: faces are free, packs, cloaks and hoods hold in every gesture, greeting, refusal and joy are three different outlines at the size a player sees them. Two people are below 8 and stay REJECT until their must is done:
+1. **Ilse (folk_ilse): 7.5.** [must] `light` in `tell` (row 1, pictures 8 to 14) and in `idle` (row 4, pictures 2 to 7), about 2 s each time: the hand is empty and hangs as a dark hook above her shoulder, the wide sleeve stands off the arm as a stiff brown wedge with a pale smear, the white cuff is drawn into spikes. At phone size it is a bird on her shoulder → take `light` off her: `tell: ['weighs*.7', 'both*.8']`, `idle: ['look/B*.8', 'ease*.9']`. If it is to stay: the wedge of the sleeve by half to the upper chest bone, elbow no higher than the breast, a crystal in the hand.
+2. **Agnes (folk_agnes): 7.5.** [must] STILL, a "should" in round 33 and wrongly so, for it is the pose she is seen in most: `stand` and `idle` (row 3, pictures 10 to 16, all of row 4): the end of the belt stands off her right hip as a straight stick 40 cm long, like a scabbard; with the arms hanging (row 1, picture 12) it is not there, so it goes with an arm → every point of the belt's end on `hips` at weight 1, in both levels, then look at `stand` again.
+
+The rest, all [should]:
+3. Tobin, `hear` (row 1, pictures 14 to 16, row 2, pictures 1 to 6): the helmet darkens the face for 2.5 s, only nose and beard are left → the `hear` of Zebulon.
+4. Halric, `shake` in `idle` (row 4, pictures 6 to 8): the bracer hides the hand, one sees a raised post → wrist 20° back, so that the fist stands clear.
+5. Bramble, `listen` (row 3, picture 15 to row 4, picture 4): hands before the mouth, hair over the brow, no face for 1.5 s → hands 10 cm lower.
+
+Across group C: [should] a gesture made for one person (`light` for Zafir, narrow sleeve, stone in hand) is lent to another with other sleeves and nothing in the hand → before lending, one look at the borrower with the arm at its highest.

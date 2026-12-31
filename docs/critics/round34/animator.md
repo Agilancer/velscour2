@@ -70,3 +70,30 @@ Had no [must]. `bar` draws its measure from the shoulder, the wrist follows and 
 A. **[must] Hand-made loops without a key for the hand**: `point` now, `wave` before. `polish`, `fit`, `weave`, `stir`, `toss`, `count`, `read` in the same table have none either; on these sheets none of them hooks, but look there first when a hand hangs.
 B. **[should] A hand that touches the face lands 3 to 5 cm off** in the town's view (Jamie's glasses, Halla's lips, Wren's left hand).
 C. **[should] Held gestures without a second beat** (`flex`, `cheer`).
+
+# Group C, the townsfolk, and Vane
+
+Seen: `court8/keepers/npc_captain`, `court8/pages/page1` to `page8` once, six single sheets (Finn, Maeve, Dain, Grinner, Ulf, Ilse), suspicious moments enlarged. Pictures only, nothing measured, three pictures a second: a boot that slides between two of them I would not see. The bench shows no tools: whether Dain's and Greta's mallets lie in the fist is not judged here.
+
+### npc_captain (Vane): 8 APPROVE
+Works: the [must] of group B is CURED where it counted: in `point` the back of the hand continues the forearm in every picture, he bends over the table from the hips, and the arm then goes out across the map in one arc (row 3, pictures 4 to 12). At phone size it reads as a man with a map. `brow`, folded arms and `sad` stand as before.
+1. [should] My second measure, fingertips lowest and foremost, is NOT met: with `fingR`, `tipR` at 0 the fingers keep the curl they were modelled with and lie across the hand (row 4, pictures 13 to 16, row 5, 1 to 3). Not seen at 120 pixels, seen in a close view → bend them open beyond 0, the other way, until they continue the palm.
+
+### folk_* (47 people): 8 APPROVE as a whole, four persons excepted
+Works: the town stands, greets and listens like people with weight. The proud spare their arms, the children throw theirs, the seated stay seated, and packs and cloaks go with the back.
+The one [must] of round 33 (boots tread in `waveR`, `cap`, `sag`): CURED in the pictures. Finn, Ulf and Dain enlarged, Bjorn, Greta, Aldric, Edric, Brina, Nell, Rowena, Marta, Bess, Isolde and Quill on the pages: both boots in the same place through the whole greeting. Marta's `hail` and her neighbours' have a bent elbow and an open hand. Odo's `point` is not on his sheet: not seen, taken over from Vane.
+
+Below 8, each with one [must]:
+1. **Ilse: 7.5** [must] `light` (`tell` pictures 8 to 13, `idle` row 4 pictures 2 to 8): the raised hand is folded over at the wrist by about 80 degrees, fingers hanging down, beside the hood, for 1.8 s: a swan's neck, and it is in the outline. She should hold a crystal to the light → `hR` along the forearm (within 20 degrees) in the held keys, thumb and fingers up and closed round a stone; if `touch` turns the wrist there, limit it to 25 degrees; at 1.0 s turn the forearm 20 degrees and back.
+2. **Finn: 7.5** [must] `sweep`, his only everyday act (row 3 pictures 4 to 10): no broom, and the hands do not hold one: the right hangs open at the thigh, the left lies palm up at the belt, and they come together and part with every stroke → a broom (`way_broom` exists) in both fists 35 cm apart, that distance fixed through the loop, `fingR/L` closed, stroke from the hips.
+3. **Nell: 7.5** [must] `chop` (row 3 pictures 7 to 14): she chops with an empty open hand, palm up at the top of the stroke → a knife in the right (`TOOLS`), fist closed, wrist in line with the forearm, blade down at .52; the left flat on the board.
+4. **Ferris: 7.5** [must] `fish`, his only everyday act (row 4 pictures 1 to 8): two loose hands before the belt, no rod, eight pictures nearly alike → a rod in both fists, right behind left by 30 cm, tip rising 15 degrees once in the loop and sinking slower. If 2 to 4 get no tool, give them another act: an empty hand that works is the fault, not the missing prop as such.
+
+[should], nobody falls for these:
+5. STILL **Maeve** `hail`: up from the knee in .9 s in armour, the hand at her face already @.3 → 1.4 s, hand held back until .8.
+6. `oh` of the children (Finn, Grinner, row 2 picture 10 and 14): both hands before the face for one picture → 10 cm lower, wider apart.
+7. **Finn** `jig` into `sweep`: out of a deep squat and turned to the front in .6 s, both boots with him → end `jig` standing before the next begins.
+8. **Ulf** `lift`: the arms come up with nothing on them and the back hardly pays → hips 10 cm back as the hands rise, or a sack.
+9. `cheer` (Bess, Pip, Greener): both arms up 1.5 to 1.8 s, one picture → two pumps.
+
+Across: hands without a job. What is left is at the wrist or in the palm: a held hand without `hR` (Ilse), a tool's motion without a tool (Finn, Nell, Ferris, Ulf).

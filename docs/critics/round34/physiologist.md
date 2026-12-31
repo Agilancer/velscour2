@@ -73,3 +73,28 @@ Still the freest mover: in `cheer` both arms are overhead with shoulders and rib
 
 ### npc_chorus (Halla): 8.5 APPROVE
 She sings over planted feet now, the trunk turning and the breast open; `bar` is a conductor's arm, from the shoulder with a soft elbow; `sag*.35` is restrained. [should] side | `hush` @ 0.77-2.17: the finger stands about 8 to 10 cm ahead of the lips and, from the front, beside them -> 6 to 8 cm back and 3 cm in.
+
+## Group C, the townsfolk
+
+### The 47 as a whole: 8.1 APPROVE (four persons excepted, below)
+Seen: the eight pages, and large Finn, Ilse, Halric, Rowan, Quill and Bjorn. One view from the front at an angle, a picture every 0.3 s: no side, back or top view, and what happens between two pictures is not shown. The maker's `manner.mjs` and `bounds.mjs` were not run by me.
+
+**The [must]s of round 33**
+1. Finn, torn lower leg: **cured where it is shown.** In "glad" (row 2, pictures 13 to 16, row 3, pictures 1 to 4) shin, shaft and cuff are whole at every bend of the knee and the boot sits under the shin. `kick` is not named on the sheet and there is no side view: not confirmed there.
+2. Thirty-three people treading on the spot: **cured in the pictures.** The boots stand in the same place through hail, tell, hear and idle in all of them. Finn's dance and Rowan's wider stance in "hear" are steps with a reason. A glide shorter than 0.3 s would not show here.
+The two [should]s: Halric's head no longer sinks into the fur, cured. Ilse's wrist is not cured, see below.
+
+**What is right.** No shoulder looks out of its socket and no elbow or knee goes the wrong way. The raised hands (Finn, Bess, Ulf, Rowena, Mira) have a bent elbow and a soft wrist now. In the salutes (Elsabet, Cassius) the elbow stands a little ahead of the shoulder. Whoever sits stays on both hips. The old (Agatha, Agnes, Quill) bow over feet that stay. Bjorn, Nell, Marta and Ottilie keep their packs over their heels.
+
+**Below 8, each REJECT until cured**
+1. **Ilse 7.6** [must] front | "tell", row 1, pictures 9 to 14, and "idle", row 4, pictures 2 to 7: the right hand hangs hooked from an upright forearm above the hood, wrist bent about 50 to 60, for nearly 2 s; again in "ask" and "no". No tear, but a cramp of the forearm, and it reads as a claw -> wrist 15 at most, hand 15 cm lower (at the cheek), hold 0.8 s.
+2. **Halric 7.7** [must] front | "tell" into "hear", row 1, picture 11 to row 2, picture 4: the arms go up to shoulder height and down again about four times in 2.7 s, 0.3 s each way, under a heavy cloak. The shoulder could do it; nobody tells a story so -> two beats, 0.6 s up and 0.6 s down, upper arm 55 at most, the trunk 0.1 s ahead of it.
+3. **Bramble 7.7** [must] front | "listen", row 3, picture 15 to row 4, picture 4: trunk and neck together hang about 45 forwards and aside, head at the height of the shoulder, for about 1.8 s, with no hand on knee or stick. An old back does not hold that (seen on the page only) -> trunk 20 less, neck 10 aside, the free hand on the thigh.
+4. **Maeve 7.8** [must] front | "kneel", row 3, pictures 6 to 8, and row 4, pictures 13 to 14: from standing to the knee in 0.6 s or less, so the kneecap strikes the stone. I passed her in round 33 for the way she rises, which is still sound -> 1.1 s down, trunk 15 forwards, the hips slowing over the last 10 cm; 0.9 s up.
+
+**[should], they pass as they are**
+- Rowan (8.0), Brina, Odo, Marta, Isolde | the wide "ask": both arms from hanging to shoulder height within 0.3 to 0.6 s, trunk up to 25 to 30 aside in Rowan -> 0.6 s, trunk 15, upper arm 60.
+- Quill (8.0) | "tell", row 1, picture 12 to row 2, picture 1: elbow almost at shoulder height, forearm hanging, held 1.8 s; that pinches the tendon under the shoulder roof -> elbow 25 lower.
+- Dain, Greta | `chip`, `hammer2`: the arm shoots from the waist to overhead within 0.3 s and the trunk does not help -> 0.5 s up, trunk 10 back first.
+- Bjorn (8.0) | "glad", row 2, picture 16 to row 3, picture 1: bows about 35 under the pack until it rides over his head -> 20.
+- Pip | "glad", arms overhead: the cloak hides both shoulders; whether they rise with the arms cannot be seen here.

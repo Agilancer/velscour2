@@ -18,7 +18,7 @@ export const FOES = foes({
 export const moves = people({
   v_azimuth_keeper: { gait: 'burden', idle: 'crouch', R: 'low', atk: 'chop', atk2: 'bash', cast: 'slam', weight: 2, feel: 'iron', skirt: 1, hurts: 'guard' },
   v_azimuth_echo: { gait: 'stride', idle: 'watch', R: 'staff', L: 'book', atk: 'sweep', atk2: 'thrust', cast: 'raise', weight: 1, feel: 'calm', skirt: 1, boss: 1, rise: 'throne', hurts: 'stiff' },
-}, quick({ v_azimuth_golem: roller({ like: 'wheel', temper: 'heavy', speed: 3.4, atk: 'ram', atk2: 'spin', cast: 'shake' }), v_azimuth_mantis: crawler({ like: 'spider', temper: 'twitchy', speed: 4.2, atk: 'stab', atk2: 'pounce', cast: 'drum' }) }));
+}, quick({ v_azimuth_golem: roller({ like: 'wheel', temper: 'heavy', speed: 3.4, atk: 'ram', atk2: 'spin', cast: 'shake' }), v_azimuth_mantis: crawler({ like: 'spider', temper: 'twitchy', speed: 4.2, atk: 'stab', atk2: 'pounce', cast: 'drum', lies: { give: { chest: [70, 40], head: [50, 50] } } }) }));
 export const VOICES = voices({ azimuth_keeper: 'man deep hollow metal', azimuth_golem: 'engine low clean glass', azimuth_mantis: 'insect quick dry metal', azimuth_echo: 'ghost old slow bell metal' });
 /** The red point: it goes where the hero goes, a step late, and everybody here looks at it and not at him. */
 const point = (R, dt) => { const { G } = R, h = G.hero, m = R.red ||= G.fx.m.add({ type: M.ring, x: h.x, z: h.z, y: .075, r: .34, c: [2.6, .30, .16], a: .8, life: 0 }); if (!m) return; const k = 1 - Math.exp(-dt * 5); m.x += (h.x - m.x) * k; m.z += (h.z - m.z) * k; m.r = .34 + .05 * Math.sin(G.t * 6); };

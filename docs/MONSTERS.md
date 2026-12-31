@@ -14,13 +14,25 @@ The running page of one job. Whoever goes on with it reads this first, and write
 
 | Group | How many | In the game | Critics | Next |
 |---|---|---|---|---|
-| 1. Bodies from the Tripo Studio | 46 | yes, since the first pull request | rounds 34 to 36: 8 approved by all three, 38 sent back | cures under way, then judged again |
-| 2. The walking dead | 41 | yes, since the first pull request | rounds 37 to 39: 2 approved by all three, 39 sent back | cures under way, then judged again |
+| 1. Bodies from the Tripo Studio | 46 | yes | rounds 34 to 36 and 43: **21 approved by all three**. Of the 16 with two legs three are left: cinderhand (splinters at the hem), minotaur (new fall, not looked at), liar (the lantern needs a bone of its own, as Black Tom's censer has). 14 of the beasts are cured and wait for their second look | judge the 14; then the 8 beasts named below |
+| 2. The walking dead | 41 | yes | rounds 37 to 41: **21 approved by all three**, 20 sent back. Those 20 have been cured once more and are before the critics (round 44) | read round 44 |
 | 3. Variants on bodies of group 1 | 9 | no, recipes stand in `tools/tripo/bodies.py` (`like=`) | not judged | after group 1, because they share its bodies |
-| 4. The rest of `bm` | about 150 | no | not judged | see below |
+| 4a. The war bands (`bm`: goblins, kobolds, goat-men) | 17 | yes, `src/lands/war_bands`, bodies `tools/borrow/bandbook.py` | round 42: 3 approved by all three (burner, standard, nightram), 14 sent back and cured the same day: shields on the right side of the arm, blows with the hand that holds the weapon, teeth that lie on the neck | judge the 14 again |
+| 4b. The household (`bm`: the court) | 21 | yes, `src/lands/household`, bodies `tools/borrow/housebook.py` | not judged | sheets, then a round |
+| 4c. The rest of `bm` | about 110 | no | not judged | see below |
 | 5. The rest of `velscourtactics` | about 85, to be counted | no | not judged | after group 4 |
 
-Approved by all three so far: `v_heart_hart`, `v_hedge_lion`, `v_hexen_cat`, `v_sluice_beaver`, `v_tom_dog`, `v_wood_thornback`, `v_cove_crab`, `v_hunt_tick`; `dead_cinder`, `dead_drowner`. **All the others stand in the game although the critics sent them back.** They are better than what they replaced, but they are not finished, and nobody is to call them so. Every verdict, word for word: `docs/critics/round34` to `round39`.
+**Approved by all three so far (45):** `v_buoy_eater`, `v_char_golem`, `v_court_knight`, `v_heart_warden`, `v_heart_witch`, `v_keel_marrow`, `v_king_hollow`, `v_mercy_tallyman`, `v_moth_archbishop`, `v_root_mole`, `v_root_sexton`, `v_tom_black`, `v_wood_horned`; `band_burner`, `band_standard`, `band_nightram`; `v_heart_hart`, `v_hedge_lion`, `v_hexen_cat`, `v_sluice_beaver`, `v_tom_dog`, `v_wood_thornback`, `v_cove_crab`, `v_hunt_tick`; `dead_` barrowman, bearer, butcher, caller, cinder, digger, driftling, drowner, fork, glutton, gnawer, groom, hatchet, husk, legless, miller, rimewalker, sergeant, shambler, sleeper, tuesday. **All the others stand in the game although the critics sent them back or have not seen them.** They are better than what they replaced, but they are not finished, and nobody is to call them so. Every verdict, word for word: `docs/critics/round34` onwards.
+
+**What is still open on the twenty dead** (cured, not looked at again): abbess (bars between the shins), buoyed (rope, hand), dryking (fingers round the haft: not touched), icicle (ice without a picture now), leechmother (skirt when she lies), lid, lurker, smelter (new words), noose (rope hangs), nurse (cap, colours), open (face), potter (heads smaller), purser (hat, trouser leg), shroud (hem, splinters), slagback (hand on the pick: not touched), stoker (boot), tallow (flames), webbed (silk lies on the skin), wednesday (mushrooms), wife (veil, roses).
+
+**Beasts of group 1 that are not ready:** wisp_toad (tongue not seen in his deed), chitin_emperor (stays a dome when he dies), azimuth_mantis (does not lie on its side), grate_gnawer (tail stands up in rise and fall), hunt_calf (elbow over the back, sinks when it rises), cure_cow (barrel in the floor when it rises), court_hound (eye hollows lost in the veil), trial_alpha (pale; glow of the eyes not looked at from afar). Sisters that share a body and were not built again: gulch_jackal, ebb_jackal, lapis_ear, trial_wolf, erg_king, khep_khepra, abbey_mule, char_hen (erg_king and khep_khepra fail with "the sheet is too small").
+
+**Known at the root, not cured:** the word `stab` in `src/anim/quickfolk.js` is dealt a punch of the left hand, `bash` one of the right hand although the shield is on the left, `stomp` counts before the boot is down. The bands and the household say it in full instead (`'hopb+~jab@.42'`, `'thump+~hook@.54'`, `'thump+quake@.8'`); whoever changes the words themselves must look at everybody who uses them again (round 42, animator).
+
+## Guests: how people without a land get into the game
+
+`src/lands/bring.js`: `COMERS` names the three kinds (`walking_dead`, `war_bands`, `household`). Each has a `guests.js` that says for every land which parties may be there, a `foes.js` (deeds, names, words for moves, voices) and an `index.js`. On a visit at most two parties come, however many kinds could, because every body costs a phone memory; the seed chooses. The next family of `bm`: a book beside `tools/borrow/housebook.py`, a folder like `src/lands/household`, one line in `LATER`, one in `COMERS`, one in `tools/bestiary.mjs`.
 
 ## What the zombies' critics want, and what is being done
 
@@ -44,6 +56,6 @@ Blender is on this machine only as a Python module (`/opt/bl/venv/bin/python`, `
 
 ## Group 4, `bm`: what is known
 
-150 of its bodies are fit for use and not yet in this game; 80 have 65 bones, most of the rest 45 to 60. Dragons have 109 to 115 bones at 57,000 triangles and must be thinned to 21,000 (foes) or 27,000 (guardians). Left out for good: `zombie_boy_*`, `zombie_girl_*`. Order: dragons and dragonlings, harpies, goatmen, goblins, kobolds, night demons, worms, werebat, spiders, the possessed and the plague knights, necromancers, mannequins; then the court, the dawn, the bosses of legend and the single ones. The sister repositories are only read, never written to.
+150 of its bodies were fit for use and not in this game; 38 are in now (17 war bands, 21 household); 80 have 65 bones, most of the rest 45 to 60. Dragons have 109 to 115 bones at 57,000 triangles and must be thinned to 21,000 (foes) or 27,000 (guardians). Left out for good: `zombie_boy_*`, `zombie_girl_*`. Next: `dawn_*` (walks out of the box like the court did), `legend_*` (guardians), knights and necromancers (standing with arms out, like the dead), night demons, mannequins, then what has no human skeleton: worms, spiders, werebat, harpies, dragons. The sister repositories are only read, never written to.
 
-**Room:** the public page may weigh 1 GB. Possible without loss: ambience at a lower rate (18 MB, tried, not yet in), `docs` and `tools` off the public page (44 MB, needs a setting of the repository: ask the owner). The soundtrack is not touched without asking.
+**Room:** the public page may weigh 1 GB. Possible without loss: ambience at a lower rate (18 MB, done), `docs` and `tools` off the public page (44 MB, needs a setting of the repository: ask the owner). The soundtrack is not touched without asking.

@@ -2816,6 +2816,16 @@ One contact sheet of concept images. usage: sheet.py out.png name:stage [name:st
 
 ## Making: from the sister games (`tools/borrow`)
 
+### `tools/borrow/bandbook.py`
+
+```text
+The war bands: goblins, kobolds and goat-men, made over from the bodies of the sister game (free, theirs and ours have the same owner). Recipes as in monsters.py and deadbook.py; what they do and how they go: src/lands/war_bands/foes.js.
+A goblin is a head and two hands with something between them that is not to be trusted; a kobold is a candle with teeth; a goat-man is a head taller than you and has been to church, once, from the outside.
+No green like a frog and no red like a toy: moss, liver, rust. Everyone carries something of their own (props/band_*, tools/blend/war_bands.py), and that is what one knows them by at phone size.
+
+    . tools/meshy/env.sh; $PY tools/borrow/bandbook.py [name ...] [--out DIR] [--jobs 3]
+```
+
 ### `tools/borrow/bellmfolk.py`
 
 ```text
@@ -2843,6 +2853,14 @@ swap ({what the pass takes it for: what it is}), zones ([(material, from, to (sh
 What was taken from the sister game for each land, and what was done to it (tools/borrow/monsters.py). Names and lore: docs/BESTIARY.md; numbers: src/data/foes.js.
 ```
 
+### `tools/borrow/crumbs.py`
+
+```text
+Crumbs: small pieces of a skin that hang on nothing. A body made by a machine is full of them (the tip of a rag, a splinter of a buckle), and as soon as somebody moves they fly along beside him.
+    $PY tools/borrow/crumbs.py [name ...]      says which bodies have pieces in the air, how far from the body and how large (no name: every walking dead)
+In a book: crumbs.gone(V, F, W, own) leaves out what stands in the air and hangs the rest, whole, on the spot of the body it touches.
+```
+
 ### `tools/borrow/deadbook.py`
 
 ```text
@@ -2854,6 +2872,10 @@ Everyone has an outline of their own (what they carry off with them, what is mis
 More words than monsters.py has:
 off    [(bone, share, side of the stump's bone in metres)]: the limb ends at this share of the bone's length; what hung on it is gone, a stump of meat with the bone in it stays. 'waist' cuts him in half
 old    is .85 unless said otherwise: what they lost, they lost long ago
+on     [(bone, stroke)]: a stroke of tools/tripo/touch.py whose places are counted from that bone, in metres of a man 1.8 tall. z may be 'f' or 'b': there where the skin is, seen from in front or from behind
+split  1: no rag of the hem hangs on both legs (it would be drawn out into a bar at every step)
+lash   [(bone, metres above it, tilt fore and aft, tilt to the side)]: a rope round him and what he carries; silk=1: silk, and a fifth number says how wide the band is
+props/ what they carry and what names them; made by tools/blend/walking_dead.py
 ```
 
 ### `tools/borrow/finish.py`
@@ -2883,6 +2905,15 @@ have turned, so nothing has to be stood up anew. Turned round the vertical when 
 The ground of the Forsaken Wilds, mixed from surfaces our sister game already has: nothing bought. Same sheets as tools/meshy/grounds.py makes (c: colour + height; n: normal xy, roughness, occlusion).
 
     . tools/meshy/env.sh; $PY tools/borrow/heath.py [heath fen track]
+```
+
+### `tools/borrow/housebook.py`
+
+```text
+The household: whoever kept a great house running and has not been told that it is over. Made over from the court of the sister game (free, theirs and ours have the same owner). Recipes as in monsters.py and deadbook.py; what they do and how they go: src/lands/household/foes.js.
+Their outlines were good already: a picture frame for a face, a lamp for a head, a crown on a cook. What they get here is the game's own paint (nothing blue as a toy, nothing yellow as butter), a tool of their trade in the hand and what it has done to them.
+
+    . tools/meshy/env.sh; $PY tools/borrow/housebook.py [name ...] [--out DIR] [--jobs 3]
 ```
 
 ### `tools/borrow/look.html`
@@ -3760,6 +3791,8 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/tiles.py`
 - `tools/blend/trial.py`
 - `tools/blend/trial_glades.py`
+- `tools/blend/walking_dead.py`
+- `tools/blend/war_bands.py`
 - `tools/blend/wayside.py`
 - `tools/blend/wear.py`
 - `tools/blend/widows_canopy.py`
@@ -3779,6 +3812,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/trial/lands.js`
 - `tools/trial/places.js`
 - `tools/tripo/bake.py`
+- `tools/tripo/beastthings.py`
 - `tools/tripo/bodies.py`
 - `tools/tripo/chart.py`
 - `tools/tripo/into.py`

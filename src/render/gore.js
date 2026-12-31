@@ -30,6 +30,7 @@ export class Gore {
   /** Spill some: centre, width and length in metres, turn, tile, 0..1. */
   splat(x, z, w, l = w, turn = Math.random() * 6.28, tile = 0, k = 1) {
     // Queue the instances directly in the two upload buffers, including copies over the edges of the map.
+    if (this.asleep && (this.spills >= 400 || this.count > CAP - 4)) this.spills = this.count = 0;      // the card is shut (stage.close): the newest blood is what lies there when somebody looks again
     if (this.spills >= 400 || this.count >= CAP) return; this.spills++;
     const r = Math.max(w, l) * .72, u = x - Math.floor(x / SPAN) * SPAN, v = z - Math.floor(z / SPAN) * SPAN;
     const dx = u < r ? SPAN : u > SPAN - r ? -SPAN : 0, dz = v < r ? SPAN : v > SPAN - r ? -SPAN : 0;

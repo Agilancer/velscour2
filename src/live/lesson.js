@@ -43,6 +43,8 @@ export class Lesson {
   /** Does a finger there come down on one of the rings of the sweep? */
   rings(x, y) { return this.on?.k === 'sweep' && this.on.L.some((p) => { const q = this.spot(p); return q && hyp(q.x - x, q.y - y) < q.r + 14; }); }
   /** While something is being shown, whoever is on Auto stands still for it: a hand never points at what runs away. */
+  /** The game goes on while it is minimized: nobody would see the lesson, and it would count as shown. */
+  get unseen() { return !!globalThis.document?.hidden; }
   get holds() { return (!!this.on || this.breath > 0) && !!this.G.hero.save.auto; }
   /** Does something stand between it and the eye, a pillar, a cart, a wall? A ring round what nobody can see teaches nothing. Things keep their places, so it is asked once in five seconds. */
   hid(p) {
@@ -64,7 +66,7 @@ export class Lesson {
   fit(k, at, L) { if (k === 'sweep') return this.row(null, at, L); const h = at || this.G.hero, p = this.near(9, at, L).find((p) => this.plain(p) && !this.hid(p) && hyp(p.x - h.x, p.z - h.z) > 1.8 && this.spot(p, at)?.r >= this.least + (innerWidth < innerHeight ? 1 : 0) && this.row(p, at, L)); return p ? [p] : null; }
   /** Nothing else is to be done and it is not learned yet: the hero on Auto takes the few steps to where it can be shown, never round a corner. A place, or null. */
   way(dt) {
-    const G = this.G, h = G.hero, k = this.next, W = this.goal, st = G.stage, A = this.S; if (!k || this.on || this.wait > 3 || G.party?.guest || this.trips > 5 || h.fought < 1.5 || !this.calm(9)) return null;
+    const G = this.G, h = G.hero, k = this.next, W = this.goal, st = G.stage, A = this.S; if (!k || this.on || this.unseen || this.wait > 3 || G.party?.guest || this.trips > 5 || h.fought < 1.5 || !this.calm(9)) return null;
     if (W) { if (W.k === k && (W.t += dt) < 6 && hyp(W.x - h.x, W.z - h.z) > .5) return W; this.goal = null; this.seek = 4; if (W.t < 6) { this.breath = 1.5 + Math.max(0, 3 - G.t); this.wait = .12; } return null; }          // been there: stand and look; or no way through, and on with the day
     if ((this.seek -= dt) > 0) return null; this.seek = .5; const L = this.near(14).filter((p) => this.ripe(p) && !this.hid(p)).slice(0, 12); if (L.length < (k === 'tap' ? 3 : 2)) return null; st.screen(st.at.x, 0, st.at.z, A); const x0 = A.x, y0 = A.y; /* what the eye follows: there the hero comes to rest, however far it has run ahead just now */ let v = 12;
     for (const p of L.slice(0, 7)) for (let a = 0; a < 8; a++) { const s = { k, t: 0, x: p.x + Math.sin(a * Math.PI / 4) * 2.8, z: p.z + Math.cos(a * Math.PI / 4) * 2.8 }, d = hyp(s.x - h.x, s.z - h.z); if (d >= v || !G.nav.ok(s.x, s.z) || !G.nav.clear(h.x, h.z, s.x, s.z)) continue; st.screen(s.x, 0, s.z, A); s.dx = x0 - A.x; s.dy = y0 - A.y; s.x0 = x0; s.y0 = y0; if (this.fit(k, s, L)) { v = d; this.goal = s; } } if (this.goal) this.trips++; return this.goal;
@@ -75,7 +77,7 @@ export class Lesson {
   }
   update(dt) {
     const G = this.G, h = G.hero; if (!G.live || !h || G.party?.guest) return; if (this.on) { const o = this.on, V = G.vigil; o.t += dt; V.arrivals.next = Math.max(V.arrivals.next, 6); V.vermin.next = Math.max(V.vermin.next, 3); o.L = o.L.filter((p) => !p.gone); const why = o.t > 7 ? 'time' : o.L.length < (o.k === 'sweep' ? 2 : 1) ? 'broken' : !this.calm(5, true) || (o.t > .3 && h.fought < .3) || (o.t > .3 && h.save.auto && hyp(h.vx || 0, h.vz || 0) > 1.5) ? 'company' : o.t > .4 && !this.shows(o) ? 'out of sight' : null; if (why) { this.end(why); this.wait = why === 'time' ? 40 : why === 'out of sight' ? .4 : 3; /* who only watches is left in peace for a while */ if (why !== 'time' && o.t < 2.5) this.told[o.k === 'tap' ? 'showTap' : 'showSweep']--; } return; }
-    if (this.breath > 0 && ((this.breath -= dt) < 0 || !this.calm(6, true))) this.breath = 0; if ((this.wait -= dt) < 0) { this.wait = .25; const k = !G.town && G.t > 3 && this.next; if (k && this.calm(9)) this.start(k); }
+    if (this.breath > 0 && ((this.breath -= dt) < 0 || !this.calm(6, true))) this.breath = 0; if ((this.wait -= dt) < 0) { this.wait = .25; const k = !G.town && G.t > 3 && !this.unseen && this.next; if (k && this.calm(9)) this.start(k); }
     if ((this.glintT -= dt) < 0) { this.glintT = rnd(.5, 1.1); if (G.vigil.busy9) return; const L = this.near(9); if (!L.length) return; const p = L[(Math.random() * Math.min(9, L.length)) | 0], [, , r, H] = this.w.kinOf(p), s = p.s || 1; G.fx.p.one({ x: p.x + rnd(-.3, .5) * r * s, y: (p.y || 0) + H * s * rnd(.7, 1), z: p.z + rnd(-.3, .5) * r * s, s: .05, s1: .34, c: [2.6, 2.0, 1.1], a: .95, life: .42, t: T.flare, add: 1, weak: true }); }
   }
   // ------------------------------------------------------------------------------------------- over the picture

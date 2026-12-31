@@ -1,6 +1,6 @@
 // The stage: renderer, camera, moon, sky light, and everything that is drawn whatever the area. The game talks to `stage.fx`, `.lights`, `.gore`, `.post`.
 import * as THREE from 'three';
-import { bitmap } from '../core/glb.js';
+import { bitmap, lean, feed, relit, PICTURES } from '../core/glb.js';
 import { WORLD, surface } from './surface.js';
 import { Lights } from './lights.js';
 import { BONES, earlyBones } from './bones.js';
@@ -32,7 +32,7 @@ export function guessQuality(slow, rung = 'mid') { const phone = mobile(), weak 
 
 const image = (url) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(url)); i.src = url; });
 export async function texture(url, { srgb = false, aniso = 4, repeat = true, max = 0 } = {}) {
-  const b = await bitmap(await (await fetch(url)).blob(), max), t = new THREE.Texture(b); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = aniso; t.needsUpdate = true; return t;
+  const blob = await (await fetch(url)).blob(), b = await bitmap(blob, max), t = new THREE.Texture(b); t.flipY = false; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = aniso; t.needsUpdate = true; return lean(t, () => bitmap(blob, max));      // lean: under WebGL2 the unpacked picture is let go once it lies on the card (core/glb.js, PICTURES)
 }
 function noiseTexture(n = 256) {
   let s = 12345; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, d = new Uint8Array(n * n * 4), lay = (p) => { const g = Float32Array.from({ length: p * p }, r); return (x, y) => { x *= p / n; y *= p / n; const a = x | 0, b = y | 0, u = x - a, v = y - b, e = u * u * (3 - 2 * u), f = v * v * (3 - 2 * v), q = (i, j) => g[(j % p) * p + (i % p)]; return lerp(lerp(q(a, b), q(a + 1, b), e), lerp(q(a, b + 1), q(a + 1, b + 1), e), f); }; };
@@ -71,12 +71,15 @@ export class Stage {
     // A phone's card shades a tile at a time: extra samples in the picture must all be kept and read back by the mist, the lines and the grade, which costs it more than the
     // pixels themselves. So a phone draws one sample a pixel, the grade smooths the edges (post.js, AA), and what is saved goes into a larger picture: PHONE below.
     if (this.phone) this.Q = { ...this.Q, ...PHONE[this.Q.name] };
-    const Q = this.Q, R = this.R = GPU.on && GPU.R.domElement === canvas ? GPU.R : new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); this.gpu = !!R.isWebGPURenderer; R.setPixelRatio(1); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.info.autoReset = false; earlyBones(R); BONES.late = /[?&]bones=late/.test(globalThis.location?.search || '');      /* bones.js: no skeleton is written in the middle of the scene */
+    const Q = this.Q, R = this.R = GPU.on && GPU.R.domElement === canvas ? GPU.R : new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false }); this.gpu = !!R.isWebGPURenderer; PICTURES.on = !this.gpu; R.setPixelRatio(1); R.toneMapping = THREE.NoToneMapping; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.info.autoReset = false; earlyBones(R); BONES.late = /[?&]bones=late/.test(globalThis.location?.search || '');      /* bones.js: no skeleton is written in the middle of the scene */
     surface.gridTex = Q.grid; this.S = new THREE.Scene(); this.C = new THREE.PerspectiveCamera(27, 1, 3, 90); this.yaw = Math.PI / 4; this.pitch = .90; this.zoom = 1; this.at = new THREE.Vector3(); this.shake = 0; this.kick = new THREE.Vector3(); this.t = 0; this.hurt = 0; this.slow = 1; this.aim = new THREE.Vector3(); this.punch = 0;
     this.sight = new Sight(); WORLD.tNoise.value = noiseTexture(); this.lights = new Lights(Q.grid); if (GPU.has('cast') && GPU.has('cluster') && !(this.phone && Q.name === 'low')) this.cast = new GPU.Cast(this);      /* a phone at low: three depth passes, each loaded back into the tiles, for one lamp's shadow are not worth it there */ this.post = new Post(R, Q); this.post.stage = this;
     const moon = this.moon = new THREE.DirectionalLight('#9db8ff', 1.5); moon.castShadow = true; moon.shadow.mapSize.set(Q.shadow, Q.shadow); const c = moon.shadow.camera; c.near = 1; c.far = 60; c.left = c.bottom = -17; c.right = c.top = 17; moon.shadow.bias = -.0006; moon.shadow.normalBias = .03; moon.shadow.radius = 2.4; moon.shadow.getFrustum().flat = true; this.rise = 0; this.was = new THREE.Vector3(1e9, 0, 0); this.S.add(moon, moon.target); this.moonDir = new THREE.Vector3(-.45, .8, -.28).normalize();
     this.hemi = new THREE.HemisphereLight('#37456a', '#1a1210', .55); this.S.add(this.hemi); this.S.matrixWorldAutoUpdate = true;
+    // A phone that is turned sends several sizes one after the other, and each one built every picture of the chain anew while the old ones had not yet left the card. So a phone waits until the size has
+    // stood still for a moment and builds once; until then the picture it has is stretched over the new shape (the turn hides that). A window on a desk follows at once, as before.
     addEventListener('resize', this.fit = () => {
+      if (this.phone) { const c = this.R.domElement; c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px'; clearTimeout(this.settling); this.settling = setTimeout(() => { this.settling = 0; this.size(); }, 160); return; }
       if (!this.resizing) this.resizing = requestAnimationFrame(() => { this.resizing = 0; this.size(); });
     });
     this.size();
@@ -103,9 +106,9 @@ export class Stage {
     this.dist = a >= 1 ? lerp(24, 21.5, clamp((a - 1) / .8)) : lerp(24, 32, clamp((1 - a) / .52));                          // upright phones stand further back, or there is no room left and right
   }
   /** The mood of an area: colours are css, numbers linear. */
-  mood(m) { this.mooded = this.full(m); if (this.lost) return; this.wear(this.mooded); this.sky(this.mooded); }
+  mood(m) { this.mooded = this.full(m); if (this.lost) return; this.wornMood = this.mooded; this.wear(this.mooded); this.sky(this.mooded); }
   /** Another mood for a while, over the one of the land; nothing: back to that. What metal mirrors is kept for both, so that going in and out costs nothing. */
-  aside(m) { this.asideMood = m; if (this.lost) return; if (m) { this.side ||= new Map(); const M = this.full(m), was = this.land = { rt: this.envRT, bg: this.S.background }; this.wear(M); const k = JSON.stringify(M); if (!this.side.has(k)) { this.envRT = null; this.sky(M); this.side.set(k, this.envRT); } this.envRT = was.rt; this.S.environment = this.side.get(k).texture; this.S.environmentIntensity = M.env; } else if (this.land) { this.wear(this.mooded); this.S.environment = this.land.rt.texture; this.S.environmentIntensity = this.mooded.env; this.land = null; } }
+  aside(m) { this.asideMood = m; if (this.lost) return; this.wornAside = m; if (m) { this.side ||= new Map(); const M = this.full(m), was = this.land = { rt: this.envRT, bg: this.S.background }; this.wear(M); const k = JSON.stringify(M); if (!this.side.has(k)) { this.envRT = null; this.sky(M); this.side.set(k, this.envRT); } this.envRT = was.rt; this.S.environment = this.side.get(k).texture; this.S.environmentIntensity = M.env; } else if (this.land) { this.wear(this.mooded); this.S.environment = this.land.rt.texture; this.S.environmentIntensity = this.mooded.env; this.land = null; } }
   full(m) {
     return { moon: '#9db8ff', moonK: 1.5, dir: [-.45, .8, -.28], sky: '#37456a', ground: '#1a1210', hemi: .55, env: .5, fog: [.016, .02, .034], low: [.05, .012, .01], mist: 1.6, thick: .16, deep: .12, far: 26, exp: 1, tint: [1.04, 1, .94], shade: [.92, .97, 1.08], sat: 1.12, con: 1.06, back: '#05060a', rim: [.10, .14, .26], wet: .35, heat: 0, blood: [.225, .007, .005], bloodK: 1, fill: 1, lift: [0, 0, 0], ...m };
   }
@@ -127,6 +130,25 @@ export class Stage {
     this.side?.clear(); this.envRT = this.land = null; if (!this.gpu) this.moon.shadow.map = null;
     this.pm?.dispose(); this.pm = null;
   }
+  /** WebGL2, when the context has come back and before anything is drawn: every picture that was let go once it lay on the old card is read from its file again and laid on the new one (core/glb.js, PICTURES). False: the context went once more meanwhile. */
+  /** A few pictures that nobody has seen yet go to the card (core/glb.js, feed): in every picture drawn, and by main.js while nothing is drawn (behind the title). */
+  feed(n = 2) { return this.gpu || this.lost ? 0 : feed(this.R, n); }
+  /** Nothing may be drawn or laid on the card: it is lost (`dark`), or a phone's page is hidden and leaves it alone (`shut`). Whoever wants the card asks this first. */
+  get lost() { return !!(this.dark || this.shut); }
+  set lost(v) { this.dark = v; }
+  /** The page is hidden and the game goes on (away.js). A phone's card is not touched until `reopen`: hidden pages may be forbidden to use it. WebGL2 only; elsewhere the card stays open and there is just no picture. */
+  close() { if (!this.phone || this.gpu) return; this.shut = PICTURES.shut = BONES.shut = true; if (this.gore) this.gore.asleep = true; }
+  /** Is there more to lay on the card than one picture's worth? */
+  get owes() { return PICTURES.owed.size > 0 || this.wornMood !== this.mooded; }
+  /** Somebody looks again: what came meanwhile goes to the card. False: the card itself was lost, or the page is hidden once more. */
+  async reopen() {
+    this.shut = PICTURES.shut = BONES.shut = false; if (this.gore) this.gore.asleep = false; if (this.dark) return false; const gl = this.R.getContext(), alive = () => !this.lost && !gl.isContextLost();
+    await relit((t) => this.R.initTexture(t), alive, PICTURES.owed); if (!alive()) return false;
+    if (this.mooded && (this.wornMood !== this.mooded || this.wornAside !== this.asideMood)) { for (const rt of this.side?.values() || []) rt.dispose(); this.side?.clear(); this.land = null; const aside = this.asideMood; this.mood(this.mooded); if (aside) this.aside(aside); else this.wornAside = aside; }
+    if (this.book && !this.book.painted) await this.book.restore(); if (!alive()) return false;
+    this.R.shadowMap.needsUpdate = this.moon.shadow.needsUpdate = true; this.size(); return true;
+  }
+  async relight() { if (this.gpu) return true; const gl = this.R.getContext(), alive = () => !gl.isContextLost(); await relit((t) => this.R.initTexture(t), alive); return alive(); }
   restoreContext() {
     this.lost = false;
     this.R.setRenderTarget(null);
@@ -151,7 +173,7 @@ export class Stage {
   }
   /** Move every light, stain and spark on by dt, without drawing. */
   age(dt) {
-    this.t += dt; if (this.gpu) GPU.rush = (this.aged = (this.aged || 0) + 1) > 3; WORLD.uTime.value = this.t % 1000; this.look(dt); this.lights.update(dt, this.at.x, this.at.z); this.gore.update(dt, (this.yard || this.at).x, (this.yard || this.at).z); const F = this.fx; F.p.update(dt); if (!this.hushed) { F.m.update(dt); F.b.update(dt); F.t.update(dt); F.f.update(dt); F.a.update(dt); F.s.update(dt); F.r.update(dt); } this.hurt *= Math.exp(-3.4 * dt);
+    this.t += dt; if (this.gpu) GPU.rush = (this.aged = (this.aged || 0) + 1) > 3; WORLD.uTime.value = this.t % 1000; this.look(dt); this.lights.update(dt, this.at.x, this.at.z); if (!this.lost) this.gore.update(dt, (this.yard || this.at).x, (this.yard || this.at).z); const F = this.fx; F.p.update(dt); if (!this.hushed) { F.m.update(dt); F.b.update(dt); F.t.update(dt); F.f.update(dt); F.a.update(dt); F.s.update(dt); F.r.update(dt); } this.hurt *= Math.exp(-3.4 * dt);
   }
   /** The deeds of the land stand still and out of the picture (the bag): a blessing follows the hero, and no flake of it may hang before what they wear. Dust and sparks go on. */
   hush(on) { if (!on === !this.hushed) return; this.hushed = on; const F = this.fx; for (const k of 'mbtasr') F[k].mesh.visible = !on; for (const s of F.f.sets.values()) s.m.visible = !on && s.n > 0; }
@@ -163,7 +185,7 @@ export class Stage {
     if (this.lost) return; if (this.gpu) { this.aged = 0; this.R.updateFrame(); this.R.soft = !!this.live; }      // live: the game runs by itself (main.js), and no picture waits for a shader (gpu/smooth.js)
     const auto = this.S.matrixWorldAutoUpdate; BONES.pass = ++BONES.n;
     try {
-      this.age(dt); const subject = this.subject || this.hero; if (subject) this.watch(subject.x, subject.y || 0, subject.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines);
+      this.feed(); this.age(dt); const subject = this.subject || this.hero; if (subject) this.watch(subject.x, subject.y || 0, subject.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines);
       if (this.cast) { this.S.updateMatrixWorld(); this.S.matrixWorldAutoUpdate = false; }      /* the lamps' shadows want everybody where they are now; three need not do it again */
       if (this.lights.cluster) (this.lampBatch ||= new LampBatch()).run(this.cast, this.lights.cluster, dt);
       else this.cast?.run(dt);

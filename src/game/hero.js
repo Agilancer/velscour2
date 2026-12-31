@@ -3,6 +3,8 @@ import { Unit } from './unit.js';
 import { CLASSES } from '../data/classes.js';
 import { SKILLS, range } from '../data/skills.js';
 import { fits, chest } from '../data/containers.js';
+import { worth } from '../data/items.js';
+import { breakDown } from './forge.js';
 import { xpFor, scarFor, TOP } from '../data/scale.js';
 import { sheet, blow, rankOf, costOf, waitOf, tune, gain } from './sheet.js';
 import { Powers } from './powers.js';
@@ -45,45 +47,58 @@ export class Hero extends Unit {
   spend() { spendOn(this.save); } loadout() { slotsFor(this.save); }
   learn(k) { if (!this.can(k)) return false; const s = this.save; s.pts--; s.ranks[k.id] = (s.ranks[k.id] || 0) + 1; if (s.ranks[k.id] === 1) { if (k.m.free && !s.basic) s.basic = k.id; else if (!k.m.free) { const i = s.slots.indexOf(null); if (i >= 0) s.slots[i] = k.id; } } this.G.hud?.dirty(); return true; }
   gain(xp) { const s = this.save; s.xp += Math.round(xp * this.o.xp); if (s.lvl >= TOP) { while (s.xp >= scarFor(s.scars)) { s.xp -= scarFor(s.scars); s.scars++; this.recalc(); this.G.scar?.(s.scars); } return; } let up = false; while (s.lvl < TOP && s.xp >= xpFor(s.lvl)) { s.xp -= xpFor(s.lvl); s.lvl++; s.pts += 1 + (s.lvl % 2 === 0 ? 1 : 0); up = true; } if (up) { if (s.autoSkills) { this.spend(); this.loadout(); } if (s.autoNails) drive(s); this.pow.read(); this.recalc(); this.hp = this.hpMax; this.mp = this.mpMax; this.G.levelUp(); } }
-  /** What is found goes into the bag. It is put on by the player, or on Auto in a town (live/folk.js, outfit). */
+  /** What is found goes into the bag. By hand the player puts it on. On Auto the hero puts on what is better where he picked it up, and what he wore goes into the bag; what only became better since is seen to in a town (live/folk.js, outfit). Gives back by what share it made him better, or false. */
   take(it) {
+    const s = this.save, old = s.gear[it.slot], v = s.auto && !old?.held ? this.better(it) : 0;
+    if (v > .01) { this.wear(it); if (old && old.id > 9) this.put(old); this.G.sound(/weapon|offhand/.test(it.slot) ? 'equip_weapon' : /ring|amulet/.test(it.slot) ? 'equip_ring' : 'equip_armour', this.x, this.z, .5); return v; }
+    this.put(it); return false;
+  }
+  /** Into the bag, the chest, or what waits to be claimed. */
+  put(it) {
     // Loot.take checks room before collecting world drops. Direct gifts
     // (including unique quest rewards) have no world drop to come back to.
     if (!this.stash(it)) {
       (this.save.awaiting ||= []).push(it);
       this.G.vigil?.note(it.name, 'Reward saved. Free a slot and claim it in Chests.', 'catch');
     }
-    return false;
   }
   /** By what share this would make the hero better. */
   better(it) { return gain(this.save, this.C, it, this.pow.P, buildOf(this.save)?.suits); }
-  /** Everything in the bag that is better goes on; again, until nothing is: one thing may make another worse. What was worn before goes into the bag. Gives back what is on now and was not. */
+  /** Everything in the bag that is better goes on; again, until nothing is: one thing may make another worse. What was worn before goes into the bag, and what the player holds on to (held) stays on. Gives back what is on now and was not. */
   wearBest() {
     const s = this.save, on = new Set();
     for (let i = 0; i < 24; i++) {
-      let b = null, v = .01; for (const it of s.bag) { const g = this.better(it); if (g > v) { v = g; b = it; } }
+      let b = null, v = .01; for (const it of s.bag) { if (s.gear[it.slot]?.held) continue; const g = this.better(it); if (g > v) { v = g; b = it; } }
       if (!b) break; const old = s.gear[b.slot]; this.wear(b); if (old && old.id > 9) s.bag.push(old); on.add(b);
     }
     return [...on].filter((it) => s.gear[it.slot] === it);
+  }
+  /** On Auto a full bag and a full chest never leave anything lying: the spare piece worth least is broken down on the spot, as a hand can do anywhere. Never what is locked, has a name or is better than what is worn, and not for those who want to keep their spare gear. */
+  makeRoom() {
+    const s = this.save; if (!s.auto || s.autoJunk === 'keep') return false;
+    let L = []; for (const it of s.bag.filter((q) => q.q < 5 && !q.kept).sort((a, b) => worth(a) - worth(b)).slice(0, 6)) { if (this.better(it) > .01) continue; L.push(it); if (breakDown(s, L)) L = []; if (fits(s, 'bag')) return true; }          // the first piece of a new metal takes the place it frees: then it is two or three
+    return false;
   }
   stash(it) {
     const s = this.save;
     if (fits(s, 'bag')) { s.bag.push(it); return 'bag'; }
     const box = s.personal ||= chest();
     if (fits(box, 'personal')) {
-      box.bag.push(it);
+      box.bag.push(it); if (s.auto) it.over = 1;
       this.G.vigil?.note(it.name, 'Bag full. Sent to your personal chest.', 'catch');
       return 'personal';
     }
     return null;
   }
-  wear(it) { this.save.gear[it.slot] = it; const i = this.save.bag.indexOf(it); if (i >= 0) this.save.bag.splice(i, 1); this.pow.read(); this.recalc(); if (it.suit || it.slot === 'weapon' || it.slot === 'offhand') { this.G.wardrobe.dress(this.skin || this.body, this.save.gear); if (this.G.fx) { const e = this.G.vfx; e.p.burst(this.x, 1, this.z, { n: 16, r: .5, v: [.4, 1.6], vy: [.4, 1.4], s: [.04, .10], c: [2.6, 2.1, 1.2], life: [.4, .9], t: 34 }); } } this.G.hud?.dirty(); }
+  /** What did not fit into the bag on Auto comes out of the chest again in a town, to be put on or sold. The bag may be too full until then: the shop is the first thing there. What the player laid into the chest stays there. */
+  unload() { const s = this.save, L = s.autoJunk === 'keep' ? [] : (s.personal?.bag || []).filter((it) => it.over && !it.kept); if (L.length) s.personal.bag = s.personal.bag.filter((it) => !L.includes(it)); for (const it of L) { delete it.over; s.bag.push(it); } return L.length; }
+  wear(it) { const was = this.save.gear[it.slot]; if (was && was !== it) delete was.held; delete it.over; this.save.gear[it.slot] = it; const i = this.save.bag.indexOf(it); if (i >= 0) this.save.bag.splice(i, 1); this.pow.read(); this.recalc(); if (it.suit || it.slot === 'weapon' || it.slot === 'offhand') { this.G.wardrobe.dress(this.skin || this.body, this.save.gear); if (this.G.fx) { const e = this.G.vfx; e.p.burst(this.x, 1, this.z, { n: 16, r: .5, v: [.4, 1.6], vy: [.4, 1.4], s: [.04, .10], c: [2.6, 2.1, 1.2], life: [.4, .9], t: 34 }); } } this.G.hud?.dirty(); }
   // ------------------------------------------------------------------------------------------- playing
   ready(k) { if (!k || (this.cds[k.id] || 0) > 0) return false; const F = this.pow.F, g = GROUP[k.kind]; if (F.has('silence') && g === 'word') return false; if (F.has('alone') && k.kind === 'summon') return false; return F.has('bloodmagic') ? this.hp > this.lifeCost(k) + this.hpMax * .12 : this.mp >= this.cost(k); }
   lifeCost(k) { return this.cost(k) / Math.max(1, this.mpMax) * this.hpMax * .16; }
   /** Use a skill now if possible. */
   use(k, x, z, target) {
-    if (!k || this.dead || this.busy > 0 || this.stun > 0 || !this.ready(k)) return false; const G = this.G, L = Math.max(1, this.rank(k)); if (this.pow.F.has('bloodmagic')) this.hp -= this.lifeCost(k); else this.mp -= this.cost(k); const cd = this.wait(k), q = this.way(k); if (cd) { this.cds[k.id] = cd; (this.cdm ||= {})[k.id] = cd; } this.busy = G.caster.start(this, q, L, x, z, target); this.vx *= .3; this.vz *= .3; this.S.cast?.(this, k, G); if (!k.m.free && this.S.per === 'cast') this.charge(1, k); this.fought = 0; this.pow.used(k, target, x, z); if (!this.controls) G.speaker?.cast(k); G.party?.cast(this, k, x, z, target); return true;
+    if (!k || this.dead || this.busy > 0 || this.stun > 0 || !this.ready(k)) return false; const G = this.G, L = Math.max(1, this.rank(k)); if (this.pow.F.has('bloodmagic')) this.hp -= this.lifeCost(k); else this.mp -= this.cost(k); const cd = this.wait(k), q = this.way(k); if (cd) { this.cds[k.id] = cd; (this.cdm ||= {})[k.id] = cd; } this.busy = G.caster.start(this, q, L, x, z, target); this.vx *= .3; this.vz *= .3; this.S.cast?.(this, k, G); if (!k.m.free && this.S.per === 'cast') this.charge(k.m.chant ? .25 : 1, k); this.fought = 0; this.pow.used(k, target, x, z); if (!this.controls) G.speaker?.cast(k); G.party?.cast(this, k, x, z, target); return true;
   }
   charge(n, k, x, z) { if (this.sig.busy) return; const f = (this.sigF || 0) + n * this.o.sig, whole = Math.floor(f + 1e-6); this.sigF = f - whole; this.sig.n = Math.min(this.S.need, this.sig.n + whole); if (k) this.S.mark?.(this, k); if (this.sig.n >= this.S.need && !this.sig.wait) { this.sig.wait = true; this.G.after(.35, () => { this.sig.wait = false; if (this.dead) return; const t = this.G.toughest(this, 10); if (!t && !this.S.any) return; this.sig.n = 0; this.G.vigil.emit('sig', {}); this.G.speaker?.say('signature'); signed(this, t); this.S.go(this, this.G, t || this); this.pow.fire('sig', { t, u: t, el: this.S.el, x: t?.x, z: t?.z }); }); } }
   ult() { if (this.smite < 100 || this.dead) return false; const G = this.G, t = G.crowd(this, 9) || this; this.smite = 0; this.busy = .9; this.safe = 1.2; { const C = signGesture(this.cls, 'great', greatOf(this.cls)), R = this.body.rig; if (C) { R.learn('great', C); R.play('great', { fade: .06 }); this.busy = Math.max(.9, C.dur * .9); } else R.play('raise', { fade: .06, speed: .9 }) || R.play('cast'); } this.face(t.x, t.z); G.party?.cast(this, null, t.x, t.z, t); G.ultimate(this, this.U, t); G.vigil.emit('ult', {}); G.speaker?.say('ultimate'); this.pow.fire('ult', { t, u: t, el: this.U.el, x: t.x, z: t.z }); return true; }
@@ -128,9 +143,9 @@ export class Hero extends Unit {
   toward(t, far = 50) { const G = this.G, o = { x: 0, z: 0 }, dx = t.x - this.x, dz = t.z - this.z, d = Math.hypot(dx, dz) || 1; if (G.nav.clear(this.x, this.z, t.x, t.z)) { o.x = dx / d; o.z = dz / d; return o; } if (!this.ff || this.ff.t !== t || G.t - this.ff.at > (far > 200 ? 3 : .5)) this.ff = { t, at: G.t, f: G.nav.field(t.x, t.z, this.ff?.f, far) }; G.nav.down(this.ff.f, this.x, this.z, o); return o; }
   /** What could be used now, the longest unused first: nobody wants to watch one button being pressed. */
   choices() {
-    const G = this.G, s = this.save, L = (this.lately ||= {}); if (this.wove > 0 && this.mp < this.mpMax * .85 && this.tgt && !this.tgt.F?.boss) { this.wove = 0; return []; }
+    const G = this.G, s = this.save, L = (this.lately ||= {}); const chant = s.slots.map((id) => SKILLS[id]).find((k) => k?.m.chant && this.ready(k)), sing = chant && (this.sung || 0) < 3; if (this.wove > 0 && this.mp < this.mpMax * .85 && this.tgt && !this.tgt.F?.boss) { this.wove = 0; return chant ? [chant] : []; }
     let dear = 0; const O = []; for (const id of s.slots) { const k = SKILLS[id]; if (!k) continue; const m = this.pow.F.has('bloodmagic') ? 0 : this.cost(k); if ((this.cds[id] || 0) < 1.5) dear = Math.max(dear, m); if (this.ready(k) && G.t - (L[id] ?? -99) > 1.7) O.push([G.t - (L[id] ?? G.t - 12) + k.row * 2.2, k, m]); }
-    return O.filter((o) => o[2] >= dear * .8 || this.mp > dear * 1.25 || this.mp > this.mpMax * .7).sort((a, b) => b[0] - a[0]).map((o) => o[1]);
+    const R = O.filter((o) => !o[1].m.chant && !(sing && !['buff', 'heal'].includes(o[1].kind)) && (o[2] >= dear * .8 || this.mp > dear * 1.25 || this.mp > this.mpMax * .7)).sort((a, b) => b[0] - a[0]).map((o) => o[1]); if (chant) R.push(chant); /* the hammers never stop: three throws at least between any two of the others, and never a plain blow */ return R;
   }
   /** Where to come out: the free spot within this reach that has the most room round it and can be seen from here. */
   escape(near, R) { const G = this.G; let best = null, v = near.reduce((m, u) => Math.min(m, this.dist(u)), 9) + 1; for (let i = 0; i < 16; i++) for (const d of [R, R * .65]) { const a = i / 16 * 6.2832, p = { x: this.x + Math.sin(a) * d, z: this.z + Math.cos(a) * d }; if (!G.nav.ok(p.x, p.z) || !G.nav.clear(this.x, this.z, p.x, p.z) || G.danger(p.x, p.z, .4)) continue; const w = near.reduce((m, u) => Math.min(m, Math.hypot(u.x - p.x, u.z - p.z)), 9); if (w > v) { v = w; best = p; } } return best; }
@@ -145,7 +160,7 @@ export class Hero extends Unit {
   }
   /** The mind that plays. Returns where to walk, or nothing. */
   auto(dt) {
-    this.near = HANDS_ON.has(this.basicK()?.kind);
+    const storm = this.save.slots.some((id) => SKILLS[id]?.m.chant); this.near = storm || HANDS_ON.has(this.basicK()?.kind);
     const G = this.G, s = this.save; if (this.hp < this.hpMax * .42) this.flask(); if (this.busy > 0 && !(this.whirl > 0)) return null;
     // out of the way of what is about to land
     const D = G.danger(this.x, this.z, .5); if (D && this.safe <= 0 && D.left < .95 && D.left > .05) { const w = this.aside(D); if (w) { this.dodging = .25; return w; } }
@@ -168,8 +183,8 @@ export class Hero extends Unit {
       this.lookAt = t; const gap = this.dist(t) - this.r - t.r, crowd = G.around(this, this.x, this.z, 4).length, thick = G.around(this, t.x, t.z, 3).length, clear = see.includes(t), boss = t.F?.boss; if (this.smite >= 100 && (crowd >= 4 || t.champion || boss) && clear) { this.ult(); return null; }
       // who strikes from afar does not stand in front of an axe: a few steps, a shot, a few steps
       this.back = (this.back || 0) - dt; if (!this.form && !this.changed && !this.near) { if (this.retreat > 0) { this.retreat -= dt; if (!this.stopped) return this.flee; this.retreat = 0; } const axe = this.back < 1.2 && near.find((u) => u.busy > 0 && !u.struck && !u.asleep && u.act?.hit && u.tgt === this && (u.F?.heavy || u.champion || u.F?.boss) && this.dist(u) < u.act.hit.r * u.scale + .3 + this.r); if (axe) { const w = this.wayOut([axe]); if (w) { this.back = Math.max(this.back, 1); this.flee = w; this.retreat = .38; this.stopped = false; return w; } } const press = this.back <= 0 ? near.filter((u) => !u.asleep && !(u.stun > 0) && !(u.ice > 0) && this.dist(u) - this.r - u.r < 2.2) : []; if (press.length && (press.length > 2 || this.hp < this.hpMax * .7 || press.some((u) => u.champion || u.F?.boss || u.F?.heavy))) { const w = this.wayOut(near); this.back = w ? 1.5 : .7; if (w) { this.flee = w; this.retreat = .5; this.stopped = false; return w; } } }
-      const afar = !this.near; if (clear) { if (!this.form) for (const k of this.choices()) { const R = range(k); let ok = gap < R * .95, P = t; switch (k.kind) { case 'buff': ok = (thick > 2 || boss || t.champion) && !Object.values(this.blessings).some((b) => b.k?.id === k.id && b.t > 1.5); break; case 'summon': ok = G.allies.filter((a) => a.key === k.id).length < (this.way(k).m.max || Math.max(k.m.n || 1, 2)); break; case 'heal': ok = this.hp < this.hpMax * .62; break; case 'nova': case 'orbit': case 'whirl': ok = crowd >= (this.mp > this.mpMax * .6 ? 2 : 3) || ((boss || t.champion) && gap < R); break; case 'aoe': case 'rain': case 'zone': case 'strike': case 'wall': case 'cyclone': ok = gap < R && (thick >= 2 || boss || t.champion || this.mp > this.mpMax * .8); if (k.m.follow) ok = crowd >= 2; break; case 'curse': ok = gap < R && (thick >= 3 || boss || t.champion) && !Object.keys(t.hexes).length; break; case 'leap': ok = gap < R && gap > 2 && (thick >= 2 || t.champion || boss) && !(afar && thick > 5); break; case 'dash': if (afar) { ok = crowd >= 3 || (crowd && this.hp < this.hpMax * .5); if (ok) P = this.escape(near, R) || (ok = false, t); } else ok = gap < R && gap > 1.6; break; case 'blink': if (k.m.nova && !afar) ok = gap < R && gap > 2; else { ok = crowd >= (afar ? 3 : 4) && (afar || this.hp < this.hpMax * .4) || (afar && crowd > 0 && this.hp < this.hpMax * .5); if (ok) P = this.escape(near, Math.min(R, 7)) || (ok = false, t); } break; case 'trap': ok = gap < 6 && thick >= 2; break; case 'corpse': ok = gap < R && G.corpses.some((c) => Math.hypot(c.x - t.x, c.z - t.z) < 4); break; case 'melee': ok = gap < R; break; case 'beam': case 'chain': ok = gap < R && (thick >= 2 || this.mp > this.mpMax * .5); break; case 'fissure': ok = gap < 6; break; } if (ok && this.use(k, P.x, P.z, t)) { this.lately[k.id] = G.t; this.wove = 1; return null; } }
-        const b = this.basicK(); if (gap < range(b) * .96) { if (this.use(b, t.x, t.z, t)) return null; if (this.whirl > 0) return this.toward(t); return null; } } return this.toward(t);
+      const afar = !this.near; if (clear) { if (!this.form) for (const k of this.choices()) { const R = range(k); let ok = gap < R * .95, P = t; switch (k.kind) { case 'buff': ok = (thick > 2 || boss || t.champion) && !Object.values(this.blessings).some((b) => b.k?.id === k.id && b.t > 1.5); break; case 'summon': ok = G.allies.filter((a) => a.key === k.id).length < (this.way(k).m.max || Math.max(k.m.n || 1, 2)); break; case 'heal': ok = this.hp < this.hpMax * .62; break; case 'nova': case 'orbit': case 'whirl': ok = k.m.chant ? gap < R : crowd >= (this.mp > this.mpMax * .6 ? 2 : 3) || ((boss || t.champion) && gap < R); break; case 'aoe': case 'rain': case 'zone': case 'strike': case 'wall': case 'cyclone': ok = gap < R && (thick >= 2 || boss || t.champion || this.mp > this.mpMax * .8); if (k.m.follow) ok = crowd >= 2; break; case 'curse': ok = gap < R && (thick >= 3 || boss || t.champion) && !Object.keys(t.hexes).length; break; case 'leap': ok = gap < R && gap > 2 && (thick >= 2 || t.champion || boss) && !(afar && thick > 5); break; case 'dash': if (afar) { ok = crowd >= 3 || (crowd && this.hp < this.hpMax * .5); if (ok) P = this.escape(near, R) || (ok = false, t); } else ok = gap < R && gap > 1.6; break; case 'blink': if (k.m.nova && !afar) ok = gap < R && gap > 2; else { ok = crowd >= (afar ? 3 : 4) && (afar || this.hp < this.hpMax * .4) || (afar && crowd > 0 && this.hp < this.hpMax * .5); if (ok) P = this.escape(near, Math.min(R, 7)) || (ok = false, t); } break; case 'trap': ok = gap < 6 && thick >= 2; break; case 'corpse': ok = gap < R && G.corpses.some((c) => Math.hypot(c.x - t.x, c.z - t.z) < 4); break; case 'melee': ok = gap < R; break; case 'beam': case 'chain': ok = gap < R && (thick >= 2 || this.mp > this.mpMax * .5); break; case 'fissure': ok = gap < 6; break; } if (ok && this.use(k, P.x, P.z, t)) { this.lately[k.id] = G.t; if (k.m.chant) this.sung = (this.sung || 0) + 1; else { this.sung = 0; this.wove = 1; } return null; } }
+        const b = this.basicK(); if (storm && !this.form && gap > 3 && this.mp > this.mpMax * .15) return this.toward(t); /* who throws hammers all round stands in the middle of them */ if (gap < range(b) * .96) { if (this.use(b, t.x, t.z, t)) return null; if (this.whirl > 0) return this.toward(t); return null; } } return this.toward(t);
     }
     return this.controls ? G.party.follow(this) : G.errand(this, dt);
   }

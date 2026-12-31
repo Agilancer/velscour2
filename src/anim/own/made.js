@@ -26,11 +26,15 @@ export const ramp = (t, a, b) => { const u = Math.max(0, Math.min(1, (t - a) / (
 /** Straight lines through [[t, value]...]. */
 export const line = (L) => (t) => { let i = 0; while (i < L.length - 2 && t > L[i + 1][0]) i++; const [a, x] = L[i], [b, y] = L[i + 1]; return x + (y - x) * Math.max(0, Math.min(1, (t - a) / (b - a))); };
 
+/** Which time round a part is being made (n), and which part (run). Whoever works a pose over and wants to know the pictures after it as well says `again`: then all of them are made once more, with n one higher. */
+export const pass = { run: 0, n: 1, again: false }; let runs = 0;
 /** One part of a clip, as act() has them: the recording mo where when(t) says, worked over by f(o, t, hands). It is made the first time it is played and every recording is there. fps: how often it is looked at. */
 export function made(mo, dur, when, f, fps = 60) {
   let m = null; const make = () => {
     const src = move(mo); if (!src) return null; const n = Math.round(dur * fps) + 1, o = new Float64Array(SIZE), d = new Int16Array(n * W);
+    const was = { ...pass }, run = ++runs; for (let go = 1; go < 9; go++) { pass.run = run; pass.n = go; pass.again = false;
     for (let j = 0; j < n; j++) { const t = j / fps, e = j * W; sample(src, when(t), o); f(o, t, hands); for (let k = 0; k < N; k++) { const g = (o[k * 4 + 3] < 0 ? -1 : 1) * 32767; for (let c = 0; c < 3; c++) d[e + k * 3 + c] = Math.round(o[k * 4 + c] * g); } o[TR] = o[TR + 1] = 0; for (let k = 0; k < 11; k++) d[e + 45 + k] = Math.round(o[P + k] * 4096); for (let k = 0; k < 6; k++) d[e + 56 + k] = Math.round(o[KN + k] * 16384); }
+      if (!pass.again) break; } Object.assign(pass, was);
     return { name: mo + '+', dur: (n - 1) / FPS, k: n, f: Uint16Array.from({ length: n }, (_, j) => j), d, mir: false };
   };
   return { mo, from: 0, rate: fps / FPS, t0: 0, t1: dur, get m() { return (m ||= make()); }, set m(v) { /* it is made, not found */ } };

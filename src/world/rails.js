@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { surface, WORLD } from '../render/surface.js';
 import { texture } from '../render/stage.js';
-import { loadGLB } from '../core/glb.js';
+import { loadGLB, relit, PICTURES } from '../core/glb.js';
 import { groundMap } from './gen.js';
 import { Shop, MAT as M, shade } from './carriage.js';
 import { AXIS, FRONT } from './train.js';
@@ -39,6 +39,7 @@ async function paintBook(st, base, list, C, N) {
   const BOOK = list, R = st.R, pics = {}, own = [];          // what the floor of the place has already fetched is not fetched again
   await Promise.all([...new Set(BOOK.map((b) => b[0]))].map(async (k) => { pics[k] = await Promise.all(['c', 'n'].map((w) => { const u = `${base}assets/tex/${k}_${w}.webp`; return TEX.get(u) || texture(u, { max: 512, aniso: 1 }).then((t) => { own.push(t); return t; }); })); }));
   const free = () => { for (const t of own) { t.dispose(); t.image.close(); } };
+  const owed = new Set(Object.values(pics).flat().filter((t) => PICTURES.owed.has(t))); if (owed.size && !st.lost) await relit((t) => R.initTexture(t), () => !st.lost, owed);      // read while the card was shut
   if (st.lost || st.book?.C !== C.texture) { free(); return; }
   const U = { tC: { value: null }, tN: { value: null }, tNoise: WORLD.tNoise, uHow: { value: 0 }, uOut: { value: 0 } }, mat = GPU.on ? GPU.shade({ name: 'book', uniforms: U, attrs: { uv: 'vec2' }, depthTest: false, depthWrite: false, blending: THREE.NoBlending, side: THREE.DoubleSide, vert: 'v1 = vec4f(uv, 0., 0.); gl_Position = vec4f(position.x, -position.y, 0., 1.);',      // turned over: a rendered picture has its first row at the top, and the pages are to lie as they do in WebGL
     frag: `let u = v1.xy; var c = T(tC, u); var k = T(tN, u);
@@ -55,7 +56,7 @@ async function paintBook(st, base, list, C, N) {
       else if (uHow > 3.5) { vec4 s = vec4(0.), t = vec4(0.); for (int i = 0; i < 32; i++) { vec2 q = u + vec2((float(i) - 15.5) / 32. * .42, 0.); s += texture2D(tC, q); t += texture2D(tN, q); } c = s / 32.; k = t / 32.; c.rgb = mix(c.rgb, c.rgb * (.55 + .9 * c.a), .5); }
       gl_FragColor = uOut < .5 ? c : k; }` }), tri = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat), S = new THREE.Scene(), cam = GPU.on ? new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1) : new THREE.Camera(), was = R.getRenderTarget(); tri.frustumCulled = false; S.add(tri);
   for (const [o, T] of [[0, C], [1, N]]) { mat.uniforms.uOut.value = o; T.texture.mipmapsAutoUpdate = false; BOOK.forEach(([k, how], i) => { mat.uniforms.tC.value = pics[k][0]; mat.uniforms.tN.value = pics[k][1]; mat.uniforms.uHow.value = how; if (i === BOOK.length - 1) T.texture.mipmapsAutoUpdate = true; R.setRenderTarget(T, i); R.render(S, cam); }); }
-  R.setRenderTarget(was); tri.geometry.dispose(); mat.dispose(); free();
+  st.book.painted = true; R.setRenderTarget(was); tri.geometry.dispose(); mat.dispose(); free();
 }
 
 // ------------------------------------------------------------------------------------------------ the lie of the land

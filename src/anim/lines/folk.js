@@ -59,7 +59,7 @@ export const FOLK_LINES = {
   // ---- the gate and the watch
   folk_gorm: [1, 'belt', 'hang', { free: 'ahead', T: 14, head: [0, -8, 0] }],          // all quiet, for now
   folk_hale: [-1, 'hang', 'fist', { free: 'aside', T: 13, walk: 'formal' }],
-  folk_brina: [1, 'hip', 'collar', { free: 'behind', T: 12, walk: 'female' }],          // the road warden, and the wind on the road
+  folk_brina: [1, 'hip', 'collar', { free: 'ahead', T: 12, walk: 'female' }],          // the road warden, and the wind on the road
   folk_ulf: [-1, 'hip', 'hip', { free: 'aside', T: 14, old: 3, lean: 1.1 }],          // gets his breath back after the last sack
   folk_dain: [1, 'hip', 'hang', { free: 'aside', T: 14, pose: { aR: HANDS.shoulder[0], fR: HANDS.shoulder[1], hR: HANDS.shoulder[2] } }],          // the mallet over his shoulder: the wall can wait
   folk_mira: [-1, 'hip', 'thigh', { free: 'ahead', T: 12, walk: 'female', head: [0, -10, 0] }],
@@ -94,7 +94,7 @@ export const FOLK_LINES = {
   folk_agnes: [1, 'over', 'clasp', { free: 'behind', T: 16, up: 2, walk: 'female' }],
   folk_halric: [-1, 'collar', 'belt', { free: 'ahead', T: 15 }],
   // ---- the scholars
-  folk_odo: [1, 'prop', 'chin', { free: 'behind', T: 14 }],          // that pin is me
+  folk_odo: [1, 'prop', 'chin', { free: 'ahead', T: 14 }],          // that pin is me
   folk_zebulon: [-1, 'prop', 'chin', { free: 'ahead', T: 16, old: 8, walk: 'injured', head: [-4, 6, 4] }],          // a beard is there to be stroked
   folk_tomas: [1, 'strap', 'loose', { free: 'aside', T: 13, old: 3 }],
   folk_ottilie: [-1, 'hang', 'strap', { free: 'ahead', T: 14, old: 3 }],
@@ -124,7 +124,7 @@ export const FOLK_LINES = {
 };
 
 /** Anybody without a line, and whoever is only known by a number. */
-const ANY = [[1, 'hip', 'hang', { free: 'aside' }], [-1, 'belt', 'loose', { free: 'ahead' }], [1, 'clasp', 'over', { free: 'behind' }], [-1, 'behind', 'behind', { free: 'ahead' }], [1, 'hang', 'strap', { free: 'aside' }], [-1, 'fist', 'thigh', { free: 'ahead' }], [-1, 'loose', 'belt', { free: 'aside' }]];
+export const ANY = [[1, 'hip', 'hang', { free: 'aside' }], [-1, 'belt', 'loose', { free: 'ahead' }], [1, 'clasp', 'over', { free: 'behind' }], [-1, 'behind', 'behind', { free: 'ahead' }], [1, 'hang', 'strap', { free: 'aside' }], [-1, 'fist', 'thigh', { free: 'ahead' }], [-1, 'loose', 'belt', { free: 'aside' }]];
 
 /** The people of the three rests (townsfolk in quickfolk.js) have bodies and recordings of their own; this is how they stand, in the words of carriage.js. [side, right hand, left hand, { … as above }] */
 const RESTS = {

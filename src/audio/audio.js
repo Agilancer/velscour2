@@ -35,14 +35,17 @@ export class Audio {
   /** Call from a touch or a key: browsers stay silent until then. */
   start() {
     if (this.disabled) return;
-    if (this.ac) { this.ac.resume?.().catch(() => {}); return; } const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* older */ }
+    if (this.ac) { if (this.asleep) this.wake(); else this.ac.resume?.().catch(() => {}); return; } const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* older */ }
     try { this.setup(AC); } catch {
       this.disabled = true; this.ac?.close?.().catch(() => {}); this.ac = null;
     }
   }
+  /** Everything stands: the engine and the songs. By itself when the page is hidden; in the game away.js decides (`led`), for there the hero may fight on, and be heard. */
+  sleep() { this.asleep = true; this.ac?.suspend().catch(() => {}); this.tune?.rest(); }
+  wake() { this.asleep = false; this.ac?.resume().catch(() => {}); this.tune?.wake(); }
   setup(AC) {
     const c = this.ac = new AC(), g = (v, to) => { const n = c.createGain(); n.gain.value = v; n.connect(to); return n; }, comp = c.createDynamicsCompressor(); comp.threshold.value = -15; comp.ratio.value = 5; const lim = c.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 2; lim.ratio.value = 20; lim.attack.value = .001; lim.release.value = .12; this.end = g(.77, c.destination); lim.connect(this.end); /* the last gate: song and fight together never crackle (.77 takes back what the browser adds) */ this.master = g(this.vol.master, lim); comp.connect(this.master); this.sfx = g(this.vol.sfx, comp); this.hero = g(1, this.sfx); this.mus = g(this.vol.music, this.master); this.room = c.createConvolver(); const n = c.sampleRate * 2.6, ir = c.createBuffer(2, n, c.sampleRate); for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); let lp = 0; for (let i = 0; i < n; i++) { const t = i / n; lp += ((Math.random() * 2 - 1) - lp) * (.5 - .42 * t); d[i] = lp * (1 - t) ** 3.2 * (i < 900 ? i / 900 : 1); } } this.room.buffer = ir; g(.34, comp).gain.value = .34; const wet = g(.42, comp); this.room.connect(wet); this.send = g(1, this.room);
-    this.noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; document.addEventListener('visibilitychange', () => (document.hidden ? c.suspend() : c.resume()).catch(() => {})); if (this.lib.on) { this.lib.prime(); this.lib.want(FIRST, true); } else for (const k in FILES) for (const f of FILES[k][0]) this.need(f); this.primeVoice(); this.score = new Score(this); if (this.lib.on) this.tune = new Tune(this); if (this.want) this.music(this.want); this.air(); if (this.still) this.hold(); this.folkHere?.();
+    this.noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; document.addEventListener('visibilitychange', () => { if (!this.led) document.hidden ? this.sleep() : this.wake(); }); if (this.lib.on) { this.lib.prime(); this.lib.want(FIRST, true); } else for (const k in FILES) for (const f of FILES[k][0]) this.need(f); this.primeVoice(); this.score = new Score(this); if (this.lib.on) this.tune = new Tune(this); if (this.want) this.music(this.want); this.air(); if (this.still) this.hold(); this.folkHere?.();
   }
   async need(f) { if (this.buf[f] !== undefined) return; this.buf[f] = null; try { const r = await fetch(`${this.base}${DIR}${f}.mp3`); this.buf[f] = await this.ac.decodeAudioData(await r.arrayBuffer()); } catch { /* silence then */ } }
   // Only one actor owns the dialogue channel. Cancel even scheduled syllables

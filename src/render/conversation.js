@@ -133,11 +133,12 @@ function pair(c, G, v, hud) {
   const yb = c.hb - k * d * Math.cos(arc) * Math.tan(tilt);
   const eye = lerp(yb, ya, k);
   const margin = blessing ? 1.05 : tight ? (portrait ? .36 : .22) : portrait ? .86 : .75;
+  const arms = line?.act === 'cheer' ? .5 : 0;          // both arms over the head: room for the hands (round 32)
   const span = Math.max(
-    ((blessing ? 1.6 : tight ? 1.04 : listening ? 2.18 : 1.54) + Math.abs(ya - yb) * .82) / free,
+    ((blessing ? 1.6 + arms : tight ? 1.04 : listening ? 2.18 : 1.54) + Math.abs(ya - yb) * .82) / free,
     (spread + margin) / r.width + depth * .18
   ) * (1 - .04 * push);
-  const above = Math.max(ya, yb) - eye + .34;
+  const above = Math.max(ya, yb) - eye + .34 + arms;
   const row = Math.max(free * (tight ? .38 : .34), above / span + free * .055);
   return { cut, partner: listening ? null : a, listening: reply || T?.asked, pitch, angle, zoom: back / st.dist,
     lens: back * .46 / span, x: r.x, y: .5 - top - row, lift: eye - LIFT.at(aimX, aimZ) - .9,

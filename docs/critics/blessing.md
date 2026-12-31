@@ -1,5 +1,7 @@
 # The first blessing, 28 December 2026
 
+*Since 31 December the scene has thirteen lines and begins with a welcome; its words were read by [comedy](story/welcome_comedy.md) and [canon](story/welcome_canon.md). What follows is the review of the first version.*
+
 ## Story and pacing
 
 The first trade used to give the weapon a level and leave the hero to explain it in a passing remark. Homunculus now offers the blessing himself. The hero asks what it does and how much it costs. The smith explains the advantage in the temple and why he wants the hero back alive. Five lines take about twelve seconds on Auto. The upgrade lands on his last line. Skipping calls the same guarded grant.

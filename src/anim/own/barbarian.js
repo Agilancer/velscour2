@@ -11,7 +11,7 @@ export default edged({
   poise: poise(9.5, { root: [.150, 0, .035], hips: [-2, -7, 4], spine: [-2, 4, -5], chest: [-5, 7, -4], neck: [2, -2, 1], head: [2, -3, 2] }, { root: [.05, 0, -.01], hips: [-1, -3, 2], spine: [-2, 3, -3], chest: [-4, 1, -2], head: [1, 9, -1] }),
   gait: { walk: 1.6, stride: 1.56, runStride: 6.6, armSwing: 0, step: 1.16, leap: .68, lean: 1, runLean: 3, twist: .25, weave: .02, bob: .3, breath: 1.25, breathe: 1.25 },
   moves: {
-    shrug: 24, human: {}, hips: .155, bound: { rise: .4, tall: .13, give: 2, walk: 14, stay: .3, land: .6 },
+    shrug: 24, caught: false, human: {}, hips: .155, bound: { rise: .4, tall: .13, give: 2, walk: 14, stay: .3, land: .6 },
     idle: [m('idle')], walk: { f: m('walk'), l: m('walk-left'), r: m('walk-right') }, run: { f: m('run'), b: m('k-run-back'), l: m('run-left'), r: m('run-right') },
     keep: { arms: [1, .45, .25], fores: [1, .62, .62], hands: [1, 1, 1], spine: [0, 0, .25], chest: [0, 0, .35] }, edge: true, heft: { w: 36, z: .62, sag: .10, low: [72, 72], high: 104, lean: [.12, .12], side: [.26, .24] }, ahead: [0, .9, .92], track: { stand: .15, walk: .10, run: .06, side: .20, toes: 26 }, gaze: { by: .8, most: 52, quick: 22 }, lunge: [.58, .40],
   },

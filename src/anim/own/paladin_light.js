@@ -1,6 +1,6 @@
 // The Paladin: his book of the Light: Holy Bolt, Blessed Hammer, Consecration, Fist of the Heavens, Judgment Beam, Sanctuary, Purifying Nova, Heaven's Fury, Apocalypse of Light, and his two signs, Judgement and Divine Smite. What they are made with: paladin_base.js.
 // Every one is one of the owner's clips, body, both arms and timing as recorded; what is set by hand stands behind each, with its reason. In every fencing clip the empty left hand is flung back at the blow, for that man carried no shield: there, and only there, the boards are held at his side (shield).
-import { O3, cast, hit } from './kit.js'; import { act, rolled } from './paladin_base.js'; import { also, folds, nods, palm, turned } from './lend.js';
+import { O3, cast, hit } from './kit.js'; import { G, act, rolled } from './paladin_base.js'; import { also, folds, nods, palm, turned } from './lend.js';
 
 export const light = {
   'Holy Bolt': [
@@ -9,8 +9,11 @@ export const light = {
     // the straight right (punch-cross .0 to .52): the fist shoots past the rim of the raised shield. By hand: the boards make way for the fist (shield)
     act('punch-cross', [[0, 0], [.20, .10], [.32, .17], [.42, .26], [.52, .40], [.62, .52]], cast(.40, .12, 'throw'), { tail: .32, f: turned('L', [0, 1, 0], [[.14, 0], [.26, 10], [.40, 10], [.52, 0]]), shield: [[.2, { rec: 1 }], [.4, { r: 3, up: .47, fore: -.1, out: .61, pitch: 35, roll: 10, rec: .44 }], [.62, { r: 20, up: .2, out: .2, rec: .4 }]] }),
   ],
-  // a level forehand all round (cut-c .02 to .66), and the hammers go on turning where he has stopped. Nothing by hand
-  'Blessed Hammer': act('cut-c', [[0, .02], [.14, .12], [.28, .24], [.40, .36], [.50, .46], [.58, .55], [.66, .62], [.78, .66]], cast(.40), { tail: .36 }),
+  // thrown again and again, so there are two and each ends where the other begins, both boots on the floor and his face to the foe: a level forehand from his right to his left (k-light-a .145 to .28), and the backhand home (k-light-b .165 to .284), both slower than recorded, for a mace is no sword; via as in Zeal, or his wrist folds on the way home. Round 1 of the critics sent back what stood here before, a whirl on one leg: hips at 2,165 degrees a second
+  'Blessed Hammer': [
+    act('k-light-a', [[0, .145], [.09, .17], [.16, .203], [.22, .236], [.29, .262], [.36, .276], [.44, .281], [.62, .284]], cast(.22), { tail: .34, fade: .14, shield: [[.10, { rec: .5 }], [.24, { r: 24, up: .05, fore: .1, out: .34, rec: .35 }], [.62, { r: 24, up: .05, fore: .1, out: .30, rec: .35 }]] }),
+    act('k-light-b', [[0, .165], [.09, .178], [.16, .200], [.22, .225], [.30, .254], [.44, .283], [.62, .287]], cast(.22), { tail: .34, fade: .14, via: [[.34, G([.55, -.32, -.77], [.82, .16, -.55], [.4, .85, .3], 72)]], soles: [[.20, .62, 'LR']], shield: [[.10, { r: 24, up: .05, fore: .1, out: .42, rec: .6 }], [.24, { rec: .6 }], [.62, { rec: .5 }]] }),
+  ],
   // he bends as the reaper does and sets the mace on the ground (harvest .10 to 1.85). By hand: the limit of the wrist is off, the recorded hand lies flat over the corn; the shield goes out to his left as the weight on the other side, for the reaper holds the stalks with that hand; the back is bent no further than 40 degrees and fifteen less than recorded, and the head comes up by 28, for the reaper looks at his boots (bow, up, nods)
   Consecration: act('harvest', [[0, .10], [.18, .30], [.30, .50], [.40, .70], [.50, .90], [.66, 1.12], [.80, 1.5], [1.00, 1.85]], cast(.64), { tail: .34, deep: true, wring: 179, bow: 40, up: [[0, O3], [.18, O3], [.40, [-15, 0, 0]], [.70, [-15, 0, 0]], [1.0, O3]], f: nods([[.18, 0], [.42, -28], [.74, -28], [1.04, 0]]), shield: [[.16, { r: 43, up: -.09, fore: -.17, out: -.29, pitch: 13, roll: -36, rec: .93 }], [.36, { r: 84, up: -.11, fore: .6, out: .71, pitch: -32, roll: -13, rec: .42 }], [.6, { r: 80, up: -.2, fore: .1, out: .4, pitch: 0, rec: .6 }], [.86, { r: 65, up: -.58, fore: .26, out: .49, pitch: 40, rec: .6 }], [1.00, { r: 50, up: -.4, fore: .35, roll: 0, rec: .3 }]] }),
   // from low on his right all the way up, and there the mace stands and calls them (k-row-b 4.12 to 4.50, the one rising blow in that row): the heavens strike .3 s after his arm. By hand: turned back 40 degrees to the foe (up); from the cast on the shield stays low at his side, or it would lie in his right forearm

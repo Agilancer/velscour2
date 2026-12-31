@@ -1,4 +1,5 @@
 // The run of play: an area, who is in it, time, blows and what they do, deaths, and the way through. Everything else asks this for what it needs.
+import { soon } from '../core/heart.js';
 import * as THREE from 'three';
 import { Body, Wardrobe, ASSETS, REG, cutGeo } from './body.js';
 import { Gibs } from './gibs.js';
@@ -144,7 +145,7 @@ export class Game {
   power(c, k, L) { const K = { c, el: c.hero && c.pow.F.has('onefire') ? 'fire' : c.hero && c.pow.F.has('onecold') ? 'cold' : k.el, d: c.hero ? c.hit(k, L) : [c.dmg, c.dmg], crit: c.crit || 5, critD: c.critD || 50, m: k.m, k }; if (c.form) K.d = K.d.map((v) => v * 1.7); return K; }
   /** Against a guardian: whoever stands in its shadow strikes half as hard again, and it hardens against a skill that lands on it again and again. Blows that cost nothing are not of that kind. */
   duel(u, H) {
-    const h = H.c?.hero ? H.c : this.hero, k = H.k, near = H.c === h && !H.by && !H.dot && h.dist(u) - h.r - u.r < 2.3 ? 1.5 : 1, id = k?.id || (H.dot || H.proc ? null : 'sig'); if (!id || k?.m?.free) return near; const o = ((u.hard ||= {})[id] ||= { n: 0, t: this.t }); o.n = Math.max(0, o.n - (this.t - o.t) * 1.6) + 1; o.t = this.t; return near / (1 + .13 * Math.max(0, o.n - (id === 'sig' ? 1.5 : 4)));
+    const h = H.c?.hero ? H.c : this.hero, k = H.k, near = H.c === h && !H.by && !H.dot && h.dist(u) - h.r - u.r < 2.3 ? 1.5 : 1, id = k?.id || (H.dot || H.proc ? null : 'sig'); if (!id || k?.m?.free || k?.m?.chant) return near; const o = ((u.hard ||= {})[id] ||= { n: 0, t: this.t }); o.n = Math.max(0, o.n - (this.t - o.t) * 1.6) + 1; o.t = this.t; return near / (1 + .13 * Math.max(0, o.n - (id === 'sig' ? 1.5 : 4)));
   }
   /** A hero who was struck a moment ago takes the next blow of the same moment less badly: ten small blows in one instant must not do what one great one may. */
   hurt(u, H, dx = 0, dz = 0) {
@@ -212,7 +213,9 @@ export class Game {
     const old = h.body, b = this.wardrobe.take('vampire_horror', CREATURES.vampire_horror, { lod: 0 }); Object.assign(b.st, old.st); this.vfx.gore(h.x, 1.1, h.z, 0, .01, 1.8); this.gibs.meat(h.x, 1, h.z, 14, 0, 0, 1.4); this.vfx.nova(h.x, h.z, 5, 'blood', 1.4); this.stage.quake(.9, h.x, h.z); this.slowmo(.35, .5); this.voiceName('roar', h.x, h.z, 1); old.root.visible = false; h.skin = old; h.body = b; h.scale = 1; h.busy = .8; h.safe = 1; b.rig.play('rise', { fade: .02, speed: 1.4 }); b.u.uBlood.value = .6; h.form = { basic: { id: 'claw', kind: 'melee', el: 'blood', fx: 'claw', row: 1, name: 'Claw', m: { free: true, arc: 170, r: 1.35, dmg: 1.5, bleed: true }, attack: true } }; h.hp = Math.min(h.hpMax, h.hp + h.hpMax * .5); h.bless('horror', 'as', 40, sec); h.bless('horror2', 'speed', 35, sec);
     this.endForm = () => { this.endForm = null; if (h.body !== b) return; h.body = old; h.skin = null; Object.assign(old.st, b.st); old.root.visible = true; h.form = null; this.wardrobe.give(b); old.u.uBlood.value = .7; this.vfx.gore(h.x, 1.1, h.z, 0, .01, 1); this.vfx.nova(h.x, h.z, 3, 'blood', .8); done(); }; this.after(sec, () => this.endForm?.());
   }
-  levelUp() { const h = this.hero; if (!this.live) return; this.vfx.pillar(h.x, h.z, 1.5, h.C.el, .6); this.watched(`Level ${h.save.lvl}`); this.sound('level', h.x, h.z, 1); this.speaker?.say('level_up', { after: .9 }); this.hud?.dirty(); this.circle(h, h.x, h.z, 3.4, (u) => this.shove(u, u.x - h.x, u.z - h.z, 8)); }
+  /** The hero has grown, and so does everybody he has not met yet: the first temple alone is worth nine levels, and its guardian fell in a quarter of a minute. Whoever stands there already stays as he is. Not for a party (all of them must meet the same foes), nor where a test or a lair says how strong they are. */
+  rise() { const p = this.place; if (!this.night || !p || p.town || p.lair || this.trial || this.walk || this.party) return; const N = night(baseOf(this.hero.save, p.id), this.night.n); if (N.lvl > this.lvl) { this.night = N; this.lvl = N.lvl; } }
+  levelUp() { const h = this.hero; this.rise(); if (!this.live) return; this.vfx.pillar(h.x, h.z, 1.5, h.C.el, .6); this.watched(`Level ${h.save.lvl}`); this.sound('level', h.x, h.z, 1); this.speaker?.say('level_up', { after: .9 }); this.hud?.dirty(); this.circle(h, h.x, h.z, 3.4, (u) => this.shove(u, u.x - h.x, u.z - h.z, 8)); }
   /** Beyond the last level a hero grows by scars. He has something to say about those too. */
   scar(n) { const h = this.hero; if (!this.live) return; this.watched(`Scar ${n}`); this.sound('level', h.x, h.z, .7, .75); this.hud?.dirty(); }
   /** Velscour looks down, and the floor under the hero gives a little. No red ring or star: red on the floor means run. */
@@ -342,7 +345,7 @@ export class Game {
     if (this.live && this.pendingStream) {
       const start = this.pendingStream; this.pendingStream = null;
       const owner = this.build;
-      requestAnimationFrame(() => { if (this.build === owner) start(); });
+      soon(() => { if (this.build === owner) start(); });      // hidden, there is no next picture to wait for
     }
     if (this.party?.guest) {
       this.party.render(dt);

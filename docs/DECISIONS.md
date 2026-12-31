@@ -71,6 +71,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** The word level stands on the plate and nowhere else: the lines stay true at every rise and can be shuffled for ever.
 - **O** Sticks for two thumbs, tap to move and attack as an option, a controller; the skills stay below, and may go to the side only with the phone on its side.
 - **S** The sticks are the usual way on glass and Auto stays on under them: whoever lets go gives the hero back.
+- **O** A stick feels a finger only where it lies, with a very small ring round it, and both are out of sight while Auto plays until one is touched (31 December). **S** Before, the whole lower left walked, and a tap for a critter took the hero from Auto. They stay 1.2 s after they are let go, so that a thumb can take a new hold.
 - **O** Auto plays the game, not only the fight: quests, selling, better gear, all of it, as in the first game. **S** It says in one line what it is about: whoever watches wants to know why somebody walks away from a fight.
 - **O** The player names a new hero. **S** A name is already written on the plate, and the keyboard stays shut until it is wanted: on a phone nobody should have to type before they may play.
 - **S** What a controller presses is shown as it looks on the one that is held, and never beside a key.

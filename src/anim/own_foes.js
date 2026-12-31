@@ -49,6 +49,7 @@ function made(c, D) {
 const SEATS = new WeakMap();
 function seat(r, s, o) {
   const G = r.o.mesh?.geometry?.attributes, h = r.id['hand' + s], f = r.id['fing' + s]; if (!G?.skinIndex || h === undefined || f === undefined || !r.o.mesh.geometry.index) return null; let C = SEATS.get(G.position); if (!C) SEATS.set(G.position, C = {}); if (C[s]) return C[s];
+  const M = r.made?.[s]; if (M) return (C[s] = { way: M.way || [0, 0, 1], held: M.way ? 99 : 0, at: M.at, rad: M.rad ?? .02, fing: [0, 0, 0], tip: [0, 0, 0] });          // a body made with its fist already closed round its own thing (tools/tripo): nothing to move, nothing to bend
   const P = G.position, J = G.skinIndex, S = G.skinWeight, I = r.o.mesh.geometry.index.array, n = P.count, t = r.id['tip' + s], w = (i, b) => { let v = 0; for (let k = 0; k < 4; k++) if (J.getComponent(i, k) === b) v += S.getComponent(i, k); return v; }, at = (b) => [r.rw[b * 3], r.rw[b * 3 + 1], r.rw[b * 3 + 2]], pt = (i) => [P.getX(i), P.getY(i), P.getZ(i)];
   // what is in the hand: pieces that hang on nothing but the hand
   const own = new Uint8Array(n), up = new Map(), key = (i) => `${Math.round(P.getX(i) * 5e3)},${Math.round(P.getY(i) * 5e3)},${Math.round(P.getZ(i) * 5e3)}`, find = (a) => { while (up.get(a) !== a) { up.set(a, up.get(up.get(a))); a = up.get(a); } return a; }; for (let i = 0; i < n; i++) own[i] = w(i, h) > .98 ? 2 : w(i, h) > .01 || w(i, f) > .01 ? 1 : 0;

@@ -28,7 +28,7 @@ export const moves = people({
   v_heart_graft: { gait: 'limp', idle: 'twitch', R: 'low', atk: 'chop', atk2: 'claw', cast: 'slam', weight: 1, feel: 'loose', hurts: 'whip', rise: 'claw', die: 'side' },
   v_heart_choir: { gait: 'glide', idle: 'sway', arms2: 1, R: 'free', L: 'free', atk: 'slam', atk2: 'backhand', cast: 'summon', weight: 2, skirt: 1, hurts: 'stiff', rise: 'heave', die: 'front' },
   v_heart_warden: { gait: 'march', idle: 'heavy', R: 'greataxe', boss: 1, atk: 'split', atk2: 'slam', cast: 'kneel', weight: 2, feel: 'iron', skirt: 1, hurts: 'heavy', rise: 'heave' },
-  v_heart_witch: { gait: 'glide', idle: 'sway', arms2: 1, boss: 1, R: 'free', L: 'free', atk: 'rake', atk2: 'sweep', cast: 'spread', weight: 1, feel: 'ghost', skirt: 1, hurts: 'whip', rise: 'claw' },
+  v_heart_witch: { gait: 'stalk', idle: 'sway', arms2: 1, boss: 1, R: 'free', L: 'free', atk: 'rake', atk2: 'sweep', cast: 'spread', weight: 1, feel: 'ghost', skirt: 1, hurts: 'whip', rise: 'claw' },
 }, quick({
   v_heart_grub: crawler({ like: 'hand', temper: 'twitchy', atk: 'pounce', atk2: 'stab', cast: 'drum', rise: 'ground', speed: 4.4 }),
   v_heart_burl: roller({ like: 'ball', temper: 'heavy', atk: 'ram', atk2: 'crush', cast: 'shake', rise: 'ground' }),

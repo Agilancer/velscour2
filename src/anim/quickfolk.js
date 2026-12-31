@@ -13,6 +13,7 @@
 //   weight   0 light, 1 a grown body, 2 as heavy as they come.   feel: lax loose heavy iron fat lithe calm ghost (foes_rig.js: how flesh gives)
 //   rise     claw heave throne plank drag, with 'claw/2.1' as slowly as that.   hurts: light heavy crawl load stiff whip guard
 //   die      back front side knees slow: which of the falls; a guardian (boss: 1) has one to himself. Or a recording: ['great/death2', .1, 2.55, 1.7]
+//   wide     how far each boot is from the middle line when he stands, in leg lengths (without it: as his kind stands, .13 to .17; he walks a little narrower): for bodies as broad as a barrel, or the boots stand on each other
 //   skirt    1: neither knee nor heel comes through what he wears.   arms2: 1 a second pair of arms hangs on him (hngA, hngB).   hangs: [bone, tip, …] things that hang, as in own_foes.js
 //   add      { chest: [10, 0, 0] } on top of the gait.   own: whatever own_foes.js knows, laid over all of this at the end.   seed: another throw of the dice
 import { deed, act } from './own_foes.js';
@@ -78,7 +79,7 @@ const EMPTY = { 0: 'claw rake bite kick', 1: 'claw maul punch bash', 2: 'maul st
 const FALL = { back: 'B B2 B3 B4', front: 'F F2 F3 F4 F5', side: 'S S2 S3', knees: 'F4 F5 F3', slow: 'B B2 F4' }, LAST = [['sword/death2', .2, 3.6, 2.1], ['great/death2', .1, 2.55, 1.7], ['dead/dying', .1, 3.3, 1.6], ['magic/react-death-forward', .1, 3.4, 1.8], ['magic/react-death-backward', .15, 3.4, 1.9], ['beast/dying', .1, 3.4, 1.8]];
 // something long is laid out to the side while he climbs, or it would come through the floor before him
 const CLEAR = (s, q) => { const [a, f, h] = ['a' + s, 'f' + s, 'h' + s]; return [[0, { [a]: [.80, -.45, .38], [f]: [.70, -.30, .64], [h]: [.85, -.10, .50] }], [.40 * q, { [a]: [.90, -.10, .40], [f]: [.80, -.26, .54], [h]: [.90, .06, .42] }, 'o'], [.85 * q, { [a]: [.84, -.44, .30], [f]: [.76, -.42, .50], [h]: [.90, .16, .40] }], [1.35 * q, { [a]: [.60, -.72, .34], [f]: [.40, -.40, .82], [h]: [.50, .50, .70] }]]; };
-const MINE = new Set('gait idle atk atk2 atk3 R L weight feel rise hurts die skirt arms2 hangs add own seed boss walk run limp rest falls is drift steel'.split(' '));
+const MINE = new Set('gait idle atk atk2 atk3 R L weight feel rise hurts die skirt arms2 hangs add own seed boss walk run limp rest falls is drift steel wide'.split(' '));
 
 /** One of them: { who, die, is, falls, own }, each with his name in it. */
 export function folk(name, o = {}) {
@@ -94,7 +95,7 @@ export function folk(name, o = {}) {
   // ---- what is done to him
   const [rn, rs] = (o.rise || (o.boss ? 'throne' : RISE[feel] || 'claw')).split('/'), dur = +rs || about({ claw: 1.6, heave: 1.95, throne: 3, plank: 1.8, drag: 1.5 }[rn], .1), base = { claw: 1.55, heave: 1.95, throne: 3, plank: 1.75, drag: 1.5 }[rn], hn = o.hurts || (o.boss ? 'guard' : HURT[feel] || 'light'), F = o.die && FALL[o.die], ways = (l, n) => { const a = l.split(' '), x = []; while (x.length < n && a.length) x.push(a.splice(Math.floor(d() * a.length), 1)[0]); return x.join(' '); };
   const own = {
-    goes: o.gait || 'shuffle', stance, ...(Object.keys(fist).length ? { fist } : {}), hurts: [hn, { s: sg(), k: about([1.15, 1, .8][w]), w: about(1.1, .25) }], rise: [rn, { s: sg(), dur, ...(long === 'R' && rn !== 'throne' ? { arm: CLEAR('R', dur / base) } : {}) }],
+    goes: o.gait || 'shuffle', stance, folk: 1, ...(o.wide ? { wide: o.wide } : {}), ...(Object.keys(fist).length ? { fist } : {}), hurts: [hn, { s: sg(), k: about([1.15, 1, .8][w]), w: about(1.1, .25) }], rise: [rn, { s: sg(), dur, ...(long === 'R' && rn !== 'throne' ? { arm: CLEAR('R', dur / base) } : {}) }],
     beat: [['chest', [about([1.5, 3, 4.5][w]), r2((d() - .5) * 8), r2((d() - .5) * 6)], r2(d() * .1)], [pick(['head', 'neck', 'spine']), [about(2.5, .5), 0, r2((d() - .5) * 7)], pick([0, 1, 2]), r2(.04 + d() * .08)]],
     sway: [['chest', [about(1.4, .4), 0, about(1.2, .5)], r2(.18 + d() * .18)], ['neck', [r2(-1 - d()), about(2, .5), 0], r2(.16 + d() * .2), r2(d() * 2)]], ...(o.skirt ? { round: .085, flat: .13 } : {}), ...(Object.keys(clips).length ? { clips } : {}), ...o.own,
   };

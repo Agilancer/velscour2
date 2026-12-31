@@ -5,6 +5,7 @@ ES modules, three.js r188 in `vendor/three/` (never from a CDN), no build. Files
 | Folder | What lives there |
 |---|---|
 | `src/main.js` | the app: title, hall of heroes, loop, saves (`localStorage`, key `velscour2.1`) |
+| `src/away.js` | the game while it is hidden: who goes on, the clock without pictures, the return |
 | `src/lan` | [Party simulation, WebRTC, relay and snapshot layout](online/NETWORK.md). The desktop hosts both local and online parties. |
 | `src/ui/account.js`, `roster.js`, `vault.js` | [Account and device rosters](online/SAVES.md), save retries, offline backup format and restore rules |
 | `tools/online` | [IONOS service](../tools/online/README.md) and [HTTP API](online/API.md). The PHP backend deploys separately from the game. |
@@ -175,6 +176,7 @@ Standing is what the player sees most of, so whoever stands has a line of his ow
 | `swarm.js`, `flow.js` | WebGPU readback of live particle order, tile dispatches and spill clearing |
 | `renderwork.js [wide] [gpu=webgl2]` | repeatable graphics commands at phone size with a particle burst on WebGPU |
 | `mobile.js low route` | full loads through Temple, Road and Crowfield, then Temple twice. Counts decoded bitmap pixels and Three resources after each draw |
+| `turned.js [gpu=webgl2\|webgpu] [q=] [turns=6]` | a phone from the title through the hall into Herrington Hollow, turned again and again: MiB of unpacked pictures the page holds, MB on the card, one build of the picture chain for each turn, nothing gained by turning |
 | `mobile.js mid [area]` | force two graphics resets, rotate during each, check play and inventory, then try opening panels during a trip |
 | `perf.js class= q= secs= n= lvl= [prof=step]` | what a picture costs: draws, triangles, memory, megabytes fetched, script per step, and who takes it |
 | `grips.js` | everything that is held is in a hand |
@@ -182,3 +184,26 @@ Standing is what the player sees most of, so whoever stands has a line of his ow
 | `tools/review/skills.sh <class>` | film strips of every skill |
 
 Pictures at `q=high` are drawn without a graphics card in the cloud and take seconds each: take few, take them alone, and never judge speed by them.
+
+## Pictures on a phone
+
+WebGL2 is what every phone draws with (`RUNGS` in `render/gpu.js`). Three keeps the unpacked picture of a texture for as long as the texture lives, so every picture lay in memory twice. `core/glb.js` ends that:
+
+- `lean(texture, make)`: once the card has the picture (`onUpdate`), the unpacked one is closed and a stand-in with its width and height takes its place. `make` is how to come by it again: the WebP as it lay in the file, kept as a `Blob`, a few hundred kilobytes.
+- `feed(R, n)`: two pictures that nobody has looked at yet go to the card with every picture drawn, and while the title is up (`Stage.feed`, the clock in `main.js`). Without it sixty props came into sight in the one frame in which the phone was turned: 77 MB at once.
+- `relit(put, alive)`: after `webglcontextrestored` and before anything is drawn, every picture that was let go is read again, four at a time, laid on the new card and let go again (`Stage.relight`). A second loss in the middle stops it; the next return begins again.
+- `PICTURES.on` is set by the stage that draws with WebGL2. Whoever draws with a renderer of their own (the title, the photographs of things, the tools) asks `loadGLB` for `own` or `plain` pictures and keeps them as they are. Under WebGPU `gpu/squeeze.js` does the same in its own way.
+- **Never** set `needsUpdate` on a picture of a model, clone it with other settings or draw it with a second renderer: the unpacked picture is gone, and three would hand the stand-in to the card.
+- `make` is built outside `read()` (`painter`, `faced`). Anything made inside holds the whole file for as long as it lives; under WebGPU that was about 25 MB in the town.
+
+The people of a town (`live/folk.js`) are loaded `soft` on a phone: their paint as fine as the quality says and never more than 768, creases at half of it, what shines at a third. A phone waits 160 ms for the size to stand still before it builds the picture chain anew (`Stage.fit`); a window on a desk follows at once.
+
+## Nobody looks
+
+A hidden page gets no pictures, and its own clocks beat once a second or once a minute. `src/away.js` takes over from `tick` in `main.js`:
+
+- **The clock.** A helper (`core/heart.js`, `core/heartbeat.js`) beats fifteen times a second; each beat makes up the time since the last one in steps of a thirtieth of a second: `steer`, `G.update`, `party.frame`, `stage.age`. No camera, no picture, no `hud.frame`. At most six tenths of the time is spent on it; a machine that cannot keep up plays slower.
+- **So nothing the game waits for may be moved on by the picture.** Whatever `hud.frame`, a CSS transition or `requestAnimationFrame` does must not hold up `G.update`. For "the next picture" in game code use `soon(f)` from `core/heart.js`. `away.js part=long` finds who stands about.
+- **The page stays alive** by its sound: iOS stops a hidden page that plays nothing. WebKit lets the sound engine go on in the background when `navigator.audioSession.type` is `playback` (`AudioContext::shouldOverrideBackgroundPlaybackRestriction`), which `audio.start` sets. `audio/lantern.js` is the second rope: a plain player with a hum at -69 dB, lit by the first touch on a phone.
+- **Sound** sleeps and wakes through `audio.sleep()` and `audio.wake()`; nobody else listens for `visibilitychange` there.
+- **The card of a phone is shut** (`stage.close`): `stage.lost` is true, as after a lost context, so whoever asks `lost` before touching the card is safe. Pictures that are read meanwhile are let go at once and noted (`PICTURES.owed`); moods, the picture book and blood wait. `stage.reopen` lays it all on the card on return. New code that draws or uploads outside `stage.render` must ask `stage.lost`; `away.js part=travel to=<place>` counts every call.

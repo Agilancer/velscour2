@@ -33,7 +33,7 @@
 /* a desk: hero, the thing, the bag, all at once */
 @media (min-width: 1100px) and (min-height: 640px) { .panel.bag { --s: min(78px, calc((100vh - 130px) / 6.2)); --g: 10px; grid-template: auto minmax(0, 1fr) / minmax(0, 39%) minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; padding: 14px 18px 18px; } .panel.bag > header { grid-column: 2 / 4; } .panel.bag .bagin { grid-column: 3; visibility: visible !important; } .panel.bag .card { grid-column: 2; animation: none; padding: 6px 10px 8px; } .bag .card .less { display: none; } .bag .card .pic { width: 104px; height: 104px; } .panel.bag h2 { font-size: 26px; } .bag .card h3 { font-size: 21px; } .bag .card .kind { font-size: 16px; } .verdict { font-size: 18px; margin: 10px 0 6px !important; } .lines > div { padding: 4px 2px; } .trio b { font-size: 24px; } .trio small { font-size: 15px; } .haul .grid { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 9px; } .panel.bag footer { flex-wrap: wrap; } .panel.bag footer .sw { flex: 1 1 100%; font-size: 16px; } .panel.bag footer .act { flex: 1; font-size: 15.5px; } .segs button { padding: 0 5px; min-width: max-content; } .segs small { font-size: 14px; } .panel.bag .card .row .act { padding: 0 8px; font-size: 15.5px; } }
 /* Until the chamber is there (only who starts straight in a land ever waits for it), the stand is dark: never bare ground without a hero. */
-#ui.dusk .panel.bag { background: #070404; }
+#ui.unbuilt .panel.bag { background: #070404; }
 
 /* The two crafts share the bag's full panel, including its safe margins. */
 .panel.bag .bagin { gap:8px; }

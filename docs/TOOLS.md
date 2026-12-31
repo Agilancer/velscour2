@@ -4,6 +4,14 @@ Written by `python3 tools/index.py` from the words at the head of each file; do 
 
 ## At the top (`tools`)
 
+### `tools/bestiary.mjs`
+
+```text
+Writes src/data/bestiary.js: every enemy of the game under the place where one first meets it, for the page that shows them all (bestiary.html). The page opens at once with this list and fetches a land only when somebody of it is looked at.
+  node tools/bestiary.mjs            writes the list (two seconds)      node tools/bestiary.mjs --check    says whether it is up to date, and who has no home or no portrait
+Run it after a foe, a land or a guardian is added; then the portraits: node tools/review/foefaces.js
+```
+
 ### `tools/glb.mjs`
 
 ```text
@@ -136,6 +144,7 @@ The game's bodies without a browser: node builds a whole hero, skeleton, weapons
 ```text
 The animator's bench: the same bodies, rigs and weapons as in the game under a plain lamp, without the game round them. Ten times as fast as judge.js: for the work itself; the critics still get judge.js.
   node tools/review/bench.mjs <outdir> <class|foe|beast>... [rows=twenty: how somebody stands from twenty sides, large, with outline, near views and eight moments] [rows=stand,cam,calm,ways,deeds,hands,fists,eight: stand, walk, run and clips= frozen and seen from all eight sides and from above] [clips=swing1,die] [skills=0-35 | skills=Bone_Spear,Jump | skills=signature,great_stroke] [n=10: moments a deed] [side=1: deeds from the side too] [top=1: and from the game camera] [round=16: from all sixteen sides and both shoulders from near by, one row a side: how every deed is looked at, every time (the owner)] [round=1: from eight sides, one row a side] [raw=sword/*,great/slash: these recordings as they were taken, with like=slash|attack only those of that name] [rev=1b6c5ed: with the motion code of that commit, for a Before] [a=20: from which side deeds are seen, degrees; -30 looks past a shield] [wide=1.5: how much is seen] [z=1] [peace=1: with his weapons put away] [bare=1: without weapon and shield, to see how he stands on his legs] [chain=1: each deed out of the one before it in the list, from the moment on at which the game begins the next one (perform() in src/game/cast.js: .86 of its length, or the hit * 1.9 + .15, whichever comes first), and shown as far as that] [from=.7 to=.8 n=7: only that stretch, picture by picture]   -> <outdir>/<name>.jpg      rows=hands: both hands from near by, standing, going and in the blows (only when asked for); rows=fists: the fist alone, along the haft and from all sides: is the haft in it?
+  node tools/review/bench.mjs <outdir> npc_weapons gest=all rows=deeds [side=1] | flow=1 rows=none     -> what somebody of the town does with his hands, and how one thing goes over into the next (anim/manners.js)
   node tools/review/bench.mjs <outdir> <class>... rows=film clips=swing1,throw [skills=Jump]   -> frame by frame, large, from the front and from his left: how every swing and stab is judged
   node tools/review/bench.mjs <outdir> <class>... line=1    -> <outdir>/line.jpg: one row a hero, twelve pictures: stance, the same from the game camera and as a black outline, walk, run, the hits of the three blows, cast, guard: who looks like whom?
 One field of the floor is half a metre. Red frame: the moment nearest the hit. Yellow line: the way of the weapon's tip so far; blue: of the free hand. White number: the time.
@@ -250,6 +259,14 @@ Where is the sharp side? Every axe by itself, seen from its flat and from above,
 
 ```text
 node tools/review/film.js <out.png> <model> "walk:0,walk:.25,swing1:.1,sword/slash:.6" [yaw=60] [cols=8] [cell=230x270] [more query]      a strip of moments, to judge a move
+```
+
+### `tools/review/foefaces.js`
+
+```text
+The portraits of the bestiary (bestiary.html): one small picture of every enemy, assets/ui/foes/<name>.webp, taken from the page itself. Only those that are missing are made; a changed model needs its name said.
+  node tools/review/foefaces.js [ids=mourner,uc_rider | all=1] [part=1/4] [out=assets/ui/foes] [size=132]
+A second or two for each; all of them: four at a time, part=1/4 ... part=4/4, three minutes. Afterwards look at them: sheet=<file.png> lays all there are side by side.
 ```
 
 ### `tools/review/forms.html`
@@ -623,6 +640,13 @@ The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tool
 Every armour set of a class, dressed, front and back. usage: tools/review/wear.sh <out prefix> <class> <set...>
 ```
 
+### `tools/review/welcome.js`
+
+```text
+The first conversation of the game, as a new player sees it: Homunculus welcomes whoever has just woken up (live/folk.js, bless). Every line, at the moments one asks for, in the game itself.
+  node tools/review/welcome.js <outdir> [class=paladin] [size=390x844] [at=.5,1.5,2.6] [q=mid] [n=20: so many lines] [hand=1: Auto is off, and somebody walks up to him by hand]      three quarters of a minute; one picture a line and moment, l03_1.png
+```
+
 ## Testing (`tools/tests`)
 
 ### `tools/tests/ability-audio.js`
@@ -734,6 +758,19 @@ Then whole lives from the first morning on: every offer taken as it appears, sid
 in the order they were taken, the main story only when none is left, and nothing jams.
 ```
 
+### `tools/tests/away.js`
+
+```text
+Minimized, another tab on top, phone locked: does the hero fight on while nobody looks, and is everything in the picture when somebody looks again?
+  node tools/tests/away.js                 all parts; part=desk|phone|travel|rules|lost for one of them. Each a minute or two with software graphics: run three side by side. gpu=webgpu for desk.
+  desk    a desktop window is hidden: the game's clock keeps pace with the wall's, nothing is drawn, the sound goes on, the save is written
+  phone   the same on a phone, and not one call reaches the card meanwhile      travel  a phone goes on to another land while hidden, and that land is whole on return (to=<place>; the train and the sanctuary paint on the card while they are built)
+  long    minutes of play while hidden, as fast as it goes: quests, talks, the town, from land to land; nobody may stand about, and nothing may go wrong. area=herrington_hollow mins=6 phone=1
+  rules   Auto off, an open panel and the setting "Waits" wait; "silent" plays on without sound; pause and play of the lock screen      lost  the card is taken away while hidden
+The browser here cannot be minimized, so the page is told that it is hidden: no pictures come, and its own clocks beat once a second, as in a hidden tab of Chrome.
+NOT tested by this, and by nothing else here: that iOS and Android really leave the page running. That needs a telephone.
+```
+
 ### `tools/tests/bal.sh`
 
 ```text
@@ -762,6 +799,13 @@ The phone's own measure (`?bench`, src/render/bench.js) runs here: every part of
 The milliseconds are those of a machine without a card and mean nothing; that every row is there and whole is what is tested.
 ```
 
+### `tools/tests/bestiary.js`
+
+```text
+node tools/tests/bestiary.js [part=1/4] [ids=mourner,uc_rider]     the bestiary (bestiary.html): every enemy opens, and every move of each runs from first to last without an error, a number that is no number or a body that flies apart; the list and the portraits are whole.
+All of them: part=1/4 ... part=4/4 side by side, two to three minutes. The page alone (tabs, search, slider, the next enemy, a link that is opened again): part=page, a quarter of a minute.
+```
+
 ### `tools/tests/bloom.js`
 
 ```text
@@ -783,6 +827,14 @@ A model that fails after another tool has written it: python tools/forge/bones.p
 
 ```text
 Both fists on the hilt: how firmly the second hand holds the grip through a blow (1 it holds, 0 it has let go), and why it lets go (sore: the wrist would break; else it cannot reach). node tools/tests/both.mjs <hero> [swing1 swing2 ...]
+```
+
+### `tools/tests/bounds.mjs`
+
+```text
+Could a man do that? What tools/tests/human.mjs asks of the heroes, asked of the people of Herrington Hollow (the owner, 30 December 2026: "make sure the animations look natural and don't move outside the bounds of the human body"). Every gesture of all 58 (anim/manners.js), every job they are at (live/folk.js) and the way over from the one into the next, sixty times a second: shoulder, shoulder blade, elbow, forearm, wrist, back, neck, hip, knee. The limits: src/anim/human.js; the wrist: 75 degrees bent.
+  node tools/tests/bounds.mjs [npc_gems folk_bess ...] [part=1/3] [v=1: the furthest each joint goes]       without a browser, about half a minute a third
+A fault: a joint more than 4 degrees beyond its limit for longer than .05 s.
 ```
 
 ### `tools/tests/builds.mjs`
@@ -1054,6 +1106,14 @@ Does WebGPU draw every place there is? Goes into each, looks at the start, half 
   node tools/tests/gpulands.js [part=1/4: a quarter, four can run side by side] [areas=reedmaze,sunken_village] [shots=<dir>: a picture of each spot] [gpu=webgl2: the same places on WebGL2, to compare]
 ```
 
+### `tools/tests/graces.mjs`
+
+```text
+How smoothly the people of Herrington Hollow go from one thing to the next (live/folk.js, anim/manners.js; the owner, 30 December 2026: "Make sure the animations have smooth transitions between them"). Everybody goes through all he does, twice, and is interrupted half the time in the middle of it; every sixtieth of a second hands, head and hips are measured.
+  node tools/tests/graces.mjs [npc_weapons folk_bess ...] [v=1] [part=1/3]      without a browser, a minute for all; v=1: the worst of each
+A fault: a hand, the head or the hips change their speed from one picture to the next by more than 2.2 m/s within a second and a half of a change (a jump); a hand goes faster than 5.5 m/s there; whoever sits rises more than 4 cm off the chair; a gesture nobody knows; somebody with fewer than eight gestures of his own; two people with the same row. (A mallet that comes down is meant to be quick, and is not measured.)
+```
+
 ### `tools/tests/grade.js`
 
 ```text
@@ -1104,6 +1164,28 @@ A guardian who fills up again whenever he is nearly dead: how long each round ta
 ```text
 Is the haft IN the fist? Every hero with every weapon of the class, both hands: the hand is cut across the haft; round the haft there must be hand on nearly every side. No browser, some seconds.
   node tools/tests/hafts.mjs [heroes] [v=1: say them all] [air=1.2]        air: how far palm and fingers are from what they hold, on the average round it, in cm: a fist that stands round a haft like a ring round a pencil does not hold it, and there is hand on every side of it all the same. aslant: how far it lies out of the line of the knuckles (at most skew=25): at 38 the owner saw a man whose fingers were bent round nothing. open: the widest gap in the ring of palm and fingers, degrees (90 is a thumb's breadth; 150 and more: it lies beside the fist). LETS GO: in a two-handed blow the second hand is more than 10 cm off the haft for more than three pictures, in two of six tries (each begins at another moment of his breath)
+```
+
+### `tools/tests/hammers.js`
+
+```text
+The Paladin's storm of hammers, thrown without a pause for eight seconds, once for each thing it can be turned into (src/data/mods.js, src/game/hammers.js):
+how often he throws, how many hammers fly, what it does to one foe and to six, that lightning ends in him, that patches burn and go out, that nothing is left behind. With pictures.
+  node tools/tests/hammers.js [part=none,fire,bolt,ice,big,walk] [pics=dir] [t=.6,1.4,2.6,4,6] [cell=480x420] [zoom=.8] [walk=1: he walks while he throws] [q=mid]
+```
+
+### `tools/tests/hands.js`
+
+```text
+Every hand can play: two thumbs on the sticks, a finger that taps, a controller, in the fight and in every panel.   node tools/tests/hands.js [part=glass|feel|tap|pad|menus|reach] [shots=<dir>]
+Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. feel: the first moment after a hand comes or goes (the blow waits for its direction, a short press is one blow, Auto waits for a new hold, a card is taken when the finger lifts, a held skill comes again), and the hero is never behind the controls. tap: the floor and the foe. pad: title, hall, town, fight, questions. menus: the panels, the map, an unknown controller, and how one changes hands. reach: from the first thing in each panel the cross must lead to every other thing in it.
+```
+
+### `tools/tests/hands.js`
+
+```text
+Every hand can play: two thumbs on the sticks, a finger that taps, a controller, in the fight and in every panel.   node tools/tests/hands.js [part=glass|feel|tap|pad|menus|reach] [shots=<dir>]
+Real fingers are put on the glass (several at once, through the browser), and a made-up controller is plugged in. glass: sticks, both thumbs together, pinch, turning the phone. feel: the first moment after a hand comes or goes (the blow waits for its direction, a short press is one blow, Auto waits for a new hold, a card is taken when the finger lifts, a held skill comes again), and the hero is never behind the controls. tap: the floor and the foe. pad: title, hall, town, fight, questions. menus: the panels, the map, an unknown controller, and how one changes hands. reach: from the first thing in each panel the cross must lead to every other thing in it.
 ```
 
 ### `tools/tests/hands.js`
@@ -1814,6 +1896,16 @@ Exercise the game bodies rather than sampling keys. Includes the actual bow geom
 ```text
 The Flayed God must be sound: baked as drawn, all of one piece, every word of it understood, nothing too close for a thumb, everything within reach of somebody.
   node tools/tests/tree.mjs
+```
+
+### `tools/tests/turned.js`
+
+```text
+A phone from the title to Herrington Hollow, turned on its side again and again: what the page and the card hold, and that neither grows with the turning.
+The owner, 30 December 2026: a white screen and a reload before leaving the town, sooner when the phone was turned. WebGL2 kept every picture twice (313 MiB unpacked beside 303 MB on the card).
+  node tools/tests/turned.js [gpu=webgl2|webgpu] [q=low|mid|high] [turns=6] [out=dir]        four minutes; gpu=webgl2 is what a phone gets (render/gpu.js, RUNGS)
+Counted here, not asked of the browser: bytes of every texture and renderbuffer made and deleted (WebGL2) or created and destroyed (WebGPU), and the pixels of every ImageBitmap that is still open.
+What it cannot tell: what a real phone does with that memory. It tells when somebody makes it worse.
 ```
 
 ### `tools/tests/twins.mjs`
@@ -2723,6 +2815,17 @@ The finishing pass every borrowed weapon goes through, so that it was plainly ma
 What gave them away, measured with tell.py: broad, wet relief in the normal map (five times ours), eight times as many colours, one oily metal from tip to butt, fat sections, and no fine drawing.
 So: rebake() puts the model on a closed, thinner mesh with a clean sheet of its own (no streaks, no torn seams, far levels stay whole), then paint() sorts the surface into a few real materials,
 draws creases dark and edges worn bright straight from the shape, lays the grain of our own paint (tiles/) over it, and keeps only a breath of relief for the light to catch.
+```
+
+### `tools/borrow/folkclips.py`
+
+```text
+The recorded gestures of the sister game's townsfolk (Bellmourn, repository bm) for ours: a greeting, a laugh, a complaint, a hand on the heart. So assets/motion/hollow.bin was made.
+
+    python3 tools/borrow/folkclips.py <the sister game's folder> <folder for the turns> [name ...]        then: python3 tools/motion/pack.py <that folder> assets/motion
+
+The folder is only read (assets/game/folk/clips.json and clips.bin). Her skeleton stands with its arms out and ours with its arms down: convert() in tools/motion/rokoko.py measures arms by where they point and trunk, head and boots by how far they
+have turned, so nothing has to be stood up anew. Turned round the vertical when a clip does not begin facing ahead; left as recorded otherwise. What each person does with them, and which seconds: src/anim/manners.js.
 ```
 
 ### `tools/borrow/heath.py`

@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
+import { over, ELBOW, FOREARM } from '../../src/anim/human.js';
 import { BENCH, BLADE, FILE, FIRE, FORGE, HAMMER, RACK, RAG_BELT, REST, CLIPS, TONGS, TUB, WHEEL, toolQuat as hammerQuat, pullGrip, pumpAt } from '../../src/data/smithy.js';
 const BM = process.argv[2]; if (!BM) { console.log('node tools/borrow/smithclips.mjs <folder> [--check]'); process.exit(1); }
 const from = (f) => import(pathToFileURL(resolve(BM, f)).href), { parseGLB } = await from('src/core/glb.js'), { quatFromMat3 } = await from('src/core/math.js'), { FolkClips, FolkRig, FolkPose } = await from('src/folk/rig.js'), { gripOf } = await from('src/folk/smithy.js');
@@ -87,6 +88,7 @@ const ARMS = [0, 1].map((side) => {
     // Fingers shut round a handle: each joint turned about the knuckle line, towards the palm.
     CURL: dot(cross(grip.k, grip.f), grip.palm) > 0 ? grip.k : mul(grip.k, -1),
     FINGERS: ['Index', 'Middle', 'Ring', 'Pinky'].map((f) => [1, 2, 3, 4].map((i) => her(`${name}Hand${f}${i}`))),
+    DIR: unit(sub(rp(sj(`${name}HandMiddle1`)), rp(S.hand))), LIE: unit(sub(rp(S.hand), rp(S.fore))),
     HAND, ARM: her(`${name}Arm`), FORE: her(`${name}ForeArm`), HAND_SUB: below(HAND),
   };
 });
@@ -130,6 +132,24 @@ function reachArm(D0, D, hips, A, want) {
     const got = stand(D, hips)[A.side];
     target = add(target, sub(want.g, got.g));
   }
+}
+// ---- what his joints can bear (30 December 2026: "don't move outside the bounds of the human body") ----
+// The tool stays where it is. What is free is where the elbow goes round the line from shoulder to hand (`swing`, degrees from the pole he was given), and, for a thing that is round in the fist (want.turns), how far the fist sits round its handle (`roll`).
+const WRIST = 62;
+const angles = (D, hips, A) => {
+  const S = stand(D, hips)[A.side], fk = at3(pose.wt, A.S.fore), hd = at3(pose.wt, A.S.hand), up = unit(sub(fk, S.shoulder)), fo = unit(sub(hd, fk)), chest = conj(D[her('Spine2')]), seen = (v) => { const x = rot(chest, v); return [A.side ? -x[0] : x[0], x[1], x[2]]; };
+  const o = over(seen(up), seen(fo)), rel = qmul(conj(D[A.FORE]), D[A.HAND]), tw = Math.abs(((2 * Math.atan2(dot(rel, A.LIE), rel[3]) * 180 / Math.PI + 540) % 360) - 180), at = (a, b) => Math.acos(Math.max(-1, Math.min(1, dot(a, b)))) * 180 / Math.PI;
+  return { wrist: at(rot(D[A.HAND], A.DIR), fo), twist: tw, elbow: at(up, fo), shoulder: o[0] + o[1] + o[2] + Math.abs(o[3]) };
+};
+const strain = (a) => Math.max(0, a.wrist - WRIST) * 1.5 + a.wrist * .12 + Math.max(0, a.twist - FOREARM + 15) + a.twist * .05 + a.shoulder * 1.5 + Math.max(0, a.elbow - ELBOW + 4) * 3;
+function eased(w, A, D0, hips, [swing, roll]) {
+  if (!w || (!swing && !roll)) return w; const sh = stand(D0, hips)[A.side].shoulder, n = unit(sub(w.g, sh)), pole = w.pole || A.POLE;
+  return { ...w, pole: rot(axisAngle(n, swing), pole), q: roll ? qmul(w.q, axisAngle([0, 1, 0], roll)) : w.q };
+}
+function kindest(D0, hips, A, w, was) {
+  const cost = (x) => { const D = D0.slice(); reachArm(D0, D, hips, A, eased(w, A, D0, hips, x)); return strain(angles(D, hips, A)) + Math.abs(x[0]) * .06 + Math.abs(x[1]) * .05 + (was ? (Math.abs(x[0] - was[0]) + Math.abs(x[1] - was[1])) * .12 : 0); };
+  let best = [0, 0], c = cost(best); const T = w.turns || 0, step = (s, sp, r, rp) => { const m = best; for (let i = -s; i <= s; i++) for (let j = -r; j <= r; j++) { const x = [Math.max(-120, Math.min(120, m[0] + i * sp)), Math.max(-T, Math.min(T, m[1] + j * rp))], k = cost(x); if (k < c - 1e-6) { c = k; best = x; } } };
+  step(5, 24, T ? 4 : 0, T / 4); step(2, 9, T ? 2 : 0, 9); step(2, 3, T ? 2 : 0, 3); return best;
 }
 function reach(D0, hips, wants) {
   const D = D0.slice();
@@ -177,7 +197,7 @@ function mixHand(a, b, s, via) {
   const A = a || { ...b, arm: 0, fist: 0 }, B = b || { ...a, arm: 0, fist: 0 };
   const g = via ? add(add(mul(A.g, (1 - s) * (1 - s)), mul(via, 2 * s * (1 - s))), mul(B.g, s * s)) : mix(A.g, B.g, s);
   const n = (k, d) => (A[k] ?? d) + ((B[k] ?? d) - (A[k] ?? d)) * s;
-  return { g, q: nlerp(A.q, B.q, s), arm: n('arm', 1), fist: n('fist', 1), pole: A.pole || B.pole ? mix(A.pole || B.pole, B.pole || A.pole, s) : undefined };
+  return { g, turns: A.turns || B.turns ? Math.max(A.turns || 0, B.turns || 0) : 0, q: nlerp(A.q, B.q, s), arm: n('arm', 1), fist: n('fist', 1), pole: A.pole || B.pole ? mix(A.pole || B.pole, B.pole || A.pole, s) : undefined };
 }
 function along(keys, t) {
   let i = 1;
@@ -196,11 +216,18 @@ const report = [];
 function make(name, dur, loop, at) {
   const frames = Math.round(dur * FPS) + 1, rots = [], hips = [];
   let worst = 0, where = '';
+  // how each arm is kindest to itself, picture by picture, and then evenly from one to the next
+  const poses = Array.from({ length: frames }, (_, f) => { const k = at(loop && f === frames - 1 ? 0 : f / FPS); return { k, B: bend(k.base.D.slice(), k.lean || 0, k.twist || 0, k.look || 0) }; });
+  // and an arm that goes up takes its shoulder blade along, or the joint is out of its socket
+  poses.forEach(({ k, B }) => { for (const A of ARMS) { const w = [k.L, k.R][A.side]; if (!w || (w.arm ?? 1) < .02) continue; const c = her(`${A.side ? 'Right' : 'Left'}Shoulder`), D = B.slice(); reachArm(B, D, k.base.hips, A, w); stand(D, k.base.hips); const S = at3(pose.wt, A.S.arm), u = rot(conj(D[her('Spine2')]), unit(sub(at3(pose.wt, A.S.fore), S))), lift = Math.acos(Math.max(-1, Math.min(1, -u[1]))) * 180 / Math.PI, by = Math.max(0, Math.min(1, (lift - 62) / 30)) * 15 + Math.max(0, lift - 92) * .15; if (by < .1) continue; const q = axisAngle(rot(B[her('Spine2')], [0, 0, A.side ? -1 : 1]), by * (w.arm ?? 1)); for (const j of below(c)) B[j] = qmul(q, B[j]); } });
+  const kind = ARMS.map((A) => { let was = null; const L = poses.map(({ k, B }) => { const w = [k.L, k.R][A.side]; return w && (w.arm ?? 1) > .02 ? (was = kindest(B, k.base.hips, A, w, was)) : null; }), full = L.map((x, i) => x || L.slice(i).find(Boolean) || L.slice(0, i).reverse().find(Boolean) || [0, 0]), W = 5, n = frames - (loop ? 1 : 0); return full.map((_, i) => [0, 1].map((c) => { let s = 0, m = 0; for (let d = -W; d <= W; d++) { const j = loop ? ((i + d) % n + n) % n : Math.max(0, Math.min(frames - 1, i + d)), g = 1 + Math.cos(d / (W + 1) * Math.PI); s += full[j][c] * g; m += g; } return s / m; })); });
+  const far = [0, 0, 0, 0];
   for (let f = 0; f < frames; f++) {
     const t = f / FPS, k = at(loop && f === frames - 1 ? 0 : t);
-    const D = reach(bend(k.base.D.slice(), k.lean || 0, k.twist || 0, k.look || 0), k.base.hips, [k.L, k.R]);
+    const B = poses[f].B, D = reach(B, k.base.hips, [k.L, k.R].map((w, i) => eased(w, ARMS[i], B, k.base.hips, kind[i][f])));
     if (k.after) k.after(D);
     rots.push(localsOf(D)); hips.push(k.base.hips);
+    for (const A of ARMS) if ([k.L, k.R][A.side]) { const a = angles(D, k.base.hips, A); far[A.side] = Math.max(far[A.side], a.wrist); far[2 + A.side] = Math.max(far[2 + A.side], a.shoulder); }
     const got = stand(D, k.base.hips);
     for (const A of ARMS) {
       const w = [k.L, k.R][A.side];
@@ -210,7 +237,7 @@ function make(name, dur, loop, at) {
     }
   }
   made[name] = { frames, dur: (frames - 1) / FPS, loop, rots, hips };
-  report.push(`${name}: ${frames} frames, ${made[name].dur.toFixed(2)} s; the tools within ${(worst * 1000).toFixed(1)} mm of where they're meant to be${worst > 0.004 ? ` (${where})` : ''}`);
+  report.push(`${name}: ${frames} frames, ${made[name].dur.toFixed(2)} s; the tools within ${(worst * 1000).toFixed(1)} mm of where they're meant to be; wrists at most ${far[0].toFixed(0)} and ${far[1].toFixed(0)}, shoulders ${far[2].toFixed(0)} and ${far[3].toFixed(0)} beyond; elbow and fist gone round ${ARMS.map((A) => [0, 1].map((c) => { const v = kind[A.side].map((x) => x[c]); return Math.min(...v).toFixed(0) + '..' + Math.max(...v).toFixed(0); }).join(' ')).join(' | ')}${worst > 0.004 ? ` (${where})` : ''}`);
 }
 
 const ease2 = (x) => x * x;
@@ -321,12 +348,12 @@ const IN_FIRE = tk(add(TONGS_REST.t, [0, 0.012, 0]), TONGS_REST.q);
 // ---- at the slack tub ----
 {
   // Down into the water, the tongs near upright; stirred about; and out.
-  const q = hold([-0.22, -0.8, 0.56], [-0.3, -0.5, -0.8]);
+  const q = hold([-0.22, -0.65, 0.56], [-0.3, -0.5, -0.8]);          // no steeper: at .8 no wrist can follow
   const IN = (dx, dz, dy = 0) => tk(gripAt([dx, TUB.water - 0.14 + dy, TUB.off + dz], q, TONGS.tip), q, { pole: [0.8, -0.3, -0.5] });
-  const keys = [[0, { lean: 0, L: CARRY, R: fistAtSide(1) }], [0.55, { lean: 14, look: 4, L: IN(0, 0, 0.36), R: SIDE[1] }, smooth, { L: [0.4, 1.2, 0.36] }],
-    [C.quenchAt, { lean: 26, look: 4, L: IN(0, 0), R: SIDE[1] }, ease2]];
-  for (let i = 1; i <= 6; i++) { const a = i / 6 * Math.PI * 2; keys.push([C.quenchAt + i * 0.24, { lean: 26, look: 4, L: IN(Math.sin(a) * 0.07, (1 - Math.cos(a)) * 0.05 - 0.04), R: SIDE[1] }, lin]); }
-  keys.push([2.9, { lean: 12, look: 8, L: IN(0, 0, 0.4), R: SIDE[1] }, smooth], [3.5, { lean: 0, L: CARRY, R: fistAtSide(1) }, smooth, { L: [0.4, 1.15, 0.36] }]);
+  const keys = [[0, { lean: 0, L: CARRY, R: fistAtSide(1) }], [0.55, { lean: 14, look: 4, L: IN(0, 0, 0.34), R: SIDE[1] }, smooth, { L: [0.4, 1.2, 0.36] }],
+    [C.quenchAt, { lean: 29, look: 4, L: IN(0, 0), R: SIDE[1] }, ease2]];
+  for (let i = 1; i <= 6; i++) { const a = i / 6 * Math.PI * 2; keys.push([C.quenchAt + i * 0.24, { lean: 29, look: 4, L: IN(Math.sin(a) * 0.07, (1 - Math.cos(a)) * 0.05 - 0.04), R: SIDE[1] }, lin]); }
+  keys.push([2.9, { lean: 12, look: 8, L: IN(0, 0, 0.36), R: SIDE[1] }, smooth], [3.5, { lean: 0, L: CARRY, R: fistAtSide(1) }, smooth, { L: [0.4, 1.15, 0.36] }]);
   make(C.quench, 3.5, false, still(keys));
 }
 
@@ -353,7 +380,7 @@ function takeClip(name, rest, o = {}) {
   const edge = (x) => add(blade.t, add(rot(blade.q, [0, x, 0]), rot(blade.q, [0, 0, BLADE.edge * 0.6])));
   const fq = hammerQuat(unit([0.62, -0.1, 0.78]), cross(unit([0.62, 0, 0.78]), [0, 1, 0]));
   const press = tk(add(edge(0.36), [0.03, 0.03, 0.06]), hold([-1, 0, 0.2], [0.2, -0.2, 1]), { fist: 0.12, pole: [0.8, -0.4, -0.4] });
-  const F = (x, lift) => tk(gripAt(add(edge(x), [0, 0.006 + lift, 0]), fq, FILE.tip * 0.55), fq, { pole: [-0.7, -0.5, -0.5] });
+  const F = (x, lift) => tk(gripAt(add(edge(x), [0, 0.006 + lift, 0]), fq, FILE.tip * 0.55), fq, { turns: 20, pole: [-0.7, -0.5, -0.5] });
   make(C.file, 1.3, true, still([
     [0, { lean: 30, twist: 8, R: F(0.08, 0), L: press }], [0.55, { lean: 33, twist: -2, R: F(0.3, 0), L: press }, smooth],
     [0.75, { lean: 33, twist: -1, R: F(0.31, 0.035), L: press }], [1.15, { lean: 30, twist: 7, R: F(0.07, 0.04), L: press }, smooth], [1.3, { lean: 30, twist: 8, R: F(0.08, 0), L: press }],
@@ -379,7 +406,7 @@ function takeClip(name, rest, o = {}) {
   takeClip(C.ragTake, belt, { lean: 0, twist: 0, via: [-0.34, 1.0, 0.1], lift: [-0.03, 0.1, 0.12], pole: [-0.6, -0.3, -0.75] });
   // The rag round and round on the blade to his right, his palm to it; his left hand on the haft, to hold it still.
   const face = RACK.off - 0.03, mid = [-0.24, RACK.hook - 0.73, face - 0.045];
-  const pq = hold([1, 0.1, 0], [0.1, 1, 0.25]);
+  const pq = hold([1, 0.1, 0], [0.1, 0.78, 0.62]);
   const haft = tk([0.035, RACK.hook - 1.06, face - 0.03], hold([0, 1, 0], [-0.7, 0, 0.7]), { fist: 0.85, pole: [0.7, -0.6, -0.3] });
   const keys = [];
   for (let i = 0; i <= 12; i++) {
@@ -396,10 +423,12 @@ if (process.argv.includes('--check')) process.exit(0);
 const G = readFileSync(new URL('../../assets/models/npc_smith.glb', import.meta.url)), J = JSON.parse(G.subarray(20, 20 + G.readUInt32LE(12)).toString()), order = J.skins[0].joints.map((i) => J.nodes[i].name), up = (i) => J.skins[0].joints.findIndex((q) => J.nodes[q].children?.includes(J.skins[0].joints[i])), parent = order.map((_, i) => up(i));
 const LONG = { hips: 'Hips', spine: 'Spine', waist: 'Spine1', chest: 'Spine2', neck: 'Neck', head: 'Head', tiptoeL: 'LeftToe_End', thigh: 'UpLeg', shin: 'Leg', foot: 'Foot', toe: 'ToeBase', clav: 'Shoulder', arm: 'Arm', fore: 'ForeArm', hand: 'Hand' }, theirs = (n) => LONG[n] || (n.at(-1) === 'L' ? 'Left' : 'Right') + (LONG[n.slice(0, -1)] || 'Hand' + n[0].toUpperCase() + n.slice(1, -1)), his = order.map((n) => sj(theirs(n))); if (his.some((j) => j === undefined)) throw new Error('a bone of his is not in the book: ' + order.filter((_, i) => his[i] === undefined));
 const turned = (sa, ha) => { pose.sa.set(sa); pose.ha.set(ha); pose.fk(0, 0, 0, 0); const D = his.map((j) => qmul(at4(pose.wq, j), conj(at4(rig.rest.q, j)))); return { q: D.map((d, i) => qunit(parent[i] < 0 ? d : qmul(conj(D[parent[i]]), d))), hips: at3(pose.wt, rig.hips) }; };
-const BOOK = { walk: 30, walk_formal: 30, walk_proud: 15, idle_ual: 15, fold_arms_ual: 15, talk: 15, look_around: 10, nod: 15, bow: 15, agree: 15, wave_2: 15, greet_4: 15 };          // of hers: how many pictures a second he needs of each
+const BOOK = { walk: 30, walk_formal: 30, walk_proud: 15, idle_ual: 15, fold_arms_ual: 15, talk: 15, look_around: 20, nod: 30, bow: 15, agree: 30, wave_2: 15,
+  // what he does while he talks (30 December 2026): [pictures a second, which clip of hers, from, to]
+  greet_4: [30, 'greet_4', 0, 1.5] /* never longer: after that the arm goes out straight with a flat hand, and that is a salute nobody wants (round 32) */, cap: [30, 'greet', .8, 3.3], sweep: [30, 'greet_2', 2.0, 5.2], both: [30, 'rant', 0, 2.5], weighs: [30, 'rant', 2.2, 3.6], lays: [30, 'rant', 4.7, 6], press: [30, 'rant', 6.5, 7.8], roar: [30, 'laugh_2', .2, 4.8], cheer: [30, 'cheer', .2, 4.2], clap: [30, 'clap', 0, 3.2], face: [30, 'frustrated_2', 1.8, 4.2], fold: [24, 'fold_arms', 1.3, 6.5] };          // of hers: how many pictures a second he needs of each
 const FAST = new Set([CLIPS.blow]), all = {}, out = [], hips = [];
 const put = (name, n, fps, loop, dur, travel, at) => { const F = []; for (let f = 0; f < n; f++) F.push(at(Math.min(f / fps, dur))); let last = null; for (const f of F) { f.q.forEach((q, i) => { if (last && dot(q, last[i]) + q[3] * last[i][3] < 0) f.q[i] = q.map((x) => -x); }); last = f.q; } const tracks = order.map((_, i) => { const a = F[0].q[i], still = F.every((f) => Math.abs(dot(f.q[i], a) + f.q[i][3] * a[3]) > 1 - 2e-6), o = out.length / 4; for (const f of still ? [F[0]] : F) for (const v of f.q[i]) out.push(Math.round(v * 32767)); return still ? -1 - o : o; }); const h = hips.length / 3; for (const f of F) for (const v of f.hips) hips.push(Math.round(v * 8192)); all[name] = { n, fps, loop: loop ? 1 : 0, dur: +dur.toFixed(4), ...(travel ? { v: +(travel * rig.hipsScale / dur).toFixed(3) } : {}), hips: h, tracks }; };
-for (const [name, fps] of Object.entries(BOOK)) { const c = clips.clips[name], n = Math.max(2, Math.round(c.dur * fps) + 1), local = new Float32Array(N * 4), h = [0, 0, 0]; put(name, n, (n - 1) / c.dur, c.loop, c.dur, c.travel, (t) => { local.set(clips.restR); clips.sample(c, t, local, h); return turned(local, h); }); }
+for (const [name, how] of Object.entries(BOOK)) { const [fps, of = name, from = 0, to] = [how].flat(), c = clips.clips[of], dur = (to ?? c.dur) - from, n = Math.max(2, Math.round(dur * fps) + 1), local = new Float32Array(N * 4), h = [0, 0, 0]; put(name, n, (n - 1) / dur, to ? false : c.loop, dur, to ? 0 : c.travel, (t) => { local.set(clips.restR); clips.sample(c, from + t, local, h); return turned(local, h); }); }
 for (const [name, c] of Object.entries(made)) { const step = FAST.has(name) ? 1 : 2, n = Math.ceil((c.frames - 1) / step) + 1; put(name, n, (n - 1) / c.dur, c.loop, c.dur, 0, (t) => { const f = Math.min(c.frames - 1, Math.round(t * FPS)); return turned(c.rots[f], c.hips[f]); }); }
 const grip = Object.fromEntries(ARMS.map((A) => [A.side ? 'R' : 'L', { q: qmul(at4(rig.rest.q, A.S.hand), A.grip.q).map((v) => +v.toFixed(5)), t: rot(at4(rig.rest.q, A.S.hand), A.grip.t).map((v) => +v.toFixed(5)) }]));     // in the hand, as the hand is at rest
 const head = Buffer.from(JSON.stringify({ bones: order, grip, clips: all })), pad = Buffer.alloc((4 - (head.length % 4)) % 4, 32), len = Buffer.alloc(8); len.write('VSM1', 0); len.writeUInt32LE(head.length + pad.length, 4); const nums = Int16Array.from([...out, ...hips]), nq = Buffer.alloc(4); nq.writeUInt32LE(out.length, 0);

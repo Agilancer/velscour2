@@ -2,6 +2,7 @@
 // What stands where, and how his hands hold it, is data/smithy.js; how he moves is anim/smithrig.js. Here is what he does next, where every tool is at each moment (in his hand, or where it lies), and what glows, flies, steams and rings.
 // Whoever comes to trade is waited on: he puts the iron back in the fire or the hammer down, comes to the front of the yard, and talks. Then he goes back to it.
 import * as THREE from 'three';
+import { moodOf } from '../anim/manners.js';
 import { load } from '../game/body.js';
 import { instance } from '../core/glb.js';
 import { modelMaterial } from '../render/surface.js';
@@ -16,6 +17,9 @@ const V1 = new V(), RIGHT = ['hammer', 'blade', 'file', 'rag'], GAIT = 1.02;
 const HEAT = [[0, .020, .019, .021], [.30, .055, .018, .015], [.45, .55, .05, .012], [.65, 2.0, .34, .04], [.85, 3.6, 1.15, .16], [1, 4.6, 2.1, .50]];
 const glow = (h, o, i) => { let a = HEAT[0], b = HEAT[1]; for (let k = 1; k < HEAT.length; k++) if (h <= HEAT[k][0] || k === HEAT.length - 1) { a = HEAT[k - 1]; b = HEAT[k]; break; } const u = clamp((h - a[0]) / (b[0] - a[0])); for (let c = 0; c < 3; c++) o[i + c] = a[c + 1] + (b[c + 1] - a[c + 1]) * u; };
 
+/** What his hands do when he talks (assets/smith/clips.bin): he is big, and he means it. */
+const HIS = { hail: ['cap', 'greet_4'], tell: ['both', 'weighs', 'agree', 'lays'], ask: ['agree', 'weighs'], no: ['press', 'fold'], sad: ['face', 'look_around'], glad: ['clap', 'roar', 'nod'], hear: ['fold_arms_ual', 'fold', 'look_around'], deal: ['lays', 'agree', 'both', 'fold'], idle: ['cap', 'sweep', 'clap', 'nod'] };
+
 export class Smithy {
   constructor(town, p) {
     this.town = town; this.G = town.G; this.p = p; p.smith = this; this.k = this.nothing(); this.t = 0; this.face = null; this.spin = this.turn = this.pump = this.steam = this.push = 0; this.fire = .55; this.heat = .8; this.glow = .35; this.dt = 0; this.first = true; this.day = this.life(); this.axeman = { id: 'axe', name: 'The axe', ...(([x, y, z]) => ({ x, y: y - 1.7, z }))(place(AT.axe, [0, RACK.hook + .02, RACK.off])) }; const s = AT.anvil; p.x = s.x; p.z = s.z; p.yaw = s.yaw; this.k.tongs = true;
@@ -28,7 +32,8 @@ export class Smithy {
   }
   *welcome() {
     yield* this.to('front', { brisk: true });
-    yield* this.rest(['fold_arms_ual'], 14);
+    this.sign('cap'); for (let t = 0; t < 2.6 && !this.called(); t += this.dt) yield;          // he has seen who is coming up from the gate
+    yield* this.rest(['fold_arms_ual'], 12);
     yield* this.life();
   }
   nothing() { return { tool: null, tongs: false, pump: 0, inFire: false, grind: false, quench: false, polish: false }; }
@@ -53,7 +58,7 @@ export class Smithy {
   }
   /** A round played n times over, whole rounds, so that no hammer stops in the air. */
   *round(name, n, o = {}) { const c = this.R.clips[name]; this.R.play(name, { fade: o.fade ?? .25, at: 0 }); for (let u = 0, k = 1; u < c.dur * n - .05; u += this.dt) { o.each?.(u % c.dur); if (u >= c.dur * k) { k++; if (this.called()) break; } yield; } }
-  *rest(names, secs) { const n = pick(names); if (n === 'stand') this.R.stop(.35); else this.R.play(n, { fade: .4 }); for (let t = 0; t < secs && !this.called(); t += this.dt) yield; }
+  *rest(names, secs) { const n = pick(names); if (n === 'stand') this.R.stop(.35); else this.R.play(n, { fade: .5 }); for (let t = 0; t < secs && !this.called(); t += this.dt) yield; }
   /** To a station: on his feet as far as he can walk, the last half pace as exactly as the work wants it. */
   *to(name, o = {}) {
     const p = this.p, s = AT[name], T_ = this.town, w = this.way ||= { x: 0, z: 0 }, free = s.free ||= this.G.nav.free(s.x, s.z, 3) || s; this.R.stop(.3); let t = 0; while (hyp(free.x - p.x, free.z - p.z) > .55 && hyp(s.x - p.x, s.z - p.z) > .75 && (t += this.dt) < 14) { T_.way(p, free.x, free.z, w); this.go = [w.x, w.z, GAIT * (o.brisk || this.called() ? 1.35 : 1)]; yield; }
@@ -68,7 +73,7 @@ export class Smithy {
     for (let n = 0; ; n++) {
       yield; if (this.called()) { yield* this.trade(); continue; }
       if (n === 0 || (n % 5 === 0 && Math.random() < .8)) { yield* this.axe(n === 0); continue; }
-      yield* this.smelt(); if (!ok()) continue; const r = Math.random(); if (r < .5) yield* this.bench(); else if (r < .7) yield* this.axe(false); else { yield* this.to('front'); yield* this.rest(['fold_arms_ual', 'look_around', 'stand'], rnd(4, 8)); }
+      yield* this.smelt(); if (!ok()) continue; const r = Math.random(); if (r < .5) yield* this.bench(); else if (r < .7) yield* this.axe(false); else { yield* this.to('front'); yield* this.rest(['fold_arms_ual', 'look_around', 'stand'], rnd(4, 8)); if (ok() && Math.random() < .6) { this.sign(pick(HIS.idle)); for (let t = 0; t < 4 && !this.called() && this.R.playing(); t += this.dt) yield; } }
     }
   }
   /** At the anvil with the iron in the tongs: laid on the face, the hammer taken up, and a run of blows. */
@@ -96,16 +101,20 @@ export class Smithy {
   /** A word to the axe, and what it says back: only if somebody is there to hear it, and nobody else is talking. */
   with(kind) { const h = this.G.hero, T_ = this.town, p = this.p; if (hyp(h.x - p.x, h.z - p.z) > 11 || T_.chat || this.town.words.length > 1) return; const [his, its] = pick(TALK[kind]); T_.say(p, his); T_.hush = Math.max(T_.hush, 6); if (its) this.answer = { t: 2.2 + his.length * .045, text: its }; }
   /** Whoever wants him has him: hands empty, at the front, face to face. */
+  /** One of his own gestures for a mood, the next of the list. */
+  hand(mood) { const L = HIS[mood] || HIS.tell, I = this.turns ||= {}; return L[(I[mood] = (I[mood] ?? -1) + 1) % L.length]; }
+  /** One after another without a jerk: half a second, and longer when something is broken off in the middle. */
+  sign(name) { this.R.play(name, { fade: this.R.playing() ? .75 : .5 }); }
   *trade() {
-    const p = this.p, h = this.G.hero; yield* this.to('front', { brisk: true }); this.ready = true; let said = 0, first = true, last;
+    const p = this.p, h = this.G.hero; yield* this.to('front', { brisk: true }); this.ready = true; let said = 0, still = 0, first = true, last, purse, next, since = 0;
     for (let t = 0; this.called() || t < .9; t += this.called() ? 0 : this.dt) { this.face = Math.atan2(h.x - p.x, h.z - p.z);
       const talk = this.G.quests?.talk, line = talk?.L[talk.i];
       if (talk?.partner === p && !talk.departed && line) {
-        if (last !== line) {
-          this.R.play(line.bless ? 'nod' : talk.speaker === p ? 'talk' : 'fold_arms_ual', { fade: .24 });
-          last = line; first = false; said = 2;
-        }
-      } else if ((said -= this.dt) <= 0) { if (first && !p.shopping) said = .2; else { this.R.play(first ? 'greet_4' : 'talk', { fade: .3 }); said = first ? 2.4 : 5.8; first = false; } } yield; } this.face = null; this.ready = false; this.R.stop(.4);
+        // his hands go with what he says: what the line prescribes, or what it sounds like; when that is over and the line is not, another after a breath
+        const mine = talk.speaker === p; if (last !== line) { this.sign(line.bless ? 'nod' : mine && this.R.clips[line.act] ? line.act : mine ? this.hand(moodOf(line.say, talk.i === 0)) : this.hand('hear')); last = line; first = false; still = 0; said = 1.2; next = mine && line.then; since = 0; }
+        else if (next && (since += this.dt) > next[1]) { this.sign(next[0]); next = null; still = 0; }          // in the middle of a line something occurs to him
+        else if (!this.R.playing() && (still += this.dt) > (mine ? .5 : 1.8) && talk.t > 1.4) { this.sign(this.hand(mine ? 'tell' : 'hear')); still = 0; }
+      } else { const g = h.save.gold; if (purse !== undefined && g !== purse && !first) { this.sign(this.hand('glad')); said = 1.4; } purse = g; if (!this.R.playing() && (said -= this.dt) <= 0) { if (first && (!p.shopping || this.town.stop?.blessing)) said = .2; /* he has waved already, and has more to say than that */ else { this.sign(this.hand(first ? 'hail' : 'deal')); said = first ? .9 : rnd(1.4, 2.6); first = false; } } } yield; } this.face = null; this.ready = false; this.R.stop(.6);
   }
   /** The shop is open and he is not where he should be, or has his hands full: everything is where it lies, and he is at the front. */
   drop() { const p = this.p, s = AT.front; if (this.ready) return; if (this.k.tongs || this.k.tool) this.heat = Math.min(this.heat, .8); this.k = this.nothing(); p.x = s.x; p.z = s.z; p.vx = p.vz = 0; this.go = null; this.near = false; this.R.reset(); this.R.bear(null); this.day = this.again(); this.ready = true; p.now = null; this.put(); }

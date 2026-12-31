@@ -12,7 +12,7 @@ import { GPU } from '../render/gpu.js';
 
 const { OAK, PALE, IRON, RUST, ROPE, HIDE, LINEN, CHAR, PITCH, cloth, tone, glow } = KIT, TAU = Math.PI * 2, range = (n) => Array.from({ length: n }, (_, i) => i), LIN = 'vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }';
 /** The pictures: only five are fetched, the shop expects them at these places; the last one is what has settled on deck. */
-const BOOK = [['planks', 0], ['iron', 0], ['flags', 1], ['planks', 2], ['dirt', 3], ['flags', 0], ['flags', 0], ['ashlar', 0], ['flags', 0], ['dirt', 0], ['dirt', 0], ['ashlar', 0]];
+export const BOOK = [['planks', 0], ['iron', 0], ['flags', 1], ['planks', 2], ['dirt', 3], ['flags', 0], ['flags', 0], ['ashlar', 0], ['flags', 0], ['dirt', 0], ['dirt', 0], ['ashlar', 0]];
 /** Surfaces, as in carriage.js. */
 const DECK = [0, 2.6, 0, .95, .80, .60, .42], HULL = [2, 2.6, .42, .9, .070, .066, .074], RIB = [2, 2.0, .55, .8, .115, .105, .105], BRASS = M.brass, GILT = [2, .9, .9, .5, 1.05, .66, .22], STONE = [11, 2.6, 0, 1, .50, .47, .47], CAP = [8, 2.2, 0, 1, .72, .68, .66], SLATE = [2, 1.2, .15, .85, .075, .085, .105], BAG = (r, g, b, w = 0) => [4, 2.2, w, 1, r, g, b], GLASS = [2, 1, -1, 1, 5.4, 1.5, .34], NIGHT = [2, 1, .3, .35, .012, .012, .016];
 /** For WebGPU: what the wind does to a point of cloth (the `vert` of `coat`), handed what GLSL reads by itself. */

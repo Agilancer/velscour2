@@ -13,6 +13,7 @@ import { parse, GROUP, ELS, COND, STAT } from '../data/power.js';
 import { powersOf, BY } from '../data/tree.js';
 import { SUIT_GIFTS } from '../data/suits.js';
 import { RELICS } from '../data/relics.js';
+import { modOf, turned } from '../data/mods.js';
 
 export const SUIT_STEPS = [2, 4, 6];
 /** How many pieces of each suit are worn: {"paladin_dawnguard": 4}. */
@@ -46,7 +47,7 @@ export function sheet(save, C, P = EMPTY, live = none) {
   for (const x of P.self) if (on && x.if.every((c) => on.has(c))) add(x.stats); if (live.count) for (const p of P.perSelf) if (!p.if.length || (on && p.if.every((c) => on.has(c)))) add(p.stats, cap(live.count(p.of) || 0, p.max)); if (live.rush) add(live.rush);
   if (live.bless) for (const id in live.bless) { const b = live.bless[id], q = BLESS[b.what]; if (q) t[q] = (t[q] || 0) + b.amt * (SOFT[b.what] || 1); }
   const T = (k) => t[k] || 0, S = (k) => (t[k] || 0) + (g[k] || 0), M = {}; for (const k in t) if (k.startsWith('more.')) M[k.slice(5)] = Math.max(.1, 1 + t[k] / 100); const scar = save.scars ? scarWorth(save.scars) : 0;
-  const o = { L, t, g, w, F, P, more: M, rank: Math.floor((g.skills || 0) + T('skills')) }, tf = tough(L), main = Math.max(C.str, C.dex, C.int) + (L - 1) * 2.1; o.main = main; o.tough = tf; o.inc = main / 90 * 100 + S('dmg') + scar; o.el = g.el || 0;
+  const o = { L, t, g, w, F, P, mods: save.mods, more: M, rank: Math.floor((g.skills || 0) + T('skills')) }, tf = tough(L), main = Math.max(C.str, C.dex, C.int) + (L - 1) * 2.1; o.main = main; o.tough = tf; o.inc = main / 90 * 100 + S('dmg') + scar; o.el = g.el || 0;
   // ---- the body
   const life = (C.life * 1.35 * tf + (g.life || 0)) * (1 + (T('lifeP') + scar * .5) / 100) * (M.lifeP || 1); let ward = T('ward') / 100; o.life = Math.round(life); if (F.has('chalice')) { o.life = Math.round(life * .5); ward += 1.5; } o.ward = Math.round(o.life * (F.has('chalice') ? ward : ward)); o.wardR = 1 + T('wardR') / 100;
   o.mana = Math.round((C.mana + (L - 1) * 4 + (g.mana || 0)) * (1 + T('manaP') / 100)); o.mregen = (o.mana * .045 + 1.2) * (1 + T('mregenP') / 100); let evade = cap(5 + C.dex * .08 + T('evade'), 60), arm = 1 + T('armorP') / 100; if (F.has('ironreflex')) { arm += evade * .06; evade = 0; } if (F.has('wall')) evade = 0; o.evade = evade;
@@ -62,15 +63,15 @@ export function added(o, k) { const G = GROUP[k.kind], T = (q) => o.t[q] || 0, e
 const LASTS = new Set(['zone', 'wall', 'orbit', 'cyclone', 'whirl', 'beam']);
 export function mult(o, k) { const M = o.more, G = GROUP[k.kind], el = o.F.has('onefire') ? 'fire' : o.F.has('onecold') ? 'cold' : k.el; let m = (M.dmg || 1) * (M[G] || 1) * (M[el] || 1); if (o.F.has('orrery') && k.kind !== 'orbit') m *= .85; if (o.F.has('proxy') && G !== 'call') m *= .5; if (o.F.has('mirror')) m *= .5; if (o.F.has('stackdots')) m *= .55; return m; }
 /** What one hit of a skill at a rank does: [least, most]. bonus: added shares that hold for this blow only. */
-export function blow(o, k, rank, bonus = 0) { const b = baseDamage(k, rank) * grow(o.L), p = weaponPart(k), q = Math.max(.1, 1 + (added(o, k) + bonus) / 100) * mult(o, k); return [Math.max(1, (b * .85 + o.w[0] * p) * q), Math.max(2, (b * 1.15 + o.w[1] * p) * q)]; }
+export function blow(o, k, rank, bonus = 0) { const b = baseDamage(k, rank) * grow(o.L) * (k.m.mul || 1), p = weaponPart(k) * (k.m.mul || 1), q = Math.max(.1, 1 + (added(o, k) + bonus) / 100) * mult(o, k); return [Math.max(1, (b * .85 + o.w[0] * p) * q), Math.max(2, (b * 1.15 + o.w[1] * p) * q)]; }
 export const rankOf = (save, o, k) => { const r = save.ranks[k.id] || 0; return r ? r + (o.rank || 0) : 0; };
 /** What it costs. Without mana (the Open Wound) it is paid in life instead: hero.js. */
 export const costOf = (o, k, rank) => Math.round(manaCost(k, Math.max(1, Math.min(MAX_RANK + 6, rank))) * o.cost);
 export const waitOf = (o, k) => (o.F.has('freesteps') && GROUP[k.kind] === 'step' ? .25 : cooldown(k) * o.cdr);
 /** The skill as this hero uses it. Same id, same look; its mods bent. */
 export function tune(o, k) {
-  const c = o.tuned ||= new Map(); let q = c.get(k.id); if (q) return q; const m = { ...k.m }, G = GROUP[k.kind]; q = { ...k, m };
-  if (k.kind === 'proj' && o.n.missile) { m.n = Math.max(1, (m.n || 1) + o.n.missile); if (m.n > 1 && m.spread === undefined && !m.ring) m.spread = Math.min(70, 9 * m.n); } if (k.kind === 'chain') m.n = (m.n || 4) + o.n.jump; if (k.kind === 'summon') { m.max = o.F.has('alpha') ? 1 : (m.max || Math.max(m.n || 1, 2)) + o.n.calls; if (o.F.has('alpha')) m.n = 1; } if (k.kind === 'orbit' && o.F.has('orrery')) { m.n = (m.n || 3) + 2; m.dur = (m.dur || 4) * 2; }
+  const c = o.tuned ||= new Map(); let q = c.get(k.id); if (q) return q; k = turned(k, modOf(k.id, o.mods, o.L)); const m = { ...k.m }, G = GROUP[k.kind]; q = { ...k, m };
+  if (k.kind === 'proj' && o.n.missile) { m.n = Math.max(1, (m.n || 1) + o.n.missile); if (m.n > 1 && m.spread === undefined && !m.ring) m.spread = Math.min(70, 9 * m.n); } if (k.kind === 'chain') m.n = (m.n || 4) + o.n.jump; if (k.kind === 'summon') { m.max = o.F.has('alpha') ? 1 : (m.max || Math.max(m.n || 1, 2)) + o.n.calls; if (o.F.has('alpha')) m.n = 1; } if (k.kind === 'orbit' && o.F.has('orrery')) { if (m.chant) { m.n++; m.dur *= 1.25; } else { m.n = (m.n || 3) + 2; m.dur = (m.dur || 4) * 2; } }
   if (o.dur !== 1 && k.kind !== 'beam' && k.kind !== 'rain' && k.kind !== 'whirl') { const base = { zone: 5, wall: 5, orbit: 4, cyclone: 4, summon: 40, curse: 6, buff: 20 }[k.kind]; if (base) m.dur = (m.dur ?? base) * o.dur; } if (o.word !== 1 && G === 'word' && k.kind !== 'heal') m.amt = (m.amt ?? (k.kind === 'buff' ? 20 : 25)) * o.word; c.set(k.id, q); return q;
 }
 /** What this hero is worth in a fight, as one number: how fast the skills they use kill, times how long they last. For judging gear; only its ratios mean anything. */

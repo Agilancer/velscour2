@@ -25,6 +25,7 @@ import { Chamber, AT } from './world/chamber.js';
 import { measure } from './core/measure.js';
 import { Hands } from './ui/hands.js';
 import { playedOn } from './ui/last.js';
+import { Away } from './away.js';
 
 const $ = (s, e = document) => e.querySelector(s), Q = new URLSearchParams(location.search), wait = (s) => new Promise((ok) => setTimeout(ok, s * 1000));
 const localRoster = new Roster();
@@ -47,7 +48,7 @@ class App {
     }
     this.party?.close(); this.played=false; location.reload();
   }
-  keep() { if (this.loading || this.failed) return; store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, pace: this.opts.pace, lines: this.opts.lines, mood: this.opts.mood, taunts: this.opts.taunts, silent: this.opts.silent, touch: this.opts.touch, skills: this.opts.skills, still: this.opts.still, taught: this.opts.taught, vol: this.audio.vol };
+  keep() { if (this.loading || this.failed) return; store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, pace: this.opts.pace, lines: this.opts.lines, mood: this.opts.mood, taunts: this.opts.taunts, silent: this.opts.silent, touch: this.opts.touch, skills: this.opts.skills, still: this.opts.still, away: this.opts.away, taught: this.opts.taught, vol: this.audio.vol };
     if (this.played && this.G?.hero) {
       const s = this.party?.local || this.G.hero.save;
       if (!this.party?.local) s.smite = this.G.hero.smite;
@@ -92,7 +93,7 @@ class App {
   save(cls, id) {
     return id ? structuredClone(store.heroes[id]) : { ...newSave(cls), at: HOME };
   }                         // a new hero begins at home, among people
-  // Never advance a fight the player cannot see, or resume a held test or an open menu by accident.
+  // Hidden, the hero fights on (away.js). A held test, an open menu and a hero who is steered by hand are never set going by accident.
   lifecycle(canvas) {
     const st = this.stage, stop = () => {
       this.K = {}; this.finger = null; this.F?.clear(); this.hands.stop(); this.hud?.releaseQuestions?.(); this.resetTime = true;
@@ -101,30 +102,30 @@ class App {
     addEventListener('blur', stop);
     addEventListener('pagehide', () => { stop(); this.keep(); });
     addEventListener('offline', () => { if (roster.online && this.played) this.keep(); });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { stop(); this.keep(); }
-      else { this.resetTime = true; st.fit(); }
-    });
+    this.away = new Away(this, stop);
     if (st.gpu) this.mind(st, stop);
     canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault(); this.recovering = true; stop();
       if (this.opts.quality === 'auto' && !Q.get('q')) store.slow = true;
       this.keep();
-      clearTimeout(this.watchdog);
-      this.watchdog = setTimeout(() => this.notice('Graphics interrupted. Waiting to reconnect…'), 8000);
-      st.lostContext();
+      this.cardBack = false; this.watch(); st.lostContext();
     });
-    canvas.addEventListener('webglcontextrestored', async () => {
-      try {
-        if (this.opts.quality === 'auto' && !Q.get('q') && st.phone) st.scale = Math.min(st.scale || 1, .8);
-        st.restoreContext();
-        await st.book?.restore();
-        if (st.lost) return;
-        this.G?.build?.refresh(); this.resetTime = true;
-        clearTimeout(this.watchdog); this.recovering = false;
-        if (!this.failed) $('#reconnect')?.remove();
-      } catch (e) { this.fail(e); }
-    });
+    canvas.addEventListener('webglcontextrestored', () => { this.cardBack = true; return this.revive(); });
+  }
+  watch() { clearTimeout(this.watchdog); if (!document.hidden) this.watchdog = setTimeout(() => this.notice('Graphics interrupted. Waiting to reconnect…'), 8000); }
+  /** WebGL2: the card was lost and is there again. While the page is hidden that waits for the return (away.js), and the fight goes on without it. */
+  async revive() {
+    const st = this.stage; if (!this.cardBack) return this.watch(); if (st.shut) return;
+    try {
+      if (this.opts.quality === 'auto' && !Q.get('q') && st.phone) st.scale = Math.min(st.scale || 1, .8);
+      if (!await st.relight()) return;      // lost once more while the pictures were read again: the next return sees to it
+      st.restoreContext();
+      await st.book?.restore();
+      if (st.lost) return;
+      this.G?.build?.refresh(); this.resetTime = true;
+      clearTimeout(this.watchdog); this.recovering = false;
+      if (!this.failed) $('#reconnect')?.remove();
+    } catch (e) { this.fail(e); }
   }
   /** A WebGPU device that is gone does not come back by itself: a new one is asked for, everything that lay on the old one is made again, and the fight goes on where it stood. If that fails the page loads itself anew, at most once a minute. */
   mind(st, stop) {
@@ -181,7 +182,7 @@ class App {
     const tick = (now) => {
       requestAnimationFrame(tick); if (!document.hidden) this.hands.poll(now);
       if ((roster.online && roster.error) || document.hidden || this.recovering || this.loading || this.failed || this.hold || (this.inHall && !this.gallery?.ids.length) || this.resetTime) {
-        this.resetTime = false; clock.reset(now); meter?.reset(); adaptive?.reset(); return;
+        this.resetTime = false; clock.reset(now); meter?.reset(); adaptive?.reset(); if (!document.hidden && !this.recovering && !this.failed) this.stage.feed(); /* behind the title too, a picture goes to the card and leaves the page's memory */ return;
       }
       const elapsed = clock.step(now, this.opts.pace === 30 ? 30 : this.stage.phone ? 60 : 0);
       if (!elapsed) return;
@@ -378,7 +379,7 @@ class App {
   /** For the hall and the bag the hero is carried into the round (world/chamber.js) and stands there alone, in one and the same light; then back to where they were, to the hair. */
   carry(on) {
     const G = this.G, h = G.hero, st = this.stage, R = this.room, B = G.build?.group; if (!on) { const a = this.alone; this.alone = null; st.hush(false); if (B) B.visible = true; R.show(false); Object.assign(h, a.h); h.tick(0); this.vk = null; return; }
-    if (!R.g.parent) { $('#ui').classList.add('dusk'); R.build().then(() => { if (this.view === 'hall' || this.view === 'doll') this.look(this.view, true); }).catch((e) => this.fail(e)).finally(() => $('#ui').classList.remove('dusk')); return; }
+    if (!R.g.parent) { $('#ui').classList.add('unbuilt'); R.build().then(() => { if (this.view === 'hall' || this.view === 'doll') this.look(this.view, true); }).catch((e) => this.fail(e)).finally(() => $('#ui').classList.remove('unbuilt')); return; }
     this.alone = { h: { x: h.x, z: h.z, y: h.y, yaw: h.yaw } }; if (B) B.visible = false; st.hush(this.view === 'doll'); R.show(true, this.view === 'hall'); R.dress(h.C.col); h.x = AT.x; h.z = AT.z; h.y = 0; h.yaw = this.view === 'hall' ? FACE : st.yaw + .28; st.at.set(h.x, 0, h.z); st.aim.copy(st.at); st.shake = 0; this.vk = this.big = null;
   }
   /** Where the hero may stand on the screen: `#hall .window` or the middle of the doll, in css pixels. */
@@ -413,7 +414,7 @@ class App {
   }
   // ------------------------------------------------------------------------------------------- hands
   steer() { const K = this.K, I = this.G.input; let x = 0, y = 0; if (K.KeyW || K.ArrowUp) y--; if (K.KeyS || K.ArrowDown) y++; if (K.KeyA || K.ArrowLeft) x--; if (K.KeyD || K.ArrowRight) x++; const l = Math.hypot(x, y) || 1; I.mx = (x + y) / l * .7071; I.mz = (y - x) / l * .7071; this.hands.steer(I); const f = this.finger; if (f && (!f.read || f.moved || performance.now() - f.t > 260)) { /* a tap means the spot that was tapped: the picture goes with him, and what lies under the finger by then is further on */ f.read = true; const p = this.stage.ground(f.x, f.y), h = this.G.hero; if (Math.hypot(p.x - h.x, p.z - h.z) > .5) { const n = this.G.nav.free(p.x, p.z, 4); if (n && !(I.to && Math.hypot(I.to.x - n.x, I.to.z - n.z) < .6)) I.to = { x: n.x, z: n.z, t: 0 }; } } }
-  keys() { this.K = {}; const H = () => this.G.hero; addEventListener('keydown', (e) => { if (e.target.closest?.('dialog') || !this.G.hero || this.going || this.entering || this.loading || this.recovering || this.failed || (!this.inHall && !this.played)) return; this.audio.start(); if (e.repeat || e.target.matches?.('input,select')) return; if (this.inHall) return this.gallery.keydown(e); this.K[e.code] = true; if (e.code === 'Escape' && this.hud.what === 'bag' && !this.hud.pack.work.el.hidden) return this.hud.pack.work.back(); if (e.code === 'Escape') return this.hud.what ? this.hud.close() : this.hud.open('options'); const P = { KeyI: 'bag', KeyB: 'bag', KeyK: 'skills', KeyN: 'tree', KeyT: 'tree', KeyM: 'map', KeyR: 'book', KeyJ: 'tales', KeyO: 'options' }[e.code]; if (P) return this.hud.what === P ? this.hud.close() : this.hud.open(P); if (this.paused) return; const card = /^Digit([7890])$/.exec(e.code); if (card) return this.hud.key((+card[1] + 3) % 10); if (/^(Equal|NumpadAdd)$/.test(e.code)) return this.zoomBy(.86); if (/^(Minus|NumpadSubtract)$/.test(e.code)) return this.zoomBy(1.16); const n = /^Digit([1-6])$/.exec(e.code); if (n) this.hud.slotEls[n[1] - 1].dispatchEvent(new PointerEvent('pointerdown')); if (e.code === 'Space') { e.preventDefault(); if (!this.G.vigil.beatOf.tap()) this.G.input.cast = 'ult'; } if (e.code === 'KeyG') this.G.input.cast = 'mad'; if (e.code === 'KeyQ') this.G.input.cast = 'flask'; if (e.code === 'KeyP') this.auto(); }); addEventListener('keyup', (e) => { this.K[e.code] = false; }); }
+  keys() { this.K = {}; const H = () => this.G.hero; addEventListener('keydown', (e) => { if (e.target.closest?.('dialog') || !this.G.hero || this.going || this.entering || this.loading || this.recovering || this.failed || (!this.inHall && !this.played)) return; this.audio.start(); if (e.repeat || e.target.matches?.('input,select')) return; if (this.inHall) return this.gallery.keydown(e); this.K[e.code] = true; if (e.code === 'Escape' && this.hud.what === 'bag' && !this.hud.pack.work.el.hidden) return this.hud.pack.work.back(); if (e.code === 'Escape') return this.hud.what ? this.hud.close() : this.hud.open('options'); const P = { KeyI: 'bag', KeyB: 'bag', KeyK: 'skills', KeyN: 'tree', KeyT: 'tree', KeyM: 'map', KeyR: 'book', KeyJ: 'tales', KeyO: 'options' }[e.code]; if (P) return this.hud.what === P ? this.hud.close() : this.hud.open(P); if (this.paused) return; const card = /^Digit([7890])$/.exec(e.code); if (card) return this.hud.key((+card[1] + 3) % 10); if (/^(Equal|NumpadAdd)$/.test(e.code)) return this.zoomBy(.86); if (/^(Minus|NumpadSubtract)$/.test(e.code)) return this.zoomBy(1.16); const n = /^Digit([1-6])$/.exec(e.code); if (n) { this.hud.slotEls[n[1] - 1].dispatchEvent(new PointerEvent('pointerdown')); this.hands.grasp = { i: n[1] - 1, key: e.code, t: performance.now() }; } if (e.code === 'Space') { e.preventDefault(); if (!this.G.vigil.beatOf.tap()) this.G.input.cast = 'ult'; } if (e.code === 'KeyG') this.G.input.cast = 'mad'; if (e.code === 'KeyQ') this.G.input.cast = 'flask'; if (e.code === 'KeyP') this.auto(); }); addEventListener('keyup', (e) => { this.K[e.code] = false; if (this.hands.grasp?.key === e.code) this.hands.grasp = null; }); }
   /** The hero plays on alone, everything there is to do (game/auto.js), or waits for the hand. */
   auto() { const s = this.G.hero.save; s.auto = !s.auto; if (s.auto) this.G.mind.wake(); this.audio.play(s.auto ? 'autoplay_on' : 'autoplay_off', .6); this.hud.dirty(); }
   /** Nearer (k < 1) or further: from the hero's face to half the hall. Kept for the next visit. */

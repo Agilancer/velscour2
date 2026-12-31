@@ -1,0 +1,64 @@
+// Minimized, another tab on top, phone locked: does the hero fight on while nobody looks, and is everything in the picture when somebody looks again?
+//   node tools/tests/away.js                 all parts; part=desk|phone|travel|rules|lost for one of them. Each a minute or two with software graphics: run three side by side. gpu=webgpu for desk.
+//   desk    a desktop window is hidden: the game's clock keeps pace with the wall's, nothing is drawn, the sound goes on, the save is written
+//   phone   the same on a phone, and not one call reaches the card meanwhile      travel  a phone goes on to another land while hidden, and that land is whole on return (to=<place>; the train and the sanctuary paint on the card while they are built)
+//   long    minutes of play while hidden, as fast as it goes: quests, talks, the town, from land to land; nobody may stand about, and nothing may go wrong. area=herrington_hollow mins=6 phone=1
+//   rules   Auto off, an open panel and the setting "Waits" wait; "silent" plays on without sound; pause and play of the lock screen      lost  the card is taken away while hidden
+// The browser here cannot be minimized, so the page is told that it is hidden: no pictures come, and its own clocks beat once a second, as in a hidden tab of Chrome.
+// NOT tested by this, and by nothing else here: that iOS and Android really leave the page running. That needs a telephone.
+const { open, OUT } = require('./lib'), path = require('path'), nap = (ms) => new Promise((r) => setTimeout(r, ms));
+const a = Object.fromEntries(process.argv.slice(2).map((s) => [s.slice(0, s.indexOf('=')), s.slice(s.indexOf('=') + 1)])), bad = [];
+const need = (ok, what) => { console.log((ok ? '  ok     ' : '  WRONG  ') + what); if (!ok) bad.push(what); };
+/** Before the page's own scripts: a switch that hides the page, and a count of everything that is asked of the card. */
+const rig = () => {
+  let hid = false; const raf = window.requestAnimationFrame.bind(window), st = window.setTimeout.bind(window), wait = [];
+  Object.defineProperty(document, 'hidden', { get: () => hid }); Object.defineProperty(document, 'visibilityState', { get: () => (hid ? 'hidden' : 'visible') });
+  window.requestAnimationFrame = (f) => raf((t) => (hid ? wait.push(f) : f(t))); window.setTimeout = (f, ms = 0, ...q) => st(f, hid ? Math.max(1000, ms) : ms, ...q);
+  window.HIDE = (on) => { hid = on; document.dispatchEvent(new Event('visibilitychange')); if (!on) for (const f of wait.splice(0)) raf(f); };
+  window.CARD = {}; const P = WebGL2RenderingContext.prototype; for (const k of Object.getOwnPropertyNames(P)) if (/^(draw|clear$|clearBuffer|tex(Sub)?(Image|Storage)|compressedTex|generateMipmap|buffer(Sub)?Data|compileShader|linkProgram|blitFramebuffer|readPixels|renderbufferStorage)/.test(k) && Object.getOwnPropertyDescriptor(P, k).value) { const f = P[k]; P[k] = function (...q) { if (hid) { CARD[k] = (CARD[k] || 0) + 1; window.CARDAT ||= new Error(k).stack; } return f.apply(this, q); }; }
+};
+const state = (P) => P.evaluate(() => { const G = APP.G, h = G.hero; return { t: G.t, live: G.live, steps: APP.away.steps, frame: APP.stage.R.info.render.frame, x: h.x, z: h.z, kills: h.save.kills, xp: h.save.xp, lvl: h.save.lvl, leg: G.leg, place: G.place.id, hp: Math.round(h.hp / h.hpMax * 100), ac: APP.audio.ac?.state, asleep: !!APP.audio.asleep, song: APP.audio.tune?.on ? !APP.audio.tune.on.e.paused : null, lit: APP.away.lantern.e ? !APP.away.lantern.e.paused : null, failed: window.FAILED || null, recovering: !!APP.recovering, owed: APP.stage.owes, auto: !!h.save.auto, about: APP.G.mind.line, aim: G.aim, talk: !!G.quests?.talk, lesson: !!G.wreck.lesson?.holds, err: APP.stage.gpu ? 0 : APP.stage.R.getContext().getError() }; });
+const light = (P) => P.evaluate(async () => { APP.stage.render(.001); const b = await createImageBitmap(document.querySelector('#c')), k = new OffscreenCanvas(64, 64), x = k.getContext('2d'); x.drawImage(b, 0, 0, 64, 64); const d = x.getImageData(0, 0, 64, 64).data; let m = 0; for (let i = 0; i < d.length; i += 4) m += d[i] + d[i + 1] + d[i + 2]; return +(m / 12288).toFixed(1); });
+const start = async (phone, area = 'forsaken_wilds', more = '&noquests&noway') => {
+  const o = await open({ viewport: phone ? { width: 390, height: 844 } : { width: 1280, height: 720 }, touch: phone }), P = o.page; P.setDefaultTimeout(240000); await P.addInitScript(rig);
+  await P.goto(`${o.url}?go&gpu=${a.gpu || 'webgl2'}&class=paladin&seed=3&lvl=20&q=low&area=${area}${more}`); await P.waitForFunction(() => window.FAILED || (window.READY && APP.G.live)); const f = await P.evaluate(() => window.FAILED); if (f) throw new Error(f);
+  if (phone) await P.touchscreen.tap(195, 330); else await P.keyboard.press('KeyL'); await nap(6000); return { o, P };
+};
+const back = async (P) => { await P.evaluate(() => HIDE(false)); await P.waitForFunction(() => window.FAILED || (!APP.recovering && !APP.stage.shut && !APP.loading && APP.G.live)); await nap(4000); };
+const PARTS = {
+  async desk() { await stay(false); }, async phone() { await stay(true); },
+  async travel() {
+    const { o, P } = await start(true); const to = a.to || 'gallows_road'; await P.evaluate((TO) => { window.TO = TO; HIDE(true); CARD = {}; APP.travel(TO); }, to); for (let i = 0; i < 400 && !(await P.evaluate(() => window.FAILED || (APP.G.place.id === TO && APP.G.live && !APP.loading && !APP.going))); i++) await nap(250); const s = await state(P); await nap(12000); const e = await state(P);
+    console.log(JSON.stringify(e)); need(!e.failed && e.t - s.t > 5, `the new land is played while hidden (${(e.t - s.t).toFixed(1)} s in 12)`); const c = await P.evaluate(() => [JSON.stringify(CARD), window.CARDAT]); need(c[0] === '{}', 'the card was left alone ' + c.join(' ').slice(0, 500));
+    need(e.owed, 'pictures wait for the card'); await back(P); const z = await state(P), l = await light(P); await P.screenshot({ path: path.join(OUT, `away_${to}.png`) }); need(!z.owed && !z.failed && z.t > e.t, 'back, and it goes on'); need(l > 4, 'the new land is lit: ' + l); need(!z.err, 'the card complains of nothing ' + z.err); await end(o);
+  },
+  async long() {
+    const { o, P } = await start(!!a.phone, a.area || 'forsaken_wilds', ''), mins = +(a.mins || 6), places = []; await P.evaluate(() => { HIDE(true); CARD = {}; APP.away.heart.stop(); }); let was = null, still = 0, worst = 0, t = 0, what = '', n = 0; const t0 = Date.now(), first = await state(P);
+    while (t < mins * 60 && Date.now() - t0 < 400000) {      // a second at a time by hand; loading goes on beside it
+      const s = await P.evaluate(() => { const A = APP.away; for (let i = 0; i < 60 && A.goes && !APP.loading && APP.G.build && !(APP.going && !APP.G.live); i++) { A.step(1 / 30); A.steps++; } const h = APP.G.hero, G = APP.G; return { steps: A.steps, goes: A.goes, busy: APP.loading || APP.going, failed: window.FAILED, place: G.place.id, about: G.mind.line, aim: G.aim, sum: [Math.round(h.x), Math.round(h.z), h.save.kills, h.save.gold | 0, h.save.xp | 0, G.quests?.talk?.i, G.quests?.talk?.L?.[0]?.say, G.vigil.now?.id, h.dead, G.boss?.hp | 0, G.town?.list?.length].join() }; });
+      if (s.failed) { need(false, 'failed: ' + s.failed); break; } if (!s.goes) { need(false, 'it stopped going on by itself'); break; } if (places.at(-1) !== s.place) places.push(s.place); const d = (s.steps - n) / 30; n = s.steps; t += d; if (s.sum === was) { still += d; if (still > worst) { worst = still; what = s.about + ' / ' + s.aim + ' in ' + s.place; } } else still = 0; was = s.sum; await nap(s.busy ? 300 : 0);
+    }
+    const e = await state(P); need(t > mins * 30, `${(t / 60).toFixed(1)} minutes of play through ${places.join(', ')}: ${e.kills - first.kills} killed, level ${first.lvl} to ${e.lvl}`); need(worst < 45, `the longest anybody stood about: ${worst.toFixed(0)} s (${what})`); if (a.phone) { const c = await P.evaluate(() => [JSON.stringify(CARD), window.CARDAT]); need(c[0] === '{}', 'the card was left alone ' + c.join(' ').slice(0, 500)); }
+    await back(P); const l = await light(P); await P.screenshot({ path: path.join(OUT, `away_long${a.phone ? '_phone' : ''}.png`) }); need(l > 4, 'back, and the picture is lit: ' + l); await end(o);
+  },
+  async rules() {
+    const { o, P } = await start(true), run = async (what, before, after, moves) => { await P.evaluate(before); await P.evaluate(() => HIDE(true)); const s = await state(P); await nap(5000); const e = await state(P); need(e.steps > s.steps === moves, what + `: ${e.steps - s.steps} steps`); await back(P); await P.evaluate(after); return e; };
+    let e = await run('Auto off waits', () => { APP.G.hero.save.auto = false; }, () => { APP.G.hero.save.auto = true; }, false); need(e.asleep && e.ac !== 'running', 'and is silent');
+    await run('an open panel waits', () => APP.hud.open('options'), () => APP.hud.close(), false); await run('"Waits" waits', () => { APP.opts.away = 'wait'; }, () => { APP.opts.away = undefined; }, false);
+    e = await run('"silent" plays on', () => { APP.opts.away = 'quiet'; }, () => { APP.opts.away = undefined; }, true); need(e.ac !== 'running' && e.lit, 'without a sound, but the lantern burns');
+    await P.evaluate(() => { HIDE(true); APP.away.rest = true; }); let s = await state(P); await nap(3000); e = await state(P); need(e.steps === s.steps, 'pause on the lock screen halts it'); await P.evaluate(() => { APP.away.rest = false; }); await nap(3000); s = await state(P); need(s.steps > e.steps, 'play lets it go on'); await back(P);
+    s = await state(P); need(!s.failed && !s.asleep && s.ac === 'running', 'after all that it plays and is heard'); await end(o);
+  },
+  async lost() {
+    const { o, P } = await start(true); await P.evaluate(() => { HIDE(true); window.LOSE = APP.stage.R.getContext().getExtension('WEBGL_lose_context'); LOSE.loseContext(); }); await nap(3000); const s = await state(P); await nap(5000); const e = await state(P); need(e.steps > s.steps, 'without a card the hero fights on'); await P.evaluate(() => LOSE.restoreContext()); await nap(1500);
+    await back(P); const z = await state(P), l = await light(P); await P.screenshot({ path: path.join(OUT, 'away_lost.png') }); need(!z.failed && z.t > e.t, 'back, and it goes on'); need(l > 4, 'the picture is lit: ' + l); need(!(await P.evaluate(() => !!document.querySelector('#reconnect'))), 'no notice stays'); await end(o);
+  },
+};
+async function end(o) { const E = o.errors.filter((e) => !/404|AudioContext|CONTEXT_LOST|Context Lost/i.test(e)); need(!E.length, `errors: ${E.length} ${(E[0] || '').slice(0, 300)}`); await o.close(); }
+async function stay(phone) {
+  const secs = +(a.secs || 40), { o, P } = await start(phone), w = await light(P), b = await state(P); await P.evaluate(() => { localStorage.setItem('away.was', JSON.stringify(localStorage)); HIDE(true); CARD = {}; window.SAVES = 0; const k = APP.keep; APP.keep = function () { SAVES++; return k.call(this); }; }); const s = await state(P), t0 = Date.now(); await nap(secs * 1000); const e = await state(P), wall = (Date.now() - t0) / 1000; console.log(JSON.stringify(s)); console.log(JSON.stringify(e));
+  need(!e.failed && (e.steps - s.steps) / 30 > wall * .85 && (e.steps - s.steps) / 30 < wall * 1.1, `the clock keeps pace: ${((e.steps - s.steps) / 30).toFixed(1)} s of play in ${wall.toFixed(1)}`); need(e.kills > s.kills || e.xp > s.xp || Math.hypot(e.x - s.x, e.z - s.z) > 3, `something was done: ${e.kills - s.kills} killed, ${Math.hypot(e.x - s.x, e.z - s.z).toFixed(0)} m from where it was`);
+  need(e.ac === 'running' && e.song !== false && e.lit, 'it is heard, and the lantern burns'); need(await P.evaluate(() => SAVES) >= Math.floor(secs / 15), 'it was saved meanwhile'); if (phone) { const c = await P.evaluate(() => [JSON.stringify(CARD), window.CARDAT]); need(c[0] === '{}', 'the card was left alone ' + c.join(' ').slice(0, 500)); } else need(!(await P.evaluate(() => CARD.drawElements > 4000)), 'no pictures were drawn');
+  await back(P); const z = await state(P), l = await light(P); await P.screenshot({ path: path.join(OUT, `away_${phone ? 'phone' : 'desk'}.png`) }); need(!z.failed && !z.recovering && z.t > e.t, 'back, and it goes on'); if (w < 1) console.log('  NOT JUDGED: the picture was black before anybody left (software WebGPU draws none here, on the code before this too), so whether it is lit on return cannot be said on this machine'); else need(l > w * .3, `the picture is lit: ${w} before, ${l} after`); need(!z.err, 'the card complains of nothing ' + z.err); await end(o);
+}
+(async () => { for (const k of a.part ? a.part.split(',') : Object.keys(PARTS)) { console.log(k); await PARTS[k](); } console.log(bad.length ? 'FAILED: ' + bad.join('; ').slice(0, 900) : 'ok'); process.exit(bad.length ? 1 : 0); })().catch((e) => { console.log('FAILED ' + String(e.stack || e).slice(0, 900)); process.exit(1); });

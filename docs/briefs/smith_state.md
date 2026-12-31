@@ -22,7 +22,7 @@
 `town.js` upright and lying, two classes: no error, no fault, every keeper trades, a tap finds him. `first.js`: a new hero is blessed by him and leaves by themselves. Looked at by the one who merged him: anvil, fire, front, bench, wheel, the yard at the game's distance, the shop on a phone lying down.
 
 ## Open
-1. **No critic has approved him.** His gestures got 7 from all three in [round 32](../critics/round32/animator.md) and were cured; on 31 December his work was solved again so that no wrist or shoulder goes beyond what a body can (`bounds.mjs npc_smith`). Neither has been judged since. His model and his work: all three, on `smithy.js` sheets.
+1. **No critic has approved him.** His gestures got 7 from all three in [round 32](../critics/round32/animator.md) and were cured; on 31 December his work was solved again so that no wrist or shoulder goes beyond what a body can (`bounds.mjs npc_smith`). Round 33 gave his gestures 7.5, 7, 7 and 7.0 for boots that walked while he talked and a hand before his face; both are cured (`smithrig.js`: a gesture is laid from the spine up) and not judged since. His model and his work: all three, on `smithy.js` sheets.
 2. From the game's distance the hearth's hood stands before him when he is at the axe and partly at the fire: turn the hearth or cut the hood away as roofs are.
 3. In the yard he is small and the ground round him dark: the scarf is what one sees first, which is right, but the hammer hardly reads.
 4. His sounds (`smith_*`) have not been heard by anybody.

@@ -175,6 +175,7 @@ Standing is what the player sees most of, so whoever stands has a line of his ow
 | `swarm.js`, `flow.js` | WebGPU readback of live particle order, tile dispatches and spill clearing |
 | `renderwork.js [wide] [gpu=webgl2]` | repeatable graphics commands at phone size with a particle burst on WebGPU |
 | `mobile.js low route` | full loads through Temple, Road and Crowfield, then Temple twice. Counts decoded bitmap pixels and Three resources after each draw |
+| `turned.js [gpu=webgl2\|webgpu] [q=] [turns=6]` | a phone from the title through the hall into Herrington Hollow, turned again and again: MiB of unpacked pictures the page holds, MB on the card, one build of the picture chain for each turn, nothing gained by turning |
 | `mobile.js mid [area]` | force two graphics resets, rotate during each, check play and inventory, then try opening panels during a trip |
 | `perf.js class= q= secs= n= lvl= [prof=step]` | what a picture costs: draws, triangles, memory, megabytes fetched, script per step, and who takes it |
 | `grips.js` | everything that is held is in a hand |
@@ -182,3 +183,16 @@ Standing is what the player sees most of, so whoever stands has a line of his ow
 | `tools/review/skills.sh <class>` | film strips of every skill |
 
 Pictures at `q=high` are drawn without a graphics card in the cloud and take seconds each: take few, take them alone, and never judge speed by them.
+
+## Pictures on a phone
+
+WebGL2 is what every phone draws with (`RUNGS` in `render/gpu.js`). Three keeps the unpacked picture of a texture for as long as the texture lives, so every picture lay in memory twice. `core/glb.js` ends that:
+
+- `lean(texture, make)`: once the card has the picture (`onUpdate`), the unpacked one is closed and a stand-in with its width and height takes its place. `make` is how to come by it again: the WebP as it lay in the file, kept as a `Blob`, a few hundred kilobytes.
+- `feed(R, n)`: two pictures that nobody has looked at yet go to the card with every picture drawn, and while the title is up (`Stage.feed`, the clock in `main.js`). Without it sixty props came into sight in the one frame in which the phone was turned: 77 MB at once.
+- `relit(put, alive)`: after `webglcontextrestored` and before anything is drawn, every picture that was let go is read again, four at a time, laid on the new card and let go again (`Stage.relight`). A second loss in the middle stops it; the next return begins again.
+- `PICTURES.on` is set by the stage that draws with WebGL2. Whoever draws with a renderer of their own (the title, the photographs of things, the tools) asks `loadGLB` for `own` or `plain` pictures and keeps them as they are. Under WebGPU `gpu/squeeze.js` does the same in its own way.
+- **Never** set `needsUpdate` on a picture of a model, clone it with other settings or draw it with a second renderer: the unpacked picture is gone, and three would hand the stand-in to the card.
+- `make` is built outside `read()` (`painter`, `faced`). Anything made inside holds the whole file for as long as it lives; under WebGPU that was about 25 MB in the town.
+
+The people of a town (`live/folk.js`) are loaded `soft` on a phone: their paint as fine as the quality says and never more than 768, creases at half of it, what shines at a third. A phone waits 160 ms for the size to stand still before it builds the picture chain anew (`Stage.fit`); a window on a desk follows at once.

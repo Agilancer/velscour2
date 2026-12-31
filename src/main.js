@@ -117,6 +117,7 @@ class App {
     canvas.addEventListener('webglcontextrestored', async () => {
       try {
         if (this.opts.quality === 'auto' && !Q.get('q') && st.phone) st.scale = Math.min(st.scale || 1, .8);
+        if (!await st.relight()) return;      // lost once more while the pictures were read again: the next return sees to it
         st.restoreContext();
         await st.book?.restore();
         if (st.lost) return;
@@ -181,7 +182,7 @@ class App {
     const tick = (now) => {
       requestAnimationFrame(tick); if (!document.hidden) this.hands.poll(now);
       if ((roster.online && roster.error) || document.hidden || this.recovering || this.loading || this.failed || this.hold || (this.inHall && !this.gallery?.ids.length) || this.resetTime) {
-        this.resetTime = false; clock.reset(now); meter?.reset(); adaptive?.reset(); return;
+        this.resetTime = false; clock.reset(now); meter?.reset(); adaptive?.reset(); if (!document.hidden && !this.recovering && !this.failed) this.stage.feed(); /* behind the title too, a picture goes to the card and leaves the page's memory */ return;
       }
       const elapsed = clock.step(now, this.opts.pace === 30 ? 30 : this.stage.phone ? 60 : 0);
       if (!elapsed) return;

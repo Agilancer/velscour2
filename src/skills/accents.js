@@ -13,6 +13,7 @@ const jade = [.11, 2.2, .74], rot = [1.03, 1.79, .085], coal = [2.62, .32, .02];
 // channel fades at the release event without waiting for a long attack clip.
 export function drawPower(s, at) {
   const cls = s.c.cls;
+  if (s.k.m?.chant) return;                                    // thrown twice a second: the ribbons belong to what it leaves behind
   if (at < .08 || (cls !== 'wizard' && cls !== 'paladin') || !spare(s, 3)) return;
   const k = s.k, mage = cls === 'wizard', book = s.hand('L');
   const start = [book.x, book.y, book.z], tip = s.tip(), end = [tip.x, tip.y, tip.z];
@@ -104,7 +105,7 @@ export function release(s, great = false) {
     }
     case 'paladin': {
       const shield = tree === 1, m = shield ? s.hand('L') : tree === 0 ? s.hand('R') : t, source = [m.x, m.y, m.z];
-      if (tree === 0 && k?.kind === 'proj') {
+      if (tree === 0 && (k?.kind === 'proj' || k?.m?.chant)) {
         s.one(T.flare, ...source, { s: .78, s1: .09, a: .82, c: glass, life: .14 });
       } else if (tree === 0) {
         // Three lancets, like the upper lights of a stained-glass window.

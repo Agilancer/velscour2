@@ -4,6 +4,14 @@ Written by `python3 tools/index.py` from the words at the head of each file; do 
 
 ## At the top (`tools`)
 
+### `tools/bestiary.mjs`
+
+```text
+Writes src/data/bestiary.js: every enemy of the game under the place where one first meets it, for the page that shows them all (bestiary.html). The page opens at once with this list and fetches a land only when somebody of it is looked at.
+  node tools/bestiary.mjs            writes the list (two seconds)      node tools/bestiary.mjs --check    says whether it is up to date, and who has no home or no portrait
+Run it after a foe, a land or a guardian is added; then the portraits: node tools/review/foefaces.js
+```
+
 ### `tools/glb.mjs`
 
 ```text
@@ -251,6 +259,14 @@ Where is the sharp side? Every axe by itself, seen from its flat and from above,
 
 ```text
 node tools/review/film.js <out.png> <model> "walk:0,walk:.25,swing1:.1,sword/slash:.6" [yaw=60] [cols=8] [cell=230x270] [more query]      a strip of moments, to judge a move
+```
+
+### `tools/review/foefaces.js`
+
+```text
+The portraits of the bestiary (bestiary.html): one small picture of every enemy, assets/ui/foes/<name>.webp, taken from the page itself. Only those that are missing are made; a changed model needs its name said.
+  node tools/review/foefaces.js [ids=mourner,uc_rider | all=1] [part=1/4] [out=assets/ui/foes] [size=132]
+A second or two for each; all of them: four at a time, part=1/4 ... part=4/4, three minutes. Afterwards look at them: sheet=<file.png> lays all there are side by side.
 ```
 
 ### `tools/review/forms.html`
@@ -783,6 +799,13 @@ The phone's own measure (`?bench`, src/render/bench.js) runs here: every part of
 The milliseconds are those of a machine without a card and mean nothing; that every row is there and whole is what is tested.
 ```
 
+### `tools/tests/bestiary.js`
+
+```text
+node tools/tests/bestiary.js [part=1/4] [ids=mourner,uc_rider]     the bestiary (bestiary.html): every enemy opens, and every move of each runs from first to last without an error, a number that is no number or a body that flies apart; the list and the portraits are whole.
+All of them: part=1/4 ... part=4/4 side by side, two to three minutes. The page alone (tabs, search, slider, the next enemy, a link that is opened again): part=page, a quarter of a minute.
+```
+
 ### `tools/tests/bloom.js`
 
 ```text
@@ -1141,6 +1164,14 @@ A guardian who fills up again whenever he is nearly dead: how long each round ta
 ```text
 Is the haft IN the fist? Every hero with every weapon of the class, both hands: the hand is cut across the haft; round the haft there must be hand on nearly every side. No browser, some seconds.
   node tools/tests/hafts.mjs [heroes] [v=1: say them all] [air=1.2]        air: how far palm and fingers are from what they hold, on the average round it, in cm: a fist that stands round a haft like a ring round a pencil does not hold it, and there is hand on every side of it all the same. aslant: how far it lies out of the line of the knuckles (at most skew=25): at 38 the owner saw a man whose fingers were bent round nothing. open: the widest gap in the ring of palm and fingers, degrees (90 is a thumb's breadth; 150 and more: it lies beside the fist). LETS GO: in a two-handed blow the second hand is more than 10 cm off the haft for more than three pictures, in two of six tries (each begins at another moment of his breath)
+```
+
+### `tools/tests/hammers.js`
+
+```text
+The Paladin's storm of hammers, thrown without a pause for eight seconds, once for each thing it can be turned into (src/data/mods.js, src/game/hammers.js):
+how often he throws, how many hammers fly, what it does to one foe and to six, that lightning ends in him, that patches burn and go out, that nothing is left behind. With pictures.
+  node tools/tests/hammers.js [part=none,fire,bolt,ice,big,walk] [pics=dir] [t=.6,1.4,2.6,4,6] [cell=480x420] [zoom=.8] [walk=1: he walks while he throws] [q=mid]
 ```
 
 ### `tools/tests/hands.js`

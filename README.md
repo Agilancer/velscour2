@@ -15,4 +15,6 @@ python3 -m http.server 8123     # then open http://localhost:8123
 
 **The armoury**, `armoury.html` beside the game: all twenty heroes in all 180 suits, with every weapon, through every move, to turn, slow down and look at from near by. The address keeps what is shown, so a fault can be sent as a link.
 
+**The bestiary**, `bestiary.html` beside the game: every enemy (470, from the husks of the temple to Velscour and the great lords), each through every move it has, to turn, slow down, stop and look at from near by. Made for the phone; it can be put on the home screen like an app.
+
 Working on it? Start with [CLAUDE.md](CLAUDE.md). What is finished and what is not: [docs/STATUS.md](docs/STATUS.md).

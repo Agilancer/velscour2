@@ -69,12 +69,14 @@ node tools/tests/inside.mjs; node tools/tests/wrists.mjs; node tools/tests/hafts
 node tools/tests/stowed.mjs                       # at peace: weapon on the hip and shield on the back go through neither man, cloak nor leg, in every suit
 node tools/tests/anew.mjs                         # who of the twenty is new from zero, and what the others still lean on
 node tools/tests/edges.mjs skills=1               # the Barbarian's axes: straight ahead, edges plumb, the edge first in every blow; after changing his blows: write=1, twice
+node tools/tests/hammers.js part=none,fire         # the Paladin's storm of hammers and what it can be turned into (src/data/mods.js): how many fly, what each does, nothing left behind; bolt,ice and big,walk beside it; pics=<dir>
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
 python3 tools/tests/skins.py                      # every model's skeleton and weights are whole (`. tools/meshy/env.sh` first)
 node tools/tests/graces.mjs part=1/3               # the people of the Hollow go from one gesture to the next without a jerk, and whoever sits stays seated; new gestures: src/anim/manners.js, look: node tools/review/bench.mjs out npc_weapons flow=1 rows=none
 node tools/tests/bounds.mjs part=1/3               # could a body do that: shoulder, elbow, wrist, back, neck, hip and knee of everybody in the Hollow, Homunculus too, in every gesture and job (human.mjs does the heroes)
 node tools/tests/town.js                          # Herrington Hollow: shut all round, every keeper trades, the visit ends by itself
 node tools/tests/armoury.js classes=monk          # the owner's viewer (armoury.html): every suit, piece, weapon and move of a hero opens without a fault; no name: all twenty, eight minutes
+node tools/tests/bestiary.js part=1/4                  # the owner's viewer of the enemies (bestiary.html): every enemy and every move of each opens without a fault; part=page: tabs, search, slider, link. After a new or changed foe: node tools/bestiary.mjs, then node tools/review/foefaces.js (its portrait; ids=... to take one anew)
 . tools/meshy/env.sh; $PY tools/tests/paint.py <model>      # is it as dark, dull, rough and light on triangles as its kind? No name: all of them, a minute
 /opt/bl/venv/bin/python tools/forge/relief.py --check   # after building a model: --add <name>, or its creases are lit inside out
 . tools/meshy/env.sh; $PY tools/forge/pack.py --check   # every model lies packed (half the room, the page may weigh 1 GB); after a merge that brought models: --all

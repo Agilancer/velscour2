@@ -36,7 +36,7 @@ export const TRUMPETER = {
   own: {
     // the mace stands upright beside him and is put down with every second step; the chin is up because it cannot come down
     last_trumpeter: {
-      round: .10, pose: (r) => { horn(r); drill(r, WAYS, undefined, spent); }, weapon: { R: [0, .04, .999] },
+      round: .10, pose: (r) => { horn(r); drill(r, WAYS, undefined, spent, { slow: .68 }); }, weapon: { R: [0, .04, .999] },
       stance: { kL: [-.05, 0, -.04], kR: [-.05, 0, .04], aR: [.40, -.88, .22], fR: [.08, -.02, .99], hR: [.06, .985, .12], aL: [.26, -.95, -.10], fL: [-.10, -.96, .20] },
       hurts: ['guard', { s: 1, k: 3.0, w: 2.6 }], beat: [['hR', [0, .10, .10], 1, 0], ['chest', [0, 5, 0], 1], ['root', [0, .012, 0], 2]], sway: [['chest', [2.2, 0, 0], .20], ['head', [1.5, 0, 0], .20, .4]],
       clips: {

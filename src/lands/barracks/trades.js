@@ -1,7 +1,7 @@
 // The trades of the Abandoned Barracks: two bullies welded back to back into one breastplate, and the surgeon who keeps the garrison up to strength. In the words of data/vale.js and anim/own_foes.js.
 import { T, M, B } from '../../render/fx.js';
 import { qMul, sstep } from '../../core/math.js';
-import { drill } from './lying.js';
+import { drill, whole } from './lying.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), GRIT = [[.20, .21, .24], [.30, .32, .36], [.12, .12, .14]], WARN = [2.7, .3, .12], IRON = [.30, .31, .34], THREAD = [.62, .58, .50], BLOOD = [.20, .012, .010];
 const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
 const foe = (name, hp, dmg, r, speed, xp, voice, o, list) => ({ name, hp, dmg, r, speed, xp, blood: 1, voice, ...o, do: list });
@@ -35,7 +35,7 @@ export const TRADES = {
     // He behind is blind. He listens: the head goes from one side to the other, never in time with the walk; the free hand feels for what is there.
     welded_bullies: {
       extra: ['bneck', 'bhead', 'barmL', 'bforeL', 'bhandL', 'barmR', 'bforeR', 'bhandR'], stance: { aR: [.52, -.84, .12], fR: [.16, -.72, .68], hR: [.34, -.62, .70], aL: [.62, -.76, .16], fL: [.10, -.70, .70] }, rise: ['heave', { s: -1, dur: 2.1 }], weapon: { R: [0, .04, .999] },
-      pose: (r) => { if (!r.board) { r.board = true; (r.holds ||= []).unshift({ s: 'R', get w() { board(r); return 0; } }); } },
+      pose: (r) => { if (!r.board) { r.board = true; (r.holds ||= []).unshift({ s: 'R', get w() { board(r); return 0; } }); } whole(r, { slow: .62, second: true }); },
       beat: [['hips', [0, 0, 6], 1, .1], ['chest', [3, 0, 3], 1, .1], ['bhead', [0, 0, 9], 1, .3], ['bneck', [5, 0, 0], 2, .15], ['barmL', [9, 0, 5], 1, .1], ['barmR', [-9, 0, 4], 1, .15], ['bforeL', [8, 0, 0], 1, .25]],
       sway: [['bhead', [5, 34, 8], .19], ['bneck', [4, 12, 3], .19, .5], ['barmL', [12, 10, 6], .31, 1.2], ['bforeL', [10, 16, 0], .43], ['barmR', [5, 6, 4], .24, 2], ['bforeR', [7, 6, 0], .24, 2.6]],
       clips: {
@@ -66,12 +66,11 @@ export const TRADES = {
     },
     // A stork: the knee comes up to the belt and is held there while the head thinks about it, and then the foot is put down as if the floor were wet. The saw hangs; the needle does not, it is kept clean.
     field_surgeon: {
-      // the saw goes in teeth down and straight ahead, and comes out the same way
-      pose: (r) => drill(r, { amputate: [[0, 0, 0, [-.1, -.4, .9]], [.60, 1, 0, [-.02, -.20, .98]], [.72, 1, 0, [.0, -.14, .99]], [.96, 1, 0, [.0, -.14, .99]], [1.16, 1, 0, [.0, -.10, .99]], [1.34, 0, 0, [.1, -.14, .98]]] }),
       round: .075, hurts: ['whip', { s: 1, k: 2.5, w: 1.2, a: { f: { aL: [.86, -.05, .50], fL: [.30, .62, .72] }, b: { aL: [.70, .10, .70], fL: [.30, .40, .86] }, l: { aL: [.95, .10, .20], fL: [.72, .48, .50], aR: [.92, -.34, .20], fR: [.72, -.10, .68], kR: [.34, .05, .04] }, r: { aL: [.80, -.50, .30], fL: [.10, -.30, .95] } } }], rise: ['claw', { s: -1, dur: 1.7 }], eyes: -26, weapon: { R: [.864, -.495, .10] },
       stance: { aR: [.40, -.90, .02], fR: [.14, -.66, .74], hR: [.24, -.52, .82], aL: [.36, -.86, .34], fL: [-.34, .50, .80], hL: [-.45, .55, .70] }, gaitOf: { carry: { R: [5, 4], L: [3, 3], turn: [5, 4], late: .1 } },
       beat: [['neck', [9, 0, 0], 2, .30, .5], ['head', [-8, 0, 0], 2, .34, .5], ['chest', [0, 0, 3], 1, .1], ['hips', [0, 0, -3], 1, .02]], sway: [['head', [3, 9, 7], .21], ['neck', [4, 5, 0], .21, .7], ['aL', [.03, .05, .02], .5]],
-      pose: (r) => { const wrap = (v) => v - Math.floor(v), k = r.moveW * (1 - .5 * r.run), up = (p) => sstep(.50, .64, p) * (1 - sstep(.82, .97, p)); for (const [q, c] of [[0, 'kL'], [.5, 'kR']]) { const p = wrap(r.ph + .02 + q), i = r.ci[c] * 3, u = up(p) * k; r.plus[i + 1] += u * .38; r.plus[i + 2] += u * .16 + k * .22 * sstep(.52, .62, p) * (1 - sstep(.64, .78, p)); } },
+      // the saw goes in teeth down and straight ahead, and comes out the same way
+      pose: (r) => { drill(r, { amputate: [[0, 0, 0, [-.1, -.4, .9]], [.60, 1, 0, [-.02, -.20, .98]], [.72, 1, 0, [.0, -.14, .99]], [.96, 1, 0, [.0, -.14, .99]], [1.16, 1, 0, [.0, -.10, .99]], [1.34, 0, 0, [.1, -.14, .98]]] }); const wrap = (v) => v - Math.floor(v), k = r.moveW * (1 - .5 * r.run), up = (p) => sstep(.50, .64, p) * (1 - sstep(.82, .97, p)); for (const [q, c] of [[0, 'kL'], [.5, 'kR']]) { const p = wrap(r.ph + .02 + q), i = r.ci[c] * 3, u = up(p) * k; r.plus[i + 1] += u * .38; r.plus[i + 2] += u * .16 + k * .22 * sstep(.52, .62, p) * (1 - sstep(.64, .78, p)); } },
       clips: {
         // on the way to a patient: the needle is held up into the light, the saw is put behind the back where nobody has to see it
         fetch: deed(1.30, [[.34, 'cast']], [

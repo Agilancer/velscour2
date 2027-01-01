@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { T, M, B } from '../../render/fx.js';
 import { lifted } from '../../render/lift.js';
 import { sstep } from '../../core/math.js';
-import { after, point, spin, toes } from './lying.js';
+import { after, point, spin, toes, whole } from './lying.js';
 const TAU = Math.PI * 2, O = [0, 0, 0], rnd = (a, b) => a + Math.random() * (b - a), RIME = [[.62, .70, .80], [.78, .84, .92], [.46, .54, .64]], SMOKE = [[.34, .35, .38], [.26, .27, .30], [.44, .45, .48]], TOLD = [2.8, .55, .12];
 const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
 const foe = (name, hp, dmg, r, speed, xp, voice, o, list) => ({ name, hp, dmg, r, speed, xp, blood: 1, voice, ...o, do: list });
@@ -11,7 +11,7 @@ const go = (idle, walk, run, o = {}) => ({ idle, walk: { f: walk }, run: { f: ru
 const deed = (dur, ev, keys, o = {}) => ({ dur, ev, keys, own: true, ...o }), STAYS = [999, 'fall'], dead = (dur, keys) => deed(dur, [STAYS], keys, { hold: true, full: true, free: false });          // STAYS: nobody lays him down flat; how he lies is written here
 const top = (r, re) => { const L = r.layers[r.layers.length - 1]; return L && re.test(L.name || '') ? L : null; };
 /** The pole is grown fast at its foot and is loose in its socket: it goes the other way first, then too far, and the flag after it. */
-const mast = (r, st, dt, add) => { after(r, boots);
+const mast = (r, st, dt, add) => { after(r, boots); whole(r, { limp: { dieF: [1.74, 2.20], dieS: [1.74, 2.20] }, mast: ['hngmast', [0, 2.4, -.16]] });
   const m = r.pole ||= { x: 0, z: 0, vx: 0, vz: 0, of: null, sp: 0 }, L = top(r, /^hurt/), h = Math.min(.034, dt || 0); if (L && L !== m.of) { const k = { hurt: [-210, 40], hurtB: [230, -30], hurtL: [30, -210], hurtR: [40, 210] }[L.name] || [-150, 0]; m.vx += k[0]; m.vz += k[1]; } m.of = L;
   const v = Math.hypot(st.vx || 0, st.vz || 0), a = h ? (v - m.sp) / h : 0; m.sp = v; m.vx -= Math.max(-9, Math.min(9, a)) * 60 * h; for (const [p, q] of [['x', 'vx'], ['z', 'vz']]) { m[q] += (-74 * m[p] - 4.2 * m[q]) * h; m[p] = Math.max(-26, Math.min(26, m[p] + m[q] * h)); } const c = r.id.chest * 4, q = r.wq, w = L && !/^hurt/.test(L.name) && L.out === null ? 0 : 1, up = -Math.asin(Math.max(-1, Math.min(1, -2 * (q[c + 1] * q[c + 2] - q[c + 3] * q[c])))) * 57.3 * .80; m.up = (m.up ?? up) + ((w ? up : 0) - (m.up ?? up)) * Math.min(1, h * 7); add('hngmast', m.x + m.up, 0, m.z);          // whatever he does with his back, the colours stand up
 };
@@ -19,7 +19,7 @@ const mast = (r, st, dt, add) => { after(r, boots);
 const boots = (r) => { const L = r.layers.at(-1); if (L?.name === 'plant') point(r, r.id.handR, [0, .04, .999], [0, -.99, .10], .85 * L.w * sstep(.80, .98, L.t) * (1 - sstep(4.95, 5.20, L.t))); if (L?.name === 'plant') toes(r, 'R', -58 * L.w * sstep(.72, .94, L.t) * (1 - sstep(5.20, 5.50, L.t))); if (!L || L.name !== 'dieB') return; const w = sstep(.62, .98, L.t), v = sstep(1.36, 1.80, L.t); for (const [s, a, b] of [['L', 62, 48], ['R', 70, 74]]) { toes(r, s, a * w); spin(r, r.id['foot' + s], [0, 0, 1], b * v); } };
 const TEAR = .46, THROW = 1.16;          // when it comes out of him, and when it leaves his hand
 /** What he still has under his skin, and what he has in his hand. r.gone: so many have been thrown. */
-const shells = (r, st, dt, add) => { const w = r.moveW || 0; if (w > .02) for (const k of ['kL', 'kR']) add(k, .085 * w, 0, 0); const L = top(r, /^lob$/), out = L && L.t > TEAR ? 1 : 0, n = Math.min(5, (r.gone || 0) + (out && !r.flown ? 1 : 0)); if (!L) r.flown = false; for (let i = 1; i <= 5; i++) { const b = r.id['hngshell' + i]; if (b !== undefined) r.sc[b] = i <= n ? .001 : 1; } const h = r.id.hngbomb; if (h !== undefined) r.sc[h] = out && L.t < THROW ? 1 : .001; };
+const shells = (r, st, dt, add) => { whole(r); const w = r.moveW || 0; if (w > .02) for (const k of ['kL', 'kR']) add(k, .085 * w, 0, 0); const L = top(r, /^lob$/), out = L && L.t > TEAR ? 1 : 0, n = Math.min(5, (r.gone || 0) + (out && !r.flown ? 1 : 0)); if (!L) r.flown = false; for (let i = 1; i <= 5; i++) { const b = r.id['hngshell' + i]; if (b !== undefined) r.sc[b] = i <= n ? .001 : 1; } const h = r.id.hngbomb; if (h !== undefined) r.sc[h] = out && L.t < THROW ? 1 : .001; };
 /** One fire pot in the air: burnt clay with pitch in it, a cord round its belly, a rag in its mouth, and a match that spits. */
 let IRON = null; const firepot = (G, k) => { IRON ||= [new THREE.IcosahedronGeometry(.085, 2), new THREE.TorusGeometry(.086, .010, 5, 14), new THREE.CylinderGeometry(.020, .028, .045, 7).translate(0, .10, 0), lifted(new THREE.MeshStandardMaterial({ color: '#5b4334', roughness: .92, metalness: 0 })), lifted(new THREE.MeshStandardMaterial({ color: '#6d6250', roughness: .95 }))]; const g = new THREE.Group(); IRON.slice(0, 3).forEach((q, i) => { const m = new THREE.Mesh(q, IRON[i < 2 ? 3 : 4]); m.castShadow = i < 1; g.add(m); }); g.scale.setScalar(k); G.stage.S.add(g); return g; };
 /** The same fall for somebody struck from the side: from t0 on he turns about his own pole and sinks to that side. */

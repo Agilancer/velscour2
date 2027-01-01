@@ -1,7 +1,7 @@
 // The rank and file of the Abandoned Barracks: who they are, how they go, what they do to you, what they sound like. In the words of data/vale.js and anim/own_foes.js.
 import { T, M, B } from '../../render/fx.js';
 import { clamp, sstep } from '../../core/math.js';
-import { after, toes, drill, ax } from './lying.js';
+import { after, toes, drill, ax, whole } from './lying.js';
 import { clip, ramp, off } from '../../anim/ground.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), RIME = [[.62, .70, .80], [.78, .84, .92], [.46, .54, .64]], SMOKE = [[.34, .35, .38], [.26, .27, .30], [.44, .45, .48]], COLD = [.62, .82, 1.25];
 const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
@@ -68,7 +68,7 @@ export const RANK = {
       pose: (r) => drill(r, {
         pluck: [[0, 0, [-.45, 1.25, .33], 'bow'], [.52, 0, [-.45, 1.25, .33], 'bow'], [.62, 1, [-.25, 1.20, .42], 'bow'], [.72, 1, [-.24, 1.22, .22], 'bow'], [.90, 1, [-.23, 1.25, .02], 'bow'], [.94, 1, [-.23, 1.25, .0], 'bow'], [1.06, 0, [-.50, 1.25, -.02], 'bow']],
         atk: [[0, 0, [-.30, 1.1, .5], [.1, .1, .99]], [.16, 1, [-.46, 1.54, .26], [.14, -.12, .98]], [.33, 1, [-.48, 1.60, .12], [.14, .02, .99]], [.43, 1, [-.10, 1.12, .96], [.10, -.60, .79]], [.54, 1, [-.04, .84, 1.00], [.10, -.78, .62]], [.74, 0, [-.34, 1.0, .40], [.1, -.3, .95]]],
-      }, undefined, string),
+      }, undefined, string, { left: [0, .04, .999] }),
       round: .075, weapon: { R: [0, .04, .999], L: [0, .04, .999] },
       stance: { aL: [.40, -.80, .44], fL: [.06, -.30, .95], hL: [.12, .90, .42], aR: [.34, -.90, .22], fR: [-.06, -.46, .88], hR: [-.20, -.30, .93] },
       hurts: ['whip', { s: -1, k: 1.75, w: 1.65, a: { f: { aL: [.90, -.34, -.16], fL: [.62, .20, .72], aR: [.34, -.66, .66], fR: [-.76, .18, .58] }, b: { aL: [.70, -.20, .66], fL: [.30, .30, .90] }, l: { aL: [.90, -.20, .30], fL: [.46, .34, .80] } } }], rise: ['claw', { s: -1, dur: 1.55 }], beat: [['chest', [0, 7, 3], 1, .06], ['head', [0, -9, 4], 1, .14], ['neck', [3, 0, 0], 2, .1]], sway: [['chest', [2.4, 3, 1.5], .42], ['head', [2, 7, 3], .31, .8]],
@@ -99,7 +99,7 @@ export const RANK = {
         drill(r, {
           skewer: [[0, 0, 0, [-.2, .5, .8]], [.20, 1, 0, [-.06, -.14, .99]], [.60, 1, 0, [.0, -.10, 1]], [.72, 1, 0, [.02, -.11, .99]], [1.12, 1, 0, [.0, -.10, .99]], [1.38, 1, 0, [-.02, -.04, 1]], [1.62, 0, 0, [-.2, .3, .9]]],
           atk: [[0, 0, 0, [0, .97, .2]], [.45, 0, 0, [.02, .90, .42]], [.50, 1, 0, [.02, .30, .95]], [.54, 1, 0, [.0, -.20, .98]], [.72, 1, 0, [.0, -.34, .94]], [1.0, 0, 0, [-.1, .10, .99]]],
-        }, 'grown');
+        }, 'grown'); whole(r, { grown: true });
         after(r, sole); const i = r.id.fingR * 3, L = r.layers[r.layers.length - 1], w = L?.name === 'skewer' ? L.w * (L.out !== null ? clamp(L.out / (L.ow ?? L.out)) : 1) : 0, K = [[0, 0], [.24, -.10], [.60, -.26], [.67, -.26], [.75, 1], [1.16, .97], [1.46, .02], [1.98, 0]]; if (!(i >= 0)) return; const A = r.pike ||= { p: [r.rp[i], r.rp[i + 1], r.rp[i + 2]], at: 0 }; let d = 0; if (w > 0) { let k = 0; while (k < K.length - 1 && L.t >= K[k + 1][0]) k++; const a = K[k], b = K[k + 1]; d = (a[1] + (b ? (b[1] - a[1]) * sstep(a[0], b[0], L.t) : 0)) * w; } if (d === A.at) return; A.at = d;
         const far = 1.02 * r.tall / 2.06, v = [-.873, -.477, .10]; for (let c = 0; c < 3; c++) r.rp[i + c] = A.p[c] + v[c] * far * d;
       },
@@ -135,7 +135,7 @@ export const RANK = {
     },
     // he cannot walk without beating time to it: a stick for the left foot, a stick for the right, and everything that hangs on him a little later
     belly_drummer: {
-      round: .11, weapon: { R: [0, .04, .999], L: [0, .04, .999] },
+      round: .11, weapon: { R: [0, .04, .999], L: [0, .04, .999] }, pose: (r) => whole(r, { left: [0, .04, .999] }),
       stance: { aR: [.52, -.84, .16], fR: [-.34, -.18, .92], hR: [-.46, -.34, .82], aL: [.52, -.84, .16], fL: [-.34, -.18, .92], hL: [-.46, -.34, .82] },
       hurts: ['heavy', { s: 1, k: 2.0, w: 1.75, a: { f: { arms: [.82, -.22, .30], fores: [.46, .34, .82] }, b: { arms: [.70, .20, .66], fores: [.20, .40, .88] }, l: { aL: [.92, -.12, .36], fL: [.56, .34, .75], aR: [.60, -.70, .30] } } }], rise: ['drag', { s: 1, dur: 2.0 }],
       beat: [['hR', [0, .55, 0], 1, 0], ['hL', [0, .55, 0], 1, .5], ['fR', [0, .30, 0], 1, .02], ['fL', [0, .30, 0], 1, .52], ['hips', [0, 0, 4], 1, 0], ['chest', [0, 0, -5], 1, .1], ['spine', [2.5, 0, 0], 2, .08], ['head', [0, 0, 4], 1, .2]], sway: [['hR', [0, .16, 0], 1.6], ['hL', [0, .16, 0], 1.6, 2.6], ['head', [2, 0, 3], .4]],

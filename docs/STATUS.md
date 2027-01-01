@@ -2,6 +2,14 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## Suits cast anew: where it stands (1 January 2027, branch claude/suit-pieces, NOT merged)
+
+- Nineteen classes are rebuilt with `tools/forge/recast.py` (after `zones.py`, before `under.py`; all in order: `tools/forge/recast_all.sh <scratch folder>`). Waists are closed: a mistake in `recast.py` had drawn nearly every skirt in to 3 cm; a guard now stops the build if that happens again.
+- The Carrion Witch lies as in the commit before. Her new build failed: her first suit came to more than 65,535 points (`under.py`). She needs fewer points there, or to be left out of the new build.
+- `python tools/tests/afloat.py` (22 s) dresses every class in eight mixes and lists what touches nothing. It counted 54 on 1 January, six of them the Witch's from the failed build: `docs/critics/gear/afloat_2027-01-01.txt`. Some are meant to stand off (the keys, the nine moons, the wings); which ones has not been sorted yet.
+- Seen and not cured: Bard's organ pipes at the shoulder; a spike behind two Barbarian helmets; the Black Sun halo in parts; orchid petals; a feather bundle beside the Dragon Knight; scraps at the legs of Lancer, Gunner, Dragoon; boots in two colours (Boomerang Knight, Dragon Knight, Monk); the Totem Master's skirt in mix 3.
+- Not done on this state: game stance, Blender, Kiln, critics' round 3, item pictures, `armoury.js`, `skins.py`, `pack.py --check`, `relief.py --check`, syntax and style, HANDOFF 10, 11, 14 and TOOLS.md. Sheets of mixes 4 to 7 were opened for only three classes.
+
 ## Playable now
 
 **The game is live at velscour.com/v2** (first published on 1 January 2027, 10,294 files, 990 MB, twelve minutes). GitHub Pages is full, so the game is moving to the owner's IONOS webspace; the code stays on GitHub, which sends only what changed. Played there by Auto at 390x844, 844x390 and 1280x720: nothing missing, no errors. From one PC, once, with an empty cache: 12 to 15 seconds to the title and 10 to 12 into a land, against 11 and 4 on GitHub Pages. Not tried there: a real phone, online play. The map by itself, [map.html](https://velscour.com/v2/map.html), opens again. Since 1 January every merge to `main` is published by itself. Every link points there; GitHub Pages stays on until the owner turns it off. [How it works, and what a merge does](online/HOSTING.md).

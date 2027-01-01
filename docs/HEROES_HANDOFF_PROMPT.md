@@ -114,7 +114,7 @@ Nobody is finished, nothing of it is merged. Marks of round 14 (verdicts: `docs/
 
 **Next, in this order.** 1. Lancer back to animator (round 15 was begun, `round15/lancer_animator.md`; it may be unfinished) and weapon master. 2. Dragoon back to the same critics. 3. Rogue: Mutilate's left arm before her face .34 to .49; signature, left blade 5 cm in the right thigh at 1.07; Open the Vein, wound and weapon 34 cm apart (arrives); edges of the signature; then the musts not touched yet: swing6 hop, seven wrists, left dagger along the forearm, Blood Dance, Thousand Cuts, great stroke 2. 4. Death Knight and Dragon Knight: nothing repaired yet.
 
-**Bodies of all five wait**: every suit is changed on `claude/suit-pieces` (another session). Not before it is on `main`: Lancer hips, skirt scraps, thumb; Dragoon left flank, belt skull, skirt strips; Rogue thumb, sheaths, apron; Death Knight skirt in die2, skull; Dragon Knight shield in her shoulder, thumbs, front cloth. Blender and Kiln for the clay were ordered and not used yet.
+**Bodies of all five wait**: every suit is changed on `claude/suit-pieces` (another session). It is on `main` since 1 January 2027 (PR 187) and merged into `claude/ual-heroes`; the repair is under way. Found in round 14: Lancer hips, skirt scraps, thumb; Dragoon left flank, belt skull, skirt strips; Rogue thumb, sheaths, apron; Death Knight skirt in die2, skull; Dragon Knight shield in her shoulder, thumbs, front cloth. Blender and Kiln for the clay were ordered and not used yet.
 
 ### Critics' round 15, as it stands (1 January 2027; eight angles and one from above)
 
@@ -446,6 +446,8 @@ Built, unjudged. swing4 left arm 13 degrees too far across at .62; whips in Danc
 Built, unjudged, the weakest of the seven. Red: section 3. Weakest to look at: Sunfall Dragon Dive (the shield goes through her in the somersault), swing3, swing6; channel is almost a still. **Most of her right arm outside the seven blows is set by hand: that is against rule 1.** Lay the clip under it again, deed by deed. Lines for `docs/CREDITS.md`: ACCAD, CC BY 3.0: taunt-1, taunt-2, victory-1, victory-2, idle-fighting-stance, idle-fighting-stance-bounce, walk-and-bow; 100STYLE, CC BY 4.0: idle-arms-folded.
 
 ### Not begun, in this order
+
+**The next five, by the owner's word of 1 January 2027, after Lancer, Dragoon, Rogue, Dragon Knight and Death Knight: Wizard, Gunner, Ninja, Slime Lord, Bard.** They come before everybody else in the table below.
 | Hero | Body and bearing | Weapon | Mind above all |
 |---|---|---|---|
 | **Ninja**, 1.78 | upright, side on, silent; blur, then stillness; no bob | katana, scabbard on the back, nunchaku | hood has 51 bones in one suit (`ninja_shadow`: scarf); katana with edge and hand under the guard; draws from the back |

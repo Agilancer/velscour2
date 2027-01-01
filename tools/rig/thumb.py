@@ -33,10 +33,16 @@ import glb
 from rerig import read, ease
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'models')
 WEB, BACK, SOFT = .54, .018, (.022, .036)                                                # past this part of the hand's length the thumb stands alone; so far behind that it has its joint; and so far from its middle line its root ends
+WEBS = {('lancer_gatewarden', 'R'): .5, ('lancer_gatewarden', 'L'): .5, ('dragoon_cliffporter', 'R'): .5, ('dragoon_cliffporter', 'L'): .5, ('rogue_nightblade', 'R'): .4, ('rogue_nightblade', 'L'): .5, ('dragon_knight_scalesmith', 'R'): .5, ('dragon_knight_scalesmith', 'L'): .5, ('death_knight_honourguard', 'R'): .5, ('death_knight_honourguard', 'L'): .5}          # hands whose web ends elsewhere
 # for each hand: where the joint of the thumb is and where its tip, in centimetres from the hand's own point; then, where it is to close: way and on
 TURN = {'barbarian_pitborn': {'R': ((4.6, -8, 9.3), (5.8, -16, 12.5), (0, -.86, -.50), (-.60, -.25, -.76)), 'L': ((-3.8, -8.5, 9.8), (-5, -16.3, 12.8), (0, -.86, -.50), (.60, -.25, -.76))},
         'ninja_shadow': {'R': ((2, -8, 7.2), (2.6, -14.3, 8.5), (.45, -.80, -.39), (.09, -.54, -.84)), 'L': ((-.7, -8.5, 7), (-2, -15, 9), (-.72, -.52, .45), (.30, -.88, .35))},          # his left holds a stick as thick as a wrist: the thumb goes round that, beside the fingers
-        'monk_mendicant': {'R': ((2.1, -9, 8.3), (2.1, -15, 10), (-.04, -.97, -.24), (-.38, -.45, -.81)), 'L': ((-.5, -9.5, 8.3), (-1, -16.3, 10.8))}}                                       # on his left lies a book: that thumb is only hung anew
+        'monk_mendicant': {'R': ((2.1, -9, 8.3), (2.1, -15, 10), (-.04, -.97, -.24), (-.38, -.45, -.81)), 'L': ((-.5, -9.5, 8.3), (-1, -16.3, 10.8))},
+        'lancer_gatewarden': {'R': ((3.6, -8.1, 8.5), (5.3, -14.2, 12.3), (0.0, -0.86, -0.5), (-0.5, -0.35, -0.79)), 'L': ((-2.2, -9.1, 8.9), (-5.1, -14.7, 11.0), (0.0, -0.86, -0.5), (0.5, -0.35, -0.79))},
+        'dragoon_cliffporter': {'R': ((1.1, -7.6, 6.4), (2.8, -13.4, 8.3), (0.0, -0.86, -0.5), (-0.5, -0.35, -0.79)), 'L': ((-0.4, -8.3, 5.6), (-1.4, -14.9, 7.7), (0.0, -0.86, -0.5), (0.5, -0.35, -0.79))},
+        'rogue_nightblade': {'R': ((0.2, -5.5, 3.7), (-0.1, -10.5, 6.0), (0, -.97, .05), (-.40, -.65, -.65)), 'L': ((-1.8, -9.9, 3.8), (1.4, -12.1, 6.0), (.55, -.80, .20), (.70, -.60, -.35))},
+        'dragon_knight_scalesmith': {'R': ((1.5, -8.3, 5.8), (1.6, -12.6, 8.6), (0.0, -0.86, -0.5), (-0.5, -0.35, -0.79)), 'L': ((0.8, -7.9, 6.5), (0.4, -14.0, 9.1), (0.0, -0.86, -0.5), (0.5, -0.35, -0.79))},
+        'death_knight_honourguard': {'R': ((4.1, -7.6, 10.2), (3.9, -14.8, 11.4), (0.0, -0.70, -0.71), (-0.50, -0.10, -0.86)), 'L': ((-2.7, -8.8, 8.2), (-2.7, -15.3, 12.1), (0.0, -0.86, -0.5), (0.5, -0.35, -0.79))}}                                       # on his left lies a book: that thumb is only hung anew
 SEAT = {'w_blood_rapier': .080, 'w_rose_rapier': .065, 'w_glass_rapier': .050, 'w_black_dagger': .042, 'w_serrated_dagger': .065, 'w_kris_dagger': .040, 'w_venom_dagger': .065, 'w_ruby_dagger': .050, 'w_violet_dagger': .037, 'w_compass_staff': -.080}
 
 def turn(a, b, t=1.):
@@ -46,7 +52,7 @@ def turn(a, b, t=1.):
 def find(m, full, s, name):
     """Which points are the thumb (1) and its root (less), how far along it they are, where its joint is and where it points; all from the hand's own point."""
     X, names = m['world'], m['names']; I = glb.get(m['j'], m['b'], m['j']['meshes'][0]['primitives'][0]['indices']).reshape(-1, 3).astype(int); near = I[m['N'][0]['extras']['whole'][0] // 3:sum(m['N'][0]['extras']['whole']) // 3]; own = full[:, [names.index(k + s) for k in ('hand', 'fing', 'tip')]].sum(1); on = own > .5
-    Q = m['P'] - X['hand' + s]; r = X['fing' + s] - X['hand' + s]; r = r / np.linalg.norm(r); end = on & (Q @ r > (Q[on] @ r).max() * .88); l = Q[end].mean(0); l /= np.linalg.norm(l); d = Q @ l; long = d[on].max(); past = on & (d > long * WEB)
+    Q = m['P'] - X['hand' + s]; r = X['fing' + s] - X['hand' + s]; r = r / np.linalg.norm(r); end = on & (Q @ r > (Q[on] @ r).max() * .88); l = Q[end].mean(0); l /= np.linalg.norm(l); d = Q @ l; long = d[on].max(); past = on & (d > long * WEBS.get((name, s), WEB))
     _, inv = np.unique(np.round(Q, 5), axis=0, return_inverse=True); inv = inv.ravel(); t = near[past[near].all(1)]; g = inv[t]; c = connected_components(coo_matrix((np.ones(len(g) * 2), (np.r_[g[:, 0], g[:, 1]], np.r_[g[:, 1], g[:, 2]])), (len(Q),) * 2), directed=False)[1][inv]; seen = np.unique(t); ids, n = np.unique(c[seen], return_counts=True)
     short = [i for i, k in zip(ids, n) if k > 10 and d[seen[c[seen] == i]].max() < long * .80]; assert len(short) == 1, f'{s}: {len(short)} pieces look like a thumb'
     T = np.zeros(len(Q), bool); T[seen[c[seen] == short[0]]] = True; rest = past & ~T; far = past & ~np.isin(np.arange(len(Q)), seen)

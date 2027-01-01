@@ -2731,6 +2731,16 @@ Paint, roughness and creases are carried over by place, so nothing is painted an
 Nothing is written when the far levels are not better than before.
 ```
 
+### `tools/forge/scraps.py`
+
+```text
+Loose scraps of a hero's first suit: python tools/forge/scraps.py <model>... [--fix] [most=70] [keep=n,n]
+
+loose.py clears the suits one finds, the first suit of every class it leaves alone; so its torn skirts kept crumbs that are sewn to nothing. They hang on a thigh while the cloth round them hangs on the skirt, and in a fall, a leap or a throw they fly beside him (the
+artist, round 14: "two clusters up to 20 cm long, 5 cm clear of any cloth"). Here every island of triangles (welded by place) below the belt with fewer than `most` of them, more than 3 mm from everything else and hanging on thighs, shins or skirt, is named with its number; --fix takes
+it out of the whole and out of its piece, near and far. keep= spares some by number. What is a thing and not a rag (a buckle, a key, a skull) is bigger or hangs on the hips, and stays. Nothing else in the file changes.
+```
+
 ### `tools/forge/sdf.py`
 
 ```text
@@ -3723,6 +3733,16 @@ What the painter's last hand bolted on (tools/forge/touchbolts.py: dragon_wings,
   turn    degrees [outwards, back]: the thing itself is turned about its root, points, normals and tangents, so that it shows its face to the camera of the game and not its edge. By root: only what needs it, for a wing further out meets his arm more often when he throws it back
 All else in it stays as it was. A suit that has its roots is left alone.
 AFTER touch.py HAS PAINTED SUCH A SUIT ANEW THIS HAS TO BE RUN AGAIN: it bolts the thing on to the chest once more.
+```
+
+### `tools/rig/knuckles.py`
+
+```text
+The skin over the knuckles of a finished suit, made soft: python tools/rig/knuckles.py <model>... [--try] [times=3]
+
+Where one point of the hand belongs wholly to the palm and the next one to the finger, the skin folds over itself as soon as the fist closes, and one looks through a slit at the root of the first finger. Here every point of a hand that hangs on both
+takes a part of its neighbours' weights (welded by place, so no seam opens), a few times over. The thumb (it hangs on the hand alone and is marked, see thumb.py), the wrist and whatever hangs on other bones stay as they are. Only weights change, near and far.
+May be run again, but each time it is a little softer. Afterwards: python tools/tests/skins.py and python tools/forge/pack.py --check.
 ```
 
 ### `tools/rig/mannequin.py`

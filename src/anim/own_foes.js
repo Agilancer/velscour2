@@ -235,6 +235,8 @@ const RISES = {
 
 // ------------------------------------------------------------------------------------------------ foe by foe
 export const OWN_FOES = {
+  // the Forsaken Wilds came after the work on the fists: what they hold hung on open hands (critics' round 56)
+  goblin_drummer: { fist: { R: { way: 'fist' }, L: { way: 'fist' } } }, goblin_sapper: { fist: { R: { way: 'fist', bend: 46, tip: 52 }, L: { way: 'fist', bend: 46, tip: 52 } } }, kobold_digger: { fist: { R: { way: 'fist' } } }, lost_pilgrim: { fist: { R: { way: 'fist' } } },
   // ---- the Ruined Temple
   hymn_husk: { hurts: ['whip', { s: 1, w: 1.15 }], rise: ['claw', { s: 1 }], swing: [9, 8, 10, .07, .8], clips: {
     // the left hand goes back behind the ear, the weight with it; then hips, chest, arm, and the head is thrown after the hand

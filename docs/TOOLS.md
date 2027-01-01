@@ -386,22 +386,6 @@ A hero or an enemy with all his moves as one plain GLB, to be looked at in Kiln 
   then: python <kiln>/studio/studio.py kiln-studio --asset <hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
 ```
 
-### `tools/review/kiln.mjs`
-
-```text
-A hero or an enemy with all his moves as one plain GLB, to be looked at in Kiln Studio: there the owner stops a move, clicks on the body and writes what is wrong. It is the drawn hero, not the file: dressed, armed, with twist bones and cloth, thirty pictures a second as the game's own rig makes them.
-  node tools/review/kiln.mjs barbarian [only=swing1,slam] [lod=0] [suit=dawnguard, or mix0 to mix7: pieces of six suits] [out=kiln-studio] [stage=final]        writes <out>/<hero>/<hero>_<stage>.glb (never committed: .gitignore). stage=original for a before: Studio shows both as steps of one model
-  then: python <kiln>/studio/studio.py kiln-studio --asset <hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
-```
-
-### `tools/review/kiln.mjs`
-
-```text
-A hero or an enemy with all his moves as one plain GLB, to be looked at in Kiln Studio: there the owner stops a move, clicks on the body and writes what is wrong. It is the drawn hero, not the file: dressed, armed, with twist bones and cloth, thirty pictures a second as the game's own rig makes them.
-  node tools/review/kiln.mjs barbarian [only=swing1,slam] [lod=0] [suit=dawnguard, or mix0 to mix7: pieces of six suits] [out=kiln-studio] [stage=final]        writes <out>/<hero>/<hero>_<stage>.glb (never committed: .gitignore). stage=original for a before: Studio shows both as steps of one model
-  then: python <kiln>/studio/studio.py kiln-studio --asset <hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
-```
-
 ### `tools/review/land.js`
 
 ```text
@@ -725,6 +709,13 @@ Every armour set of a class, dressed, front and back. usage: tools/review/wear.s
 ```text
 The first conversation of the game, as a new player sees it: Homunculus welcomes whoever has just woken up (live/folk.js, bless). Every line, at the moments one asks for, in the game itself.
   node tools/review/welcome.js <outdir> [class=paladin] [size=390x844] [at=.5,1.5,2.6] [q=mid] [n=20: so many lines] [hand=1: Auto is off, and somebody walks up to him by hand]      three quarters of a minute; one picture a line and moment, l03_1.png
+```
+
+### `tools/review/worn.js`
+
+```text
+The real game: a hero puts on six pieces of six suits, one after another, the way a player does it (hero.wear), and is photographed in the land and in his bag.
+  node tools/review/worn.js <outdir> <class,class...> [mix=2] [size=390x844] [area=forsaken_wilds]        -> <class>_mix2_390x844.png (the land beside the bag). Says too how many meshes of which suits are drawn, so that one sees that a piece is swapped and not laid on top
 ```
 
 ## Testing (`tools/tests`)
@@ -2681,7 +2672,6 @@ CAST says who takes what from whom; a class that is not in it is left alone. Rat
 
 ```text
 recast_all.sh <scratch folder> [classes]: every suit anew from what it was before it was ever cut up (commit dc4c4e4c). zones.py once (its result is kept in <scratch>/zoned), then recast.py, under.py and loose.py. Three minutes after the first time.
-The Carrion Witch was cast before (commit 2ff65c98) and is left as she is: her first suit has no room for more points.
 ```
 
 ### `tools/forge/relief.py`

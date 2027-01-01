@@ -24,3 +24,25 @@ Cured and not mentioned again: the slit in the left shoulder plate is down to a 
 ## Across all of them
 
 One hero only. A body drawn in under a torn skirt has to be joined to the belt and painted from a clean patch; whoever else got one in this round wants looking at from straight above when dead, and through the tears at arm's length.
+
+# Second look
+
+Opened whole: clay near, clay far, grips, and the ten deeds filmed anew (die, die2, WarBanner, LivingFortress, leap, fetch, great, pray, wake, KnightsoftheRound), nine rows each. throw, channel and ShieldDisc were not filmed again and are not judged here. Everything below was confirmed on a crop.
+
+The three musts:
+- Hollow hips: NOT cured, one place left. Cured in row 09 | die2 @ 1.62 to 2.81 (shut), row 05 | leap @ 0.33 (shut), row 07 | LivingFortress @ 0.48 to 0.74 (what is left is air between the hanging tail and the seat). Open at the right thigh, see 1.
+- Loose fringe: cured as a must. The tuft in row 09 | die @ 0.94 to 2.41 and the loop under the seat in rows 03 and 07 | die @ 0.11 are gone. Crumbs, see 2.
+- Right fist: cured. Sheet and chip are gone in all six pictures of the closed hand; rows 01 and 06 | fetch @ 0.08 and 0.17 show a fist, no claws. Somewhat blocky, good enough.
+
+### lancer: 7.5 REJECT
+
+Works: the dead man is whole from above, the fist is a fist, the inner breeches are quiet and dark and no longer draw the eye, the slash on the vambrace is dry. Outline, grouping and painted face as good as before.
+
+1. [must] STILL: right thigh, between the new seat and the upper rim of the thigh. Row 05 | fetch @ 0.42 to 0.58: the lit floor shows through the back of his right thigh, a four-cornered window of about 8 x 6 cm with a slit running down from it, larger than last time, in an upright stand, every time he draws. Row 07 | leap @ 0.44: sky, about 3 x 6 cm. Clay far, the model phones draw: the same gap while he simply stands, at 180, 202.5 and 225 degrees beside the back tail, and at 0 and 22.5 degrees under the rope at his right hip; one looks over the rim into an open thigh. Clay near: a small one at 180 degrees. -> The seat ends like a bowl and the thigh begins like an open tube some 5 to 8 cm lower. Let them overlap: carry the thigh's upper ring at least 10 cm up into the seat and close it with a cap, or draw a sleeve from the seat's lower edge to 10 cm below the thigh's rim; weights hips above, going over to the thigh along a curve. Near AND far, both legs. Check: clay far at 0, 22.5, 180, 202.5 and 225 degrees, row 05 | fetch @ 0.42 to 0.58, row 07 | leap @ 0.44.
+2. [should] row 07 | WarBanner @ 0.46: a dark scrap of about 8 cm hangs on a thread in the air over the right calf, gone again @ 0.58; row 01 | die @ 0.11: a few specks beside the left shin and a thread loop of about 5 cm at the tip of the tail. -> Off with them, they are the last ones.
+3. [should] clay far: the back of the left thigh plate has a torn flap of about 8 cm and one sees its inside; near and far: bites in the right calf rims, split on the inner right shin. Painted they do not catch the eye. -> By hand, as before.
+4. [should] bare eyes and mouth, straight crease across the forehead with its red line. Painted he holds.
+
+The gap in row 07 | WarBanner @ 0.46 to 0.82, which was asked about: it does not matter. What shows there is air between the hanging tail, the buttock and the calf, and the seat above it is closed.
+
+Nothing else new that the repairs have broken. With point 1 shut near and far, and nothing else opened by it, this is an 8.

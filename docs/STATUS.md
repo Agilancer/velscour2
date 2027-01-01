@@ -5,8 +5,8 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 ## Enemies: the Abandoned Barracks in the dress of this game (1 January 2027, branch `claude/foes-critics`)
 
 - Done: all eleven bodies and 44 things without muskets, shakos and knapsacks; every move filmed from sixteen sides and cured; checked in Blender and Kiln. How a weapon is steered in the room: `drill` in `src/lands/barracks/lying.js`; when the left hand holds: `second` in a clip (`src/anim/foes_rig.js`); in numbers: `node tools/motion/foes.mjs path <foe>:<clip>`.
-- Open, before the merge: one whole walk (`walk.js area=abandoned_barracks`), a look at the land at 390x844 and 844x390, new portraits (`node tools/review/foefaces.js ids=...`).
-- Open, after it: the five critics on the eleven (two at a time, `docs/critics/BRIEF.md`), then the enemies of the other lands.
+- Played: one whole walk (457 kills, guardian down, 0 errors), both phone sizes looked at, eleven new portraits.
+- Open: the five critics on the eleven (two at a time, `docs/critics/BRIEF.md`), then the enemies of the other lands.
 - `unique.mjs --all` fails on the Windows machine with 66,411 pairs of hero moves at distance 0, with and without this branch's change to `rig.js`; cause unknown.
 
 ## Playable now

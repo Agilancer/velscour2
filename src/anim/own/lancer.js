@@ -10,7 +10,7 @@ export default {
   moves: {
     late: 'roll', shrug: 24, human: {}, hips: .15, bound: { rise: .35, tall: .13, give: 2, walk: 14, stay: .3, land: .6 },
     idle: [m('idle-torch')], ...goes('walk-wall', 'run-wall'),
-    keep: { arms: [1, 1, 1], fores: [1, 1, 1], hands: [1, 1, 1], left: [1, 1, 1], sh: [1, 1, 1], spine: [0, .3, .5], chest: [0, .3, .5] }, ahead: [0, .1, .1], track: { stand: .15, walk: .10, run: .06, side: .20, toes: 26 }, gaze: { by: .8, most: 52, quick: 40, nape: 11 }, lunge: [.52, .34],
+    keep: { arms: [1, 1, 1], fores: [1, 1, 1], hands: [1, 1, 1], left: [1, 1, 1], sh: [1, 1, 1], spine: [0, .3, .5], chest: [0, .3, .5] }, ahead: [0, .1, .1], track: { stand: .15, walk: .10, run: .06, side: .20, toes: 26 }, gaze: { by: .8, most: 52, quick: 40, nape: 11 }, lunge: [.52, .34], laid: 40,
   },
   clips, skills, signs,
   peace: { stance: { ...LOOSE, ...OPEN }, gait: { carry: null, leap: .66 }, moves: { track: { stand: .09, walk: .10, run: .06, side: .20, toes: 26 }, idle: [m('k-relax')], ...goes('walk-easy', 'run-easy'), keep: { arms: [.5, 0, 0], fores: [.5, 0, 0], hands: [.6, 0, 0], left: [.5, 0, 0] } } },

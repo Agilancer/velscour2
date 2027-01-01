@@ -2328,6 +2328,23 @@ Tried and dropped: turning round the triangles that look inwards (148 in the Bar
 Each piece and the whole, near and far, by itself. Afterwards: python tools/forge/pack.py --check.
 ```
 
+### `tools/forge/falls.mjs`
+
+```text
+Where every point of a hero's own first suit is while he falls, leaps and strikes, as the game's own rig moves him. For tools/forge/snags.py, which finds what is drawn out into threads then.
+  node tools/forge/falls.mjs <class> <file> [deeds=die,die2,leap,great,throw,dash] [every=.12] [bones=1: the matrices of the bones as well]        -> <file>.bin (three floats a point, one body after the other) and <file>.json (which deed, which second)
+```
+
+### `tools/forge/fist.py`
+
+```text
+The closed fist, rounded: python tools/forge/fist.py <class> [side=R] [times=6] [under=.3] [sharp=12] [clean=1] [--fix]
+
+Fingers were modelled open and close by turning about two joints. What is smooth in the open hand may stand out of the closed one as a sheet or a corner, through the plate on its back too (the artist, round 15, Lancer). Here the fist is closed by the game's own rig (falls.mjs), and in the closed fist
+the points of the fingers are drawn towards their neighbours, times= over (only those that stand more than sharp= millimetres off the middle of their neighbours), and then pressed under the plate by under= centimetres; then every point is carried back to where it must lie in the open hand. Plate, palm and wrist stay where they are; near and far, for both share their points. clean=1: dried blood on the finger tips becomes the brown of the glove (only on the piece of the sheet the fingers use): a red patch on a tip reads as a wound or a hole.
+Afterwards: tools/tests/hafts.mjs (does the fist still close on the shaft), skins.py, and a look at rows=grips.
+```
+
 ### `tools/forge/foebook.py`
 
 ```text
@@ -2484,6 +2501,15 @@ The rigging of a generated body gives every point to the bones that are near. So
 First what holds for everybody (the thigh ends at the hips), then what is said here for one body (RULES). After it: tools/forge/part.sh <names>, which cuts what is still fused between two things, mends and measures.
 python tools/forge/hold.py free webs.json   cuts a limb (never the neck) out of the load it is fused to (webs.json from tools/tests/webs.mjs), for those with a stiff load.
 The far levels stand on the same places as the near one and are changed with it. Nothing is added or taken away here, only weights.
+```
+
+### `tools/forge/hush.py`
+
+```text
+Colours a suit does not own, hushed: python tools/forge/hush.py <model>... [blue=1] [red=1] [upto=50] [--fix] [see=folder]
+
+blue=1: blue cloth or mail on a hero who owns no blue becomes the grey-brown of his other mail, as light as it was. red=1: fresh red strokes of blood (they read as brushed on) become dried blood, about #4a1a14, darker where they were darker. Skin, hair and leather are left alone:
+there red is never without yellow. Only the colour sheet changes, at its own size. upto=: how light the blood may be (strokes over bright steel are lighter than 50). Without --fix it counts; see= writes the changed sheet and, white on black, what was changed. Afterwards: python tools/tests/paint.py <model>.
 ```
 
 ### `tools/forge/limb.py`
@@ -2657,6 +2683,17 @@ part.sh <names...> : grips, cuts, mends and measures (see part.py). The softenin
 The Forge, part 4: anatomy and dress. Builders that return SDF trees, shared by the hero and the temple's dead.
 ```
 
+### `tools/forge/pelvis.py`
+
+```text
+The seat of the body under the armour: python tools/forge/pelvis.py <class>... [--dry] [cloth=2c2018]
+
+under.py gives a hero a trunk that ends at the hip joints and two thighs that begin below them. Nothing joined the three: when a leg went up, or he lay dead with his legs apart, one saw the floor through his groin and the sky through his buttock (the artist, round 15, Lancer). Here a closed
+bowl is set between them: its rim a hand above the hip joints, under the belt, its bottom a hand below them; a finger narrower than the narrowest of the nine suits of the class, so it stands out of none. It hangs on the hips, and a little on the thigh towards each side.
+cloth=: everything of the body under the armour from the hips down is then painted from one calm patch of the hero's own sheet, the one nearest to that colour: taken piece by piece it was a barcode where the skirt is torn.
+The triangles under.py made stay as they are, the bowl comes after them in cuts.under. May be run again: an old bowl is replaced. Needs nothing afterwards but tools/tests/skins.py and a look at die2 from straight above.
+```
+
 ### `tools/forge/quiet.py`
 
 ```text
@@ -2734,11 +2771,14 @@ Nothing is written when the far levels are not better than before.
 ### `tools/forge/scraps.py`
 
 ```text
-Loose scraps of a hero's first suit: python tools/forge/scraps.py <model>... [--fix] [most=70] [keep=n,n]
+Loose scraps of a hero's first suit: python tools/forge/scraps.py <model>... [--fix] [most=70] [keep=n,n] [strand=16] [cut=x0,x1,y0,y1,z0,z1 in cm]
 
 loose.py clears the suits one finds, the first suit of every class it leaves alone; so its torn skirts kept crumbs that are sewn to nothing. They hang on a thigh while the cloth round them hangs on the skirt, and in a fall, a leap or a throw they fly beside him (the
 artist, round 14: "two clusters up to 20 cm long, 5 cm clear of any cloth"). Here every island of triangles (welded by place) below the belt with fewer than `most` of them, more than 3 mm from everything else and hanging on thighs, shins or skirt, is named with its number; --fix takes
 it out of the whole and out of its piece, near and far. keep= spares some by number. What is a thing and not a rag (a buckle, a key, a skull) is bigger or hangs on the hips, and stays. Nothing else in the file changes.
+strand=16: besides, what hangs as a thread: where within 5 cm along the cloth of the leggings there are fewer than that many square centimetres of it, and 4 cm or more of it in a row (a strip a finger wide has 20 and more; both sides count where it has two). In a fall such threads stood
+against the sky as loops and specks. cut=: a tuft that has been seen and measured, by its place; only leggings.
+Order: strands and cuts first, then the islands that are left over.
 ```
 
 ### `tools/forge/sdf.py`
@@ -2770,6 +2810,17 @@ Looks for six-pointed stars in painted sheets and pictures: two triangles laid o
 
 It prints how alike (1 is a perfect star; rosettes, flowers and wheels with six spokes come to .5 or .6), where on the sheet and how large, and with --out it lays the best finds side by side: LOOK at them, the number only says where.
 Marks that a program draws (src/render/fx.js) are caught by tools/tests/style.mjs, not here.
+```
+
+### `tools/forge/snags.py`
+
+```text
+Cloth that is caught on the leg, freed: python tools/forge/snags.py <class>... [--fix] [at=.80] [pull=3] [long=10] [lone=14] [loose=60] [wire=1]
+
+Where a torn hem was modelled against a shin guard the two share points, and points of the guard hung partly on the skirt. Standing one sees nothing; in a fall the cloth flies and the leg does not, and a triangle of a centimetre is drawn out to thirty: loops and specks against the sky (the artist,
+round 15, Lancer). Here every point of the leggings and boots below at= (in parts of the height of the hip joints) goes wholly with the leg or wholly with the cloth, whichever it mostly does; then the hero is laid through his falls, his leap and his blows by the game's own rig (falls.mjs),
+and what is still drawn out to more than pull= times its length and more than long= centimetres between leg and cloth is cut, near and far, in the whole and in its piece. Cloth that only swings with cloth is left alone.
+Also goes what then stands alone in the air: triangles of the leggings with less than lone= square centimetres of anything within 4 cm of them (never the plates of knee and calf; at 27 plates had holes and the tail had slits: look at rows=clay before and after), and, with wire=1, every long thin triangle of cloth with a free edge (the far level had some of 20 cm), and pieces of fewer than loose= triangles that hang on nothing and come 2.8 cm away from everything. Afterwards: scraps.py (what has lost its hold), tools/tests/skins.py, and a look at die.
 ```
 
 ### `tools/forge/stretch.py`

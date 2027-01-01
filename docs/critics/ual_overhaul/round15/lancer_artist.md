@@ -1,0 +1,26 @@
+# Round 15: the Lancer, second look, by the Character Artist
+
+Opened whole: clay near, clay far, grips, and the twelve new deeds (die, die2, pray, LivingFortress, WarBanner, leap, great, throw, fetch, channel, ShieldDisc, wake), nine rows each. For the whole impression three older sheets (f_walk, f_peacestand, p_swing1; old body, no fault is taken from them). Every fault below was confirmed on a crop of the large sheet.
+Sizes are measured on the large sheets, about 1.2 cm to a pixel: good to 2 cm or so.
+
+The three old musts:
+- Hollow hips: NOT cured, smaller. The big gap is filled, windows are left.
+- Loose fringe: NOT cured, nearly. The two big clusters are gone; threads and one tuft are left.
+- Right thumb: the thumb itself is cured, near and far, it lies on the fist. The thorn is NOT: a pointed sheet now stands off at the finger tips.
+
+### lancer: 7.5 REJECT
+
+Works: outline, grouping and face are as good as before: door, lance, ochre scarf, portcullis; the thighs are now there in the lunge and under the torn skirt, and the left fist is a fist.
+
+1. [must] STILL: row 09 | die2 @ 1.62 to 2.81: the floor shows through his groin, a window of about 12 x 9 cm between the skirt's upper edge and the new dark breeches, for as long as he lies there. Row 07 | WarBanner @ 0.46 to 0.82 and LivingFortress @ 0.74: floor between belt and thigh behind his right hip, about 8 x 7 cm in WarBanner, broken slits in LivingFortress. Row 05 | leap @ 0.33: sky through the right buttock, about 4 x 8 cm; row 05 | fetch @ 0.42 to 0.49: the same place, about 4 x 5 cm, while he merely stands. -> The drawn-in body begins too low and is not joined to the belt: carry its upper rim up to 5 cm above the belt's lower edge all the way round, close the crotch with a bridge from front to back, hang the top ring wholly on the hips and go over to the thighs along a curve within the next 15 cm. Check in these five deeds, rows 05, 07 and 09.
+2. [must] STILL: rows 03 and 07 | die @ 0.11: a loop of black threads up to 15 cm long hangs under the seat between the two tails of the skirt, with sky all round; row 01 | die @ 0.11 and 0.32: a line of single specks, about 12 cm, beside the inner side of his left leg; row 09 | die @ 0.94 to 2.41: a dark tuft sticks out about 18 cm sideways from the left edge of the skirt, flat on the floor like a dropped twig. -> Delete what is narrower than 1 cm and longer than 5 cm at the hem of the back and the left side; give the tuft the weights of the strip beside it, or delete it. Near and far model.
+3. [must] STILL, in a new place: grips, right hand closed, clay and painted, pictures 1, 5 and 6: a flat pointed sheet stands off the finger tips by 1 to 2 cm, with a dark red patch on it, and a finger corner comes through the back plate of the gauntlet as an ochre chip of about 1 cm. Rows 01 and 06 | fetch @ 0.08 and 0.17: the empty fist, held up against the sky, ends in little black claws. -> Curl of the right finger tips back until they lie in the palm, tip closed and rounded, all of it at least 3 mm under the back plate; no paint of blood on this sheet. Hold it against the left fist, which is right.
+4. [should] grips, right hand open 3 to 5 and closed 2 and 5: the new breeches carry the smeared edge of the paint sheet: nested rectangles and ruled stripes in brown and white. They show through the tears of the skirt at arm's length; in the deeds I cannot tell them. -> Lay the UVs of the drawn-in body on one dull patch of dark brown cloth, about `#2c2018`, roughness .9.
+5. [should] clay near and far, calves from behind and right shin: the two bites in the rims of the right calf plates and the ragged split down the inner right shin are still open; on the far model the back of the left thigh plate has a torn flap of about 8 cm. Painted they do not catch the eye. -> Close the rims by hand, the darning has passed them over.
+6. [should] clay near, face, bare form: eyes one smooth hollow, mouth hardly a dent; a dead straight crease across the forehead, which the paint repeats as a red line. Painted he holds. Grips, left hand closed, last picture: the slash of blood on the left vambrace is still a clean red. -> Sockets in 5 mm, line of the lips 3 mm; soften the crease; blood to about `#4a1a14` with broken edges.
+
+Cured and not mentioned again: the slit in the left shoulder plate is down to a scratch; no blue mail in the new pictures. The forearm in `wake`: clear of the floor @ 0.12; @ 0.04, where the old fault was, was not filmed, so I cannot say.
+
+## Across all of them
+
+One hero only. A body drawn in under a torn skirt has to be joined to the belt and painted from a clean patch; whoever else got one in this round wants looking at from straight above when dead, and through the tears at arm's length.

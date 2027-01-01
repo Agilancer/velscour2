@@ -40,7 +40,7 @@ for (const m of names) {
   if (anim) await anim.attach(m, o, S);
 }
 cells.forEach((c, i) => {
-  const o = L[c.m], h = num('h', o.g.height), x = (i % cols) * cw, y = (rows - 1 - Math.floor(i / cols)) * ch, a = c.y * Math.PI / 180, pit = num('pitch', 10) * Math.PI / 180, fy = num('focus', .5) * h;
+  const o = L[c.m], h = num('h', o.g.height), x = (i % cols) * cw, y = (rows - 1 - Math.floor(i / cols)) * ch, a = c.y * Math.PI / 180, pit = (c.y >= 1000 ? 78 : num('pitch', 10)) * Math.PI / 180, fy = num('focus', .5) * h;
   const d = num('dist', h * (num('zoom', 0) ? 1 / num('zoom') : 1) * 2.75 * Math.max(1, 0.8 * ch / cw)); for (const k in L) L[k].root.visible = L[k] === o;
   if (anim) { const [clip, t] = c.p.split(':'); anim.pose(c.m, o, clip, +t || 0); }
   C.position.set(Math.sin(a) * Math.cos(pit) * d, fy + Math.sin(pit) * d, Math.cos(a) * Math.cos(pit) * d); C.lookAt(num('fx', 0), fy, 0);

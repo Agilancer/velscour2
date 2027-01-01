@@ -411,6 +411,14 @@ The page that is opened by tools/review/lineup.js.
 node tools/review/lineup.js <out.png> "m=w_nail_mace,../../tools/tests/out/graft/w_king_wand&cols=4"      many models in one picture
 ```
 
+### `tools/review/mixes.js`
+
+```text
+Heroes in pieces of six different suits, from eight sides and one from above: a row for each outfit, 0 = front, then turning by 45 degrees (the owner, 1 January 2027).
+  node tools/review/mixes.js <outdir> <class,class...> [mix=0,1,2,3] [cell=200x310] [view=clay]        ten seconds a class; the eight mixes 0 to 7 show every piece of every suit once
+The same mixes moving, in the game's light: node tools/review/judge.js <out> <class> suit=mix2. For Blender and Kiln Studio: node tools/review/kiln.mjs <class> suit=mix2
+```
+
 ### `tools/review/neighbours.js`
 
 ```text
@@ -681,7 +689,7 @@ The sheet of the vermin book (assets/ui/vermin.webp, six in a row) is made with:
 ### `tools/review/viewer.html`
 
 ```text
-The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tools/review/edge.mjs, tools/review/film.js, tools/review/hilts.mjs, tools/review/shot.js, tools/review/sway.mjs, tools/tests/acting.mjs, tools/tests/grips.js, tools/tests/motion.mjs, tools/tests/pets.mjs, tools/tests/webs.mjs.
+The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tools/review/edge.mjs, tools/review/film.js, tools/review/hilts.mjs, tools/review/mixes.js, tools/review/shot.js, tools/review/sway.mjs, tools/tests/acting.mjs, tools/tests/grips.js, tools/tests/motion.mjs, tools/tests/pets.mjs, tools/tests/webs.mjs.
 ```
 
 ### `tools/review/wear.sh`
@@ -743,6 +751,13 @@ each is told .6 s before; whoever has one has the clip for it. Foes: every deed 
 
 ```text
 node tools/tests/afflictions.mjs — exercise the same packed instance buffer as combat.
+```
+
+### `tools/tests/afloat.py`
+
+```text
+afloat.py [classes] [least=20]: what floats beside a hero in mixed gear. Every class is dressed in eight mixes that show every piece of every suit once (the same as tools/review/mixes.js), and whatever touches nothing else within a
+finger's breadth is listed: whose it is, how big, where. Nothing listed: nothing floats. The cure: tools/forge/loose.py.
 ```
 
 ### `tools/tests/again.js`
@@ -1595,7 +1610,7 @@ Is everything a whole suit has in one of its pieces? On 31 December 2026 170 of 
     python tools/tests/pieces.py [suit ...] [part=1/3]          no name: all 180, a minute; numpy and scipy
 
 Also: each class's first suit has a body under it (cuts.under), long hair of its own is a part by itself with a back for the coat under it (cuts.hair, cuts.back), and the far level has the same parts as the near one.
-The cure: tools/forge/zones.py, then tools/forge/under.py, from the suit as it was before (git).
+The cure: tools/forge/zones.py, recast.py and loose.py, with tools/forge/under.py, from the suit as it was before (git).
 ```
 
 ### `tools/tests/play.js`
@@ -2442,6 +2457,14 @@ The title, sculpted: VELSCOUR in splintered bone on a bed of meat, and a flayed 
 The letters start as Cinzel (OFL) capitals (logo_glyphs.png: 900 px to a capital, nine cells of 1500) and are grown, spurred and broken from there.
 ```
 
+### `tools/forge/loose.py`
+
+```text
+loose.py <class ...> [--jobs N]: the last step after recast.py and under.py. Every class is dressed in eight mixes that show every piece of every suit once (the same as tools/review/mixes.js); what then touches nothing within a finger's
+breadth is a rag and goes, if it is smaller than two hands, or is brought up to the body, if it is a thing (wings, keys, moons, rats on a pole). A whole boot, glove or helmet stays: his body under the gear holds it.
+Only looking: python tools/tests/afloat.py
+```
+
 ### `tools/forge/many.sh`
 
 ```text
@@ -2589,9 +2612,16 @@ The Forge, part 4: anatomy and dress. Builders that return SDF trees, shared by 
 Pieces that cannot be cut clean are cast anew. A suit is one fused skin: what hangs on its boot or its glove was a coat, and cut apart it is rags on a knob (the owner on the Carrion Witch, 1 January 2027: "looks all kind of wrong",
 "so much garbage and overlap"). Such a boot or glove takes the closed shape of a sister suit's, in its own cloth and colour; a pair of shoulders gets a whole sleeve under its plates.
 
-    python tools/forge/recast.py <class>          from the suits as zones.py left them; then under.py <class>
+    python tools/forge/recast.py <class ...> [--jobs N]          from the suits as zones.py left them; then under.py <class>
 
 CAST says who takes what from whom; a class that is not in it is left alone. Rate the pieces first: how much of them is loose, how much of the limb they close.
+```
+
+### `tools/forge/recast_all.sh`
+
+```text
+recast_all.sh <scratch folder> [classes]: every suit from the models of origin/main anew. zones.py once (its result is kept in <scratch>/zoned), then recast.py, under.py and loose.py. Three minutes after the first time.
+The Carrion Witch was cast before (commit 2ff65c98) and is left as she is: her first suit has no room for more points.
 ```
 
 ### `tools/forge/relief.py`

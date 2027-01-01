@@ -47,6 +47,11 @@ Shields have a back, a strap and a grip, and one sees them. Off-hands: *float* o
 2. **A helmet hides the hair, all of it** (the owner, 31 December 2026). None falls out behind, and no helmet has hair of its own. A plume or a horse's tail on a helmet is no hair.
 3. A bare head stands free: no chin guard, no muzzle, no collar before the mouth on a breastplate.
 4. Any six pieces of six suits close: nobody is looked through at the neck, the arm, the waist or the calf.
+5. **The breastplate lies over the skirt**, the skirt is tied at the waist under it. No wasp waist, no ruled edge.
+6. **Nothing floats.** What is worn on the back touches the back; a rag that touches nothing is taken off.
+7. **One object, one piece.** An organ, a belfry, a fan, a pair of wings belongs to the chest as a whole, never a third of it to the shoulders.
+8. **A boot is a boot, a glove is a glove**: closed all round, the same left and right, no rags of a coat on it. If it cannot be cut clean it is cast from a sister suit's (`tools/forge/recast.py`).
+9. It is looked at in eight mixes, from eight sides and from above (`tools/review/mixes.js`), and tested (`tools/tests/afloat.py`, `pieces.py`).
 
 ## Stowed: where it is when nobody fights
 

@@ -17,7 +17,7 @@ def one(n):
     try:
         s = hale.Suit(os.path.join(ROOT, 'assets', 'models', n + '.glb'), n); X = s.X; bad = []; C = X['cuts']; F = s.tri(X['whole']); A = np.concatenate([s.tri(r) for k, r in C.items() if k != 'under']); p, i = zones.samples(s.V, F, .012); d = cKDTree(zones.samples(s.V, A, .007)[0]).query(p)[0] > ((.14 if n in loose.THINGS else .05) if 'recast' in X else .012)          # a suit cast anew has other gloves, sleeves and a drawn-in hem where its own were: there something must lie within a hand's breadth
         a = zones.area(s.V, F) / np.bincount(i, minlength=len(F)); miss = a[i][d].sum() * 1e4; L = p[:, 0] > 0; off = np.min([np.where(L, hale.along(p, s.at[x + 'L'], s.at[y + 'L'])[0], hale.along(p, s.at[x + 'R'], s.at[y + 'R'])[0]) for x, y in (('arm', 'fore'), ('fore', 'hand'), ('hand', 'tip'))], 0); strip = (s.w('arm', 'fore', 'hand', 'fing', 'tip')[F].mean(1)[i] > .5) & (off > .115 * s.s); body = s.w('hips', 'thigh', 'shin', 'foot', 'sk')[F].mean(1)[i] < .5; miss = a[i][d & ~strip & body].sum() * 1e4
-        if miss > (500 if 'recast' in X else MOST):          # what was taken off a recast suit on purpose (a collar, a rag behind one shoulder) is no hole: his body lies under it bad.append(f'{miss:.0f} cm2 of the body in no piece')
+        if miss > (500 if 'recast' in X else MOST): bad.append(f'{miss:.0f} cm2 of the body in no piece')          # what was taken off a recast suit on purpose (a collar, a rag behind one shoulder) is no hole: his body lies under it
         if X.get('zones') != 2: bad.append('zones.py has not been here')
         if set(C) != set(X['cutsLow']): bad.append('near and far have different parts')
         if n in zones.FIRST and 'under' not in C: bad.append('no body under it')

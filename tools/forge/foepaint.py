@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import touch
 from touch import Body, Glb, OUT, ROOT, LUM, raster, step
 from touchhand import view, zbuf, ARM
-S = touch.S = 1024; SRC = 'dd031bb'; FROM = {n: '5e1dfcb7' for n in ('den_mother', 'old_tuskfather', 'moor_wolf', 'goblin_drummer', 'goblin_sapper', 'kobold_digger', 'lost_pilgrim')}
+S = touch.S = 1024; SRC = 'dd031bb'; FROM = {n: '5e1dfcb7' for n in ('walking_rick', 'gleaner', 'mill_eel', 'straw_bride', 'den_mother', 'old_tuskfather', 'moor_wolf', 'goblin_drummer', 'goblin_sapper', 'kobold_digger', 'lost_pilgrim')}
 BLOOD, DRY = np.array([.350, .032, .025], np.float32), np.array([.140, .022, .017], np.float32)      # #590806 where it stood thick, #240604 at its edge
 rgb = lambda h: tuple(int(h.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)) if isinstance(h, str) else h
 
@@ -109,7 +109,7 @@ def sheet(s, out, yaws, box=None, px=None, grid=None):
 
 
 if __name__ == '__main__':
-    import foebook, foebook_orchard, foebook_barrow; a = sys.argv[1:]
+    import foebook, foebook_orchard, foebook_barrow, foebook_fields; a = sys.argv[1:]
     if a and a[0] in ('map', 'try'):
         s = Foe(a[1]); a[0] == 'try' and foebook.BOOK[a[1]](s); box = [float(q) for q in a[4].split(',')] if len(a) > 4 else None; sheet(s, a[2], [float(q) for q in a[3].split(',')], box, float(a[5]) if len(a) > 5 else None)
     elif a:

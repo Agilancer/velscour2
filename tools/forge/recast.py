@@ -55,6 +55,8 @@ SHIFT = {'arcane_sorcerer_eleventhhour': [('chest', (-.115, .115, 1.33, 1.56, .1
 LENT = {'rogue_nightblade': [('boots', (-.24, -.10, .38, .55, -.1, .02))]}          # what a first suit keeps and does not lend: a spike on one shin
 HALF = {'carrion_witch_gravelace': 'R'}          # the back of a helmet: its good half on both sides
 SHELL = {'carrion_witch_ossuary'}          # shoulders that are shells, open behind: closed by their own front
+WHOLE = {'lancer_lasttourney': ('shoulders', (.37, .9, 1.39, 1.76, -.2, .32))}          # a thing that was cut through: all of it in this box belongs to this piece
+CUISSE = {'gunner_redbattery': .118, 'death_knight_oldcolours': .098}          # legs one looked through, or that were painted black like holes: a cloth round each thigh, so wide
 TABARD = {'totem_master_moonfeather': (-.35, .35, .3, .95, .04, .4), 'totem_master_stormantler': (-.35, .35, .3, .95, .04, .4)}          # all the large cloths of this suit are smeared; the one before his knees is not
 BOX = {'bard_foolscap': (-.60, -.12, -.15)}          # a box on the back that has no inner wall: its outer half is worn on both sides of its middle (x from and to, z up to)
 AXIS = {'legs': (('thigh', 'shin'),), 'boots': (('shin', 'foot'),), 'gloves': (('fore', 'hand'),)}
@@ -312,6 +314,25 @@ def hung(s, near):
     return float((c > .5).mean())
 
 
+def gathered(s, n, near, far):
+    k, (a, b, c, d, e, f) = WHOLE[n]
+    for l, w in ((near, 'whole'), (far, 'wholeLow')):
+        inside = lambda F: (lambda x: (x[:, 0] > a) & (x[:, 0] < b) & (x[:, 1] > c) & (x[:, 1] < d) & (x[:, 2] > e) & (x[:, 2] < f))(s.V[F].mean(1))
+        for q in l: l[q] = l[q][~inside(l[q])] if len(l[q]) else l[q]
+        W = s.tri(s.X[w]); l[k] = np.concatenate([l[k], W[inside(W)]])
+    u = np.unique(s.tri(s.X['whole'])); x = s.V[u]; u = u[(x[:, 0] > a) & (x[:, 0] < b) & (x[:, 1] > c) & (x[:, 1] < d) & (x[:, 2] > e) & (x[:, 2] < f)]; s.W[u] = 0; s.W[u, s.bn.index('armL')] = 1          # one thing, one bone: frame and face slid apart on another body
+
+
+def cuisse(s, px, wide):
+    """A cloth round each thigh, from under the belt to below the knee."""
+    S = s.s; F = np.minimum(s.tri(s.X['cuts']['legs']), s.n0 - 1); q = np.median(s.col[F].reshape(-1, 3), 0); c, h = zones.alike(s, q * .8, ('legs', 'chest')); T = []; n, m = 9, 16
+    for l in 'LR':
+        a, b, e = s.at['thigh' + l], s.at['shin' + l], s.at['foot' + l]; t = np.linspace(.08, 1.22, n); O = np.where((t < 1)[:, None], a + (b - a) * t[:, None], b + (e - b) * (t[:, None] - 1)); r = np.interp(t, [.08, .5, 1., 1.22], [.98, 1., .86, .74]) * wide * S; u = (b - a) / np.linalg.norm(b - a); f = np.array([0, 0, 1.]); f -= u * (u @ f); f /= np.linalg.norm(f); g = np.cross(u, f); th = np.arange(m + 1) * 2 * np.pi / m; D = np.sin(th)[:, None] * g + np.cos(th)[:, None] * f
+        P = (O[:, None] + D[None] * (r[:, None] * (1 + .045 * np.sin(np.arange(n)[:, None] * 1.9 + th[None] * 4)))[:, :, None]).reshape(-1, 3); N = np.broadcast_to(D[None], (n, m + 1, 3)).reshape(-1, 3); tt = np.repeat(t, m + 1); k = np.clip((tt - .84) / .3, 0, 1); p = np.clip(.45 - tt * 1.6, 0, .4); W = np.round(np.stack([1 - k - p, k, p, 0 * p], 1).clip(0) * 255); W[:, 0] += 255 - W.sum(1); J = np.tile([s.bn.index('thigh' + l), s.bn.index('shin' + l), s.bn.index('hips'), 0], (len(P), 1))
+        base = add(s, P, N, cloth(c, h, px, np.tile(th * wide * S, n), np.repeat(np.linspace(0, .5, n), m + 1)), J, W, 190); i, j = np.meshgrid(np.arange(n - 1), np.arange(m), indexing='ij'); v = (i * (m + 1) + j).ravel() + base; Q = np.concatenate([np.stack([v, v + 1, v + m + 2], 1), np.stack([v, v + m + 2, v + m + 1], 1)]); x = P[Q - base]; out = (np.cross(x[:, 1] - x[:, 0], x[:, 2] - x[:, 0]) * np.concatenate([N[v - base], N[v - base]])).sum(1) > 0; T.append(np.where(out[:, None], Q, Q[:, ::-1]))
+    return np.concatenate(T)
+
+
 def booted(s, l):
     """A boot goes with its own leg and with nothing else: one point that hung on the other shin was a rod across every stride, and every sister who borrowed the boot had it too."""
     ok = {q: [j for j, b in enumerate(s.bn) if b in ('thigh' + q, 'shin' + q, 'foot' + q)] for q in 'LR'}; u = np.unique(l['boots']); n0 = len(s.V)
@@ -376,7 +397,7 @@ def build(cls):
     for x, s in A.items():                                                                     # first everybody is tidied, then they lend to each other
         s.stout, s.cls, s.me, s.W0 = stout, cls, x, s.W.copy()
         if 'recast' in s.X: s.tidy = None; continue
-        near = {k: s.tri(r) for k, r in s.X['cuts'].items()}; far = {k: s.tri(r) for k, r in s.X['cutsLow'].items()}; s.did = tidied(s, f'{cls}_{x}', near, far)
+        near = {k: s.tri(r) for k, r in s.X['cuts'].items()}; far = {k: s.tri(r) for k, r in s.X['cutsLow'].items()}; s.did = []; f'{cls}_{x}' in WHOLE and gathered(s, f'{cls}_{x}', near, far); s.did = tidied(s, f'{cls}_{x}', near, far)
         if x != first: s.did.append(f'{sticks(s, near)} + {sticks(s, far)} sticks, {emptied(s, near)} + {emptied(s, far)} inside the skirt')
         if x != first: s.did.append(f'{crumbs(s, near, cls + "_" + x)} + {crumbs(s, far, cls + "_" + x)} crumbs')
         s.tidy = near, far; s.lend = [{k: v for k, v in l.items()} for l in s.tidy]
@@ -422,6 +443,7 @@ def build(cls):
         if x != first: booted(s, near); booted(s, far)
         if x != first: did.append(f'{hung(s, near):.0%} of the legs hang on the belt'); backed(s, near)          # his own first suit was looked at and approved as it moves
         if x != first: did.append(f'{strided(s, near)} + {strided(s, far)} webs between the legs')
+        if f'{cls}_{x}' in CUISSE: t = cuisse(s, px, CUISSE[f'{cls}_{x}']); near['legs'] = np.concatenate([near['legs'], t]); far['legs'] = np.concatenate([far['legs'], t]); did.append('cloth round the thighs')
         if f'{cls}_{x}' in LINED: t = lining(s, near['legs'], px); near['legs'] = np.concatenate([near['legs'], t]); far['legs'] = np.concatenate([far['legs'], t]); did.append(f'lining {len(t)}')
         if x in R['sleeves']: t = sleeve(s, px); near['shoulders'] = np.concatenate([near['shoulders'], t]); far['shoulders'] = np.concatenate([far['shoulders'], t]); did.append('sleeves')
         

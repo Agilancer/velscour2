@@ -290,3 +290,45 @@ None.
 6. [should] Plague Strike @ .20 to .28: the blade comes down at 16 m/s. -> Begin at .14.
 7. [should] rows 01, 03 | Purgatory @ 1.25 to 1.31: halfway up the sword stands still for about .06 s, then goes on. Small. -> Carry it through at 2 m/s or more.
 8. [should] The smaller ones of the third look, numbers 7 to 10, without Purgatory, are as they were.
+
+# After the changes
+
+**8.1 of 10. APPROVE. The mark holds.** No must. Two of my shoulds are cured and two nearly so; three things got worse, none of them enough to close the gate.
+
+## What I opened
+
+- Whole, all nine rows, front first: p_GlacialAdvance, p_swing5, p_HostoftheDamned, p_Obliterate (films of 11:37), p_RunicShield (12:04), p_RuneStrike (12:11), f_peacestand, f_peacewalk, f_peacerun (12:04).
+- Enlarged on top, rows 01, 03, 08: Glacial Advance, swing5, Host of the Damned, Rune Strike.
+- The four films of 11:37 still show the skull at his left front; its new place in those deeds I have only from the clash test.
+- **Not opened:** every other sheet, among them Death Strike, pray and Chains of Ice, where the hilt now meets the skull, and the fifth Frost Strike; the bodies without paint, the bare hands. The game was not run. human, inside, hafts, stowed, landed, jerk, elbows and covered I did not run.
+
+## Tests
+
+| Test, skills=1 | Result |
+|---|---|
+| arrives, hops, flesh | passed |
+| bites | FAILED, 1: great, into the ground, not counted |
+| wrists | FAILED, 1: Host of the Damned, 27 |
+| clash | FAILED, 3 (it was 15): Death Strike .65 s, pray .13 s, Chains of Ice .13 s |
+
+## What got better
+
+- Glacial Advance leaves the stand evenly: at most 11 m/s two thirds up the blade, it was 25; the wrist stays within its limits. **Cured.**
+- swing5: 9.5 m/s at most on the way down, it was 24. **Cured.** The fall now runs out at .38 and turns into the rising cut; the edge is at most 7 off from .42 to .52. Setting out twice is **nearly cured.**
+- Left hand on the way home, at 120 pictures a second: Obliterate at most 5 cm off the grip (it was 16), Glacial Advance 5, Host of the Damned 5. Obliterate's wrist touches 108 for one picture @ .43. **Nearly cured.**
+- Rune Strike: a real lunge, left boot forward, weight behind the cut. Edge 0 to 8 off from .30 to .48, peak 20 m/s, it crosses the foe's middle at .41 and runs out over .10 s instead of stopping. The best of the six. I measure the point at 1.36 to 1.38 m when it crosses, the bites test says 1.32, not 1.24; still the breast.
+- Runic Shield: blade held slanting before him in both hands, hips back, it stands as a guard should.
+- The skull hangs clear of the sword in standing, walking and running at peace, and twelve fewer deeds touch it.
+
+## Musts
+
+None.
+
+## Shoulds
+
+1. [should] row 03 | Host of the Damned @ .45 to .48, worse: the right wrist is folded to 27 (it was 39), and the blade stops at .38 and hooks out to his right before it goes down. In the second look a fold like this stood in a must, together with three blows that hit with it. Here it is three pictures long and over before the point is in the ground, so I do not count it as one. The point reaches the ground at .54, the cast is at .48. -> Wrist at 45 or more, one path from .30 to .48, in the ground at .48.
+2. [should] rows 03, 08 | swing5 @ .49 and Obliterate @ .53 to .555, worse: both now cross the foe's middle at the face. swing5 at 1.60 m by the test (it was 1.51), the point at 1.77; Obliterate's point at 1.55 to 1.69 (it was 1.40). -> Blade 15 degrees lower at the hit, 1.20 to 1.40 m.
+3. [should] rows 03, 08 | Glacial Advance @ .42: it is no longer the low sweep along the floor but a level cut at 1.30 m. Clean (edge 2 to 6 off from .38 to .45), but it has lost its own face, and the ice still opens on the floor. It also crosses the foe's middle .02 s before the hit. -> Bring the sweep back to .80 to .90 m with the new way out of the stand.
+4. [should] swing5 @ .52 to .55: from 19 to 3.6 m/s in .03 s. -> Brake over .10.
+5. [should] Death Strike @ .52 to 1.15: the hilt against the skull for .65 s, new. Measured by the test, not seen. -> Skull 4 cm further back, or hands 4 cm further out.
+6. [should] Open as before: leap's edge @ .63 to .83, Plague Strike coming down @ .20 to .28, Purgatory's short halt @ 1.25, and the smaller ones of the third look.

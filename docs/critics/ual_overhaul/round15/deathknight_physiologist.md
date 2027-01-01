@@ -243,3 +243,30 @@ None.
 [body] Nothing new.
 
 Why 8.2 and not more: every must of five looks is gone, and a strong man could do all his deeds unhurt. What is left are single pictures in which an arm is too quick, most of them on the way home. Numbers 1 to 3 are worth the next .3.
+
+## After the changes
+
+**8.3 of 10. APPROVE. No must.** The mark holds and is a little better: four of my open shoulds are cured or nearly so.
+
+**Opened whole, all nine rows:** Glacial Advance, swing5, Host of the Damned, Obliterate, Rune Strike, Runic Shield, die, die2, walk and run at peace. Enlarged cuts on top of all but the walk and the run.
+**Which state:** every deed measured again on his files of 12:11 and older. The films of Glacial Advance, swing5, Host of the Damned and Obliterate are of 11:37, that of Runic Shield of 12:04, all before the last writing of his files; there the numbers count and the film shows the shape. Apart from the named deeds, arms, elbows, wrists and trunk measure as they did when I passed him; the fifth Frost Strike changed with its twin swing5.
+**Tests, run by me, skills=1:** human 0 of 73, wrists 1 (Host of the Damned), elbows, landed, hops 0, weight in order, jerk 1 (hurtR, old). Flesh and inside I did not run.
+
+**Musts:** none.
+
+**Better**
+- Glacial Advance: cured. Left hand on the hilt (5 cm off at most, on the way home; 30 before), 18 degrees a picture at most (25), right arm never over 42, wrists straight; the first tenth of a second is calm.
+- swing5 and Frost Strike e: the left arm is no longer too far across in the blow; left wrist 29 at most (56).
+- Obliterate: 20 degrees a picture at most (26), point 23 m/s (33), left hand 3 cm off at most on the way home (20).
+- Host of the Damned: both arms 16 degrees a picture at most (31), left hand 8 cm off at most (22).
+- Rune Strike: a healthy lunge. Left boot forward, its knee over it, the rear leg drives, both fists closed, 15 degrees a picture at most, right wrist 13 (22), left collar bone no longer short.
+- Runic Shield: a brace from the rear leg with a long straight line from heel to shoulder; shoulders low, 10 degrees a picture at most.
+
+**Worse, all shoulds**
+1. `[should] 01, 07 | Host of the Damned @ .45 to .467`: the haft lies 27 to 29 degrees along the right forearm (39 before), hand bent 31. Far inside what a wrist can do, but the sword would turn in the fist as the point comes to the floor. -> 40.
+2. `[should] 01 | Obliterate @ 1.45`, way home: left upper arm 59 across the breast (54 before), for a moment and without load. -> 45.
+3. `[should] 01, 02 | Host of the Damned @ 1.05`: left hand 15 cm in one picture as he draws the sword out. -> 8.
+
+**Still open:** great (left arm @ 2.07, right wrist @ 1.02, hips @ .87 to 1.00), Plague Strike @ .233, swing5's way home @ 1.333, Soul Reaper's head, slam @ 1.383, and the small old ones.
+
+[body] Apart from my mark: in both falls the skull lies by itself on the floor, clear of the body: in die beyond his right hand, and already on the ground @ 1.01 while he is still falling (rows 03, 07, 09), in die2 a good arm's length from his right hip (row 09). If it is meant to break off, it should drop beside the hip; if not, it has lost its belt. In the walk and the run at peace it hangs well at the back of the right hip, and arms and knees are as healthy as before.

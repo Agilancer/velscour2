@@ -54,3 +54,40 @@ wrists, hops, stowed: pass. flesh: 1 (slam). clash: 3. door: 1 (stow). covered: 
 - Dragon Scales, True Dragon Form, Dragon Wings, Magma Geyser, Cataclysm of Flame, throwoff: sword and shield used as she would and like nobody else.
 
 Two thrusts made straight and two turns of the blade about its length, and she is over 8.
+
+# Second look
+
+**8.1 of 10. APPROVE. No must is left.** First look: 7.7 with three.
+
+Opened whole, all nine rows, front first: the **11 sheets filmed anew** (Wyrmfire Thrust both parts, Dragon Tempest, great, slam, die, swing3, swing6, swing7, Dragon Claw both parts, Dragon Leap, Wyrm Coil). Enlarged on top of that: Wyrmfire Thrust, Dragon Tempest, great, Dragon Leap, Dragon Claw, swing3, swing7, slam. **Not opened again: the other 66**, they are as they were. The sheet of Dragon Fang Strike is older than the changes to its blows 3, 6 and 7, so I have those three only by the numbers: the same as swing3, 6 and 7.
+Run again: bites, arrives, clash, wrists, covered, door, hops, flesh, shiver, and my own scripts.
+
+## The three musts
+1. **Wyrmfire Thrust, both: cured.** They are thrusts now. First: the fist goes back beside the hip (.28: 26 beside, 114 high, 28 behind her by my measure, not 44), then about 90 straight out; the point flies 9 to 20 degrees off where it looks from .33 to .40 (it was 49 to 56) and is drawn back on nearly the same line. Row 09 @ .25, .36, .46 shows the blade always behind its point, row 07 the lunge with the hip in it. Second: from the shoulder over the rim, point falling to the breast, 4 to 13 off at .36 to .40, in him .40 to .42 at 6 to 8 m/s. Nobody confuses the two with each other or with swing5. The fist at 156 instead of 145 is right for a thrust over the shield. `bites` is red on both because it asks a thrust for its edge; I no longer count that.
+2. **Dragon Tempest: cured as a must.** Edge 0 to 9 degrees off wherever the blade is fast, 31 at most, and that where it is slow (.58, 1.22). What is left is under 1 below.
+3. **great: cured.** The first round goes through him at .37 with the edge 2 off at 28 m/s; the blow itself (.84 to .90) is as good as before.
+
+## Of the old shoulds
+- **Cured:** 5 (Dragon Claw: point never lower than 21 over the floor on the way home); 18 (slam: shield clear of the thigh, `flesh` has nothing left).
+- **Half cured:** 4 (swing3: shield 33 behind her instead of 47, face still 165 off for .22 s, but the blade stays between her and the foe; swing6 and Dragon Claw as before); 8 (Dragon Leap).
+- **Open:** 6 (swing7 rests longer than before), 7, and 9 to 17, 19, none of them touched.
+
+## What should be better now
+1. `[should] 01, 03, 09 | Dragon Tempest @ .94 to 1.06 and 1.14 to 1.22`: the point climbs to 239 high, the fist to 190, over her own head, and then the storm all but stands still: 24 m/s at .98, **4 m/s at 1.18**, 13 at 1.26. She reaches 130 out at most, so a foe standing 145 away is never cut by it. -> point no higher than 150 at .98, never under 10 m/s from .42 to 1.38, arm 15 further out as she faces him.
+2. `[should] 07 | Wyrmfire Thrust, first, @ .38 to .43`: the force is spent before the hit. The point does 12.5 m/s at .37, **5 at .40 and at the hit (.42)**; I do not find the 8 of the message. The body is behind it, so no must, but it is a push where it should be a stab. -> speed held to .42, 9 m/s as the point passes 145 out, and then the stop.
+3. `[should] 01, 09 | Dragon Leap @ .48 to .56`: before the true stroke the blade sweeps level through the air at 24 to 30 m/s, edge 25 to 64 off, and stops dead at .56 (4 m/s). That is louder than the stroke itself (.60 to .64, in him at 12 to 16 m/s, edge 22 to 33 off), and the whoosh at .44 belongs to it. It is overhead and short of him, so no must. -> no sweep: fist straight up over the right shoulder by .50, one stroke from .54 to .66, edge within 15; whoosh at .54.
+4. `[should] 01, 07 | swing7 @ .46 to .68`: the blade rests .22 s behind the foe at 1 to 4 m/s and creeps from 101 to 132 high; the four pictures .43 to .72 are nearly one. Then it goes home through him with the flat, 68 to 77 off at 11 to 19 m/s. -> home from .52, edge turned 60 degrees before it sets out.
+5. `[should] 01, 07 | slam @ .88 to 1.00`: on the way home the blade rises to 159 and is swept right with the flat, 87 off at 20 m/s. -> low over the right knee, 8 m/s.
+6. `[should] 06, 07 | swing3 @ .88 to .98`: new: the haft comes within 36 degrees of the forearm on the way home (`wrists` says 8 % and WRONG, also in Dragon Fang Strike 3). The stroke itself is at 63. -> wrist 8 degrees less let go at .91.
+7. `[should] 01 | swing6 @ .56 to .72`: after the hit the point hangs at 33 to 41 high and the shield stays 48 behind, breast bare for .25 s. -> home from .56, shield before her by .60.
+8. `[should] great @ .07 to .21` (76 to 90 off at 13 to 18 m/s) and `Wyrmfire Thrust, second, @ .56 to .64` (lifted through him flat, 6 to 8 m/s): drawing back, nobody is cut. -> blade turned 60 degrees, or slower.
+
+## The tests
+flesh, hops, shiver: pass. bites: 5 lines, four deeds (swing5 and its twin, both thrusts, the signature). arrives: 1 (Dragon Charge, as before). clash: the same 3 (Tail Swipe, smite, Wyvern Spirit). door: 1 (stow, lies under the shield). covered: 8 of 79. **wrists: 2, new** (swing3 and its twin, see 6).
+
+## What is right
+- Hip thrust and shoulder thrust: two real stabs, each with a guard before it, a step in it and the shield between her and him.
+- The edge leads in every cut that touches the foe: swing3 0 to 1 degree, swing6 1 to 6, swing7 0 to 7, slam 0 to 3, Dragon Claw 2 to 4 and 1 to 2, great 0 to 8. Only Dragon Leap is looser.
+- Dragon Leap has a push off the floor, a height and a landing with weight in the knees, and for the first time a stroke that arrives with her.
+- die: sword and shield leave her as she falls and lie beside her; nothing lies in her. Wyrm Coil is quiet and clean, a sign and no blow.
+- The fist is closed under the guard in every one of the eleven sheets.

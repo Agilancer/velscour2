@@ -50,3 +50,42 @@ Tests, as `dragon_knight`: human (skills=1) **2 of 81** (20 in round 14): great,
 - Hips lead the arm in swing1, swing2, swing4, Tail Swipe, Dragon Tempest; swing5 takes the short way.
 - slam and True Dragon Form take their landings up; the roars open the breast; the hurts give from the breast; pray kneels like a person; wake rises over hand and knee; die goes down limp, seat, back, arms.
 - Clay: shoulders, elbows and knees sit where they belong.
+
+# Second look
+
+**8.0 of 10. REJECT, for one must: the kneeling arm in pray.** With that cured, and nothing else made worse, this office approves.
+
+Opened whole, all nine rows: Wyrmfire Thrust (both), Dragon Leap, great, Dragon Tempest, swing3, swing6, swing7, Dragon Claw (both), Wyrm Coil, slam, die, and, because they were drawn again shortly before my first look, throw, Sovereign Roar, Sunfall Dragon Dive, Wyvern Spirit. The sheet of Dragon Fang Strike I opened too, but it is older than the cure of swing3, 6 and 7 (09:15 against 09:28): its parts c, f and g show the old ending. I judged those three by measuring only. The other sheets are as they were and were not opened again. Filmed picture by picture from nine sides: pray, great (twice), Dragon Leap, Wyrmfire Thrust, Dragon Claw, Fireball Spit. All deeds measured again.
+
+Tests, run by me: human 0 of 81, weight, elbows, hops, glide, jerk clean; wrists 1 (swing3), landed 1 (Dragon Wings). clash, flesh and inside I did not run.
+
+## The four musts of the first look
+
+1. Sleeve: **cured in swing3, swing7, Dragon Claw** (nothing over 33 in a picture) and in Fang c and g. **Open in pray**, see below.
+2. great, groin and drop: **cured as a must.** 40 across @ .20 to .23, 8 past its end for .10 s (was 17), hips 99 to 68 in .27 s instead of .15. On the film the step is a lunge now, no leg is left behind.
+3. Too quick: **cured.** Wyrm Coil 43 -> 27 m/s, great 41 -> 26 on the way in, swing6 home 40 -> under 24, swing7 home 26.
+4. Dragon Leap: **cured.** Hips 75 -> 106 cm between .13 and .23, the right leg opens under her (97 -> 43 -> 20), the left knee is drawn up: a push off one leg, as people jump.
+
+Also cured: die's back no longer bends aside; the dead lie still (0.1 cm after 1.6 s, die2 too); swing3 keeps her face up, its right arm is inside (119 inwards -> gone); slam's shield is clear of the thigh; Dragon Claw's neck 45 -> 39.
+
+## Must
+
+1. `[must] 05, 07 | pray @ .55 to .57: the bare right upper arm turns 70 degrees and the skin of the forearm about 170 in ONE picture, while elbow and hand hardly move; the forearm is rolled 30 past its end for .05 s.` Not seen in my first film, and I said so; in the new one it is plain: between .54 and .56 the fur leaves the front of the shoulder, the arm ring jumps up and the crease of the elbow goes round. (Your list of sleeves no longer names it; mine measures it unchanged.) -> at most 25 degrees a picture: let the elbow swing outwards from .40 to .70, or keep the roll of the picture before. The same cure as in swing7.
+
+## Shoulds, new or changed
+
+2. `[should] 01, 05 | great @ .68 to .75`: NEW, worse than before. The head goes 38 cm aside in .07 s, 14 cm in one picture (was 9), the trunk falls from upright to far over. No joint is past its end, but the neck would be whipped. The clip runs three times too fast between .70 and .765. -> begin the lean at .60, head at most 8 cm a picture.
+3. `[should] 03 | Fireball Spit @ .25 to .30`: the same: 48 cm forward in .05 s, 21 cm in one picture (first look: 15, measured against the hips). -> from .20, over .12 s.
+4. `[should] 07 | Wyrmfire Thrust b @ .07 to .13`: way in 43 m/s at the point, over 30 for .08 s; the hand runs under 8, so it is elbow and wrist. -> .14 to .16 s, at most 25. There is time: the sword waits from .20 to .30.
+5. `[should] 01, 03 | Wyrmfire Thrust @ .58 to .87`: after the thrust the shield flies up beside the head, left upper arm 110 (was 94). -> elbow at the ribs, rim at the chin.
+6. `[should] both thrusts @ .55 to .57`: the right arm is turned back with a jerk: 51 and 39 degrees in a picture. Dragon Leap .65 58, throw .63 42, Wyvern Spirit 1.57 and Dragon Tempest 1.73 43. -> over .06 s more.
+7. `[should] 03 | Dragon Leap @ .10 to .13`: hips sink 13 cm in .03 s, quicker than falling. @ .42 to .50 the sword goes up with 47 m/s, the upper arm 95 to 153 in .10 s. -> sink from .03 evenly; sword up from .36.
+8. `[should] swing3 @ about .90` (told): wrist bent, haft 36 to the forearm, 8 % of the time, without load on the way home: harmless, but not pretty. -> haft 45 and more.
+9. `[should] swing4 @ .25`: left groin 11 over for .07 s; die2 @ .67: left groin 16 over for .12 s in the fall. Both were there before; I did not name them. -> foot 8 to 10 cm further out.
+10. Open from the first look, all shoulds: leap's drop, Sunfall's landing (hips stay high .72 to 1.27), Dragon Wings 7 cm up till .52, ways in of charge, drink, throwoff, smite, Dragon Fear and Judgment, stow 14 outwards, slam's neck 62 back, shield turned away in the spins, arms straight out in dash and Magma Geyser.
+
+## What is right
+
+- Wyrmfire Thrust is a thrust a body can give: fist at the hip, elbow behind it, then hind leg, hips and shoulder drive it straight; elbow 9 short of straight, never locked. The second goes over the rim with the shoulder blade rising (16 at 124).
+- Dragon Tempest: the arm stays inside all its limits and the trunk carries it round; the raised arm @ 1.02 has its shoulder up with it.
+- No shoulder out of its socket in any picture.

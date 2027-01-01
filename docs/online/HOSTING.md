@@ -55,7 +55,7 @@ The SSH user can probably reach the whole webspace, the multiplayer database inc
 1. **Actions → Publish to velscour.com/v2 → Run workflow**, mode **rehearse**. It signs in, says what would be sent, and changes nothing.
 2. The same with mode **publish**. The first time sends about 1 GB in 10,000 files; on 1 January 2027 that took twelve minutes. If it breaks off, run it again.
 3. The last step asks the server for one file of each kind and fails if type, size, packing or caching is wrong. The game is live by then: go back if it matters.
-4. **By itself:** the repository variable `V2_AUTO` with the value `yes` (Settings → Secrets and variables → Actions → Variables) publishes after every merge to `main`. With a required reviewer each one still waits for a click; without one it is live with nobody asked. `no` pauses it. Nothing tests the game itself on the way: that is the work of whoever merges.
+4. **By itself (on since 1 January 2027, without a reviewer):** the repository variable `V2_AUTO` with the value `yes` (Settings → Secrets and variables → Actions → Variables) publishes after every merge to `main`. With a required reviewer each one still waits for a click; without one it is live with nobody asked. `no` pauses it. Nothing tests the game itself on the way: that is the work of whoever merges.
 
 **Going back:** revert the commit on `main` and publish again. **Taking it down:** delete the folder `v2` in the file manager; nothing else depends on it.
 
@@ -63,9 +63,8 @@ The SSH user can probably reach the whole webspace, the multiplayer database inc
 
 Nobody was playing yet, so the owner decided that heroes kept on a device at the old address need not come along (1 January 2027): **no notice and no time of transition are to be built.** Online heroes are on the account and work at both addresses. The links in the repository point here.
 
-1. The owner uploads [the online landing page](../../tools/online/index.html) to `/public/multiplayer/`: its link leads here, and it is not part of the automatic upload.
-2. Play it at velscour.com/v2 on a phone: a new hero, sound, online play as host and as guest.
-3. Then the owner turns GitHub Pages off (Settings → Pages → Unpublish). The repository stays as it is. From then on the limit of one gigabyte is gone, and `https://agilancer.github.io` can leave `tools/online/index.php`, `tools/lan/server.mjs` and their tests.
+1. Play it at velscour.com/v2 on a phone: a new hero, sound, online play as host and as guest.
+2. Then the owner turns GitHub Pages off (Settings → Pages → Unpublish). The repository stays as it is. From then on the limit of one gigabyte is gone, and `https://agilancer.github.io` can leave `tools/online/index.php`, `tools/lan/server.mjs` and their tests.
 
 The repository itself keeps growing (2.6 GB with its history on 31 December 2026). This does not cure that.
 
@@ -75,6 +74,8 @@ The repository itself keeps growing (2.6 GB with its history on 31 December 2026
 - No `RewriteEngine` in `/v2/.htaccess`: it would switch off the rules of the site above, perhaps the way to https among them.
 - Code is asked for anew each time and answered "unchanged"; models, sound and pictures keep ten minutes, as on GitHub Pages.
 - An error 500 on everything under `/v2/` means that IONOS does not allow one of the lines in `.htaccess`.
+
+- **If `/v2/` and `/multiplayer/` are suddenly 404 and the home page shows the multiplayer page,** the domain points at `/public/multiplayer` and not at `/public` (it happened on 1 January 2027; no file was lost). The owner sets it back in IONOS under Domains & SSL. Nobody signs in until then: the service looks for its database beside the folder the domain points at, and would begin an empty one.
 
 ## Tests
 

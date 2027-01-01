@@ -34,7 +34,7 @@ A fresh machine: `bash tools/setup.sh`. **At the end of every piece of work brin
 
 The game is also served from the owner's own server at `https://velscour.com/v2/`. GitHub sends it there; no session needs, asks for or ever sees the login. Everything about it: [`docs/online/HOSTING.md`](docs/online/HOSTING.md).
 
-- **If the repository variable `V2_AUTO` is `yes`, every merge to `main` goes live for players**, with nobody asked unless the environment `velscour-v2` has a required reviewer. See how it stands before you merge: `gh api repos/Agilancer/velscour2/actions/variables/V2_AUTO --jq .value` ("Not Found" means it is off). So: test before the merge, not after it.
+- **Switched on by the owner on 1 January 2027, without an approval click.** If the repository variable `V2_AUTO` is `yes`, every merge to `main` goes live for players, with nobody asked unless the environment `velscour-v2` has a required reviewer. See how it stands before you merge: `gh api repos/Agilancer/velscour2/actions/variables/V2_AUTO --jq .value` ("Not Found" means it is off). So: test before the merge, not after it.
 - **After the merge look at the run**: `gh run list --repo Agilancer/velscour2 --workflow v2-publish.yml --limit 1`. Red, or waiting for the owner's approval: tell the owner. Going back is a revert on `main`.
 - **Never change a game file on the server.** GitHub is the source; the server only receives, and nothing is pulled from it.
 - **`velscour.com/multiplayer` is not part of this**: `tools/online/index.php` and `index.html` are uploaded by hand ([`docs/online/OPERATIONS.md`](docs/online/OPERATIONS.md)), and the players' online saves exist only there.

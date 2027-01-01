@@ -7,8 +7,8 @@ STUFFS = dict(
     barr_quilt=(OWN + 'quilt_c.webp', .36, (.66, .655, .66), .95, 0),
     barr_quilt2=(OWN + 'quilt_c.webp', .36, (.40, .43, .50), .95, 0),          # the same, dyed once
     barr_lining=(OWN + 'quilt_c.webp', .36, (.70, .70, .71), .96, 0),          # the same from the inside
-    barr_inside=((.066, .056, .048), 1, one, .92, 0),          # what one sees when a sleeve or a skirt stands open: the cloth from inside, in the dark of itself. It was black, and a sleeve an empty pipe
-    barr_hood=(OWN + 'linen_c.webp', .42, (.215, .074, .072), .95, 0),          # madder that has been rained on for thirty years
+    barr_inside=((.135, .118, .100), 1, one, .92, 0),          # what one sees when a sleeve or a skirt stands open: the cloth from inside, in the dark of itself. It was black, and a sleeve an empty pipe
+    barr_hood=(OWN + 'linen_c.webp', .42, (.168, .078, .070), .95, 0),          # madder that has been rained on for thirty years
     barr_goose=((.285, .280, .270), 1, one, .92, 0), barr_goose2=((.235, .085, .066), 1, one, .92, 0),
     barr_match_cord=((.34, .30, .22), 1, one, .95, 0),          # slow match, wound round his hood so that it stays dry
     barr_clay=((.215, .150, .112), 1, one, .90, 0),          # a pot with pitch in it

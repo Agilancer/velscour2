@@ -23,7 +23,7 @@ const slip = (R) => {
 /** Seven limbs of three men, from the back to the front: which bones, whose turn it is, and how much of a limb it is. */
 const CREW = [['d1L', 'd2L', 'd3L', 0, 'dL'], ['d1R', 'd2R', 'd3R', .09, 'dR'], ['c1', 'c2', 'c3', .27, 'c'], ['b1', 'b2', 'b3', .36, 'b'], ['bd1', 'bd2', 'bd3', .56, 'h'], ['a1L', 'a2L', 'a3L', .70, 'aL'], ['a1R', 'a2R', 'a3R', .80, 'aR']], TREAD = CREW.map((c) => 'f_' + c[4]);
 /** Where the slow match lies when he is dead. */
-const MATCH = { dieB: [.46, -.54, -.80, -10], dieF: [.52, -.56, -.88, -10], dieS: [.44, -.14, -.90, 80] };
+const MATCH = { dieB: [.46, -.54, -.80, -10], dieF: [.52, -.56, -.88, -10], dieS: [.44, -.14, -.90, 80] }; MATCH.die = MATCH.dieB;
 /** It goes as a caterpillar goes: the wave runs from the last boot to the first hand, and at the end of every wave the whole weight is dragged on by an arm's length. The barrel stays level.
     slide: the barrel run back in its bed, in metres. lie: 0 it stands on the ground, 1 its limbs hang on it. f_..: a hand or a foot off its spot, [out, up, ahead] in metres. splay: all of them outwards. */
 class GunCrew extends Walker {
@@ -94,11 +94,11 @@ const carried = (R, st, dt, add, mw) => {
   const low = L.low, up = 1 - low, br = S1(t * 1.1) * live; R.tp[R.id.rider * 3 + 1] = .034 * low * mw * C1(p - TAU * .10); add('rider', L.x * .55 * up + L.x * .32 + low * 24 - run * 4 * up, low * -10, L.z * .5); add('rider2', L.x * .4 * up + L.x * .14 * low + low * 25 + br * 1.2, low * -14, L.z * .35); add('rneck', -L.x * .35 - low * 14, 0, -L.z * .2); add('rhead', L.x * .7 * up - low * 30 - L.x * .3 * low + live * (12 + wob(t * .6 + R.seed) * 8) * up, live * wob(t * .37) * 22 * up + R.look * .3, L.z * .7 + live * wob(t * .5 + 4) * 10 * up);
   // behind the levelled lance he is thrown up and comes down again a beat after the horse does; the point stays where it is
   // the lance: upright beside his foot when they stand, sloped when they go, level when it counts
-  const stand = 1 - mw; add('rarmR', -6 * stand * up - low * 5 - L.x * .34 * low, 0, -4 * up + low * 5); add('rforeR', low * -32, 0, 0); add('rhandR', (-24 * stand - 8 * mw * (1 - run)) * up + low * 19 + L.x * -.25, low * 6, -9 * up + low * 2); add('lance', (-14 * stand + 4 * run) * up + low * 23 - L.x * .2, low * 34, -5 * up); add('rarmL', L.x * .5 * up - low * 12, 0, br); add('rforeL', -L.x * .4, 0, 0);
+  const stand = 1 - mw; add('rarmR', -6 * stand * up - low * 5 - L.x * .34 * low, 0, -4 * up + low * 5); add('rforeR', low * -14, 0, 0); add('rhandR', (-24 * stand - 8 * mw * (1 - run)) * up + low * 19 + L.x * -.25, low * 6, -9 * up + low * 2); add('lance', (-14 * stand + 4 * run) * up + low * 30 - L.x * .2, low * 34, -5 * up); add('rarmL', L.x * .5 * up - low * 12, 0, br); add('rforeL', -L.x * .4, 0, 0);
   add('jaw', live * (5 + 4 * Math.max(0, S1(t * 1.6)) + run * 9 + low * 16)); if (low > .01) { add('neck', 10 * low); add('head', -6 * low); add('earL', 0, 30 * low, -14 * low); add('earR', 0, -30 * low, 14 * low); }
 };
 /** Where his lance lies when they are dead. */
-const LANCE = { dieB: [.52, -2.24, -.80, -8], dieF: [.46, -.86, 1.30, -14], dieS: [.36, -2.32, .10, -8] };
+const LANCE = { dieB: [.52, -2.24, -.80, -8], dieF: [.46, -.86, 1.30, -14], dieS: [.36, -2.32, .10, -8] }; LANCE.die = LANCE.dieS;
 /** A horse of a quarter of a ton does not spin on the spot: it comes round after its own will, as fast as four legs can be put down, and none of them is ever left so far behind that it would have to go down on its knees. */
 class Mare extends Quad {
   constructor(...a) { super(...a); this.slip = { bone: 'lance', kids: ['pennon'], at: LANCE }; }

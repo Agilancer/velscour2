@@ -12,6 +12,8 @@ const deed = (dur, ev, keys, o = {}) => ({ dur, ev, keys, own: true, ...o });
 const sole = (r) => { const L = r.layers.at(-1); if (L?.name === 'atk2' && L.t < .72) toes(r, 'R', L.w * (-26 * sstep(.04, .18, L.t) * (1 - sstep(.31, .37, L.t)) + 82 * sstep(.33, .41, L.t) * (1 - sstep(.54, .69, L.t)))); };
 /** The string goes with the hand that draws it, and is back before one has seen it go. The arrow is gone with it, until the hand has been between his ribs again. */
 const k_ = (r) => r.rw[r.id.neck * 3 + 1] / 1.56;          // he holds it by the middle until it is laid on: then the nock is between his fingers
+/** The bow goes to where the arrow is to fly: straight ahead of the hand that draws, and not out to the left of it. */
+const bowArm = (r) => { const D = clip(r, /^pluck$/); if (!D) return; const w = ramp([[.54, 0], [.68, 1], [.98, 1], [1.16, 0]], D[0]) * D[1], d = r.id, k = r.sz; limb(r, [d.armL, d.foreL, d.handL], [-.21 * k, 1.34 * k, .84 * k], [.5, -.5, -.4], w); aim(r, d.handL, [0, .04, .999], [.06, .985, .12], w); roll(r, d.handL, d.foreL, [.06, .985, .12], w); };
 const string = (r) => { const i = r.id.hngstr, h = r.id.handR, l = r.id.handL; if (i === undefined || h === undefined) return; const D = clip(r, /^pluck$/), w = D ? ramp([[.58, 0], [.66, 1], [.915, 1], [.94, 0]], D[0]) * D[1] : 0, b = r.o.bones[i], R = [0, 1, 2].map((c) => r.rp[i * 3 + c]), L = Math.hypot(...off(r, h)) || 1, g = ax(r, h, off(r, h).map((v) => v / L * .07 * r.sz)), X = [0, 1, 2].map((c) => r.wp[h * 3 + c] + g[c] - r.wp[l * 3 + c]), E = [0, 1, 2].map((c) => { const e = ax(r, l, [+(c === 0), +(c === 1), +(c === 2)]); return e[0] * X[0] + e[1] * X[1] + e[2] * X[2]; }); b.position.set(...R.map((v, c) => v * (1 - w) + E[c] * w)); const q = r.id.hngarrow; if (q !== undefined) { const back = (1 - (D ? ramp([[.52, 0], [.64, 1], [1.0, 1], [1.05, 0]], D[0]) * D[1] : 0)) * -.33 * k_(r); r.o.bones[q].position.set(r.rp[q * 3], r.rp[q * 3 + 1] + .04 * back, r.rp[q * 3 + 2] + back); } if (q !== undefined) r.sc[q] = D && D[0] > .915 && D[1] > .5 ? Math.max(.001, ramp([[1.22, 0], [1.34, 1]], D[0])) : 1; };
 /** The bones meet the skin. Where the drum is hangs on his backbone, so that is where the heads are sent: on to it at every beat, a hand before it in between, and a finger before it while he waits. */
 const drumming = (r) => {
@@ -74,10 +76,10 @@ export const RANK = {
     // he goes as somebody goes who has been shot at from behind: low, never straight on, the bow before him; and what he shoots he has to take out of himself first
     quiver_deserter: {
       // the arrow: from the jaw to the hand on the bow for as long as he draws; and point first into whoever is too near for it
-      pose: (r) => drill(r, {
+      pose: (r) => { r.aimFirst ||= bowArm; drill(r, {
         pluck: [[0, 0, [-.45, 1.25, .33], 'bow'], [.52, 0, [-.45, 1.25, .33], 'bow'], [.62, 1, [-.24, 1.28, .46], 'bow'], [.74, 1, [-.27, 1.30, .28], 'bow'], [.88, 1, [-.29, 1.33, .16], 'bow'], [.94, 1, [-.29, 1.33, .15], 'bow'], [1.06, 0, [-.50, 1.25, -.02], 'bow']],
         atk: [[0, 0, [-.30, 1.1, .5], [.1, .1, .99]], [.16, 1, [-.46, 1.54, .26], [.14, -.12, .98]], [.33, 1, [-.48, 1.60, .12], [.14, .02, .99]], [.43, 1, [-.10, 1.12, .96], [.10, -.60, .79]], [.54, 1, [-.04, .84, 1.00], [.10, -.78, .62]], [.74, 0, [-.34, 1.0, .40], [.1, -.3, .95]]],
-      }, undefined, string, { left: [0, .04, .999] }),
+      }, undefined, string, { left: [0, .04, .999] }); },
       round: .075, weapon: { R: [0, .04, .999], L: [0, .04, .999] },
       stance: { aL: [.40, -.80, .44], fL: [.06, -.30, .95], hL: [.12, .90, .42], aR: [.34, -.90, .22], fR: [-.06, -.46, .88], hR: [-.20, -.30, .93] },
       hurts: ['whip', { s: -1, k: 1.75, w: 1.65, a: { f: { aL: [.90, -.34, -.16], fL: [.62, .20, .72], aR: [.34, -.66, .66], fR: [-.76, .18, .58] }, b: { aL: [.70, -.20, .66], fL: [.30, .30, .90] }, l: { aL: [.90, -.20, .30], fL: [.46, .34, .80] } } }], rise: ['claw', { s: -1, dur: 1.55 }], beat: [['chest', [0, 7, 3], 1, .06], ['head', [0, -9, 4], 1, .14], ['neck', [3, 0, 0], 2, .1]], sway: [['chest', [2.4, 3, 1.5], .42], ['head', [2, 7, 3], .31, .8]],
@@ -106,7 +108,7 @@ export const RANK = {
       // the pike is not nailed to him, it runs in him: a little back while he draws the arm, a full metre out through the wrist when the arm has come to its end, and home again with whatever is on it
       pose: (r) => {
         drill(r, {
-          skewer: [[0, 0, 0, [-.2, .5, .8]], [.20, 1, 0, [-.06, -.14, .99]], [.60, 1, 0, [.0, -.10, 1]], [.72, 1, 0, [.05, .03, .99]], [1.12, 1, 0, [.04, .03, .99]], [1.38, 1, 0, [-.02, -.04, 1]], [1.62, 0, 0, [-.2, .3, .9]]],
+          skewer: [[0, 0, 0, [-.2, .5, .8]], [.20, 1, 0, [-.06, -.14, .99]], [.60, 1, 0, [.0, -.10, 1]], [.72, 1, 0, [.12, .03, .99]], [1.12, 1, 0, [.10, .03, .99]], [1.38, 1, 0, [-.02, -.04, 1]], [1.62, 0, 0, [-.2, .3, .9]]],
           atk: [[0, 0, 0, [0, .97, .2]], [.30, .2, 0, [.02, .97, -.20]], [.40, 1, 0, [.05, .92, .38]], [.48, 1, 0, [.13, .50, .86]], [.54, 1, 0, [.20, -.20, .96]], [.72, 1, 0, [.20, -.34, .92]], [1.0, 0, 0, [-.1, .10, .99]]],
         }, 'grown'); whole(r, { grown: true });
         after(r, sole); const i = r.id.fingR * 3, L = r.layers[r.layers.length - 1], w = L?.name === 'skewer' ? L.w * (L.out !== null ? clamp(L.out / (L.ow ?? L.out)) : 1) : 0, K = [[0, 0], [.24, -.10], [.60, -.26], [.67, -.26], [.75, 1], [1.16, .97], [1.46, .02], [1.98, 0]]; if (!(i >= 0)) return; const A = r.pike ||= { p: [r.rp[i], r.rp[i + 1], r.rp[i + 2]], at: 0 }; let d = 0; if (w > 0) { let k = 0; while (k < K.length - 1 && L.t >= K[k + 1][0]) k++; const a = K[k], b = K[k + 1]; d = (a[1] + (b ? (b[1] - a[1]) * sstep(a[0], b[0], L.t) : 0)) * w; } if (d === A.at) return; A.at = d;
@@ -118,11 +120,11 @@ export const RANK = {
         // the arm is hauled back until the elbow is behind his back, and it goes on being hauled; then the arm goes out, and the pike goes further out than the arm; he feels that something is on it; and with the whole length of him he falls back and brings it home
         skewer: deed(1.98, [[.60, 'whoosh'], [.72, 'hit'], [1.16, 'whoosh']], [
           [.24, { root: [0, -.07, -.10], hips: [2, 18, 0], chest: [2, 24, 0], eyes: [4, 0, 14], aR: [.52, -.72, -.46], fR: [.12, .05, .99], hR: [.10, .04, .99], aL: [.40, -.30, .86], fL: [.10, .15, .98], hL: [.0, .1, .99], kL: [.05, 0, .20], kR: [.06, 0, -.14] }, 'o'],
-          [.60, { root: [0, -.17, -.24], hips: [4, 30, 0], chest: [6, 44, 0], eyes: [6, 0, 22], aR: [.44, -.42, -.79], fR: [.02, -.14, .99], hR: [.01, -.08, .99], aL: [.34, -.14, .93], fL: [.04, .10, .99], kL: [.05, 0, .30], kR: [.07, 0, -.24] }, 's'],
-          [.72, { root: [0, -.20, .36], hips: [12, -16, 0], chest: [18, -26, 0], eyes: [-4, 0, -8], aR: [.10, -.08, .99], fR: [.02, -.06, .99], hR: [.01, -.05, .99], aL: [.66, -.56, -.50], fL: [.40, -.80, -.20], kL: [.06, 0, .58], kR: [.06, 0, -.30] }, 'i'],
-          [.90, { root: [0, -.21, .40], hips: [13, -18, 0], chest: [20, -28, 2], eyes: [-6, 0, 16], aR: [.09, -.09, .99], fR: [.02, -.07, .99], hR: [.01, -.05, .99], kL: [.06, 0, .58], kR: [.06, 0, -.30] }, 'l'],
+          [.60, { root: [0, -.17, -.24], hips: [4, 30, 0], chest: [6, 44, 0], eyes: [6, 0, 22], aR: [.66, -.42, -.62], fR: [.02, -.14, .99], hR: [.01, -.08, .99], aL: [.34, -.14, .93], fL: [.04, .10, .99], kL: [.05, 0, .30], kR: [.07, 0, -.24] }, 's'],
+          [.72, { root: [0, -.20, .36], hips: [12, -16, 0], chest: [18, -26, 0], eyes: [-4, 0, -8], aR: [.52, -.20, .83], fR: [.02, -.06, .99], hR: [.01, -.05, .99], aL: [.66, -.56, -.50], fL: [.40, -.80, -.20], kL: [.06, 0, .58], kR: [.06, 0, -.30] }, 'i'],
+          [.90, { root: [0, -.21, .40], hips: [13, -18, 0], chest: [20, -28, 2], eyes: [-6, 0, 16], aR: [.52, -.20, .83], fR: [.02, -.07, .99], hR: [.01, -.05, .99], kL: [.06, 0, .58], kR: [.06, 0, -.30] }, 'l'],
           [1.10, { root: [0, -.20, .16], hips: [-2, 2, 0], chest: [-6, 8, 0], eyes: [0, 0, 20], aR: [.34, -.40, .84], fR: [.10, .02, .99], hR: [.06, .02, .99], aL: [.24, -.20, .95], fL: [-.40, .05, .90], kL: [.06, 0, .46], kR: [.06, 0, -.24] }, 'l'],
-          [1.38, { root: [0, -.24, -.30], hips: [-10, 24, 0], chest: [-18, 40, 0], eyes: [-6, 0, 26], aR: [.50, -.60, -.62], fR: [.14, .10, .98], hR: [.10, .10, .99], aL: [.40, -.50, .70], fL: [-.30, .20, .90], kL: [.06, .02, .26], kR: [.08, 0, -.42] }, 'o'],
+          [1.38, { root: [0, -.24, -.30], hips: [-10, 24, 0], chest: [-18, 40, 0], eyes: [-6, 0, 26], aR: [.70, -.52, -.48], fR: [.14, .10, .98], hR: [.10, .10, .99], aL: [.40, -.50, .70], fL: [-.30, .20, .90], kL: [.06, .02, .26], kR: [.08, 0, -.42] }, 'o'],
           [1.62, { root: [0, -.08, -.10], hips: [0, 8, 0], chest: [6, 12, 0], eyes: [6, 0, -12], aR: [.36, -.86, .10], fR: [.18, .60, .78], hR: [.16, .64, .75], kL: [.05, 0, .10], kR: [.05, 0, -.10] }]], { home: 1.68, second: [[0, 0, .30], [.16, 0, .30], [.26, 1, .30], [.60, 1, .30], [.68, 0, .30], [.98, 0, .12], [1.10, 1, .12], [1.38, 1, .28], [1.56, 0, .28]], live: [['fR', [0, .016, 0], 10, .74, 1.14], ['head', [0, 0, 5], 7, .74, 1.0]] }),
         // near: he lets it fall. The whole pole, from as high as he goes, over the shoulder and down; the head arrives after everything else
         atk: deed(1.44, [[.42, 'whoosh'], [.54, 'hit']], [

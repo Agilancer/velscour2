@@ -380,3 +380,36 @@ None.
 ## What opens the gate
 
 Dark Runeweapon's wrist alone.
+
+# After the wrist
+
+**8.2 of 10. APPROVE.** No must. Dark Runeweapon is cured, and with it the only thing that kept the gate shut.
+
+## What I opened
+
+- Whole, all nine rows, front first: b_DarkRuneweapon (film of 15:48). Enlarged on top: rows 01, 03, 07 from .34 to .93.
+- **Not opened this time:** everything else; I was told that nothing else changed, and only the file with this deed is newer than my last look. The game was not run.
+
+## Tests
+
+| Test, skills=1 | Result |
+|---|---|
+| hops, flesh, clash, inside | passed |
+| wrists | FAILED, 3 (it was 4): Host of the Damned 27, swing1 and the first Frost Strike 31. Dark Runeweapon passes, even at low=50 |
+
+bites, arrives, hafts, stowed, human, landed, jerk, elbows and covered I did not run this time.
+
+## The must
+
+Dark Runeweapon: **cured.** The right wrist is never under 55 in the whole deed (it was 32), 55 to 59 through the hold. The blade lies level, 2 degrees down to 6 up from .48 to .88, and hardly moves; the fist is at the right hip, close to the body, where a man can bear such a weight. Nothing jumps on the way in or out, at most 8 m/s two thirds up the blade.
+
+## Musts
+
+None.
+
+## Shoulds
+
+1. [should] Dark Runeweapon @ .46 to .90: one hand still bears the whole slab level for nearly half a second while the left idles at the hip. He is strong enough to be believed, but it would be truer with help. -> Left hand on the hilt, or blade 20 degrees up.
+2. [should] Host of the Damned @ .45 to .48: wrist 27. This is the one I would mend next. -> 45 or more.
+3. [should] swing1 and the first Frost Strike @ 1.02 to 1.05: wrist 31 to 38 on the way home. -> 45.
+4. [should] As in the last look, unchanged: Glacial Advance hits .025 s late and no longer sweeps low; swing5 hangs @ .34 to .41 and brakes too hard @ .52 to .56; Chains of Ice wrist 36 to 38 @ .22 to .27; left fist up to 6 cm off on the way home in three deeds; leap's edge; the smaller ones before it.

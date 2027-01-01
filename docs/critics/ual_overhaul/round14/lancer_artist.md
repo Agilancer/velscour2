@@ -1,0 +1,21 @@
+# Round 14: the Lancer, seen by the Character Artist
+
+Opened: 73 of 73 sheets whole, all eighteen rows (p_LanceThrust in three parts), and clay near, clay far and grips. `p_guard.jpg` judged as of 19:00:42, `p_Sunspear.jpg` as of 19:00:50, 31 December 2026: no fault of shape in either that the others do not have.
+Sizes are measured on the sheets, about 1.1 cm to a pixel: good to 2 cm or so.
+
+### lancer: 7.0 REJECT
+
+Works: a wall that walks. Door, lance, ochre scarf and portcullis on the back read at once from the game's camera; the layered shoulder plates stay whole with the arm overhead; the painted face is a man of forty who has stood at a gate; old iron, leather and ochre are well grouped and dark enough.
+
+1. [must] row 13 | die2 @ 1.61 to 2.91, row 7 | pray @ 0.61 to 2.03, row 7 | LivingFortress @ 0.79 and WarBanner @ 0.58, rows 5 and 8 | leap @ 0.39, row 1 | great @ 0.51: he is hollow at the hips. The floor and the sky show through him between belt and thigh: from above the dead man has an open gap at the groin where the legs should join the belly; kneeling, a window of about 15 x 10 cm under the belt at his right hip; in the leap a slot of about 3 x 7 cm. The clay says the same from 180 to 225 degrees: the trouser legs are open tubes with a torn upper rim. -> Draw breeches in under the skirt (`rerig.py line`, 420 triangles), from 5 cm above the lower edge of the belt to 5 cm below the top of the knee plates, closed at the crotch, dark brown, roughness .9; weights: hips at the belt, going over to the thigh along a curve. Check in exactly these five deeds.
+2. [must] rows 1, 4, 5 | die @ 0.29, row 16 | die @ 0.80 to 2.81, row 13 | die2 @ 1.61 to 2.91: pieces of the skirt's fringe hang in the air beside him, two clusters up to 20 cm long and about 5 cm clear of any cloth; afterwards crumbs of them lie by his left hand and beside his right hip. -> Find the loose islands of the hem; weld each to the strip it belongs to and give it that strip's weights, or delete it. No island of the skirt may be more than 1 cm from its neighbour in any picture of die, die2, leap and great.
+3. [must] grips, right hand closed, clay and painted; row 15 | throw @ 0.36, fetch @ 0.13 and 0.22: the right thumb folds into an open, pointed sheet that stands off the fist like a thorn; the left thumb lies over its fingers as it should. Round the lance the gauntlet mostly hides it, in the empty hand it does not. -> Mirror the left thumb (form and weights) to the right hand, or rebuild it in two joints with a round closed tip, lying across the first two fingers, no more than 1 cm off them.
+4. [should] clay near, shoulders and boots: a slit of some 4 cm in the top plate of his left shoulder, a bite and a square slit in the rims of the calf plates, a ragged split down the inner side of the right shin. I did not find them again on the painted sheets, therefore no must. -> `darn.py lancer --fix`, then the clay once more from 0, 180 and 270 degrees.
+5. [should] clay near, face, bare form: brow, nose, jaw and ears are there, but the eyes are one smooth hollow and the mouth is hardly a dent; the relief does all the work and does it well, painted he holds at arm's length. Across the forehead the relief has a dead straight crease. -> Press the sockets in 5 mm, raise the lids 2 mm, cut the line between the lips 3 mm deep; soften the crease on the forehead.
+6. [should] row 16 | ShieldDisc @ 0.41 and 0.50, fetch @ 0.04; row 16 | peacestand @ 2.00; row 15 | wake @ 0.04: the blood on the left vambrace is a clean bright red cross, brushed on and not run; a strip of mail on the left hip is blue, a colour he does not own; the right forearm is sunk in the floor when he wakes. -> Blood to about `#4a1a14`, edges broken, running down; the strip to the grey-brown of the other mail; the forearm up by 4 to 5 cm.
+
+Known faults, weighed: thumb: must. Slits: should. Eyes and mouth only in the relief: should.
+
+## Across all of them
+
+One hero only. Points 1 and 2 come from one cause: the torn skirt was modelled as the only thing between belt and knee, so whatever lifts it shows nothing underneath. Anybody else with a ragged skirt wants looking at lying dead from above and kneeling from his right.

@@ -1,7 +1,7 @@
 // The rank and file of the Abandoned Barracks: who they are, how they go, what they do to you, what they sound like. In the words of data/vale.js and anim/own_foes.js.
 import { T, M, B } from '../../render/fx.js';
 import { clamp, sstep } from '../../core/math.js';
-import { after, toes, drill, ax, whole, roll } from './lying.js';
+import { after, toes, drill, ax, whole, roll} from './lying.js';
 import { clip, ramp, off, end, aim, limb } from '../../anim/ground.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), RIME = [[.62, .70, .80], [.78, .84, .92], [.46, .54, .64]], SMOKE = [[.34, .35, .38], [.26, .27, .30], [.44, .45, .48]], COLD = [.62, .82, 1.25];
 const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
@@ -60,8 +60,8 @@ export const RANK = {
         atk: deed(1.06, [[.37, 'whoosh'], [.48, 'hit']], [
           [.21, { root: [.02, -.06, -.07], hips: [0, -20, 0], chest: [-2, -26, 0], eyes: [0, 0, 0], aR: [.52, -.72, -.46], fR: [.12, .06, .99], hR: [.12, .90, .42], aL: [.20, -.66, .72], fL: [-.30, .06, .95], kL: [.04, 0, .10], kR: [.06, 0, -.10] }, 'o'],
           [.36, { root: [.02, -.10, -.13], hips: [2, -26, 0], chest: [0, -32, 0], aR: [.60, -.60, -.52], fR: [.16, -.06, .98], hR: [.10, .82, .56], aL: [.26, -.74, .62], fL: [-.76, .22, .61], kL: [.05, 0, .14], kR: [.07, 0, -.16] }],
-          [.48, { root: [-.02, -.13, .24], hips: [6, 20, 0], chest: [12, 36, 0], eyes: [-4, 0, 4], aR: [.12, -.16, .98], fR: [-.36, .52, .78], hR: [-.10, .52, -.85], aL: [.30, -.80, .52], fL: [-.80, .25, .55], kL: [.05, 0, .42], kR: [.05, 0, -.18] }, 'i'],
-          [.60, { root: [-.03, -.13, .26], hips: [6, 27, 0], chest: [12, 46, 0], eyes: [-4, 0, 7], aR: [-.10, .02, .99], fR: [-.55, .60, .58], hR: [-.20, .36, -.91], kL: [.05, 0, .42], kR: [.05, 0, -.18] }, 'o'],
+          [.48, { root: [-.02, -.13, .24], hips: [6, 20, 0], chest: [12, 36, 0], eyes: [-4, 0, 4], aR: [.12, -.16, .98], fR: [-.36, .52, .78], hR: [-.10, .52, -.85], aL: [.62, -.70, .34], fL: [-.20, .10, .97], kL: [.05, 0, .42], kR: [.05, 0, -.18] }, 'i'],
+          [.60, { root: [-.03, -.13, .26], hips: [6, 27, 0], chest: [12, 46, 0], eyes: [-4, 0, 7], aR: [-.10, .02, .99], fR: [-.55, .60, .58], hR: [-.20, .36, -.91], aL: [.70, -.64, .32], fL: [-.05, .10, .99], kL: [.05, 0, .42], kR: [.05, 0, -.18] }, 'o'],
           [.84, { root: [0, -.05, .05], hips: [0, 4, 0], chest: [0, 6, 0], eyes: [0, 0, 0], aR: [.28, -.90, .20], fR: [.06, .06, .99], hR: [.03, .96, .24], aL: [.18, -.94, .20], fL: [.02, -.70, .70], kL: [.03, .06, .08] }]], { home: .84, second: [[0, 0, .30], [.12, 1, .30], [.22, 1, .30], [.44, 0, .30]] }),
         // on guard: the left foot goes out, the weight sinks on to the right leg and goes on sinking; then the whole man is one length of iron; he stands like that, frozen; and the foot is stamped back beside the other
         thrust: deed(1.42, [[.40, 'whoosh'], [.50, 'hit']], [

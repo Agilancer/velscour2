@@ -52,12 +52,15 @@ Three independent critics compared the images at full size and reduced for a pho
 
 ## Enemies: the Abandoned Barracks in the dress of this game (1 January 2027, branch `claude/foes-critics`)
 
-- Done: all eleven bodies and 44 things without muskets, shakos and knapsacks; every move filmed from sixteen sides and cured; checked in Blender and Kiln. How a weapon is steered in the room: `drill` in `src/lands/barracks/lying.js`; when the left hand holds: `second` in a clip (`src/anim/foes_rig.js`); in numbers: `node tools/motion/foes.mjs path <foe>:<clip>`.
-- Played: one whole walk (457 kills, guardian down, 0 errors), both phone sizes looked at, eleven new portraits.
-- The five critics, rounds 58 to 60 (`docs/critics/round58` to `round60`): at their last look the character artist approves 5 of 11, the animator 7, the technical art lead 6, the physiologist 7, the weapon master 6. All five on one enemy: the bombard only. What they named after that has been worked on and NOT been shown to them again.
-- Shared cures for every two-legged body of the garrison in `whole` (`src/lands/barracks/lying.js`): necks, wrists, speed of limbs and falls, the floor. In numbers: `node tools/motion/foes.mjs joints <foe>:<clip>` (it leaves out the roll of arm and forearm and the second man of the welded pair, and breaks off at the bombard).
-- Known and open: the cord that stands off the fire-pot man's head, the rope up off the pikeman's back when he rises, runs of archer, pikeman and fire-pot man are their walk played faster, soft edges of blood.
-- `unique.mjs --all` fails on the Windows machine with 66,411 pairs of hero moves at distance 0, with and without this branch's change to `rig.js`; cause unknown.
+- **Done: all five critics approve all eleven** (artist, animator, technical lead, physiologist, weapon master; 8 or more each, no must left). The record: `docs/critics/round58` to `round64`, `garrison_*.md`. Nobody has seen them on a real phone.
+- All eleven bodies and 44 things are without muskets, shakos and knapsacks; every move filmed from all sides and cured; checked in Blender and Kiln. How a weapon is steered in the room: `drill` in `src/lands/barracks/lying.js`; when the left hand holds: `second` in a clip (`src/anim/foes_rig.js`).
+- Shared rules for every two-legged body of the garrison in `whole` (same file): necks, wrists, speed of limbs and falls, cloth of the dead, and last of all the floor (`over`). The order matters: a limit of speed after the floor pushed spear, sword and mace out of sight, and two critics rejected it.
+- In numbers: `node tools/motion/foes.mjs path|fall|joints|under|flutter <foe>:<clip>`. `flutter` measures every picture of a death: how far anything jumps, and how long a held thing is under the floor. A still picture does not show either.
+- **In every land:** the dead were stopped by the clock after 2.6 s, in the middle of a slow fall. They go on now until they lie (`dead` in `src/game/game.js`; seven seconds at the most).
+- Only who has `runAt` in his line of `src/anim/brood.js` gets a run of his own (archer, pikeman, fire-pot man); it shows when he is hasted or hunts in a pack.
+- Played after the merge: one whole walk (Barbarian from level 8, 457 kills, guardian down, 27 deaths, 234 s with the guardian, 0 errors), seven minutes each at 390x844 and 844x390, seven new portraits.
+- Known and open (all named by the critics as "should"): section 11 of [`HANDOFF.md`](HANDOFF.md), "The Barracks' dead".
+- `unique.mjs --all` failed on the Windows machine with 66,411 pairs of hero moves at distance 0, with and without this branch; cause unknown; not run again after the last merge.
 
 ## Suits cast anew: where it stands (1 January 2027, branch claude/suit-pieces)
 

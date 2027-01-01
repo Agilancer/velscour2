@@ -8,7 +8,7 @@ export default edged({
   poise: poise(13.5, { root: [.22, 0, .05], hips: [-1, -3, 6], spine: [-1, 1, -4], chest: [-2, 2, -4], neck: [2, 0, 1], head: [3, 0, 2] }, { root: [.12, 0, .0], hips: [0, 1, 2], spine: [-1, -1, -1], chest: [-1, -2, -2], head: [1, 6, 0] }),
   gait: { walk: 1.6, stride: 1.56, runStride: 6.6, armSwing: 0, step: 1.12, leap: .74, lean: 1, runLean: 3, twist: .2, weave: .01, bob: .3, breath: .6, breathe: .6 },
   moves: {
-    edge: 'laid', shrug: 24, late: 'roll', human: {}, hips: .15, bound: { rise: .35, tall: .12, give: 2, walk: 14, stay: .35, land: .65 },
+    edge: 'laid', shrug: 24, late: 'roll', told: true, human: {}, hips: .15, bound: { rise: .35, tall: .12, give: 2, walk: 14, stay: .35, land: .65 },
     idle: [m('k-shield-idle')], ...goes('walk-iron', 'run-iron'),
     keep: { arms: [1, 1, 1], fores: [1, 1, 1], hands: [1, 1, 1], spine: [0, .2, .3], chest: [0, .2, .3] }, ahead: [0, .3, .3], track: { stand: .11, walk: .10, run: .06, side: .20, toes: 26 }, gaze: { by: .8, most: 52, quick: 18 }, lunge: [.60, .44],
   },

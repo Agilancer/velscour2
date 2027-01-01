@@ -41,10 +41,11 @@ So: **one hero after the other**, each rebuilt from my recorded clips, each with
 3. Nothing of the old motion, nothing out of git history. **No KayKit, no Mesh2Motion, no Mixamo or Adobe pack, none of Kiln's ready-made motions, none of its rigging.**
 4. If you want to do anything differently from what I said: **ask first**.
 
-### Sixteen angles, every single time
+### Eight angles and one from above, every single time
+> "you can cut it down to 8 angles, and one from above" (the owner, 1 January 2027). Until then it was sixteen; why it must never be fewer:
 > "I TOLD YOU EVERY FUCKING TIME SIXTEEN FUCKING ANGLES GOD DAMN IT." · "When you only checked from 2 or 4 angles, all of your animations and poses looked [awful]."
 
-5. Every look at a move, a quick one too, a helper's and a critic's too: all sixteen sides, at least 9 moments, 12 for a blow, **front first, and large**. Never two, never four. A move not seen from sixteen sides is not finished. A green test is no proof; the picture is.
+5. Every look at a move, a quick one too, a helper's and a critic's too: all eight sides and from above, the whole sheet, at least 9 moments, 12 for a blow, **front first, and large**. Never two, never four. A move not seen from all nine is not finished. A green test is no proof; the picture is.
 
 ### Tell me what is not done
 > "WHAT OTHER THINGS ARENT YOU DOING?! CAUSE YOU ARENT TELLING ME."
@@ -89,22 +90,67 @@ So: **one hero after the other**, each rebuilt from my recorded clips, each with
 26. Never push to `main` directly, never force. Never switch on auto-merge unless I say so.
 27. The ten rules in `CLAUDE.md` hold as well.
 
+## 2a. 31 December 2026, afternoon and evening: read this before you spend anything
+
+A session worked on five heroes at once, judged moves from two or three cut-out rows, typed arms over clips and read the binding papers only when the owner protested. The owner: "FOLLOW ALL INSTRUCTIONS PRECISELY", "16 ANGLES", "it means you read all the documents", "work on them as they are". Compute is nearly gone. **Nothing of that day is on `main`; all of it lies on `claude/ual-heroes`.** At most **two** helpers at once, critics included. One hero alone, to the end, then the next. Since 1 January 2027 every merge to `main` goes live at velscour.com/v2.
+
+| Hero | What changed that day | What is known to be wrong now |
+|---|---|---|
+| Lancer | musts of round 12 rebuilt, every thrust on the foe's middle, seven wishes; animator 8.1 APPROVE (`round14`), given BEFORE Knight Captain, swing4, guard and Sunspear were changed again | **guard**: the lance touches the door .03 to .42 s (`clash.mjs wait=60`). **Sunspear**: led by the recorded throw now, but the lance comes from the hip and not over the shoulder, so it may look like swing5 again; touches the door .60 to .65. swing4: the door tips 15 degrees at .57. slam hides his face from straight ahead .24 to .34. Body: right thumb a spike in the closed fist, 184 small holes (`darn.py lancer_gatewarden`). Four critics have not seen him |
+| Dragoon | dives, Spearstep, signs: in the middle, by a helper | not looked at, not measured as a whole |
+| Death Knight, Dragon Knight | red tests, arms nearer to the clips: in the middle, by helpers | not looked at. The Dragon Knight's numbers were clean when her helper was stopped |
+| Rogue | hits of swing2, 3, 4 moved, two blades turned into the blow; `rogue_edge.js` from the new `tools/motion/edges2.mjs` (`edge: 'laid'`, never `true`: that flips her left dagger) | 16 blows pass beside him or go in flat. Mutilate: the left dagger hangs down beside her and strikes nobody. Eviscerate: the hit is told .05 s too early |
+
+Tests changed: `bites.mjs` judges a lance, spear or rapier by its point, a mace without an edge, a dagger as stab or cut; `wrists.mjs` measures a dagger turned back from its own end. The suits (`assets/models`, `tools/forge/zones.py`) belong to another session in the same folder: wait for them before you mend the Lancer's thumb.
+
+**Cheapest next step:** the Lancer's guard and Sunspear, his whole suite, the sheets of what changed, then the other four critics, one or two at a time.
+
+## 2b. 1 January 2027: critics' round 14 on all five, and what was repaired since
+
+Nobody is finished, nothing of it is merged. Marks of round 14 (verdicts: `docs/critics/ual_overhaul/round14/`), artist / animator / technical lead / physiologist / weapon master:
+- Lancer 7.0 / 7.7 / 8.0 ok / 8.1 ok / 7.9. Dragoon 7.0 / 7.8 / 7.5 / 7.4 / 7.4. Rogue (needs 9) 7.5 / 7.2 / 7.5 / 7.4 / 6.2. Death Knight 7.4 / 7.1 / 7.6 / 7.1 / 7.3. Dragon Knight 7.0 / 7.2 / 7.5 / 6.5 / 6.7.
+
+**Repaired after those marks.** Lancer: Sunspear, guard, short cut, Captain, push, wake, fetch, two hurts, and seven deeds whose lance arm was typed; clash free in all 72. Dragoon: jabs a, d, e, great stroke, Thousandfold Impalement, Storm Dive, Dragonfall, pray, fetch, the pennant (`w_cliff_spear`). Rogue: hit moments of eight blows; Backstab, Fangs of the Earth, Open the Vein, Cheap Shot, Mutilate, Eviscerate and the signature led by recordings instead of typed arms.
+
+**Next, in this order.** 1. Lancer back to animator (round 15 was begun, `round15/lancer_animator.md`; it may be unfinished) and weapon master. 2. Dragoon back to the same critics. 3. Rogue: Mutilate's left arm before her face .34 to .49; signature, left blade 5 cm in the right thigh at 1.07; Open the Vein, wound and weapon 34 cm apart (arrives); edges of the signature; then the musts not touched yet: swing6 hop, seven wrists, left dagger along the forearm, Blood Dance, Thousand Cuts, great stroke 2. 4. Death Knight and Dragon Knight: nothing repaired yet.
+
+**Bodies, state of 1 January 2027 (evening).** Done on all five: thumbs (`tools/rig/thumb.py`, they hang on the hand and lie over the fist), knuckles (`tools/rig/knuckles.py`; Death Knight `times=6`), loose scraps (`tools/forge/scraps.py`: `loose.py` leaves the first suit of every class alone), small holes (`darn.py --fix`), edges levelled anew. After a change of a hand: `hafts.mjs`, `edges2.mjs ... write=1` twice, `flesh.mjs`, `human.mjs`, `inside.mjs`.
+- **Lancer**: besides, blood and blue mail (`tools/forge/hush.py`). The artist has him for round 15 (`round15/lancer_artist.md`; if it is not there, ask again). If APPROVE: pull request, merge, look at the publish run. Known and left: one picture (1/60 s) of shield on shin after Valiant Leap; forearm in the floor in `wake`.
+- **Dragoon, next**: left flank open, skull at the belt hangs on nothing, pennant stands up (round 14, artist, musts 1 to 3). Then Rogue (sheaths, apron, flask, open hand after a throw, neck in great), Dragon Knight (shield in her shoulder, front cloth when dead), Death Knight (look at the skirt in die2 and the skull). Then artist on each, technical lead on Dragoon and Rogue again.
+- Not seen by any critic since the hands changed: Knights of the Round (Lancer), swing2, stow and Dark Runeweapon (Death Knight), Kidney Shot and Choke Powder (Rogue): film them.
+
+Before that it stood so: **Bodies of all five wait**: every suit is changed on `claude/suit-pieces` (another session). It is on `main` since 1 January 2027 (PR 187) and merged into `claude/ual-heroes`; the repair is under way. Found in round 14: Lancer hips, skirt scraps, thumb; Dragoon left flank, belt skull, skirt strips; Rogue thumb, sheaths, apron; Death Knight skirt in die2, skull; Dragon Knight shield in her shoulder, thumbs, front cloth. Blender and Kiln for the clay were ordered and not used yet.
+
+### Critics' round 15, as it stands (1 January 2027; eight angles and one from above)
+
+Verdicts: `docs/critics/ual_overhaul/round15/`. Nobody is merged yet. All bodies are open: no suit may be touched until `claude/suit-pieces` is on `main`.
+
+- **Lancer**: motion passed by all four: animator 8.2, weapon master 8.2, physiologist 8.1 and technical lead 8.0 (the last two in round 14). Open: artist (body).
+- **Dragoon**: motion passed by all four: animator 8.0, physiologist 8.1, weapon master 8.1, technical lead 8.1 (7.7 with the body). Open: artist; the strips at the hip are a must.
+- **Rogue**: motion passed by all four: animator 8.1, weapon master 8.9, technical lead 8.1 (7.6 with the body: sheaths and thumbs), physiologist 8.2. Since then the left sleeve in Mutilate was cured (178 degrees in one picture, now 49); no critic has seen that. Open: artist.
+- **Dragon Knight** (a woman): motion passed by all four: animator 8.0, physiologist 8.1, weapon master 8.1, technical lead 8.1 (8.0 with the body, on condition that the black skirt and fur of the far model do not show on a phone). Since then the shield in Wyrmfire Thrust b no longer hides her face and nothing goes through it in Dragon Claw b; no critic has seen that. Open: artist. Shoulds: wake (shield 25 cm in the floor), guard before her eyes in Molten Fissure and Spiked Carapace, the sword grazes the shield in swing1, Dragon Charge hits late, legs of signature, Sunfall, leap.
+- **Death Knight**: all four critics of motion pass him: animator 8.0, physiologist 8.3, weapon master 8.1, technical lead 8.1 (whole 8.0). Only the artist is open. The skull hangs at the back of his right hip now (`charm` in `heroes.js`: before the left hip the hand went through it, behind the left hip the sword on his back did); the skirt of the dead is let down towards the feet (`moves.laid` in `rig.js`, him alone); Rune Strike strikes from a lunge (`stands(..., push)` in `death_knight_base.js`). Physiologist (8.3 now) and weapon master (8.1) looked again after the changes and their marks hold. Seen by no critic since: animator and technical lead have not seen Rune Strike with the hips forward; nobody has seen swing5, Obliterate and Glacial Advance with the lower cut (small change, tests as before). Host of the Damned: a straighter wrist was searched for and every cure cost the left arm or put the fist into the waist; left as the critics passed it. Shoulds: Host of the Damned, right wrist @ .45; Death Strike, hilt on the skull .65 s; casts on still legs; slam stops 42 to 60 cm over the floor; Glacial Advance never nears the ice; signature, three steps in .3 s; Spectral Scythe like swing1, Blood Strike like swing2; great, right boot bent @ 1.00 to 1.85; the skull is rigid and stands off behind him; the other ones in `round15/deathknight_*.md`. `covered` is for shields and means nothing for him.
+
+What helped, for whoever comes after: (1) `forearm.mjs` asks only about the arm; shoulder and breast can stand through the shield while it says 0: count the skin of `clavR` and `chest` before the board too. (2) A sleeve that flips is mostly one hand-set key too many: take it out before searching. (3) A search in small steps never leaves a bad place; let it take worse steps at first. (4) A hand that is to let go of a hilt needs its fist open first; often it is better that it stays.
+
 ## 3. Where everybody stands
 
-**Finished** means: five critics at 8.0 or more and APPROVE with no "must" left, sixteen sides looked at, suite run, clay check done, blade check (`bites.mjs`) for whoever swings an axe, hammer or mace, pull request merged, shown to me.
+**1 January 2027: the Lancer is done.** What is written about him further down as open is history. Next: Dragoon, Rogue, Dragon Knight and Death Knight, whose motion all four judges of motion have passed; their bodies are under repair (`pelvis.py`, `snags.py`, a tool for hung strips) and go to the artist after that.
+
+**Finished** means: five critics at 8.0 or more and APPROVE with no "must" left, eight sides and above looked at, suite run, clay check done, blade check (`bites.mjs`) for whoever swings an axe, hammer or mace, pull request merged, shown to me.
 
 | Hero | Where | State | What is left |
 |---|---|---|---|
 | **Barbarian** | `main` | **finished** 31 December: my fifteen notes cured, `bites` 0, round 13: animator 8.0, technical lead 8.0, physiologist 8.1, weapon master 8.2, character artist 8.0, all APPROVE, no must | nothing, unless I write new notes; wishes of the critics in section 15 |
 | **Paladin** | `main` | motion approved by five and by me | his mace has **not** been held against the blade law: `bites.mjs` counts 23 (a mace has no edge: see section 8, "Maces"); one weapon hop; Lightwell hides his face .10 s; clay check |
-| **Lancer** | branch | built. Round 12: physiologist 8.4, weapon master 8.2 APPROVE, animator 7.4 REJECT | four musts of the animator, 3 `flesh` faults, slam: hip, a boot that hangs, clay, artist, technical lead |
+| **Lancer** | `main` | **finished** 1 January 2027: round 15 and 14 ([verdicts](critics/ual_overhaul/round15)): animator 8.2, physiologist 8.1, weapon master 8.2, technical lead 8.0, character artist 8.0, all APPROVE, no must | wishes only: calf rims, a split on the inner right shin, a flap on the far left thigh plate, bare eyes and mouth; `flesh.mjs` 1 (Valiant Leap, the shield in his left shin for one picture at 1.47), `flinch.mjs` 1 (hurt2: breast back 18 degrees), `landed.mjs` 1 (Lance Charge) |
 | **Dragoon** | branch | built. Round 12: physiologist 8.4, weapon master 8.4 APPROVE, animator 7.5 REJECT | four musts of the animator, `inside` 2, pray: collar bone, clay, artist, technical lead |
 | **Rogue** | branch | built, never judged | every sheet looked at, Razor Trance and channel better, wrists of the reversed dagger (28), clay, her own five critics |
 | **Death Knight** | branch | built, never judged | `bites`, human 1, whips 2, twins 1, wrists 1, clay, five critics |
 | **Dragon Knight** | branch | built, never judged | clash 11, human, landed 4, whips 3, arrives 2, flesh 1, ankles 1, weight 1, her right arm nearer to the clips, credits, clay, five critics |
 | Ninja, Monk, Boomerang Knight, Vampire, Ranger, Gunner, Bard, Slime Lord, Totem Master, Wizard, Necromancer, Arcane Sorcerer, Carrion Witch | plain base | **not begun**: they stand, walk and fight on the plain base (`src/anim/ual/base.js`) that everybody without a file of their own shares | everything, in this order, one pull request each |
 
-"Branch" is `claude/ual-heroes`. On `main` only Barbarian and Paladin are entered in `src/anim/own/all.js`; on the branch all seven are.
+"Branch" is `claude/ual-heroes`. On `main` only Barbarian, Paladin and Lancer are entered in `src/anim/own/all.js`; on the branch all seven are.
 
 **The suite, measured on 31 December on the branch** (what was red; everything not named was green):
 
@@ -169,14 +215,14 @@ Read before your first hero, in this order: `CLAUDE.md`; `docs/briefs/hero_rebui
 
 **1. Know who he is.** Section 15 and `docs/style/characters.md`. What leads (chest, knees, sword, staff...)? How is this weapon really used? What has everybody else already taken (`docs/briefs/clips/`)?
 
-**2. See every clip on his body**, whole, from sixteen sides, small pictures are enough:
+**2. See every clip on his body**, whole, from eight sides and above, small pictures are enough:
 ```bash
 python tools/motion/ual_read.py deal .lab/npz <hero> .lab/raw_<hero> name=Clip[,rm][,mirror] ...     # takes M or F by itself; rm: the travelling one
 python -I tools/motion/kine_read.py deal .lab/kine <hero> .lab/raw_<hero> name=clip[,from,to][,mirror] ...
 python tools/motion/fit.py <hero> .lab/raw_<hero> .lab/fit_<hero>          # laid on this body: hands, hips, head
 python tools/motion/pack.py .lab/fit_<hero> assets/motion                  # -> assets/motion/<set>.bin, the name small letters WITHOUT underscore or it is never loaded
 . tools/motion/lab/env.sh
-bash tools/motion/lab/gate.sh node tools/review/bench.mjs .lab/raw_look <hero> rows=deeds raw=<set>/<clip> round=16 n=12
+bash tools/motion/lab/gate.sh node tools/review/bench.mjs .lab/raw_look <hero> rows=deeds raw=<set>/<clip> round=9 n=12
 ```
 Look at the **whole** clip before you cut it: the Paladin's great stroke had once been entered after its own impact.
 
@@ -292,7 +338,7 @@ Known and accepted, do not chase them: `unique --all` counts tens of thousands w
 Everything lands in `.lab/` (never in git). `. tools/motion/lab/env.sh` first.
 
 ```bash
-bash tools/motion/lab/film.sh <hero> m_ "Leap Attack" .10 1.40 14       # one deed: sixteen sides, both hands, both shoulders, 14 moments, on one sheet .lab/sheets/<hero>/m_LeapAttack.jpg. Ten seconds
+bash tools/motion/lab/film.sh <hero> m_ "Leap Attack" .10 1.40 14       # one deed: eight sides and from above, 14 moments, on one sheet .lab/sheets/<hero>/m_LeapAttack.jpg. Ten seconds
 bash tools/motion/lab/filmall.sh <hero> k_                              # every deed; three minutes; run it twice, a timeout leaves gaps
 bash tools/motion/lab/gaits.sh <hero>                                   # stand, walk, run, armed and at peace
 node tools/motion/lab/eye.cjs <hero> .lab/e.jpg "swing5@.49@0,1.5,3" "swing5@.59@0,1.5,3"      # before above, after below, at one very second, large. Needs the player below. Skills: k19@.79 (their number)
@@ -314,7 +360,7 @@ Run it as a background task so that it stays, and tell me the address.
 
 Weapon master, human physiologist, creature animator, technical art lead (and with a new or changed body the character artist): `.claude/agents/`. Same person for several heroes at once saves compute; the Rogue alone. They see pictures, not intentions, and are told to be strict.
 
-A good order to them: the sheets by name; all sixteen sides; "front first, large"; my notes word for word if the hero has any; what is known and accepted; "a must is what I would send back"; every fault as `[must|should] row | deed @ second: what is wrong -> how many degrees, centimetres or seconds`; mark and APPROVE or REJECT; file `docs/critics/ual_overhaul/round<N>/<hero>_<critic>.md`; report in 120 words. **Do not change files while they look.**
+A good order to them: the sheets by name; all eight sides and from above; "front first, large"; my notes word for word if the hero has any; what is known and accepted; "a must is what I would send back"; every fault as `[must|should] row | deed @ second: what is wrong -> how many degrees, centimetres or seconds`; mark and APPROVE or REJECT; file `docs/critics/ual_overhaul/round<N>/<hero>_<critic>.md`; report in 120 words. **Do not change files while they look.**
 
 8.0 or more, APPROVE, no must: from all five. After the cure go back to the **same** critics ("second look, only what is new"): cheaper, and they know what they meant. The next round is number 14. The Barbarian's round 13 is worth reading before you build anything with a blade: it has what tests do not see.
 
@@ -407,6 +453,8 @@ Built, unjudged. swing4 left arm 13 degrees too far across at .62; whips in Danc
 Built, unjudged, the weakest of the seven. Red: section 3. Weakest to look at: Sunfall Dragon Dive (the shield goes through her in the somersault), swing3, swing6; channel is almost a still. **Most of her right arm outside the seven blows is set by hand: that is against rule 1.** Lay the clip under it again, deed by deed. Lines for `docs/CREDITS.md`: ACCAD, CC BY 3.0: taunt-1, taunt-2, victory-1, victory-2, idle-fighting-stance, idle-fighting-stance-bounce, walk-and-bow; 100STYLE, CC BY 4.0: idle-arms-folded.
 
 ### Not begun, in this order
+
+**The next five, by the owner's word of 1 January 2027, after Lancer, Dragoon, Rogue, Dragon Knight and Death Knight: Wizard, Gunner, Ninja, Slime Lord, Bard.** They come before everybody else in the table below.
 | Hero | Body and bearing | Weapon | Mind above all |
 |---|---|---|---|
 | **Ninja**, 1.78 | upright, side on, silent; blur, then stillness; no bob | katana, scabbard on the back, nunchaku | hood has 51 bones in one suit (`ninja_shadow`: scarf); katana with edge and hand under the guard; draws from the back |
@@ -435,4 +483,4 @@ Casters live from hands, breast and head: eleven skills with "weapon held uprigh
 
 ## 17. Never
 
-Never judge from fewer than sixteen sides. Never pose where a clip would do. Never call something finished that a critic has rejected or that you have not seen. Never hide a red test. Never spend a credit without my yes. Never commit my archives, my three files, a key. Never push to `main`. Never touch an approved hero in passing. Never write "II".
+Never judge from fewer than eight sides and one from above. Never pose where a clip would do. Never call something finished that a critic has rejected or that you have not seen. Never hide a red test. Never spend a credit without my yes. Never commit my archives, my three files, a key. Never push to `main`. Never touch an approved hero in passing. Never write "II".

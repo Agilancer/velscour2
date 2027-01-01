@@ -2,6 +2,13 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## The Lancer, made anew (1 January 2027)
+
+Every move of his is cut from the owner's clips, and five critics passed him ([round 15](critics/ual_overhaul/round15), physiologist and technical lead in [round 14](critics/ual_overhaul/round14)): 8.2, 8.1, 8.2, 8.0, 8.0. His first suit lost its blue mail and the threads at the hem; under the skirt there are a closed seat and full thighs; the hands are round fists. Shared code: whoever puts a weapon on his back keeps the slant of the haft in his fist (`arms.js`), and a skirt can be let lie towards the feet of the dead (`laid` in `rig.js`).
+
+- Tested in a clean copy of `main` with him in it: `syntax`, `style`, `v2ship`, `whole`, `shiver`, `hafts`, `wrists`, `inside`, `poses`, `feet`, `home`, `human`, `hops`, `door`, `upright`, `covered`, `surge`, `edges`, `bites`, `pieces`, `afloat`, `pack`, `looks`, the armoury, and 20 s of play. For the other nineteen they read as before.
+- **Red, and left:** `flesh` 1 (Valiant Leap, one picture), `flinch` 1 (hurt2), `landed` 1 (Lance Charge). `unique.mjs --all` still fails through the heroes on the plain base: 59,040 pairs, 66,411 before; none of them is his. `stowed.mjs` stops at the poacher's arrow, on `main` too; for the Lancer alone it is well.
+
 ## What a blow leaves behind (1 January 2027)
 
 One ordinary skill in every book, all twenty signatures and all twenty great strokes. The [forty signs](look/great_strokes.jpg) and [thirty techniques](research/strike.md) are a way into the work. The attack, its sound, its damage and the timing of the hero stay in their own books. Missile trails elsewhere benefit from the change to how movement is sampled.

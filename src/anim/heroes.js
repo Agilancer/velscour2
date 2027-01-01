@@ -32,7 +32,7 @@ const struck = (C, left) => { for (const n in C) if (/^hurt(\d?|[BLR])$/.test(n)
 
 const make = (k, [style, fit = {}]) => {
   const H = HOLDS[style], own = OWN[k], hangs = { ...(MOUNTS[k] && { mounts: MOUNTS[k] }), ...fit.hangs }, B = own ? null : base(k, style, MOUNTS[k]), W = own || B, S = STANDS[k];
-  return { style, tall: 1, left: H.left, weapon: GRIP, grip1: W.grip1 ?? fit.grip1, grip2: W.grip2 ?? fit.grip2 ?? H.grip2, straps: fit.straps, chains: fit.chains || SKIRT, extra: FING, ...(W.elbow && { elbow: W.elbow }), plain: !own,
+  return { style, tall: 1, left: H.left, weapon: GRIP, grip1: W.grip1 ?? fit.grip1, grip2: W.grip2 ?? fit.grip2 ?? H.grip2, straps: fit.straps, charm: fit.charm, chains: fit.chains || SKIRT, extra: FING, ...(W.elbow && { elbow: W.elbow }), plain: !own,
     tempo: W.tempo || 1, soft: W.soft, poise: W.poise, stand: S?.armed, stance: W.stance, runPose: W.runPose || {}, gait: { ...GAIT, ...W.gait }, clips: struck({ ...W.clips }, H.left), skills: W.skills, kinds: W.kinds, signs: W.signs,
     peace: { ...hangs, ...W.peace, gait: { ...W.peace?.gait }, stand: S?.peace }, moves: { ...EVERY, ...W.moves, track: { ...EVERY.track, ...W.moves?.track }, gaze: { ...EVERY.gaze, ...W.moves?.gaze } } };
 };

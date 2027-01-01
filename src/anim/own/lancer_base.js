@@ -63,9 +63,9 @@ const frame = (p, b, y, z, w, inn) => {
   const k = BONE[b] * 4, x = unit(cross(y, z)), t = inn ? z : cross(x, y); let q = inn ? spun(x, cross(z, x), z) : spun(x, y, t); if (inn) { qMul(Q, 24, Float64Array.from(q), 0, IN, 0); q = [Q[24], Q[25], Q[26], Q[27]]; }
   const g = q.reduce((s, v, i) => s + v * p[k + i], 0) < 0 ? -1 : 1; let l = 0; for (let i = 0; i < 4; i++) { p[k + i] += (q[i] * g - p[k + i]) * w; l += p[k + i] ** 2; } l = Math.sqrt(l) || 1; for (let i = 0; i < 4; i++) p[k + i] /= l;
 };
-/** The law itself, on bare directions: upper arm u, forearm f, shaft d -> upper arm, forearm. */
+/** The law itself, on bare directions: upper arm u, forearm f, shaft d -> upper arm, forearm. hang under 0: a stroke from over the shoulder, where the forearm stands UNDER the fist as it was recorded; only what a closed fist allows is kept. */
 export const law = (u, f, d, hang = HANG, high = HIGH) => {
-  const v = unit([u[0], Math.min(u[1], high), u[2]]), c = Math.max(-.08, dot(f, d)), low = unit([0, -1, .45].map((x, i, o) => x - d[i] * dot(o, d))), q = f.map((x, i) => x - d[i] * dot(f, d)), miss = Math.max(0, Math.max(hang, c * 1.03) - dot(q, low)), g = unit(q.map((x, i) => x + low[i] * miss + d[i] * c));
+  const v = unit([u[0], Math.min(u[1], high), u[2]]), c = Math.max(-.08, dot(f, d)), low = unit([0, -1, .45].map((x, i, o) => x - d[i] * dot(o, d))), q = f.map((x, i) => x - d[i] * dot(f, d)), miss = hang < 0 ? 0 : Math.max(0, Math.max(hang, c * 1.03) - dot(q, low)), g = unit(q.map((x, i) => x + low[i] * miss + d[i] * c));
   const ang = between(g, d) / DEG, ok = Math.max(FIST[0], Math.min(FIST[1], ang)), n = unit(cross(g, d)), cs = Math.cos((ang - ok) * DEG), sn = Math.sin((ang - ok) * DEG), nxg = cross(n, g); return [v, g.map((x, i) => x * cs + nxg[i] * sn)];
 };
 /** What the search for a free way has found (lancer_free.js, written by a tool): a row of numbers `step` seconds apart, from one to the next softly. */

@@ -44,3 +44,28 @@ Works: of the five musts of round 14 three are cured and two are down to wishes.
 - **Checks run:** twins 0 pairs (nearest swing3 and Apocalyptic Runeblade, 15.9 cm), glide 0 of 58 with skills, whips, hops, landed, fallen 0; home, surge, limp, stance, feet, weight, upright, folded, arrives, pace, ankles and struck pass. Not clean: jerk 1 of 68 (hurtR), faces 1 frozen (Sindragosa's Fury), sense 14 of 56 in doubt. `weight` passes Rune Strike; it does not ask where the feet are.
 - **Taken from the order, not run by me:** human 0 of 73, elbows, flesh and inside 0, wrists 1, bites 1, clash 16, covered 5.
 - **Not looked at:** moving film, clay and grip sheets, other suits than the first, walking and running sideways. Edges were measured anew after most sheets were filmed; a small roll of the blade may differ.
+
+## Second look
+
+### death_knight: 8.0 APPROVE
+
+Works: the must is cured. Rune Strike now stands on both boots, and nothing else in what was filmed anew is bad enough to keep him back. It is a narrow pass: only two points were worked on, and the other shoulds above stand as written.
+
+| Point | State | What the sheets and the numbers show |
+|---|---|---|
+| 1 must: Rune Strike leans on air | **cured** | Left boot before him throughout, a short step @ .40 to .50 (from 26 to 9 cm ahead), flat again by .52. By my own reckoning the weight is over the soles from .53 to the end; only while that boot is up (.40 to .47) is it outside, and that is a step |
+| 8 should: Runic Shield, a plank | **half** | Hips back, a brace that can be read. From .67 to 1.03 the front boot is still behind the breast; the weight is at most some 8 cm ahead of the toes, near 1.0. Good enough; a front boot 10 to 15 cm further forward would finish it |
+
+**What is new, all of it should:**
+
+1. [should] rows 1, 3, 7 | **Rune Strike, the new way of the blade**: the cure took some of the weight out of the blow. The hips no longer go forward at all (they stay within 2 cm from .27 to 1.10; before, 10 cm forward), and they rise to 107 cm at the hit. The point passes the foe 153 cm high, at the throat, where it was 129 -> hips 6 to 8 cm forward and 5 down between .30 and .45, over the left boot; point 15 to 20 cm lower at .42.
+2. [should] rows 1, 3, 8 | **Rune Strike** @ .70 to 1.05: the slab stands upright before him for a third of a second, as in swing5 -> let it run on out to his right until .75, then straight home.
+3. [should] rows 3, 7 | **the skull at his hip does not hang**: it is fixed to the hips and tilts with them, so in Runic Shield @ .43 to .95 it sticks out level behind him like a tail -> let it hang plumb from the belt, and swing 10 to 15 degrees late.
+4. [should] rows 3, 7, 9 | **both deaths, the skull**: it comes off the belt and ends apart from him, in die beyond his head, upright on its edge, in die2 beside his right thigh. In die it is down by 1.01, before he is -> keep it on the belt, lying on the floor beside the hip; or let it fall later and come to rest on its side. (I did not note this in the first look and cannot say whether it is new.)
+
+**Dancing Rune Weapon:** I see it as the coordinator does. He goes over on one leg from .56 and the other boot is there to catch him by .95: a stride, no fault.
+
+**The rest of what was filmed anew:** standing, walking and running at peace are quiet, level and free of the hands; the skull keeps clear of both arms. Both deaths fall as before, and the skirt lies towards the feet.
+
+**What this rests on:** the seven new sheets opened whole, all nine views, and crops of Rune Strike, Runic Shield, die and die2; Dancing Rune Weapon, Blood Strike and swing5 as crops of the older films. Measured again: the ways of point, hands, hips and boots. Run again with skills: twins 0 pairs, arrives 0, hops 0, whips 0, landed 0; jerk still 1 of 68 (hurtR); bites names only the great stroke, which goes into the ground.
+**Not looked at:** the other 68 sheets (not filmed anew, the skull there still in its old place), moving film, clay and grip sheets, other suits. Not run again: human, wrists, flesh, inside, clash, covered.

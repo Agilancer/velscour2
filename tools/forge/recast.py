@@ -23,10 +23,10 @@ CAST = {'carrion_witch': {'boots': {'ossuary': 'ravenmantle', 'gravelace': 'plag
         'arcane_sorcerer': {'skirt': {'eleventhhour': 'crimsoncourt'}, 'boots': {'ninemoons': 'planetarium', 'eleventhhour': 'crimsoncourt', 'stargazer': 'starcrescent', 'monocle': 'planetarium'}, 'gloves': {'planetarium': 'orrerykeeper', 'stargazer': 'crimsoncourt'}, 'sleeves': ('stargazer', 'monocle', 'violetshard')},
         'bard': {'legs': {'stringwing': 'pipeorgan'}, 'skirt': {'scorebearer': 'pipeorgan', 'twomasks': 'pipeorgan'}, 'round': .02, 'boots': {'scorebearer': 'pipeorgan', 'foolscap': 'pipeorgan', 'twomasks': 'pipeorgan', 'stringwing': 'pipeorgan', 'grandfan': 'pipeorgan', 'ruffmaster': 'pipeorgan'}, 'gloves': {'ruffmaster': 'twomasks', 'stringwing': 'tragedian', 'scorebearer': 'violoncello', 'grandfan': 'twomasks'}, 'sleeves': ('foolscap', 'ruffmaster', 'twomasks', 'scorebearer', 'pipeorgan', 'violoncello', 'stringwing')},
         'slime_lord': {'boots': {'specimen': 'overflow', 'rustbucket': 'deepdiver', 'tidecrown': 'overflow', 'bellglass': 'deepdiver'}, 'gloves': {'bellglass': 'runaway'}, 'sleeves': ('deadmanscoat', 'rustbucket', 'deepdiver', 'specimen', 'reefking', 'tidecrown')},
-        'boomerang_knight': {'skirt': {'dustdevil': 'tealstorm'}, 'boots': {'peregrine': 'whitefeather', 'windmill': 'whitefeather', 'dustdevil': 'whitefeather'}, 'gloves': {'mooncrescent': 'dustdevil', 'swallowtail': 'falconer', 'peregrine': 'whitefeather'}, 'sleeves': ('courier', 'whitefeather', 'peregrine', 'tealstorm', 'swallowtail', 'mooncrescent')},
+        'boomerang_knight': {'skirt': {'dustdevil': 'tealstorm'}, 'boots': {'swallowtail': 'whitefeather', 'peregrine': 'whitefeather', 'windmill': 'whitefeather', 'dustdevil': 'whitefeather'}, 'gloves': {'mooncrescent': 'dustdevil', 'swallowtail': 'falconer', 'peregrine': 'whitefeather'}, 'sleeves': ('courier', 'whitefeather', 'peregrine', 'tealstorm', 'swallowtail', 'mooncrescent')},
         'lancer': {'boots': {'lasttourney': 'rosewindow', 'lastbastion': 'rosewindow', 'siegetower': 'cathedralwall'}, 'gloves': {}, 'sleeves': ('fallengate', 'whitegate', 'siegetower', 'portcullis', 'cathedralwall', 'lastbastion', 'rosewindow')},
         'dragon_knight': {'boots': {'caldera': 'wyrmpriest', 'dragonqueen': 'wyrmpriest', 'emberscale': 'wyrmpriest', 'whitewyrm': 'wyrmpriest', 'jadewyrm': 'wyrmpriest', 'furnaceheart': 'wyrmpriest'}, 'gloves': {}, 'sleeves': ()},
-        'gunner': {'skirt': {'bellowspack': 'blackcartridge'}, 'round': .02, 'boots': {'skyrockets': 'whitepowder', 'brimstone': 'whitepowder', 'blackcartridge': 'whitepowder', 'brassboiler': 'redbattery', 'broadside': 'whitepowder', 'bellowspack': 'redbattery'}, 'gloves': {}, 'sleeves': ('bellowspack', 'skyrockets', 'brimstone', 'blackcartridge', 'broadside', 'brassboiler', 'redbattery')},
+        'gunner': {'skirt': {'bellowspack': 'blackcartridge'}, 'round': .02, 'boots': {'skyrockets': 'whitepowder', 'brimstone': 'whitepowder', 'blackcartridge': 'whitepowder', 'brassboiler': 'whitepowder', 'broadside': 'whitepowder', 'bellowspack': 'whitepowder', 'redbattery': 'whitepowder'}, 'gloves': {}, 'sleeves': ('bellowspack', 'skyrockets', 'brimstone', 'blackcartridge', 'broadside', 'brassboiler', 'redbattery')},
         'monk': {'skirt': {'cloudstep': 'goldenlotus'}, 'boots': {'shrinegate': 'temple', 'goldenlotus': 'temple', 'pinegarden': 'cloudstep'}, 'gloves': {'jadeshroud': 'rainhat', 'goldenlotus': 'mendicant', 'shrinegate': 'temple', 'sunscroll': 'rainhat', 'cloudstep': 'mendicant', 'pinegarden': 'temple'}, 'sleeves': ('rainhat', 'temple', 'sunscroll', 'pinegarden', 'shrinegate', 'cloudstep', 'jadeshroud', 'goldenlotus')},
         'rogue': {'boots': {'hundredknives': 'tealshade', 'rustfang': 'nightblade', 'ratcatcher': 'violetvenom', 'bladewing': 'tealshade', 'ashcoat': 'nightblade'}, 'gloves': {'ashcoat': 'nightblade', 'violetvenom': 'rustfang', 'magpie': 'hundredknives'}, 'sleeves': ('ratcatcher', 'ashcoat', 'tealshade', 'magpie', 'rustfang', 'violetvenom')},
         'ninja': {'boots': {'stagbeetle': 'crescent', 'ironthread': 'mossghost', 'blackparasol': 'oni', 'hornedmoon': 'crescent'}, 'gloves': {'crescent': 'ironthread', 'blackparasol': 'oni'}, 'sleeves': ('blackparasol', 'crescent', 'mossghost', 'stagbeetle', 'hornedmoon', 'oni')},
@@ -45,21 +45,23 @@ PAIR = {'wizard_compassrose': 'L', 'necromancer_vertebral': 'R', 'barbarian_whit
 # what hangs by itself, and what sticks out of a piece: x, y, z from and to. 'i': objects whose middle lies there; 'f': every triangle that lies there
 OFF = {'ranger_orchid': [('shoulders', 'i', (-.6, .6, 1.47, 1.9, -.6, .6)), ('shoulders', 'f', (.33, .9, 1.27, 2, -.9, .4)), ('shoulders', 'f', (-.9, -.33, 1.27, 2, -.9, .4))],
        'dragoon_heavenfall': [('legs', 'i', (.20, .6, 0, .42, -.5, .10)), ('legs', 'i', (-.6, -.20, 0, .42, -.5, .10))], 'slime_lord_overflow': [('chest', 'i', (-.5, -.15, 1.44, 2, -.5, -.12)), ('chest', 'i', (.15, .5, 1.44, 2, -.5, -.12))],
-       'dragoon_whitecrane': [('helm', 'i', (-.3, -.05, 1.5, 1.72, -.3, -.07))], 'necromancer_borrowedhands': [('chest', 'f', (.20, .9, 0, 1.42, -.9, .02)), ('chest', 'f', (-.9, -.20, 0, 1.42, -.9, .02))], 'totem_master_moonfeather': [('legs', 'f', (.27, .9, 0, 1.3, -.9, .9)), ('legs', 'f', (-.9, -.27, 0, 1.3, -.9, .9))], 'totem_master_stormantler': [('legs', 'f', (.26, .9, 0, 1.3, -.9, .9)), ('legs', 'f', (-.9, -.27, 0, 1.3, -.9, .9))],
+       'dragoon_whitecrane': [('helm', 'i', (-.3, -.05, 1.5, 1.72, -.3, -.07))], 'necromancer_borrowedhands': [('chest', 'f', (.20, .9, 0, 1.42, -.9, .02)), ('chest', 'f', (-.9, -.20, 0, 1.42, -.9, .02))], 'totem_master_moonfeather': [('legs', 'f', (.27, .9, 0, 1.3, -.9, .9)), ('legs', 'f', (-.9, -.27, 0, 1.3, -.9, .9))], 'totem_master_stormantler': [('legs', 'f', (-.085, .085, 0, .47, .05, .9)), ('legs', 'f', (.26, .9, 0, 1.3, -.9, .9)), ('legs', 'f', (-.9, -.27, 0, 1.3, -.9, .9))],
        'rogue_ashcoat': [('legs', 'f', (-.10, .10, 0, .60, -.9, -.02))], 'death_knight_mortsafe': [('legs', 'i', (.22, .6, .2, .55, -.2, .03)), ('legs', 'i', (-.6, -.22, .2, .55, -.2, .03)), ('legs', 'i', (-.13, .145, .28, .5, -.02, .12))],
        'carrion_witch_mothqueen': [('legs', 'f', (-.17, .17, 0, .44, -.25, .14))], 'bard_scorebearer': [('chest', 'f', (.37, .9, .80, 1.22, -.45, .2)), ('chest', 'f', (-.9, -.37, .80, 1.22, -.45, .2))], 'bard_foolscap': [('legs', 'f', (-.9, .9, 0, .37, -.9, .9))],
-       'boomerang_knight_whitefeather': [('legs', 'f', (-.30, .30, 0, .53, -.06, .12))], 'gunner_blackcartridge': [('legs', 'f', (-.9, .9, 0, .44, -.9, .9))], 'gunner_redbattery': [('legs', 'f', (-.9, .9, 0, .37, -.9, .9))], 'vampire_sacredheart': [('legs', 'f', (.14, .9, 0, .33, -.9, .9))], 'vampire_nightveil': [('legs', 'f', (.14, .9, 0, .33, -.9, .9))],
+       'boomerang_knight_whitefeather': [('legs', 'f', (-.30, .30, 0, .53, -.06, .12))], 'gunner_blackcartridge': [('legs', 'f', (-.9, .9, 0, .44, -.9, .9))], 'gunner_redbattery': [('legs', 'f', (-.9, .9, 0, .37, -.9, .9))], 'vampire_sacredheart': [('legs', 'f', (.14, .9, 0, .33, -.9, .9))],
        'totem_master_maskbearer': [('legs', 'f', (-.9, .9, 0, .43, -.9, .9))], 'lancer_lastbastion': [('legs', 'i', (-.40, -.10, .2, .6, -.3, -.06))],
        'gunner_skyrockets': [('legs', 'f', (-.9, .9, 0, .42, -.9, .9))], 'death_knight_hourglass': [('legs', 'f', (-.9, .9, 0, .40, -.9, .9))], 'arcane_sorcerer_monocle': [('legs', 'f', (-.15, .15, 0, .62, .06, .178)), ('legs', 'i', (-.03, .13, .25, .62, .07, .165))], 'vampire_batlord': [('legs', 'i', (-.33, -.19, .28, .62, -.13, .04))],          # torn tips of a hem that show between the legs at every stride
        'paladin_blacksun': [('boots', 'i', (-.13, .13, .10, .62, -.5, .5))], 'necromancer_waxseal': [('legs', 'i', (-.10, .10, .08, .50, -.5, .5)), ('legs', 'f', (-.20, .20, 0, .28, -.6, -.28))], 'carrion_witch_silkwidow': [('chest', 'f', (.03, .9, 0, 1.13, -.9, .9)), ('chest', 'f', (-.9, -.21, 0, 1.18, -.9, .9)), ('chest', 'f', (-.9, .9, 0, 1.06, -.13, .9))], 'carrion_witch_plaguebell': [('chest', 'i', (-.27, -.10, .1, .66, -.5, .5))],
        'barbarian_whalejaw': [('helm', 'f', (-.3, .3, 1.3, 1.74, -.6, -.06))], 'wizard_lightningrod': [('legs', 'i', (.17, .7, .70, 1.3, -.5, .5))], 'death_knight_nightvigil': [('chest', 'f', (.185, .9, 0, 1.30, -.9, .0)), ('chest', 'f', (-.9, -.185, 0, 1.30, -.9, .0))],
        'arcane_sorcerer_ninemoons': [('chest', 'i', (-.05, .05, .9, 1.17, .165, .5))],
+       'dragon_knight_whitewyrm': [('legs', 'f', (-.14, .14, 0, .46, -.03, .9))], 'necromancer_canopic': [('legs', 'i', (-.10, .12, .40, .60, .17, .25)), ('legs', 'f', (-.03, .06, 0, .51, .15, .25))],          # the tip of a banner that hung under a slit
+       'ninja_stagbeetle': [('legs', 'i', (-.37, -.26, .37, .60, -.03, .08))], 'vampire_nightveil': [('legs', 'f', (.14, .9, 0, .33, -.9, .9)), ('boots', 'i', (.19, .34, .18, .60, -.10, .09)), ('boots', 'i', (-.28, -.19, .25, .60, -.07, .08))],
        'dragoon_stormkite': [('shoulders', 'i', (-.26, -.13, 1.56, 1.67, -.3, -.09))]}
 SHIFT = {'arcane_sorcerer_eleventhhour': [('chest', (-.115, .115, 1.33, 1.56, .185, .5), (0, 0, .025))], 'necromancer_canopic': [('shoulders', (.30, .38, 1.69, 1.76, .10, .2), (-.014, 0, -.03)), ('shoulders', (-.38, -.30, 1.69, 1.76, .10, .2), (.014, 0, -.03))],
          'vampire_batlord': [('chest', (-.5, .5, 1.05, 1.47, -.5, -.145), (0, 0, .055))]}          # what sank into its neighbour, or stood off: everything in the box, by so much
 LENT = {'rogue_nightblade': [('boots', (-.24, -.10, .38, .55, -.1, .02))]}          # what a first suit keeps and does not lend: a spike on one shin
 HALF = {'carrion_witch_gravelace': 'R'}          # the back of a helmet: its good half on both sides
-SHELL = {'carrion_witch_ossuary'}          # shoulders that are shells, open behind: closed by their own front
+SHELL = set()          # shoulders that are shells, open behind: closed by their own front
 WHOLE = {'lancer_lasttourney': ('shoulders', (.37, .9, 1.39, 1.76, -.2, .32))}          # a thing that was cut through: all of it in this box belongs to this piece
 CUISSE = {'gunner_redbattery': .118, 'death_knight_oldcolours': .098}          # legs one looked through, or that were painted black like holes: a cloth round each thigh, so wide
 HOOPS = {'death_knight_mortsafe'}          # iron rings round a skirt: they stand on the hips as a cage does
@@ -71,6 +73,10 @@ BOX = {'bard_foolscap': (-.60, -.12, -.15)}          # a box on the back that ha
 # zones.py finds hair by the colour of the crown of the head; these are painted like the suit. Told by their shape: braids are objects of their own and go, locks grown to the back are pressed flat, and so are those that hang out of a helmet.
 BRAIDS = {'totem_master_riverbark', 'totem_master_hivefather', 'ranger_rotgarden'}          # one sculpture, three paints
 LOCKS = {'totem_master_riverbark', 'totem_master_hivefather', 'totem_master_standingstone'}          # the same for helmets
+# a mask with hair sculpted on behind it: the hair is pressed onto the skull. Centre (height over the neck, z), half width, height over the centre, depth behind it, before which z it is hair, above which height, how much of the relief stays
+SKULL = {'necromancer_indexer': (.19, .0, .094, .122, .118, .07, .135, .06), 'necromancer_vertebral': (.19, .01, .092, .118, .100, .085, .10, .35), 'totem_master_maskbearer': (.19, .01, .094, .112, .112, .06, .10, .06), 'totem_master_spiritwing': (.19, .01, .096, .115, .105, .07, .12, .10),
+         'dragon_knight_furnaceheart': (.19, -.055, .088, .11, .105, .0, .08, .06), 'dragon_knight_wyrmpriest': (.19, .01, .096, .118, .104, .07, .10, .42)}
+DOME = {'barbarian_icebreaker': (.19, .03, .088, .125, .105, .05, .07), 'barbarian_brokenchains': (.19, .03, .094, .128, .118, .05, .10)}          # where a tail was taken off: a whole dome under what is left
 MANE = {'barbarian_brokenchains': 'own', 'barbarian_icebreaker': 'grown'}          # a horse's tail down the back of a helmet: an object of its own, or one skin with it
 AXIS = {'legs': (('thigh', 'shin'),), 'boots': (('shin', 'foot'),), 'gloves': (('fore', 'hand'),)}
 
@@ -225,8 +231,11 @@ def halved(s, l, good):
 
 
 def shelled(s, l):
-    F = l['shoulders']; c = s.V[F].mean(1); z = np.percentile(c[:, 2], 12); G = F[c[:, 2] > z]; u, inv = np.unique(G, return_inverse=True); P = s.V[u].copy(); P[:, 2] = z - .75 * (P[:, 2] - z);          # the plate lies before the arm only: the same plate again behind it
-    base = add(s, P, s.A['NORMAL'][u] * (1., 1, -1), s.A['TEXCOORD_0'][u], s.A['JOINTS_0'][u], s.A['WEIGHTS_0'][u], s.A['_AO'][u] if '_AO' in s.A else 210); l['shoulders'] = np.concatenate([F, inv.reshape(-1, 3)[:, ::-1] + base])
+    """A plate that lies before the arm only: the same plate again behind it, turned over along its own rim, so that it is closed all round."""
+    F = l['shoulders']; c = s.V[F].mean(1); far = np.where(c[:, 0] > 0, *[hale.along(c, s.at['arm' + q], s.at['fore' + q])[0] for q in 'LR']); G = F[far > .075 * s.s]; u, inv = np.unique(G, return_inverse=True); P = s.V[u].copy(); new = P.copy()
+    for m in (P[:, 0] > 0, P[:, 0] <= 0):
+        y, z = P[m, 1], P[m, 2]; g = np.linspace(y.min(), y.max(), 9); rim = np.array([np.percentile(z[np.abs(y - a) < (g[1] - g[0]) * 1.2], 6) for a in g]); rim = np.convolve(np.r_[rim[0], rim, rim[-1]], [.25, .5, .25], 'valid'); w = np.interp(y, g, rim); new[m, 2] = w - .8 * np.maximum(z - w, 0)
+    base = add(s, new, s.A['NORMAL'][u] * (1., 1, -1), s.A['TEXCOORD_0'][u], s.A['JOINTS_0'][u], s.A['WEIGHTS_0'][u], s.A['_AO'][u] if '_AO' in s.A else 210); l['shoulders'] = np.concatenate([F, inv.reshape(-1, 3)[:, ::-1] + base])
 
 
 def pair(s, l, good):
@@ -319,6 +328,32 @@ def maned(s, lists, how, px):
         if len(u): n = s.A['NORMAL'][u].astype(float); D = V[u] - O; a = np.arctan2(D[:, 0], D[:, 2]) * .1; F = np.concatenate([F[~bare], inv.reshape(-1, 3) + add(s, V[u], n, cloth(ch[0], ch[1], px, a, D[:, 1]), s.A['JOINTS_0'][u], s.A['WEIGHTS_0'][u], s.A['_AO'][u] if '_AO' in s.A else 210)])
         l['helm'] = np.concatenate([F, new])
     return f'{M[0].sum()} triangles of a tail off the helmet, {len(new)} close it'
+
+
+def domed(s, lists, at, px, ch=None):
+    """A smooth back of the head under the helmet, in its own metal."""
+    yc, zc, rx, ry, rz, zf, y0 = at[:7]; o, S = s.at['neck'], s.s; F = lists[0]['helm']; old = np.minimum(F, s.n0 - 1)
+    if ch is None:
+        uv = s.A['TEXCOORD_0'].astype(float)[old]; e, f = uv[:, 1] - uv[:, 0], uv[:, 2] - uv[:, 0]; size = np.abs(e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0]); c = s.col[old].mean(1); near = np.abs(s.col[old] - np.median(c, 0)).max((1, 2)); k = np.argmax(size * (near < .09)); ch = uv[k].mean(0), .25 * np.sqrt(size[k])
+    lames = np.linspace(-.95, 1.25, 7); rows = np.r_[np.stack([lames[:-1], lames[1:] - .012], 1).ravel(), 1.25, np.pi / 2]; out = np.r_[np.tile([1.045, 1.], 6), 1.02, 1.02]          # plates that lie over each other like tiles, each one wider at its lower edge
+    th, ph = np.meshgrid(np.r_[np.linspace(-np.pi, -2.9, 3)[:-1], np.linspace(-2.9, 2.9, 25), np.linspace(2.9, np.pi, 3)[1:]], rows); D = np.stack([np.sin(th) * np.cos(ph), np.sin(ph), np.cos(th) * np.cos(ph)], -1); P = D * (rx, ry, rz) * (out[:, None, None] + .05 * np.exp(-((np.pi - np.abs(th)) / .13) ** 2)[..., None]) + (0, yc, zc); N = D / (rx, ry, rz); N /= np.linalg.norm(N, axis=-1, keepdims=True); a, b = th.shape
+    q = np.array([(i * b + j, i * b + j + 1, (i + 1) * b + j + 1, (i + 1) * b + j) for i in range(a - 1) for j in range(b - 1)]); T = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]); flat = P.reshape(-1, 3); c = flat[T].mean(1); T = T[(c[:, 2] < zf) & (c[:, 1] > y0)]; u, T = np.unique(T, return_inverse=True); T = T.reshape(-1, 3); X = flat[u] * S + o; n = N.reshape(-1, 3)[u]; n = n / np.linalg.norm(n, axis=1, keepdims=True)
+    v = np.unique(F); v = v[v < s.n0]; h = cKDTree(s.V[v]).query(X)[1]; base = add(s, X, n * 127, cloth(ch[0], ch[1], px, th.reshape(-1)[u] * .1, flat[u][:, 1]), s.A['JOINTS_0'][v[h]], s.A['WEIGHTS_0'][v[h]], 210)
+    for l in lists: l['helm'] = np.concatenate([l['helm'], T + base])
+    return len(T)
+
+
+def capped(s, lists, at, px):
+    """A helmet whose hair lies on the skull as a cap: what stood off is drawn in, and a smooth dome under it closes what one could look through."""
+    yc, zc, rx, ry, rz, zf, y0, keep = at; o, S = s.at['neck'], s.s; base = len(s.new['POSITION'])
+    def fn(P):
+        d = (P - o) / S - (0, yc, zc); k = np.linalg.norm(d / np.where((d[:, 2] > 0)[:, None], (rx, ry, max(rz, zf - zc + .05)), (rx, ry, rz)), axis=1); soft = np.clip((zf - d[:, 2] - zc) / .03, 0, 1) * np.clip((d[:, 1] + yc - y0) / .02, 0, 1); f = (1 + keep * (k - 1)) / np.maximum(k, 1e-6); f = np.where(k > 1, 1 + soft * (f - 1), 1.); return o + S * (d * f[:, None] + (0, yc, zc))
+    moved(s, lists, 'helm', fn)
+    if keep < .15:
+        for j in range(base, len(s.new['POSITION'])):
+            v = (np.array(s.new['POSITION'][j]) - o) / S - (0, yc, zc); v = v / np.array((rx, ry, rz)) ** 2; s.new['NORMAL'][j] = np.round(v / np.linalg.norm(v) * 127); u = np.cross((0, 1, 0), v); s.new['TANGENT'][j] = np.r_[np.round(u / max(np.linalg.norm(u), 1e-9) * 127), 127.]
+    ch = zones.alike(s, np.median(s.col[np.minimum(lists[0]['helm'], s.n0 - 1)].reshape(-1, 3), 0), ('helm',)); n = len(s.new['POSITION']) - base; m = domed(s, lists, (yc, zc, rx * .945, ry * .945, rz * .945, zf - .03, y0), px, ch) if s.me != 'spiritwing' else 0          # his own back is whole
+    return f'{n} points of hair pressed to the skull, {m} triangles under it'
 
 
 def four4(W): i = np.argsort(-W, 1)[:, :4]; X = np.zeros_like(W); np.put_along_axis(X, i, np.take_along_axis(W, i, 1), 1); return X / np.maximum(X.sum(1, keepdims=True), 1e-9)
@@ -444,6 +479,21 @@ def backed(s, near):
     if (~up).any(): s.W[v[~up]] += chain(s, s.V[v[~up]]) * w[~up, None]
 
 
+def sound(s, lists):
+    """No point of a helmet or a breastplate follows a bone it cannot belong to: a collar a foot, a belt an arm. backed() sees the old points only; those that were moved (moved(), hem, waist) kept what they had, and the stride drew them out to spikes."""
+    B = s.bn; S = s.s; N = len(s.V); at = s.at; k_ = lambda *q: [j for j, b in enumerate(B) if b in q or b[:-1] in q]; LEG = k_('thigh', 'shin', 'foot') + [j for j, b in enumerate(B) if b.startswith('sk') and b[2:3].isdigit() and b[3:] in ('b', 'c')]; ARM = k_('arm', 'fore', 'hand', 'fing', 'tip'); SK = [j for j, b in enumerate(B) if b.startswith('sk')]; n = 0
+    P = np.concatenate([s.V, np.array(s.new['POSITION']).reshape(-1, 3)]); W = np.zeros((len(P), len(B))); W[:N] = s.W / np.maximum(s.W.sum(1, keepdims=True), 1e-9)
+    if len(P) > N: J, w = np.array(s.new['JOINTS_0']).reshape(-1, 4).astype(int), np.array(s.new['WEIGHTS_0']).reshape(-1, 4).astype(float); full = np.maximum(w.sum(1), 1e-9); np.add.at(W, (np.repeat(np.arange(N, len(P)), 4), J.ravel()), (w / full[:, None]).ravel())
+    O = W.copy(); pts = lambda k: np.unique(np.concatenate([l[k].ravel() for l in lists]))
+    u = pts('helm'); bad = LEG + SK + ARM + k_('hips', 'spine'); w = W[np.ix_(u, bad)].sum(1); W[np.ix_(u, bad)] = 0; up = P[u, 1] > at['neck'][1]; W[u, np.where(up, B.index('head'), B.index('chest'))] += w
+    u = pts('chest'); y = P[u, 1]; w = W[np.ix_(u, LEG)].sum(1); W[np.ix_(u, LEG)] = 0; low = (y < at['hips'][1] - .10 * S) & (w > 1e-3); W[u[~low], np.where(y > (at['hips'][1] + at['chest'][1]) / 2, B.index('chest'), B.index('hips'))[~low]] += w[~low]
+    if low.any(): W[u[low]] += chain(s, P[u[low]]) * w[low, None]
+    m = (y < at['armL'][1] - .10 * S) | (P[u, 2] < at['armL'][2] - .13 * S); v = u[m]; W[v, B.index('chest')] += W[np.ix_(v, ARM)].sum(1); W[np.ix_(v, ARM)] = 0; v = u[y < at['neck'][1] - .03 * S]; W[v, B.index('chest')] += W[v, B.index('head')]; W[v, B.index('head')] = 0
+    did = np.abs(W - O).sum(1) > .01; old = np.where(did[:N])[0]; s.W[old] = W[old]
+    for v in np.where(did[N:])[0]: q = np.argsort(-W[N + v])[:4]; z = W[N + v][q]; s.new['JOINTS_0'][v] = q.astype(float); s.new['WEIGHTS_0'][v] = np.round(z / z.sum() * full[v]) if full[v] > 2 else z / z.sum() * full[v]
+    return int(did.sum())
+
+
 def waist(A):
     """How stout a class is at the belt, against a slim one."""
     w = []
@@ -492,6 +542,8 @@ def build(cls):
         if f'{cls}_{x}' in BRAIDS: did.append(shorn(s, (near, far)))
         if f'{cls}_{x}' in LOCKS: did.append(sleek(s, (near, far)))
         if f'{cls}_{x}' in MANE: did.append(maned(s, (near, far), MANE[f'{cls}_{x}'], px))
+        if f'{cls}_{x}' in DOME: did.append(f"{domed(s, (near, far), DOME[f'{cls}_{x}'], px)} triangles of dome")
+        if f'{cls}_{x}' in SKULL: did.append(capped(s, (near, far), SKULL[f'{cls}_{x}'], px))
         for k in ('boots', 'gloves', 'legs'):
             if x in R.get(k, {}): near[k], far[k] = borrow(s, A[R[k][x]], k, px); did.append(f'{k} from {R[k][x]}')
         if x in R.get('skirt', {}):                                                              # a skirt without a back gets a sister's
@@ -513,7 +565,7 @@ def build(cls):
             F = np.minimum(l['chest'], s.n0 - 1); l['chest'] = l['chest'][s.w('fore', 'hand', 'fing', 'tip')[F].max(1) < .25]
             for k, (b, c), w in (('gloves', ('fore', 'hand'), .115), ('shoulders', ('arm', 'fore'), .19)):
                 if k == 'gloves' and x in R['gloves'] or k == 'shoulders' and 'feathers' not in R: continue          # wings, cannons and crystals stand on a shoulder and stay
-                P = s.V[np.minimum(l[k], s.n0 - 1)].mean(1); D = np.where(P[:, 0] > 0, *[hale.along(P, s.at[b + q], s.at[c + q])[0] for q in 'LR']); l[k] = l[k][(D < w * s.s) | (s.w('hand', 'fing', 'tip')[np.minimum(l[k], s.n0 - 1)].mean(1) > .5)]
+                P = s.V[np.minimum(l[k], s.n0 - 1)].mean(1); D = np.where(P[:, 0] > 0, *[hale.along(P, s.at[b + q], s.at[c + q])[0] for q in 'LR']); l[k] = l[k][(D < w * s.s) | (s.w('hand', 'fing', 'tip')[np.minimum(l[k], s.n0 - 1)].mean(1) > .5) | (l[k] >= s.n0).any(1)]          # what was made here (a shell's other half) has no place of its own in the old list and stays
         if x in R.get('seat', ()): moved(s, (near, far), 'shoulders', lambda P: seated(s, P)); did.append('shells on the shoulder')
         moved(s, (near, far), 'chest', lambda P: hem(s, P))
         if f'{cls}_{x}' == 'vampire_batlord': s.X['cape'] = 1                                      # long hair goes under this one (outfit.js)
@@ -534,7 +586,7 @@ def build(cls):
         if f'{cls}_{x}' in CUISSE: t = cuisse(s, px, CUISSE[f'{cls}_{x}']); near['legs'] = np.concatenate([near['legs'], t]); far['legs'] = np.concatenate([far['legs'], t]); did.append('cloth round the thighs')
         if f'{cls}_{x}' in LINED: t = lining(s, near['legs'], px); near['legs'] = np.concatenate([near['legs'], t]); far['legs'] = np.concatenate([far['legs'], t]); did.append(f'lining {len(t)}')
         if x in R['sleeves']: t = sleeve(s, px); near['shoulders'] = np.concatenate([near['shoulders'], t]); far['shoulders'] = np.concatenate([far['shoulders'], t]); did.append('sleeves')
-        
+        if x != first: did.append(f'{sound(s, (near, far))} points tied to the bone they belong to')
         s.turned = getattr(s, 'turned', np.zeros(s.n0, bool)) | (np.abs(s.W / np.maximum(s.W.sum(1, keepdims=True), 1e-9) - s.W0 / np.maximum(s.W0.sum(1, keepdims=True), 1e-9)).sum(1) > .01)          # save() writes only the weights of points that are named here
         h = s.at['hips']; V = np.concatenate([s.V, np.array(s.new['POSITION']).reshape(-1, 3)]); ring = lambda P: np.median([np.hypot(p[0], p[2] - h[2]) for p in P if abs(p[1] - h[1] - .02 * s.s) < .04 * s.s] or [1.]); tie = ring(V[np.unique(near['legs'])]) / max(ring(s.V[np.unique(s.tri(s.X['cuts']['legs']))]), 1e-6)
         if tie < .6: raise ValueError(f'{x}: the skirt is drawn in to {tie:.0%} of its width')          # it happened once, to a hundred and sixty of them

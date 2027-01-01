@@ -6,6 +6,7 @@
 //   node tools/motion/foes.mjs joints <foe>[:die,atk]    could a body do that: every joint beyond its limit (tools/tests/human.mjs) in deeds, hurts and rising, and of the dead as they lie; how fast the head falls
 //   node tools/motion/foes.mjs turn   <foe>:atk ...      which way chest and hips look through a move, ten times a second, with the moments of its events
 //   node tools/motion/foes.mjs skid   <foe> ...          feet that are down while it walks and runs: metres a second along the way (+ dragged forward, - pushed back) and across. LEAP=, STEP= try another gait
+//   node tools/motion/foes.mjs under  <foe>[:dieF]    what of the dead lies more than 4 cm under the floor, skin by skin and not bone by bone: how much, and on which bones (banners, capes, blades)
 //   node tools/motion/foes.mjs fall   <foe> [die] [dead] the dying, five times a second: which way the chest lies, how high chest, head and hips are
 // The numbers a foe should keep to: docs/style/animation.md and the table in docs/briefs/foes_motion.md. The same for everybody in the running game: tools/tests/motion.mjs only=<foe>
 const { imp } = await import('../review/bare.mjs'); await (await imp('src/lands/bring.js')).all();          // whoever belongs to a land as well
@@ -24,6 +25,12 @@ else if (what === 'tip') {
 else if (what === 'path') {
   for (const a of A) { const [n, cl] = a.split(':'); await W.fetch([n]); for (const clip of cl.split(',')) { const b = W.take(n, undefined, { lod: 1 }), R = b.rig, c = R.fistOf?.R, C = R.clips[clip]; for (let i = 0; i < 60; i++) b.update(1 / 60); R.play(clip, { fade: C.fade, hold: true }); const at = (k) => b.o.byName[k].getWorldPosition(new V()), y0 = { L: at('footL').y, R: at('footR').y }, f = (x) => x.toFixed(2).padStart(5); console.log(n, clip, C.dur, C.ev.map((e) => e.join('@')).join(' ')); let t = 0; const u = c?.way || R.steel?.u; 
     for (let i = 0; i <= C.dur * 60; i++) { b.update(1 / 60); t += 1 / 60; if (i % 3) continue; b.root.updateMatrixWorld(true); const h = at('handR'), l = at(b.o.byName.fingL ? 'fingL' : 'handL'), e = at('head'), d = u ? new V(...u).applyQuaternion(b.o.byName.handR.getWorldQuaternion(new THREE.Quaternion())).normalize() : new V(), q = l.clone().sub(h), k = q.dot(d); console.log(`  ${t.toFixed(2)} way ${f(d.x)} ${f(d.y)} ${f(d.z)} aside ${String(Math.round(Math.atan2(d.x, d.z) * 57.3)).padStart(4)} | R ${f(h.x)} ${f(h.y)} ${f(h.z)} | L ${f(l.x)} ${f(l.y)} ${f(l.z)} at ${f(k)} off ${f(q.addScaledVector(d, -k).length())} hold ${f(R.two?.w ?? 0)} | head ${f(e.x)} ${f(e.y)} ${f(e.z)} | feet ${f(at('footL').y - y0.L)} ${f(at('footR').y - y0.R)}`); } } }
+}
+else if (what === 'under') {
+  for (const a of A) { const [n, cl] = a.split(':'); await W.fetch([n]); const b = W.take(n, undefined, { lod: 1 }), R = b.rig;
+    for (const c of cl ? cl.split(',') : Object.keys(R.clips).filter((c) => /^die/.test(c))) { R.layers.length = 0; for (let i = 0; i < 40; i++) b.update(1 / 60); const C = R.clips[c]; R.play(c, { fade: C.fade, hold: true }); for (let t = 0; t < C.dur + 1.2; t += 1 / 60) b.update(1 / 60); b.root.updateMatrixWorld(true);
+      const out = {}, v = new V(); let N = 0, U = 0; b.root.traverse((m) => { if (!m.isSkinnedMesh) return; for (let q = m; q; q = q.parent) if (!q.visible) return; const P = m.geometry.attributes.position, I = m.geometry.attributes.skinIndex, Q = m.geometry.attributes.skinWeight; for (let i = 0; i < P.count; i += 3) { m.getVertexPosition(i, v); v.applyMatrix4(m.matrixWorld); N++; if (v.y > -.04) continue; U++; let k = 0; for (let j = 1; j < 4; j++) if (Q.getComponent(i, j) > Q.getComponent(i, k)) k = j; const e = m.skeleton.bones[I.getComponent(i, k)].name, o = out[e] ||= [0, 0]; o[0]++; o[1] = Math.min(o[1], v.y); } });
+      console.log(`${n} ${c}`.padEnd(28), `${(U / N * 100).toFixed(1)}% under the floor`, Object.entries(out).sort((x, y) => x[1][1] - y[1][1]).slice(0, 6).map(([k, [q, y]]) => `${k} ${(y * 100).toFixed(0)} cm`).join(', ')); } }
 }
 else if (what === 'joints') {
   const { joints } = await imp('tools/tests/human.mjs');

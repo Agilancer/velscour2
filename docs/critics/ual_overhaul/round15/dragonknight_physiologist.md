@@ -89,3 +89,27 @@ Also cured: die's back no longer bends aside; the dead lie still (0.1 cm after 1
 - Wyrmfire Thrust is a thrust a body can give: fist at the hip, elbow behind it, then hind leg, hips and shoulder drive it straight; elbow 9 short of straight, never locked. The second goes over the rim with the shoulder blade rising (16 at 124).
 - Dragon Tempest: the arm stays inside all its limits and the trunk carries it round; the raised arm @ 1.02 has its shoulder up with it.
 - No shoulder out of its socket in any picture.
+
+# Third look
+
+**8.1 of 10. APPROVE. No must.**
+
+Opened whole, all nine rows: pray, great, Dragon Fang Strike (all seven parts, filmed anew; c, f and g now show the cured endings). Filmed on top, from nine sides: pray .21 to .65, great .57 to .87. All deeds measured again; only pray and great have changed by more than a hair. The other sheets were not opened again.
+
+Tests, run by me: human 0 of 81; weight, hops, elbows, jerk clean; wrists 1 (swing3) and landed 1 (Dragon Wings), both told. clash, flesh and inside I did not run.
+
+## The must of the second look
+
+- pray: **cured.** No part of the right sleeve turns more than 30 degrees in a picture any more (was 70 and 177), the forearm is no longer past its end. Seen too: from .21 to .65 arm ring, fur and crease of the elbow stay where they are. The arm rises evenly from 42 to 89 degrees with the elbow at 48 to 66, and the sword is led across before the knee: so one kneels with a sword.
+
+## Musts
+
+None.
+
+## Shoulds
+
+1. `[should] 01, 05 | great @ .65 to .70`: **half cured.** Head 10 cm in one picture (was 14, asked 8); the lean now takes .12 s instead of .07. It may stay so.
+2. `[should] 01, 04 | great @ .77 to .80`: NEW, from the evener clip: the right boot goes from the floor to 59 cm in .05 s, 35 cm in the first picture, while the hips go 96, 88, 93, 78 cm. No joint is past its end, and swing6 and swing7 lift their boot as fast (32 to 33), so no must; but it looks kicked up. Before, this boot stayed under 33 cm. -> lift it from .70, at most 30 cm high, hips in one curve down.
+3. `[should] great @ .22`: left groin 8 over for .10 s, unchanged.
+4. Sleeves still over 40 in a picture: Dragon Leap 58 @ .65, Wyrmfire Thrust 51 @ .55, fetch 44 @ .15 (62 in the forearm bone itself), Wyvern Spirit 43 @ 1.57, Dragon Tempest 43 @ 1.73, Blood Frenzy 43 @ 1.25, throw 42 @ .63. -> over .06 s more.
+5. Open from the second look, unchanged: Fireball Spit's head 21 cm in a picture @ .28; way in of Wyrmfire Thrust b 43 m/s @ .12; the shield beside the head in Wyrmfire Thrust @ .58 to .87; swing3's wrist; swing4's and die2's groin; and the list under 10 there. Fireball Spit first.

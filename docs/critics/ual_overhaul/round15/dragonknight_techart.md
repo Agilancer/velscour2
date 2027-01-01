@@ -56,3 +56,36 @@ stand, walk, run, peace stand, peace walk, peace run; swing1 to swing7, great, s
 4. What is raised high is raised before the eyes: guard and blade belong beside the head.
 5. Nothing tests the shield against the floor when she sits or gets up.
 6. The far model has no check of its own for turned normals.
+
+## Second look, 1 January
+
+### dragon_knight, the motion: 7.8 REJECT
+### dragon_knight, the whole with the body in it: 7.7 REJECT
+
+Works: hurtR is clean now, the left shoulder is free of the board everywhere I had named it, and in nine of the eleven deeds the right arm goes round the rim and no longer through it.
+
+**The musts.** One is left, in two deeds. With it gone: motion 8.1, whole 8.0.
+
+1. [must] motion | STILL, in two deeds | **the board stands through her right shoulder and breast.** `forearm.mjs` says 0 because the whole arm is now outside before the scales; the place where it goes through has moved up into the shoulder, and the test does not ask about the shoulder.
+   - **swing4 = Dragon Fang Strike d** @ .35 to .47 (rows 01, 03, 07, 09 @ .43): the upper rim is gone in her breast, right shoulder piece and arm lie outside on the scales. Measured: 407 of the 668 points of the right shoulder piece before the face, up to 33 cm @ .43; the line from breast to right shoulder runs through the board .37 to .47.
+   - **Wyrmfire Thrust b** @ .40 to .52, which is the hit (.43) (rows 01, 02, 08, 09 @ .46): the upper corner on her right side is inside the breast, breast and shoulder look out before the scales. 456 of 668 points, up to 27 cm @ .47; breast to right shoulder .40 to .50.
+
+   -> As the right shoulder comes forward the board must give way: from .30 in swing4 and .34 in Thrust b turn it 25 to 30 degrees open on her right side and carry the left hand about 15 cm to her left and 10 cm forward; home after .52 and .56. Done when fewer than about 40 points of `clavR` are before the face (`.lab/crit_techart/drk_board.mjs`) and `drk_axis.mjs` no longer names chest to armR.
+
+**The two old musts, one by one**
+- Right arm through the rim: **cured** in swing1 and Fang a (rest 2.6 cm), Dragon Scales, Dragon Fear (also after .9 s, measured on the files), channel (measured, no new film), smite (5 cm for three pictures), push. **Not cured** in swing4 and Fang d, see 1. Dragon Claw b: see 3.
+- Corner in the left shoulder: **cured**. hurtR 6 cm (was 22), Wyrmfire Thrust b 5 (was 19), Fireball Spit 5, Cataclysm 6, Sovereign Roar 5, signature 7.5. What is left is the two horns, as in the stand. The right side of Thrust b is **not cured**, see 1.
+
+**The shoulds, motion**
+2. wake: shield 25 cm in the floor @ .30. STILL, not worked on.
+3. Dragon Claw b @ .37 to .40: the right forearm still 10 cm through the board, 25 points, three pictures; the sword grazes it @ .37 to .43. -> The board .03 s earlier out of the way.
+4. Molten Fissure, Spiked Carapace: guard before her eyes. STILL, not worked on. Wyrmfire Thrust b @ .15: the blade across her eyes, one picture.
+5. NEW, small: swing1 and Fang a @ .55 to .63: the sword grazes the lower rim (`clash`, 0.3 cm). -> Board 3 cm higher.
+6. Measured only, not enlarged: great @ .45 to .80, upper left arm 7 cm and the horns 19 cm before the face (32 and 13 points); Fireball Spit @ .40 to .63, the green cloth 11 cm through the board. Dragon Tempest @ 1.13 to 1.20, the right arm in the rim, as before.
+The rest of point 6 of the first look stands.
+
+**The shoulds, body:** 7 to 11 above, all open; the suits are locked.
+
+**Opened whole, all rows, front first:** hurtR, Wyrmfire Thrust (a, b), Dragon Scales, Dragon Fear, Fireball Spit, Dragon Claw (a, b), smite, push, signature, Cataclysm of Flame, Dragon Fang Strike (a to g, small; the blows a and d enlarged from the raw film). Crops on top.
+**Run again by me:** forearm (0 of 85), clash (5, as told), my two probes over all deeds. The other numbers told to me (human, flesh, inside, hops, elbows, jerk, landed, covered, wrists, door) I did not run again.
+**Not looked at:** channel in pictures; the other sheets, for which the first look stands; `paint.py`, the game's camera, effects.

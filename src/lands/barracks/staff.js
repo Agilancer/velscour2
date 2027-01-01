@@ -11,7 +11,7 @@ const go = (idle, walk, run, o = {}) => ({ idle, walk: { f: walk }, run: { f: ru
 const deed = (dur, ev, keys, o = {}) => ({ dur, ev, keys, own: true, ...o }), STAYS = [999, 'fall'], dead = (dur, keys) => deed(dur, [STAYS], keys, { hold: true, full: true, free: false });          // STAYS: nobody lays him down flat; how he lies is written here
 const top = (r, re) => { const L = r.layers[r.layers.length - 1]; return L && re.test(L.name || '') ? L : null; };
 /** The pole is grown fast at its foot and is loose in its socket: it goes the other way first, then too far, and the flag after it. */
-const mast = (r, st, dt, add) => { after(r, boots); whole(r, { limp: { dieF: [1.74, 2.20], dieS: [1.74, 2.20], dieB: [1.96, 2.50] }, mast: ['hngmast', [0, 2.4, -.16]] });
+const mast = (r, st, dt, add) => { after(r, boots); whole(r, { limp: { dieF: [1.74, 2.20], dieS: [1.74, 2.20], dieB: [1.96, 2.50] }, mast: ['hngmast', [0, 2.4, -.16]], drape: [['hngfl1', 'hngfl2'], ['hngfl2', 'hngfl3'], ['hngfl3', [0, -.36, 0]]] });
   const m = r.pole ||= { x: 0, z: 0, vx: 0, vz: 0, of: null, sp: 0 }, L = top(r, /^hurt/), h = Math.min(.034, dt || 0); if (L && L !== m.of) { const k = { hurt: [-210, 40], hurtB: [230, -30], hurtL: [30, -210], hurtR: [40, 210] }[L.name] || [-150, 0]; m.vx += k[0]; m.vz += k[1]; } m.of = L;
   const v = Math.hypot(st.vx || 0, st.vz || 0), a = h ? (v - m.sp) / h : 0; m.sp = v; m.vx -= Math.max(-9, Math.min(9, a)) * 60 * h; for (const [p, q] of [['x', 'vx'], ['z', 'vz']]) { m[q] += (-74 * m[p] - 4.2 * m[q]) * h; m[p] = Math.max(-26, Math.min(26, m[p] + m[q] * h)); } const c = r.id.chest * 4, q = r.wq, w = L && !/^hurt/.test(L.name) && L.out === null ? 0 : 1, up = -Math.asin(Math.max(-1, Math.min(1, -2 * (q[c + 1] * q[c + 2] - q[c + 3] * q[c])))) * 57.3 * .80; m.up = (m.up ?? up) + ((w ? up : 0) - (m.up ?? up)) * Math.min(1, h * 7); add('hngmast', m.x + m.up, 0, m.z);          // whatever he does with his back, the colours stand up
 };
@@ -36,7 +36,7 @@ export const STAFF = {
   die: {},
   is: {
     colour_sergeant: { w: 2, feel: 'heavy', steel: 1, hangs: [{ bones: ['hngfl1', 'hngfl2', 'hngfl3'], stiff: 2.2, grav: 15, drag: 3.2, tip: [0, -.36, 0], wind: .55 }] },
-    last_grenadier: { w: 1, feel: 'fat' },
+    last_grenadier: { runAt: 1.8, w: 1, feel: 'fat' },
   },
   falls: { colour_sergeant: 'B,F,S', last_grenadier: 'B4 B3,F3,S S3' }, beasts: {}, aim: {},
   own: {

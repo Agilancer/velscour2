@@ -51,3 +51,26 @@ Worse than this morning: nothing in the four new films. The new rule for the lef
 
 Tests: hops 0 of 70 (see 1). flesh 0 of 69. bites: all land. wrists: FAILED, 16 moves, the same kind as this morning, no fault raised from it.
 Sheets opened whole: 7: fetch, Storm Dive, great, Dragonfall (new); swing1, swing4, stand (old films). Cut out large: the four new ones, rows 01, 03, 07, 08, 09. The others I did not open again.
+
+## Third look, 1 January
+
+### dragoon: 8.1 APPROVE
+The must is cured. No must is left.
+
+fetch, the hop @ .342-.354: CURED. Measured with my own scripts at 240 pictures a second: where the head leapt 20.3 cm and the shaft 8.5 deg, the steps are now 1.7, .7, .7, .8 cm and .2 to .7 deg. At 60 a second, by two phases: 2.9 to 3.6 cm there instead of 12 to 15. From above and from his left the spear goes up, over and down before him in the closed fist; the fastest is 15 m/s @ .43.
+The number given to me (2.6 cm at the sharpest) is not what I find: see 1. My script of this morning printed only from .30 on and would have missed it; the new one, `.lab/crit_weapon/drg4.mjs`, goes over the whole move.
+
+Right besides: in guard2 the shaft stands across him as a guard should, point up to his left, butt at the right hip, both fists closed and the eyes on the foe; he is back on the line by .62. In Dragonfall the left hand stays on the shaft overhead (8 to 12 cm from wrist to shaft from .30 to .84, 11 from .62 to .70; in the stand it is 12), the face is free @ .64, .77 and .91, and the landing meets the foe: 16 deg off @ .96, 9 @ 1.04. stow: no break anywhere at 240 a second, the head 15 m/s at most.
+
+1. [should] 09 | fetch @ .188: a small remainder. In 1/240 s the head steps 7.8 cm and the shaft 2.9 deg, between steps of 2 cm: the tilt is laid on at one instant, as the fist closes. At 60 a second it is hidden in the movement (11 to 14 cm beside 10 to 13), I cannot see it in the film, so it is no must -> spread it over .04 s.
+2. [should] 07, 01 | Dragonfall @ .854-.91: NOT CURED, the head comes down at 40 to 51 m/s, with a short catch @ .858 (28); a little better than the 64 of before -> begin at .76, .16 s, hands first.
+3. [should] 01 | Dragonfall @ .43-.48: on the way up the head wavers: 7 deg to his left, then 10 back to the right, 26 cm in one picture of 1/60 s beside 9 and 13. It is the kink in the yellow line; the film of the second look has one there too, so I do not put it down to today's change -> one even rise from .40 to .58.
+4. [should] 08, 07 | Dragonfall @ .44-.46 and .61-.86: WORSE. The right hand holds the shaft along the forearm, 34 deg overhead and 10 to 14 as the stroke begins; wrists.mjs says 10 deg at the least and 18 % of the time, before the change 16 and 8 %. At the hit it is right (57 to 80) -> the right elbow 10 to 15 cm further out while the hands are up, 45 deg or more.
+5. [should] 03 | guard2 @ .06-.10: the left elbow still rises 13 cm in one picture of 1/60 s (17 before). At 240 a second it is no break (5 cm at most, evenly), a quick arm and no fault of the grip -> begin at .03, be up by .13.
+6. [should] 08, 07 | fetch @ .12-.175 and stow @ .52-.56: the spear flies 30 to 40 cm between fist and back by itself while the fist waits beside the shoulder. Stands as in the second look.
+7. Not worked on and still standing: Storm Dive 25 to 28 deg to his left at the landing, the folded right arm after the great stroke, and faults 2, 5, 6, 7, 8 and 9 of the first look.
+
+Worse than before: only 4.
+
+Tests: hops 0 of 70. flesh 0 of 69. bites: all land. shiver: steady. wrists: FAILED, 16 moves, the same ones; Dragonfall worse (4), the others unchanged.
+Sheets opened whole: 4: fetch, guard2, Dragonfall (new), stow (film of 31 December, from before the change: its movement today I know only from the measurement). Cut out large: the three new ones, rows 01, 03, 07, 08, 09. The rest I did not open again; the change in the shared code touches every hero who draws a weapon, and I looked at the Dragoon alone.

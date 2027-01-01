@@ -9,4 +9,5 @@ description: Test, commit, push, open and merge a pull request for Velscour 2, a
 3. **Papers**: `docs/STATUS.md`; `docs/HANDOFF.md` sections 10, 11, 14; the state file of the job; `docs/DECISIONS.md` if something was decided; `docs/look` if something large looks different; `python3 tools/index.py` if a tool was added.
 4. Commit (a sentence a player would understand, then the attribution your session was given). `git push -u origin <branch>`. Refused: fetch and merge, never force.
 5. Pull request and merge by `gh api`, commands in `docs/HANDOFF.md` section 5. The owner has said more than once: push, open, merge, go on. For the owner's own repository and this game only.
-6. `git fetch origin main && git merge --ff-only origin/main`. Tell the owner in three lines what is new to see.
+6. Merging can put it in front of players at velscour.com/v2: read "Merging can publish" in `CLAUDE.md` before the merge, and look at the run **Publish to velscour.com/v2** after it. Red is told as red.
+7. `git fetch origin main && git merge --ff-only origin/main`. Tell the owner in three lines what is new to see.

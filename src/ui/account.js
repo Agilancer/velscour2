@@ -214,7 +214,7 @@ class OnlineRoster extends Roster {
   }
 }
 export async function account(app) {
-  if (!window.isSecureContext) throw Error('Open the secure GitHub Pages game to play online.');
+  if (!window.isSecureContext) throw Error('Open the game at its secure https address to play online.');
   const auth=await restoreDevice()?{}:await signIn();
   if (!auth) return null;
   const d=dialog('Online heroes','<p>Loading your online heroes…</p>');

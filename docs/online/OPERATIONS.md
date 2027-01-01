@@ -6,7 +6,7 @@
 
 | Location | Purpose | Release process |
 | --- | --- | --- |
-| [GitHub Pages](https://agilancer.github.io/velscour2/) | Game files, assets and title screen | Merge to `main` and verify the Pages deployment. |
+| [velscour.com/v2](https://velscour.com/v2/) | Game files, assets and title screen | The workflow **Publish to velscour.com/v2**: [Hosting](HOSTING.md). GitHub Pages still serves the game at the old address until the owner turns it off; nobody is sent there any more. |
 | [Online play landing page](https://velscour.com/multiplayer/) | Player instructions and game link | Upload [index.html](../../tools/online/index.html) to `/public/multiplayer/`. |
 | [Service health](https://velscour.com/multiplayer/index.php) | PHP sign-in, saves, room directory and HTTPS relay | Upload [index.php](../../tools/online/index.php) alongside the landing page. |
 | Sibling of the IONOS document root | `.velscour-private/parties.sqlite` | Persistent state. Keep outside every public directory and out of Git. |
@@ -22,16 +22,16 @@ The current document root is `/public` in the hosting account’s file manager. 
 3. Confirm HTTPS, PHP 8.1 or later, PDO SQLite, JSON, mail delivery from the domain, sufficient private disk space and a writable parent of the document root. The app requests private directory permissions and a three-second SQLite busy timeout. Check request size limits if large backups fail.
 4. In the IONOS Webspace Explorer, select the hosting space serving **velscour.com**, then **public → multiplayer**. Upload the two files listed above when changed. Do not replace the root home page, root `.htaccess`, unrelated assets or other sites. Never upload test fixtures, database exports, old PHP copies with alternative extensions or a ZIP of the repo.
 5. Prefer a backward-compatible service update before releasing a client that needs new fields. Keep old clients working while tabs and caches turn over. A PHP file upload is a live change. Verify it before proceeding.
-6. Run the smoke checks below. Merge the game PR, wait for **pages build and deployment**, then check the actual game URL and its service client. Record both versions, time and results in the release notes.
+6. Run the smoke checks below. Merge the game PR, publish it ([Hosting](HOSTING.md#publishing)) and wait for the run to go green, then check the actual game URL and its service client. Record both versions, time and results in the release notes.
 7. When only guide or test files change, no IONOS upload is necessary. Neither normal release path requires DNS, billing or mailbox changes.
 
 ## Smoke checks
 
-Use an ordinary browser for the landing page and [game link](https://agilancer.github.io/velscour2/#online). The following read-only checks work from a terminal with curl. The final request intentionally omits credentials. None sends email, starts a party or changes player progress.
+Use an ordinary browser for the landing page and [game link](https://velscour.com/v2/#online). The following read-only checks work from a terminal with curl. The final request intentionally omits credentials. None sends email, starts a party or changes player progress.
 
 ```sh
 endpoint=https://velscour.com/multiplayer/index.php
-origin=https://agilancer.github.io
+origin=https://velscour.com
 curl -fsS "$endpoint"
 curl -sS -i -H "Origin: $origin" -H 'Content-Type: text/plain;charset=UTF-8' \
   --data '{"action":"list"}' "$endpoint"
@@ -41,11 +41,11 @@ curl -sS -i -H "Origin: $origin" -H 'Content-Type: text/plain;charset=UTF-8' \
 
 | Check | Expected result | What it proves |
 | --- | --- | --- |
-| Landing page | Instructions and a link ending in `/velscour2/#online` | Correct path and static entry page |
+| Landing page | Instructions and a link ending in `/v2/#online` | Correct path and static entry page |
 | Service GET | HTTP 200, `Velscour 2`, API version 4 | PHP is executing. This path skips SQLite. |
-| Directory POST | HTTP 200, `rooms` array and allowed origin matching GitHub Pages | Database opens, directory query works and cross-origin response is enabled. |
+| Directory POST | HTTP 200, `rooms` array and allowed origin matching velscour.com | Database opens, directory query works and cross-origin response is enabled. |
 | Anonymous roster | HTTP 401, sign-in required | The account handler rejects anonymous reads. |
-| Game | Title has both multiplayer modes. The [service client](https://agilancer.github.io/velscour2/src/lan/service.js) targets IONOS. | The game deployment contains the intended client. |
+| Game | Title has both multiplayer modes. The [service client](https://velscour.com/v2/src/lan/service.js) targets IONOS. | The game deployment contains the intended client. |
 
 An empty public room list is normal. Never publish private request bodies or a capture containing real party credentials. Use the fixture for routine sign-in, save and relay changes. For a planned live delivery check, use a consenting recipient and enter the code only in the requesting game tab.
 

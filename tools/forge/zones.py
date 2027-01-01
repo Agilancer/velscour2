@@ -412,7 +412,7 @@ def mend(path, name, out=None, again=False):
         whole = adrift(V, q, C, whole, said, low, name in MADE, back_)
         if name in BALD:
             F = C['helm']; P = V[F].mean(1); m = (P[:, 2] < s.at['head'][2] + .01 * s.s) & (P[:, 1] > s.at['neck'][1] + .03 * s.s) & (s.w('head')[np.minimum(F, s.n0 - 1)].mean(1) > .5); F0 = F[m]; rest = F[~m]
-            if not low: kin = hale.Suit(os.path.join(OUT, BALD[name] + '.glb'), BALD[name]) if BALD[name] else None; skull = closed(s, V, rest, F0, alike(s, np.median(s.col[F0].reshape(-1, 3), 0)), True, kin)[0]; said['back of helmet'] = len(skull)
+            if not low: kin = hale.Suit(os.path.join(OUT, BALD[name] + '.glb'), BALD[name]) if BALD[name] else None; skull = closed(s, V, rest, F0, alike(s, np.median(s.col[F0].reshape(-1, 3), 0) * (.4 if name == 'vampire_nightveil' else 1)), True, kin)[0]; said['back of helmet'] = len(skull)
             if len(skull): C['helm'] = np.concatenate([rest, skull]); tr = cKDTree(V[F0].mean(1)); whole = np.concatenate([whole[tr.query(V[whole].mean(1))[0] > .003], skull])
         if name in DULL and not low: brush, n = smeared(s, V, q, C, whole); said['painted anew'] = n
         if name in DULL and brush: whole = brush(whole); C = {k: brush(F) if len(F) else F for k, F in C.items()}

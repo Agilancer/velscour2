@@ -23,7 +23,7 @@ def _(g):
     g.steps(w=5.6, n=2, round_=True, stuff='basalt#3c3228'); g.lamp('bowl', (-1.9, .3, 2.2), '#ffc060'); g.lamp('bowl', (1.9, .3, 2.2), '#ffc060')
 
 @make
-def v_khep_courtier(): return QT.beast('v_khep_courtier', 'ghost', like='shroud', size=1.1, hide='cloth', tone=(1.1, .92, .62), head='face', robe=(.62, .50, .32), tatters=10, high=.2, eyes='ember', blood=.4)
+def v_khep_courtier(): return QT.beast('v_khep_courtier', 'ghost', like='shroud', size=1.1, hide='cloth', tone=(1.1, .92, .62), head='face', robe=(.62, .50, .32), tatters=10, eyes='ember', blood=.4)
 @make
 def v_khep_jarling(): return QT.beast('v_khep_jarling', 'crawler', like='chest', size=1.15, hide='stone', tone=(.25, .75, .90), limb='arms', legs=4, eyes='ember', blood=.4)
 @make

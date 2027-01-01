@@ -2,6 +2,13 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## Enemies: the Abandoned Barracks in the dress of this game (1 January 2027, branch `claude/foes-critics`)
+
+- Done: all eleven bodies and 44 things without muskets, shakos and knapsacks; every move filmed from sixteen sides and cured; checked in Blender and Kiln. How a weapon is steered in the room: `drill` in `src/lands/barracks/lying.js`; when the left hand holds: `second` in a clip (`src/anim/foes_rig.js`); in numbers: `node tools/motion/foes.mjs path <foe>:<clip>`.
+- Played: one whole walk (457 kills, guardian down, 0 errors), both phone sizes looked at, eleven new portraits.
+- Open: the five critics on the eleven (two at a time, `docs/critics/BRIEF.md`), then the enemies of the other lands.
+- `unique.mjs --all` fails on the Windows machine with 66,411 pairs of hero moves at distance 0, with and without this branch's change to `rig.js`; cause unknown.
+
 ## Playable now
 
 **The game is live at velscour.com/v2** (first published on 1 January 2027, 10,294 files, 990 MB, twelve minutes). GitHub Pages is full, so the game is moving to the owner's IONOS webspace; the code stays on GitHub, which sends only what changed. Played there by Auto at 390x844, 844x390 and 1280x720: nothing missing, no errors. From one PC, once, with an empty cache: 12 to 15 seconds to the title and 10 to 12 into a land, against 11 and 4 on GitHub Pages. Not tried there: a real phone, online play. The map by itself, [map.html](https://velscour.com/v2/map.html), opens again. Since 1 January every merge to `main` is published by itself. Every link points there; GitHub Pages stays on until the owner turns it off. [How it works, and what a merge does](online/HOSTING.md).

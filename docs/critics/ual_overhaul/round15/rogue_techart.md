@@ -41,3 +41,17 @@ Opened: all 73 sheets in the folder whole, all nine rows; clay, clay_far and gri
 
 - Things still change hands by appearing or flying: stow, throws, flask.
 - Dark blade before dark cloth, seen from above.
+
+## Second look
+
+### rogue, the motion alone: 8.1 APPROVE, no must
+### rogue, the whole: 7.6 REJECT, for the body alone (sheaths and thumbs, points 1 and 2 under "The body"; nothing of it was changed)
+
+Opened whole, all nine rows: stow, great stroke, Cloak of Shadows, as filmed anew; crops on top. By the files only these three deeds have changed since the first look, so the other 70 sheets were not opened again.
+
+- **Stow: the must is cured.** Measured by myself, 60 a second: wrist to grip never more than 12 cm left and 13 cm right until both blades lie still (it was 37 and 25). Both wrists are 15 to 16 cm BEHIND the middle of her body at 0.33 and stay there while the blades are laid on, left 0.35 to 0.45, right 0.43 to 0.53; the arms come forward only after 0.60. Rows 03, 04, 06, 07 and 09 show it: fist at the grip, dagger turns down on to the skirt. `inside` 0 of 82, `hops` 0 of 74, `flesh` 0 of 73, `clash` free, `jerk` ok.
+  [should] 06, 09 | stow @0.37 to 0.45 and 0.45 to 0.53: while it is laid on, each grip swings out to the side and comes back (left from 10 to 23 to 15 cm, right from 12 to 25 to 18 cm off the middle), past the fist -> straight there. Not seen at game distance.
+- **Great stroke, left arm on landing: good.** At the hit (1.045) both points are at about 0.75 to 0.95 m and 0.9 to 1.1 m before her, falling through the breast; she lands with both blades in front, no tear in sleeve or skirt, face seen @1.17 and 1.34. `landed` still names it (boots 4 cm up till 1.12): she is coming down out of the leap, not counted, as before.
+- **Cloak of Shadows, right wrist at the start: good.** The blade comes from low before her (0.14) up past her face and out to the right (0.43) in one line, nothing through scarf, arm or head. The dagger at the sky @0.33 is still passed through, not held: no fault.
+
+The shoulds 2 to 6 of the first look stand as they are (slam +0.025 s, swing1 +0.03 s, left dagger off the forearm, new daggers and flask that appear, cast and Choke Powder alike from above). They are what keeps the motion from more than 8.1.

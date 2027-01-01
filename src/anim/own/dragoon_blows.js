@@ -1,5 +1,5 @@
 // The Dragoon: his plain blows and what everybody can do. The spear is in both hands (haft, dragoon_base.js); legs, hips and back are the recordings', and so is the way the right hand goes unless a line says otherwise.
-import { act, haft, wince, ON } from './dragoon_base.js'; import { lands } from './deeds.js'; import { hit, cast } from './kit.js'; import { also, folds, nods, turned } from './lend.js';
+import { act, haft, wince, ON } from './dragoon_base.js'; import { lands } from './deeds.js'; import { hit, cast } from './kit.js'; import { also, folds, lend, nods, turned } from './lend.js';
 const O = [0, 0, 0];
 
 export const clips = {
@@ -48,5 +48,5 @@ export const clips = {
   whirl: act('walk', [[0, .02], [.40, 1.02]], [], { tail: 0, loop: true, back: [9, 9.2], home: undefined, steps: undefined, fade: .10, haft: [[0, { ...ON, p: [.29, -.42, .14], az: -46, of: 1, el: 0 }]] }),
   // k-enter (Custom Kine) there and back: over the right shoulder onto his back
   stow: act('k-enter', [[0, .10], [.34, .40], [.58, .58], [.78, .42], [1.00, .16]], [], { up: [[0, O], [.30, [-4, -14, 0]], [.60, [-4, -14, 0]], [1.0, O]], tail: .16, turns: .54, stows: { R: [.42, .56] }, one: [[.04, 1.16]], fade: .12, home: undefined, haft: [[0, ON], [.13, { wl: 0, pw: .6, p: [.34, -.2, .32], el: 58, az: 6 }], [.36, { p: [.36, .06, .16], el: 72, az: 0, pw: 1 }], [.56, { p: [.38, .1, .14], el: 66 }], [.65, { p: [.45, .08, .18] }], [.74, { p: [.35, -.08, .22], el: 60 }], [.9, { p: [.33, -.4, .1], el: 30 }], [1.12, { w: 0, p: [.33, -.4, .1] }]] }),
-  fetch: act('k-enter', [[0, .40], [.14, .56], [.26, .80], [.46, 1.02], [.64, 1.26]], [[.26, 'whoosh']], { tail: .16, turns: .18, fetches: { R: [.12, .24] }, one: [[0, .56]], fade: .10, out: .15, haft: [[0, { az: 0, el: 80, of: 0, p: [.32, .1, .04], pw: 1, gap: .48, at: [0,0,0], lead: 0, w: .8, wl: 0, eL: 0, eR: 0 }], [.18, { p: [.27, .3, .03], az: -8, el: 73 }], [.3, { p: [.35, -.03, .15], el: 70, az: -13 }], [.35, { w: 1, p: [.49, -.17, .34], el: 55, az: 9 }], [.68, ON]] }),
+  fetch: act('k-enter', [[0, .40], [.14, .56], [.26, .80], [.46, 1.02], [.64, 1.26]], [[.26, 'whoosh']], { tail: .16, turns: .18, fetches: { R: [.12, .24] }, one: [[0, .56]], fade: .10, out: .15, f: lend('L', 'dragoon/idle', [[0, .1], [.60, .7]], [[0, 1], [.40, 1], [.56, 0]]), haft: [[0, { az: 0, el: 80, of: 0, p: [.32, .1, .04], pw: 1, gap: .48, at: [0,0,0], lead: 0, w: .8, wl: 0, eL: 0, eR: 0 }], [.18, { p: [.40, .28, .05], az: -4, el: 76 }], [.3, { p: [.40, -.03, .15], el: 70, az: -13 }], [.35, { w: 1, p: [.49, -.17, .34], el: 55, az: 9 }], [.68, ON]] }),
 };

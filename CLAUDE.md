@@ -84,6 +84,7 @@ node tools/tests/anew.mjs                         # who of the twenty is new fro
 node tools/tests/edges.mjs skills=1               # the Barbarian's axes: straight ahead, edges plumb, the edge first in every blow; after changing his blows: write=1, twice
 node tools/tests/hammers.js part=none,fire         # the Paladin's storm of hammers and what it can be turned into (src/data/mods.js): how many fly, what each does, nothing left behind; bolt,ice and big,walk beside it; pics=<dir>
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
+python tools/tests/pieces.py                      # every suit of armour: all of it is in one of its pieces, hair is a part of its own, a body lies under it; a minute. The cure: tools/forge/zones.py, under.py
 python3 tools/tests/skins.py                      # every model's skeleton and weights are whole (`. tools/meshy/env.sh` first)
 node tools/tests/graces.mjs part=1/3               # the people of the Hollow go from one gesture to the next without a jerk, and whoever sits stays seated; new gestures: src/anim/manners.js, look: node tools/review/bench.mjs out npc_weapons flow=1 rows=none
 node tools/tests/manner.mjs part=1/3               # nobody in the Hollow treads on the spot, holds a straight arm out or cups the wrong place for his ear

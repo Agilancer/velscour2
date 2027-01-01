@@ -366,7 +366,7 @@ def save(s, lists, out):
     j, X = s.j, s.X; I, o = [], 0
     def put(F): nonlocal o; r = [o, int(F.size)]; I.append(F.ravel()); o += F.size; return r
     for key, w in (('cuts', 'whole'), ('cutsLow', 'wholeLow')):
-        if key in lists: X[w] = put(lists[key][0]); X[key] = {k: put(lists[key][1][k]) for k in SLOTS}
+        if key in lists: X[w] = put(lists[key][0]); X[key] = {k: put(F) for k, F in lists[key][1].items()}
     own = X.get('own'); X['own'] = [own, s.n0 - own] if isinstance(own, int) else own
     if own is None: del X['own']
     X['hale'] = 1; X['tris'] = o // 3; top = np.argsort(-s.W, 1)[:, :4]; tw = np.take_along_axis(s.W, top, 1); tw = np.floor(tw / tw.sum(1, keepdims=True) * 255 + .5); tw[:, 0] += 255 - tw.sum(1); k = getattr(s, 'turned', np.zeros(s.n0, bool)); s.A['JOINTS_0'][k] = top[k]; s.A['WEIGHTS_0'][k] = tw[k]

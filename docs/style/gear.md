@@ -41,6 +41,13 @@ A new sword: measure where its guard begins, take 5.5 cm off, write it into `HIL
 
 Shields have a back, a strap and a grip, and one sees them. Off-hands: *float* over the palm (skull, orb, tome), *hang* (lantern), *cup* (chalice). What floats is at most 10 cm late and never before the head.
 
+## Worn: one piece for another
+
+1. A new piece **takes the place** of the old one. Nothing of the old one is seen under it, beside it or through it.
+2. **A helmet hides the hair, all of it** (the owner, 31 December 2026). None falls out behind, and no helmet has hair of its own. A plume or a horse's tail on a helmet is no hair.
+3. A bare head stands free: no chin guard, no muzzle, no collar before the mouth on a breastplate.
+4. Any six pieces of six suits close: nobody is looked through at the neck, the arm, the waist or the calf.
+
 ## Stowed: where it is when nobody fights
 
 The owner: "Make sure when he's not in combat, he's stowing his weapon on his hip and his shield on his back." The Paladin is the first who does it; how it is done, word for word for the next hero: [`../briefs/paladin_state.md`](../briefs/paladin_state.md).

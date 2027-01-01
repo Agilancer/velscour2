@@ -361,7 +361,7 @@ Photographs every piece of armour and every weapon for its button: node tools/re
 
 ```text
 What the critics see: a model in the game's own renderer, standing, walking, running, and moment by moment through everything it does.
-  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard] [peace=1: standing with his weapons put away] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds] [ring=1: all the way round in sixteen steps and eight from above] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [wide=1.4: further off, for whoever is longer than high] [face=chest,-.1,.6: what the fourth picture looks at, how far over it and how much of him it shows (parts of his height), for whoever has no face on his head] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
+  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard, or mix0 to mix7: six pieces of six suits] [peace=1: standing with his weapons put away] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds] [ring=1: all the way round in sixteen steps and eight from above] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [wide=1.4: further off, for whoever is longer than high] [face=chest,-.1,.6: what the fourth picture looks at, how far over it and how much of him it shows (parts of his height), for whoever has no face on his head] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
 Rows: four sides and the face; the game camera (the last one at the size of a phone); one stride of the walk, one of the run; then each deed (without clips=: five of its own, how it is hurt and gets up, and every way it dies), eight moments from first to last, the time written on it.
 ```
 
@@ -376,7 +376,7 @@ Every keeper of Herrington Hollow as one sees them while trading: does the head 
 
 ```text
 A hero with all his moves as one plain GLB, to be looked at in Kiln Studio: there the owner stops a move, clicks on the body and writes what is wrong. It is the drawn hero, not the file: dressed, armed, with twist bones and cloth, thirty pictures a second as the game's own rig makes them.
-  node tools/review/kiln.mjs barbarian [only=swing1,slam] [lod=0] [out=kiln-studio] [stage=final]        writes <out>/<hero>/<hero>_<stage>.glb (never committed: .gitignore). stage=original for a before: Studio shows both as steps of one model
+  node tools/review/kiln.mjs barbarian [only=swing1,slam] [lod=0] [suit=dawnguard, or mix0 to mix7: pieces of six suits] [out=kiln-studio] [stage=final]        writes <out>/<hero>/<hero>_<stage>.glb (never committed: .gitignore). stage=original for a before: Studio shows both as steps of one model
   then: python <kiln>/studio/studio.py kiln-studio --asset <hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
 ```
 
@@ -1587,6 +1587,17 @@ Use the canvas input handlers and the game clock. Keep unrelated fights out
 of the test and control the rolls so both empty and full jars are exercised.
 ```
 
+### `tools/tests/pieces.py`
+
+```text
+Is everything a whole suit has in one of its pieces? On 31 December 2026 170 of 180 suits had lost skin when they were cut up, whole upper arms of it, and one looked through whoever wore pieces of two suits.
+
+    python tools/tests/pieces.py [suit ...] [part=1/3]          no name: all 180, a minute; numpy and scipy
+
+Also: each class's first suit has a body under it (cuts.under), long hair of its own is a part by itself with a back for the coat under it (cuts.hair, cuts.back), and the far level has the same parts as the near one.
+The cure: tools/forge/zones.py, then tools/forge/under.py, from the suit as it was before (git).
+```
+
 ### `tools/tests/play.js`
 
 ```text
@@ -2764,12 +2775,48 @@ shots: names from the list below (front,side,back,face,bust,game ...) or yaw:tal
 a shot with @clip:share looks at a moment of a deed: bust@cast:.5,bust@hurt:.3,bust@die:.9
 ```
 
+### `tools/forge/under.py`
+
+```text
+The body under the armour. A piece of one suit and a piece of another do not always meet: a breastplate ends at the ribs and the leggings begin at the hip, a shoulder has no arm under it, a
+greave is open behind, and the room showed through the hero (critics of 31 December 2026, docs/critics/gear/round1). So each hero has a body of his own under what he wears.
+
+    python tools/forge/under.py <class ...>         lays it into the class's first suit (cuts.under); no name: all twenty; --jobs N side by side
+    python tools/forge/under.py --dry <class ...>   changes nothing, only says how large it is
+
+It is as wide as the narrowest of the nine suits of the class is at that place, a finger less: so it stands out of none of them and fills what they leave open. Chest, belly, neck, arms and legs; no head,
+hands or feet, which are always whole. Painted with the hero's own suit. src/core/outfit.js draws it only when pieces of different suits are worn. Run it after hale.py and zones.py.
+```
+
 ### `tools/forge/warbanner.py`
 
 ```text
 Paints the Lancer's war banner (src/skills/warbanner.js): the Order's gilt V and its ruby on navy wool, as the first game drew it, but as cloth: smooth outlines out of
 the pixels, thread, weave, grime, old blood, moth holes and a frayed hem. Lit flat; the game does the shading. Nothing is generated or bought: only this drawing is read.
   python tools/forge/warbanner.py <banner_skin_source.webp of the first game: assets/source/classes/lancer/banner/> [out folder, assets/tex] [a big picture to look at]
+```
+
+### `tools/forge/zones.py`
+
+```text
+Every piece of a suit keeps to its own part of the body (the owner, 31 December 2026: "It all layers itself on top of the base player model instead of
+swapping out the gear. It also leaves the players head popping out of the models").
+
+    python tools/forge/zones.py <suit ...>          mends and saves; no name: every suit; --jobs N side by side
+    python tools/forge/zones.py --dry <suit ...>    changes nothing, only says what it would do
+
+It comes after hale.py, which told coat from leg and gave every piece what is its own by the bones. What was left, seen with one piece of a suit on the hero's own body:
+  face       a breastplate or a pair of shoulders kept the lower half of its helmet (a bevor, a muzzle, the chin of a hood): on a bare head it stood before the mouth. Whatever
+             lies round the head above the chin goes with the helm.
+             The first suit of a class is the hero himself, bare-headed: his collar, scarf or cravat is no helmet and stays on his chest.
+  lost       what hale.py took for the remnant of a cape and gave to nobody: in 170 of 180 suits whole patches of upper arm, belly and cape, 1,000 cm2 and more. In a whole suit
+             nobody sees it, in a mixed one the room shows through the man. Everything a whole suit has belongs to one of its pieces.
+  hair       long hair goes when a helmet is put on (the owner: "Make sure the long hair disappears when they put on a helm!!!"). It is one skin with the coat under it, so closed() lays
+             a back where it hung: as the coat beside it stands off the body, its pattern going on. Of the heroes' own suits both are kept, cuts.hair and cuts.back, and
+             src/core/outfit.js draws the one or the other; out of three helmets hair hung as well (HAIR, `gone`): there it is taken off for good and the helmet is closed.
+  adrift     a seal without its ribbon, a petal, a splinter: what hangs in the air more than 2.5 cm from its own piece goes to the piece it touches in the whole suit; what touches nothing
+             there either, and is small, goes altogether.
+A suit that has been here is marked (extras.zones) and left alone; needs numpy and scipy only.
 ```
 
 ## Making: sculpted from numbers (`tools/forge/models`)

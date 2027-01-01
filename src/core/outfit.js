@@ -4,11 +4,13 @@
 import * as THREE from 'three'; import { twistOn, twisted, skeleton } from './twist.js';
 
 export const WORN = ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots'];
+/** Long hair of a hero's own is a part of its own (tools/forge/zones.py): it is there when his own head is bare, and gone under any helmet. Without it his coat has a back of its own. */
+const mane = (model, slots) => { const X = model.extras.cuts; return !X?.hair || slots.includes('hair') || slots.includes('back') ? slots : slots.includes('helm') ? [...slots, 'hair'] : slots.includes('chest') ? [...slots, 'back'] : slots; };
 
 /** The triangles of some pieces of a model, sharing its vertices. All six: the figure as it was made, without the overlaps. */
 export function subset(model, slots, low = false) {
-  const key = (slots.length === 6 ? 'whole' : slots.slice().sort().join()) + (low ? '-' : ''); model.cuts ||= {}; if (model.cuts[key]) return model.cuts[key];
-  const I = model.geo.index.array, X = model.extras, pick = (l) => (slots.length === 6 ? [(l && X.wholeLow) || X.whole || [0, I.length]] : slots.map((s) => ((l && X.cutsLow) || X.cuts)[s])), sum = (P) => P.reduce((n, p) => n + p[1], 0), fine = pick(low), coarse = X.cutsLow && !low ? pick(true) : [], a0 = sum(fine), out = new I.constructor(a0 + sum(coarse)); let o = 0; for (const [a, n] of [...fine, ...coarse]) { out.set(I.subarray(a, a + n), o); o += n; }
+  const all = WORN.every((s) => slots.includes(s)); if (!all) slots = mane(model, slots); const key = (all ? 'whole' : slots.slice().sort().join()) + (low ? '-' : ''); model.cuts ||= {}; if (model.cuts[key]) return model.cuts[key];
+  const I = model.geo.index.array, X = model.extras, pick = (l) => (all ? [(l && X.wholeLow) || X.whole || [0, I.length]] : slots.map((s) => ((l && X.cutsLow) || X.cuts)[s])), sum = (P) => P.reduce((n, p) => n + p[1], 0), fine = pick(low), coarse = X.cutsLow && !low ? pick(true) : [], a0 = sum(fine), out = new I.constructor(a0 + sum(coarse)); let o = 0; for (const [a, n] of [...fine, ...coarse]) { out.set(I.subarray(a, a + n), o); o += n; }
   const g = new THREE.BufferGeometry(); g.lod = [0, a0]; g.low = coarse.length ? [a0, out.length - a0] : g.lod; g.setDrawRange(0, a0); for (const k in model.geo.attributes) g.setAttribute(k, model.geo.attributes[k]); g.setIndex(new THREE.BufferAttribute(out, 1)); g.boundingBox = model.geo.boundingBox; g.boundingSphere = model.geo.boundingSphere; return (model.cuts[key] = g);
 }
 
@@ -31,6 +33,7 @@ export class Outfit {
   take(slot) { delete this.worn[slot]; return this; }
   apply() {
     const use = new Map(); for (const s of WORN) { const m = this.worn[s] || this.own; if (!use.has(m)) use.set(m, []); use.get(m).push(s); }
+    if ((use.size > 1 || !use.has(this.own)) && this.own.extras.cuts?.under) { if (!use.has(this.own)) use.set(this.own, []); use.get(this.own).push('under'); }          // pieces of two suits do not always meet: his own body is under whatever he puts on (tools/forge/under.py), never under his own suit
     for (const [m, k] of this.meshes) if (!use.has(m)) { if (m === this.own) k.visible = false; else { k.removeFromParent(); k.skeleton.dispose(); this.meshes.delete(m); } }
     for (const [m, slots] of use) {
       let k = this.meshes.get(m); const g = this.o.twist ? twisted(m, subset(m, slots, this.low)) : subset(m, slots, this.low); if (k) { k.geometry = g; k.visible = true; continue; }

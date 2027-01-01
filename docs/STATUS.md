@@ -9,6 +9,13 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 - Open: the five critics on the eleven (two at a time, `docs/critics/BRIEF.md`), then the enemies of the other lands.
 - `unique.mjs --all` fails on the Windows machine with 66,411 pairs of hero moves at distance 0, with and without this branch's change to `rig.js`; cause unknown.
 
+## Suits cast anew: where it stands (1 January 2027, branch claude/suit-pieces, NOT merged)
+
+- All twenty classes are rebuilt (`bash tools/forge/recast_all.sh <scratch folder> ["class class"]`; how it works: HANDOFF, section 10). Skirts hang on the belt and the weights are in the files: the build reads every suit back and stops if they are not.
+- Critics, artist and technical lead: round 3 approved 2 and 3 of 20, round 4 approved 6 and 4 of 20, before the weights were in the files. Their musts of round 4 were worked on. **Round 5 was begun and broken off (usage limit): no verdict.** It has to be held on this state: sheets with `mixes.js`, walk and run of all eight mixes with `judge.js ... suit=mix0..7 rows=ways`, at most two critics at a time. Then the animator.
+- Open: four pieces end 2 to 3 cm from their neighbour (`afloat.py`); the lead saw no gap there in round 3.
+- Not done: item pictures (`PY=python node tools/review/icons.js <classes>`), a look in the real game at 390x844, 844x390 and 1280x720, the pull request. A merge goes live. After it, tell the heroes' session: `lancer_gatewarden.glb` waits for this branch.
+
 ## Playable now
 
 **The game is live at velscour.com/v2** (first published on 1 January 2027, 10,294 files, 990 MB, twelve minutes). GitHub Pages is full, so the game is moving to the owner's IONOS webspace; the code stays on GitHub, which sends only what changed. Played there by Auto at 390x844, 844x390 and 1280x720: nothing missing, no errors. From one PC, once, with an empty cache: 12 to 15 seconds to the title and 10 to 12 into a land, against 11 and 4 on GitHub Pages. Not tried there: a real phone, online play. The map by itself, [map.html](https://velscour.com/v2/map.html), opens again. Since 1 January every merge to `main` is published by itself. Every link points there; GitHub Pages stays on until the owner turns it off. [How it works, and what a merge does](online/HOSTING.md).

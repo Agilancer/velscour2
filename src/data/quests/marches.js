@@ -24,7 +24,7 @@ export const PEOPLE = {
   // ---- met today, in the Vale
   muriel_pollard: { name: 'Muriel Pollard', job: 'Reads and writes for people', look: 'woman of fifty, thin, two shawls, ink to the second knuckle, a folding desk on her knees that she closes when anybody looks', k: 'merchant', model: 'folk_ottilie',
     say: ['Bad news is a penny. Nobody wants a second page of it.', 'I put in a comma where I think they\'ll need a good cry.'] },
-  sim_colley: { name: 'Sim Colley', job: 'The relief', look: 'nineteen, thin, a greatcoat cut for a much larger man, an order in a tin tube round his neck', k: 'guard', model: 'folk_finn',
+  sim_colley: { name: 'Sim Colley', job: 'The relief', look: 'nineteen, thin, a mail coat cut for a much larger man, an order in a tin tube round his neck', k: 'guard', model: 'folk_finn',
     say: ['I\'ve kept the colonel\'s orders dry all the way here.', 'They gave me a whistle. No idea who\'s meant to come running.'] },
   godfrey_mott: { name: 'Sergeant Godfrey Mott', job: 'Buys left boots', look: 'fifty, heavy, the right leg ash wood from the knee, one boot polished like a mirror, a brush in his fist', k: 'guard', model: 'folk_bastian',
     say: ['Got a medal for losing my leg. They buried the leg with a bigger one.', 'Which leg hurts? Depends on the weather.'] },
@@ -134,7 +134,7 @@ export const QUESTS = [
       { do: 'guardian', label: 'Defeat the garrison commander', then: [['hero', 'Signature here, please.'], ['it', 'The hand comes off with the pen. No signature.']] },
       { do: 'order', where: 'end', things: ['v_barr_colours', 'v_barr_drums', 'v_barr_stove'], rhyme: 'Light the colours first, then the drum, then the stove. Guard dismissed.', wrong: 'uc_footman:2', label: 'Light the signals in order {n}/{of}', then: [['it', 'The men on the wall sit down. One takes his boots off, feet included.']] } ],
     home: true, end: ['My orders say I stay here till somebody takes my place.', 'That\'s fine for a thousand men. What do I do when I need a piss?', ['hero', 'You are relieved.'], 'Oh, thank you. I thought I\'d be here for good.', 'Hang on. Who relieves you?'],
-    pay: { gold: 1, xp: 1, thing: { name: 'Greatcoat, Relief, One', slot: 'chest', text: 'It was cut for a larger man. So was the order.' } }, flag: 'm_colley_relieved',
+    pay: { gold: 1, xp: 1, thing: { name: 'Mail Coat, Relief, One', slot: 'chest', text: 'It was cut for a larger man. So was the order.' } }, flag: 'm_colley_relieved',
     hour: 'Mondays if you can tell me when I\'m relieved.', after: ['Still got my orders. Nice to have an end to them.'], book: 'Sim Colley relieved the entire garrison. I relieved Sim Colley. He\'s the only one who asked who takes my place.' },
 
   // A sergeant with one leg has shared every pair of boots with a woman he has never seen; now her note says that she needs no more of them.  Leaves: one laughs, and would like to see them walk in.  A love story by the pair, with a gun in it.

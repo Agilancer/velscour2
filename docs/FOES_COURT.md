@@ -19,26 +19,29 @@ The running page of one job. Whoever goes on with it reads this first and writes
 
 **How the whole lot looks** (all 538 gone over in small pictures by the author, 31 December): the Vale, the Forge, the Frozen Ossuary, the Express, the Throne, the bodies from the Studio, the dead, the bands, the household and the watch look like one game. The weak group were the 220 bodies that `quickbody.py` and `quickbeast.py` made for the quick lands; see "Root causes".
 
-## NEXT, the owner's order: the Barracks out of the wrong century
+## The owner's order: the Barracks out of the wrong century
 
-The owner, 31 December 2026, on seeing the Abandoned Barracks: **"Make those guys not look like military soldiers from eras that don't belong to this game..."** Blue tailcoats, shakos, cocked hats, white breeches, epaulettes, cross belts, tall boots, bayonet and field gun make them Napoleonic. **A recolour is not the cure** (one was tried and thrown away). They get other clothes, helmets and weapons. Nothing of this is begun; the eleven models are as they were.
+The owner, 31 December 2026, on seeing the Abandoned Barracks: **"Make those guys not look like military soldiers from eras that don't belong to this game..."** Tailcoats, shakos, cocked hats, white breeches, epaulettes, cross belts, bayonets and a field gun had made them Napoleonic. All eleven are dressed anew since (bodies, skeletons, moves, deeds and the reach of their weapons are as they were), and so are the land's things.
 
-Who: rank_and_file, quiver_deserter, pike_mutineer, belly_drummer, welded_bullies, sewn_lancer, colour_sergeant, last_grenadier, last_trumpeter, gun_crew, field_surgeon.
-
-Proposal (each keeps his trick, skeleton, moves and weapon lengths, so that the fight stays as it is):
-
-| Away | Instead |
+| Who | Now |
 |---|---|
-| tailcoat, white breeches, cross belts | padded coat or rusted mail under a torn tabard of one dull colour (#3a3632, slate, no royal blue), wrapped legs |
-| shako, cocked hat, tall grenadier's cap | kettle helmet, nasal helmet, mail hood, a dented great helm for the guardian |
-| tall black boots (the stiff pipe over the knee all critics named goes with them) | low boots and wraps, greaves on the heavy ones |
-| epaulettes, brass buttons, sashes | pauldrons, iron studs, a knotted rag |
-| musket with bayonet (rank_and_file) | a boar spear or awl pike of the same length |
-| the gun (gun_crew) | a small siege engine on the same wheels: a bolt thrower or a squat iron bombard |
-| grenades (last_grenadier) | fire pots sewn in under the skin |
-| regimental flag, drum with brass | a ragged war banner on his spine, a drum of hide on a wooden hoop |
+| rank_and_file | kettle hat, mail hood and shirt, torn slate tabard over a quilted coat, one plate shoulder, rags round the shins, the garrison's shield (XVII) on his back; a boar spear of the musket's length |
+| quiver_deserter | quilted coat hacked open, goose feathers with three vanes each, the iron he was to stand in on his ankle |
+| pike_mutineer | quilted coat inside out, an iron cap knocked askew |
+| belly_drummer | madder hood and short cape, drum in hoops of ash |
+| welded_bullies | one in mail, one in a quilted coat, in the same plate; iron cap with a nose bar; rags for boots |
+| field_surgeon | leather jerkin, spectacles on a ribbon |
+| gun_crew | a bombard of hooped iron; the gunner in mail and iron cap |
+| sewn_lancer | mail, plate shoulders, a helm drawn up to a point; slate horse cloth |
+| colour_sergeant, called Pole-Spined Bannerman | mail, plate, pointed helm with feathers, falchion; leaden seals nailed on where medals were |
+| last_grenadier, called Last Fire Pot | leather hood with slow match wound round it; clay pots of pitch under the skin |
+| last_trumpeter | a helm with nine spearheads driven through its rim: a crown, if one likes; mail, plates, black cape |
 
-Where: what they wear is in `tools/blend/barr_wear.py`, who wears it in `barr_rank.py`, `barr_trades.py`, `barr_staff.py`, `barr_mounts.py`, `barr_trumpeter.py`, the stuffs in `stuffs_barracks.py`; the land's things in `barr_things.py` (look there for shakos, muskets and sentry boxes too). Ready-made helmets, mail, plate, tabards and weapons: the words of `tools/blend/quickbody.py`. Afterwards the words: `docs/BESTIARY.md`, names and lines in `src/lands/abandoned_barracks/`, portraits. Then look at each from sixteen sides, then the critics. Round 57 has had the artist only; **her verdicts on these eleven are void once they are rebuilt**, those on the eight of the Sealed Sanctuary stand (light_eater, door_servitor, book_worm, stair_saint approved by her).
+Where it is written: **`tools/blend/barr_arms.py`** is the wardrobe (kettle, skullcap, coif, mantle, tabard, skirt, belt, spaulder, bracer, greave, wound_legs, spear, shield: take them for any garrison of this world); `tools/blend/mailcloth.py` paints two cloths that were missing (mail, quilting). Numbers are cut in Roman strokes everywhere in the land (`ROMAN` in `barracks.py`).
+
+**Three traps.** Cloudy cloth on hose reads as camouflage and makes a soldier of the wrong war all over again: hose is woven (`linen_c`). A dark brim over a dark coat is a cowboy: the gunner has an iron cap. The sister games' pictures are needed to bake (`SISTERS=<folder>` with `bm/assets/game/tex` and `velscourtactics/assets/tex`).
+
+Verdicts of rounds 18 and 57 on these eleven are void: they judged other clothes.
 
 ## Moves: what every enemy has
 

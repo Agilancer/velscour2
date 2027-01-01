@@ -7,11 +7,12 @@ STUFFS = dict(
     barr_quilt=(OWN + 'quilt_c.webp', .36, (.66, .655, .66), .95, 0),
     barr_quilt2=(OWN + 'quilt_c.webp', .36, (.40, .43, .50), .95, 0),          # the same, dyed once
     barr_lining=(OWN + 'quilt_c.webp', .36, (.70, .70, .71), .96, 0),          # the same from the inside
-    barr_hood=(OWN + 'greatcoat_c.webp', .8, (.66, .40, .35), .95, 0),          # madder that has been rained on for a hundred years
+    barr_hood=(OWN + 'linen_c.webp', .42, (.215, .074, .072), .95, 0),          # madder that has been rained on for thirty years
     barr_goose=((.285, .280, .270), 1, one, .92, 0), barr_goose2=((.235, .085, .066), 1, one, .92, 0),
+    barr_match_cord=((.34, .30, .22), 1, one, .95, 0),          # slow match, wound round his hood so that it stays dry
     barr_clay=((.215, .150, .112), 1, one, .90, 0),          # a pot with pitch in it
-    barr_tabard=(OWN + 'greatcoat_c.webp', .8, (.86, .89, .96), .94, 0),          # slate, thin from wear: what is left of the house's colour
-    barr_hose=(OWN + 'greatcoat_c.webp', .8, (.72, .68, .64), .95, 0),
+    barr_tabard=(OWN + 'linen_c.webp', .46, (.205, .245, .325), .94, 0),          # slate, thin from wear: what is left of the house's colour
+    barr_hose=(OWN + 'linen_c.webp', .42, (.175, .165, .165), .95, 0),
     barr_wrap=(OWN + 'linen_c.webp', .5, (.285, .31, .365), .95, 0),
     barr_leather=(OWN + 'hide_c.webp', .5, (.235, .220, .205), .78, 0),
     barr_pot=((.190, .192, .202), 1, one, .52, .66),          # beaten iron: helmets, plates, what is riveted to a board

@@ -53,11 +53,22 @@ def bow_(cx, cy, rx, ry, a0, a1, n=5): a = np.radians(np.linspace(a0, a1, n + 1)
 # army stencil: round letters cut out of a tin, so that each has its bridges. Every stroke is a line of points in a box one wide and one high
 SEG = {'0': [bow_(.5, .5, .48, .5, 104, 256, 7), bow_(.5, .5, .48, .5, -76, 76, 7)], '1': [[(.20, .76), (.52, .98)], [(.56, .90), (.56, .10)], [(.28, .02), (.84, .02)]], '2': [bow_(.48, .72, .44, .28, 168, -28, 6) + [(.52, .34)], [(.40, .22), (.10, .03)], [(.24, .02), (.96, .02)]], '3': [bow_(.45, .75, .44, .25, 150, -62, 6), bow_(.45, .27, .49, .27, 62, -150, 7)], '4': [[(.62, .98), (.06, .34)], [(.10, .27), (.58, .27)], [(.72, .98), (.72, .38)], [(.72, .18), (.72, .02)], [(.86, .27), (.98, .27)]], '5': [[(.20, .98), (.92, .98)], [(.16, .90), (.12, .58)], bow_(.44, .32, .50, .30, 112, -142, 7)], '6': [bow_(.86, .34, .80, .64, 96, 172, 4), bow_(.50, .29, .44, .29, 168, 280, 5), bow_(.50, .29, .44, .29, -58, 140, 6)], '7': [[(.06, .98), (.96, .98)], [(.90, .86), (.58, .44), (.42, .02)]],
     '8': [bow_(.5, .75, .38, .24, 106, 254, 5), bow_(.5, .75, .38, .24, -74, 74, 5), bow_(.5, .26, .47, .26, 106, 254, 5), bow_(.5, .26, .47, .26, -74, 74, 5)], '9': [bow_(.14, .66, .80, .64, -84, -8, 4), bow_(.50, .71, .44, .29, -12, 100, 5), bow_(.50, .71, .44, .29, 122, 320, 6)], '-': [[(.15, .5), (.85, .5)]],
+    'L': [[(.10, .98), (.10, .02)], [(.10, .02), (.90, .02)]], 'C': [bow_(.56, .5, .50, .5, 48, 312, 8)], 'D': [[(.10, .98), (.10, .02)], bow_(.10, .5, .84, .48, -90, 90, 7)], 'M': [[(.02, .02), (.12, .98)], [(.12, .98), (.50, .20)], [(.50, .20), (.88, .98)], [(.88, .98), (.98, .02)]],
     'X': [[(.04, .98), (.96, .02)], [(.96, .98), (.04, .02)]], 'V': [[(.02, .98), (.50, .02)], [(.98, .98), (.50, .02)]], 'I': [[(.18, .98), (.18, .02)]]}
-ROMAN = {'17': 'XVII', '3': 'III'}          # this garrison cuts its number with a knife; nobody in this world writes the other kind
+class Roman(dict):
+    """This garrison cuts its number with a knife; nobody in this world writes the other kind. ROMAN.get('17') is XVII, '3-31' is III-XXXI."""
+    def get(s, k, other=None):
+        import re
+        def cut(m):
+            n, o = int(m[0]), ''
+            for v, l in ((1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'), (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'), (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')):
+                while n >= v: o += l; n -= v
+            return o or 'I'
+        return re.sub(r'[0-9]+', cut, k)
+ROMAN = Roman()
 def number(T, s, at, h=.6, col=INK, r=None, x=(1, 0, 0), y=(0, 1, 0), k=.93, sewn=None):
     """A stencil and a brush. at: the middle; x, y: which way the writing runs, which way is up. Paint is thin where the brush began and runs where it stopped. sewn: in stitches this long, across the line."""
-    s = ROMAN.get(s, s); x, y = unit(x), unit(y); w = h * .56; gap = h * (.30 if s.isdigit() else .17); r = r or h * .072; wide = [w * (.36 if c == 'I' else 1) for c in s]; at_x = np.r_[0, np.cumsum(np.array(wide) + gap)]; L = at_x[-1] - gap; g = np.random.default_rng(len(T.spots) + 5)
+    was = len(s); s = ROMAN.get(s, s); x, y = unit(x), unit(y); long_ = sum(.56 * (.36 if c == 'I' else 1) for c in s) + .17 * (len(s) - 1); room = (.86 * was + .10) * 1.18 if was > 1 or len(s) > 2 else long_; h *= min(1., room / long_); w = h * .56; gap = h * .17; r = r or h * .072; wide = [w * (.36 if c == 'I' else 1) for c in s]; at_x = np.r_[0, np.cumsum(np.array(wide) + gap)]; L = at_x[-1] - gap; g = np.random.default_rng(len(T.spots) + 5)
     for i, ch in enumerate(s):
         o = np.array(at, float) + x * (at_x[i] - L / 2) - y * h / 2; p = lambda q: o + x * q[0] * w + y * q[1] * h
         for S in SEG.get(ch, ()):
@@ -80,7 +91,7 @@ def lantern(T, c, k=1., pane='barr_pane', post=None):
     for y in (-.02,): [T.add(tube([c + np.array([a, y, b]) * k, c + np.array([a2, y, b2]) * k], .007 * k, 4), 'barr_iron') for a, b, a2, b2 in ((-.112, .112, .112, .112), (-.112, -.112, .112, -.112), (.112, -.112, .112, .112), (-.112, -.112, -.112, .112))]
     V, F, U = lathe([(.19, .15), (.175, .175), (.07, .27), (.05, .29), (.055, .34), (.001, .36)], 4); T.add((V @ turn((0, 45, 0)).T * k + c, F, U), 'barr_iron'); a = np.linspace(0, TAU, 11); T.add(tube(np.column_stack([np.cos(a) * .05, .40 + np.sin(a) * .05, a * 0]) * k + c, .009 * k, 5, False), 'barr_iron')
 def button(T, p, n=(0, 0, 1), r=.014): p, n = np.array(p, float), unit(n); c = tube([p - n * .004, p + n * .012], [r, .001], 5, False); return T.add(c, 'barr_brass')
-def trooper(T, k=1., seed=1, coat='barr_coat', legs='barr_blue', head=dict(mouth=.6, gaunt=.8, eyes=.0), drop=1.42, tris=(1100, 900, 500, 260), hang=0., lean=0., hands=True, boots=True, cap=False, stuff='pallor', number_=None, bend=None, skirt=.50, belts=True, brass=None, cell=.0068):
+def trooper(T, k=1., seed=1, coat='barr_quilt', legs='barr_hose', head=dict(mouth=.6, gaunt=.8, eyes=.0), drop=1.42, tris=(1100, 900, 500, 260), hang=0., lean=0., hands=True, boots=True, cap=False, stuff='pallor', number_=None, bend=None, skirt=.50, belts=True, brass=None, cell=.0068):
     """One of the garrison as a thing among things: at attention, arms down his sides. bend(at): what has been done to his joints. Gives back the numbers of his parts, for again()."""
     n0, s0 = len(T.P), len(T.spots); at = joints(1.80, 1., 1.02, 1., drop, lean)
     for q in 'LR': at['foot' + q] = at['foot' + q] * [.55, 1, 1]; at['shin' + q] = at['shin' + q] * [.78, 1, 1]
@@ -100,11 +111,9 @@ def trooper(T, k=1., seed=1, coat='barr_coat', legs='barr_blue', head=dict(mouth
         v = T.P[-1]['V']
     if coat:
         c, u = at['neck'], unit(at['head'] - at['neck']); c = c - u * .035; T.add(tube([c - u * .010 + Z * .008, c + u * .022 + Z * .006, c + u * .058 + Z * .004], [.076, .070, .067], 9, False), legs)
-        if belts: ask = on(v, f); F0 = at['neck'][1] / 1.56; [band(T, v, f, [np.array([s * .115, 1.50 * F0, .16 + at['chest'][2]]), np.array([s * .075, 1.38 * F0, .24 + at['chest'][2]]), np.array([.0, 1.24 * F0, .24 + at['chest'][2]]), np.array([-s * .070, 1.12 * F0, .24 + at['spine'][2]]), np.array([-s * .130, 1.00 * F0, .20 + at['spine'][2]])], w=.056, t=.010, stuff='barr_chalk', off=.024, k=2) for s in (-1, 1)]
+        if belts: ask = on(v, f); F0 = at['neck'][1] / 1.56; [band(T, v, f, [np.array([s * .115, 1.50 * F0, .16 + at['chest'][2]]), np.array([s * .075, 1.38 * F0, .24 + at['chest'][2]]), np.array([.0, 1.24 * F0, .24 + at['chest'][2]]), np.array([-s * .070, 1.12 * F0, .24 + at['spine'][2]]), np.array([-s * .130, 1.00 * F0, .20 + at['spine'][2]])], w=.050, t=.010, stuff='barr_leather', off=.024, k=2) for s in (1,)]
     if boots:
         for q in 'LR': m = len(T.P); up = UP * (at['foot' + q][1] - .095) if bend else UP * 0; shoe(T, {b: v - up for b, v in at.items()}, q, tris=tris[3], tall=.26, r=.066); move(T, m, len(T.P), up)
-    for y in brass or ((1.44, 1.24, 1.04) if tris[1] < 600 else (1.44, 1.34, 1.24, 1.14, 1.04)):
-        for x in (-.055, .055): p, n = on(v, f)(np.array([x, y * at['neck'][1] / 1.56, .4])); button(T, p, n)
     if lift: move(T, n0, len(T.P), UP * -lift); T.spots[s0:] = [[*(np.array(z[:3]) - UP * lift), *(np.array(z[3:6]) - UP * lift), *z[6:]] for z in T.spots[s0:]]; [at.__setitem__(b, at[b] - UP * lift) for b in at]
     return n0, len(T.P), at
 def seen(at):
@@ -161,8 +170,8 @@ def v_barr_wall_window():
     T.beam((-w - .16, b + .08, .08), (w + .16, b + .08, .08), .13, .13, 'barr_lime', bow=0, nick=.004); T.beam((-w - .20, a - .08, .13), (w + .20, a - .08, .13), .09, .26, 'barr_lime', bow=0, nick=.004); T.beam((-w, (a + b) / 2, .03), (w, (a + b) / 2, .03), .07, .07, 'barr_lime', bow=0, nick=.003)
     for x in (-w / 3, w / 3): T.add(board((x, a, .005), (x, b, .005), .040, .03, g, Z, 0, 0), 'barr_lime')
     for y in (a + (b - a) * .25, a + (b - a) * .75): T.add(board((-w, y, .005), (w, y, .005), .040, .03, g, Z, 0, 0), 'barr_lime')
-    # him: a shako, a head, two shoulders, exactly in the middle
-    n = lathe([(.30, 0), (.30, .55), (.24, .68), (.09, .74), (.075, .80), (.105, .86), (.11, .95), (.10, 1.0), (.115, 1.0), (.105, 1.22), (.001, 1.23)], 12); T.add((n[0] * [1, 1, .06] + np.array([.03, a, -.020]), n[1], n[2]), 'barr_ink')
+    # him: an iron pot, a head, two shoulders, exactly in the middle
+    n = lathe([(.30, 0), (.30, .55), (.24, .68), (.09, .74), (.075, .80), (.105, .86), (.11, .95), (.10, .985), (.190, .975), (.185, .995), (.112, 1.03), (.090, 1.12), (.050, 1.16), (.001, 1.17)], 12); T.add((n[0] * [1, 1, .06] + np.array([.03, a, -.020]), n[1], n[2]), 'barr_ink')
     for x, y, r in ((-w, a, .24), (w, a, .20), (-w, b, .16), (w, b, .22), (-w, 2.2, .10), (w, 1.9, .13)): T.spot((x, y, -.04), r, (.60, .68, .78), .92, .9)
     for q in (-1, 1):                                                       # shutters, regimental, their numbers on them
         c = q * (w + .52); T.add(board((c - .19, a - .06, .085), (c - .19, b + .06, .085), .36, .035, g, Z, 0, .003), 'barr_door'); T.add(board((c + .19, a - .06, .085), (c + .19, b + .06, .085), .36, .035, g, Z, 0, .003), 'barr_door'); [T.add(board((c - .37, y, .115), (c + .37, y, .115), .12, .03, g, Z, 0, 0), 'barr_door') for y in (a + .2, b - .2)]; [box(T, (c - q * .36, y, .135), (.30, .04, .02), 'barr_iron') for y in (a + .2, b - .2)]; number(T, '4' if q > 0 else '0', (c, 2.2, .11), .42, (.58, .59, .60))
@@ -265,7 +274,7 @@ def v_barr_colours():
         s0 = len(T.spots); a, b, at = trooper(T, seed=sd, hang=hg, tris=(760, 540, 210, 84), head=hd, brass=(1.40, 1.12), cell=.0074); top = at['neck'][1] + .05; T.coil((0, top, .01), UP, .075, 2, .016, n=7); T.rope([(.05, top + .02, -.05), (.03, top + .3, -.02), (0, top + 1.0, 0)], .016, k=1, n=4); T.add(board((-.15, 1.18, .235), (.15, 1.18, .235), .20, .018, g, Z, 0, 0), 'barr_lime'); [T.add(tube([(q * .13, 1.27, .22), (q * .06, top - .04, .10)], .006, 3, False), 'rope') for q in (-1, 1)]; c = len(T.P); number(T, no_, (0, 1.18, .25), .14, r=.014); gore(T, at['head'] + [0, -.07, .10], .7, 3, .30)
         d = np.array([X[j], yard - .08 - (top + 1.0), .06]); move(T, a, c, d); T.spots[s0:] = [[*(np.array(s[:3]) + d), *(np.array(s[3:6]) + d), *s[6:]] for s in T.spots[s0:]]; T.again(a, c, (X[j + 2] - X[j], 0, 0), (0, (-9, 11)[j], 0), about=(X[j], 0, .06))
     # the flag: skins of all sizes, sewn as they came off, stiff with frost, in the shape the last wind gave it
-    x0, y0, WW, HH = .15, 8.88, 3.75, 2.45; F_ = lambda u, v: np.array([x0 + u * (1 - .012 * v), y0 - v - .034 * u ** 1.7 - .03 * math.sin(u * 2.6) * v, .05 + (.10 + .12 * u) * math.sin(u * 2.45 + v * .5) + .05 * v * math.cos(u * 3.4)]); face_ = lambda u, v: unit(np.cross(F_(u + .05, v) - F_(u - .05, v), F_(u, v - .05) - F_(u, v + .05)))
+    x0, y0, WW, HH = .15, 8.88, 3.75, 2.45; F_ = lambda u, v: np.array([x0 + u * (1 - .012 * v), y0 - v - .034 * max(u, 0) ** 1.7 - .03 * math.sin(u * 2.6) * v, .05 + (.10 + .12 * u) * math.sin(u * 2.45 + v * .5) + .05 * v * math.cos(u * 3.4)]); face_ = lambda u, v: unit(np.cross(F_(u + .05, v) - F_(u - .05, v), F_(u, v - .05) - F_(u, v + .05)))
     grid_ = {}; ends = [3.75, 3.62, 3.70, 3.35, 2.55]; cols = [0, .46, 1.12, 1.62, 2.34, 2.90, 3.75]; rows = [0, .52, 1.16, 1.72, 2.45]
     for j, v in enumerate(rows):
         for i, u in enumerate(cols): grid_[i, j] = np.array([min(u + (g.normal(0, .075) if 0 < i < 6 else 0), ends[j]), v + (g.normal(0, .075) if 0 < j < 4 else 0) + (.10 * math.sin(u * 5.1) if j == 4 else 0)])
@@ -280,7 +289,7 @@ def v_barr_colours():
                     s_, t_ = x / m, y / m; q = (a * (1 - s_) + b * s_) * (1 - t_) + (e * (1 - s_) + c * s_) * t_; q = q + np.array([bow[0] * math.sin(t_ * 3.14) * (1 - s_) + bow[1] * math.sin(t_ * 3.14) * s_, bow[2] * math.sin(s_ * 3.14) * (1 - t_) + bow[3] * math.sin(s_ * 3.14) * t_]) * (0 < i or s_ > 0); q = np.array([q[0] * 1.0, q[1]]) + (np.array([s_, t_]) - .5) * .035; P.append(F_(*q) + face_(*q) * lift + g.normal(0, .003, 3)); U.append((q[0], q[1]))
             f = grid(None, m, m)
             if j == 3 or (j == 2 and i == 5): f = f[[k for k in range(len(f)) if not (k % (m * m) >= m * (m - 1) and g.uniform() < .34)]]       # torn at the fly and at the foot
-            T.add((np.array(P), f, np.array(U)), ('pallor', 'flesh', 'hide', 'pallor', 'flesh', 'pallor', 'hide', 'flesh', 'pallor')[(i * 4 + j * 7 + i * j) % 9]); mid = (a + b + c + e) / 4; d = .05; p = F_(*mid); dx = unit(F_(mid[0] + d, mid[1]) - F_(mid[0] - d, mid[1])); dy = -unit(F_(mid[0], mid[1] + d) - F_(mid[0], mid[1] - d)); h = min(.30, .9 * abs(e[1] - a[1]) * .55); number(T, no_[n % len(no_)], p, h * (.8 if len(no_[n % len(no_)]) > 2 else 1), (.040, .052, .105), .021, dx, dy, .96); T.spot(F_(*(a * .7 + c * .3)), .10, (.30, .15, .12), .4, .8); n += 1
+            T.add(cloth(np.array(P), f, np.array(U), .010), ('pallor', 'flesh', 'hide', 'pallor', 'flesh', 'pallor', 'hide', 'flesh', 'pallor')[(i * 4 + j * 7 + i * j) % 9]); mid = (a + b + c + e) / 4; d = .05; p = F_(*mid); dx = unit(F_(mid[0] + d, mid[1]) - F_(mid[0] - d, mid[1])); dy = -unit(F_(mid[0], mid[1] + d) - F_(mid[0], mid[1] - d)); h = min(.30, .9 * abs(e[1] - a[1]) * .55); number(T, no_[n % len(no_)], p, h * (.8 if len(no_[n % len(no_)]) > 2 else 1), (.040, .052, .105), .021, dx, dy, .96); T.spot(F_(*(a * .7 + c * .3)), .10, (.30, .15, .12), .4, .8); n += 1
     for j in range(5):                                                      # the thread
         for i in range(7):
             for (di, dj) in ((1, 0), (0, 1)):

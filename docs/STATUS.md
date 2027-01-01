@@ -2,6 +2,13 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## The Dragon Knight, made anew (1 January 2027)
+
+Every move of hers is cut from the owner's clips, and five critics passed her ([round 15](critics/ual_overhaul/round15)): animator 8.0, physiologist 8.1, weapon master 8.1, technical lead 8.1 for the motion and 8.0 for the whole, character artist 8.0. Under the skirt she has a closed seat and full thighs, the far level is lit like the near one, and the green cloth lies across both thighs when she is dead (`lap` in `rig.js`, silent for whoever does not ask for it). Eight of her recordings must name their makers and do so in [`CREDITS.md`](CREDITS.md).
+
+- Tested in a clean copy of `main` with her in it: all motion tests of one hero, the armoury (82 moves, 9 suits), `pieces`, `pack`, `skins`, `style`, `v2ship`, `looks`, 40 s of play. Lancer, Dragoon, Paladin and Barbarian: `whole` and `inside` as before.
+- **Red, and left:** `clash` 4 (swing1 and Dragon Fang Strike .55 to .63, Tail Swipe .70, Wyvern Spirit 1.08: the sword brushes her shield by millimetres; the critics call it a wish), `bites` 5 (swing5 and its twin and the signature are right as they are, both Wyrmfire Thrusts are rightly red), `arrives` 1 (Dragon Charge strikes with horns and shield), `landed` 1 (Dragon Wings, a flight), `door` 1 (stow: the sword lies under the shield), `wrists` 1 (swing3: 36 degrees), `silhouette` 1, **new with her repaired body** (Whitewyrm's breastplate in mix 0: 19 cm² behind the small of the back, 4 cm off anything; `loose.py --last` did not take it and changed six other suits, so it was put back), `human` 1 (Dragon Fear: left arm 7 degrees too far round for .08 s, **new since the physiologist looked**). `unique.mjs --all`: 46,194 pairs, 52,995 before; no two gestures alike.
+
 ## The Dragoon, made anew (1 January 2027)
 
 Every move of his is cut from the owner's clips, and five critics passed him ([round 15](critics/ual_overhaul/round15)): 8.0, 8.1, 8.1, 8.0, 8.0. He fights with both hands and without a shield. His left flank is closed, the torn strips hang from under the coat instead of beside it, the ribbons of the spear fall when he stands still (`tools/tests/ribbons.mjs`), and the skull hangs on a strap behind his hip, clear of the hand, and stays with him when he falls.
@@ -52,12 +59,15 @@ Three independent critics compared the images at full size and reduced for a pho
 
 ## Enemies: the Abandoned Barracks in the dress of this game (1 January 2027, branch `claude/foes-critics`)
 
-- Done: all eleven bodies and 44 things without muskets, shakos and knapsacks; every move filmed from sixteen sides and cured; checked in Blender and Kiln. How a weapon is steered in the room: `drill` in `src/lands/barracks/lying.js`; when the left hand holds: `second` in a clip (`src/anim/foes_rig.js`); in numbers: `node tools/motion/foes.mjs path <foe>:<clip>`.
-- Played: one whole walk (457 kills, guardian down, 0 errors), both phone sizes looked at, eleven new portraits.
-- The five critics, rounds 58 to 60 (`docs/critics/round58` to `round60`): at their last look the character artist approves 5 of 11, the animator 7, the technical art lead 6, the physiologist 7, the weapon master 6. All five on one enemy: the bombard only. What they named after that has been worked on and NOT been shown to them again.
-- Shared cures for every two-legged body of the garrison in `whole` (`src/lands/barracks/lying.js`): necks, wrists, speed of limbs and falls, the floor. In numbers: `node tools/motion/foes.mjs joints <foe>:<clip>` (it leaves out the roll of arm and forearm and the second man of the welded pair, and breaks off at the bombard).
-- Known and open: the cord that stands off the fire-pot man's head, the rope up off the pikeman's back when he rises, runs of archer, pikeman and fire-pot man are their walk played faster, soft edges of blood.
-- `unique.mjs --all` fails on the Windows machine with 66,411 pairs of hero moves at distance 0, with and without this branch's change to `rig.js`; cause unknown.
+- **Done: all five critics approve all eleven** (artist, animator, technical lead, physiologist, weapon master; 8 or more each, no must left). The record: `docs/critics/round58` to `round64`, `garrison_*.md`. Nobody has seen them on a real phone.
+- All eleven bodies and 44 things are without muskets, shakos and knapsacks; every move filmed from all sides and cured; checked in Blender and Kiln. How a weapon is steered in the room: `drill` in `src/lands/barracks/lying.js`; when the left hand holds: `second` in a clip (`src/anim/foes_rig.js`).
+- Shared rules for every two-legged body of the garrison in `whole` (same file): necks, wrists, speed of limbs and falls, cloth of the dead, and last of all the floor (`over`). The order matters: a limit of speed after the floor pushed spear, sword and mace out of sight, and two critics rejected it.
+- In numbers: `node tools/motion/foes.mjs path|fall|joints|under|flutter <foe>:<clip>`. `flutter` measures every picture of a death: how far anything jumps, and how long a held thing is under the floor. A still picture does not show either.
+- **In every land:** the dead were stopped by the clock after 2.6 s, in the middle of a slow fall. They go on now until they lie (`dead` in `src/game/game.js`; seven seconds at the most).
+- Only who has `runAt` in his line of `src/anim/brood.js` gets a run of his own (archer, pikeman, fire-pot man); it shows when he is hasted or hunts in a pack.
+- Played after the merge: one whole walk (Barbarian from level 8, 457 kills, guardian down, 27 deaths, 234 s with the guardian, 0 errors), seven minutes each at 390x844 and 844x390, seven new portraits.
+- Known and open (all named by the critics as "should"): section 11 of [`HANDOFF.md`](HANDOFF.md), "The Barracks' dead".
+- `unique.mjs --all` failed on the Windows machine with 66,411 pairs of hero moves at distance 0, with and without this branch; cause unknown; not run again after the last merge.
 
 ## Suits cast anew: where it stands (1 January 2027, branch claude/suit-pieces)
 

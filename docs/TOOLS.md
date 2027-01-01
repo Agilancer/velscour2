@@ -2841,6 +2841,15 @@ and what is still drawn out to more than pull= times its length and more than lo
 Also goes what then stands alone in the air: triangles of the leggings with less than lone= square centimetres of anything within 4 cm of them (never the plates of knee and calf; at 27 plates had holes and the tail had slits: look at rows=clay before and after), and, with wire=1, every long thin triangle of cloth with a free edge (the far level had some of 20 cm), and pieces of fewer than loose= triangles that hang on nothing and come 2.8 cm away from everything. Afterwards: scraps.py (what has lost its hold), tools/tests/skins.py, and a look at die.
 ```
 
+### `tools/forge/spare.py`
+
+```text
+A few triangles fewer in the near level of a suit, where they are least missed: python tools/forge/spare.py <suit model> <most> [piece=legs] [--fix]
+
+For a suit that is a little over what paint.py allows (26,000) after pelvis.py has closed it. thin.py does this for bodies with plain levels; a suit has a whole and six pieces that share their points, and both must stay the same surface.
+What whole and piece have in common is thinned with its rim and every seam of the paint held fast, and put back into both. No point is moved or made, so skin, paint and shade stay. The far level, the full thighs and cuts.under are not touched.
+```
+
 ### `tools/forge/stretch.py`
 
 ```text
@@ -3577,6 +3586,8 @@ How a foe moves, in numbers and without a browser: what no picture tells. Some s
   node tools/motion/foes.mjs joints <foe>[:die,atk]    could a body do that: every joint beyond its limit (tools/tests/human.mjs) in deeds, hurts and rising, and of the dead as they lie; how fast the head falls
   node tools/motion/foes.mjs turn   <foe>:atk ...      which way chest and hips look through a move, ten times a second, with the moments of its events
   node tools/motion/foes.mjs skid   <foe> ...          feet that are down while it walks and runs: metres a second along the way (+ dragged forward, - pushed back) and across. LEAP=, STEP= try another gait
+  node tools/motion/foes.mjs flutter <foe>[:dieF]   the furthest any point of the skin goes in one picture while it dies, and once it lies: cloth that is thrown to and fro, limbs that jump
+  node tools/motion/foes.mjs under  <foe>[:dieF]    what of the dead lies more than 4 cm under the floor, skin by skin and not bone by bone: how much, and on which bones (banners, capes, blades)
   node tools/motion/foes.mjs fall   <foe> [die] [dead] the dying, five times a second: which way the chest lies, how high chest, head and hips are
 The numbers a foe should keep to: docs/style/animation.md and the table in docs/briefs/foes_motion.md. The same for everybody in the running game: tools/tests/motion.mjs only=<foe>
 ```

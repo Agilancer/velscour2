@@ -5,7 +5,7 @@ const goes = (walk, run) => ({ walk: { f: m(walk), l: m(walk + '-left'), r: m(wa
 export default edged({
   soft: .36, stance: { ...GUARD, ...FISTS }, runPose: RUN,
   // the weight on the front leg, that hip out to the left under the iron on his right; now and then it goes back, and the blade sinks on the shoulder
-  poise: poise(13.5, { root: [.17, 0, .05], hips: [-1, -3, 6], spine: [-1, 1, -4], chest: [-2, 2, -4], neck: [2, 0, 1], head: [3, 0, 2] }, { root: [.06, 0, .0], hips: [0, 1, 2], spine: [-1, -1, -1], chest: [-1, -2, -2], head: [1, 6, 0] }),
+  poise: poise(13.5, { root: [.22, 0, .05], hips: [-1, -3, 6], spine: [-1, 1, -4], chest: [-2, 2, -4], neck: [2, 0, 1], head: [3, 0, 2] }, { root: [.12, 0, .0], hips: [0, 1, 2], spine: [-1, -1, -1], chest: [-1, -2, -2], head: [1, 6, 0] }),
   gait: { walk: 1.6, stride: 1.56, runStride: 6.6, armSwing: 0, step: 1.12, leap: .74, lean: 1, runLean: 3, twist: .2, weave: .01, bob: .3, breath: .6, breathe: .6 },
   moves: {
     edge: 'laid', shrug: 24, late: 'roll', human: {}, hips: .15, bound: { rise: .35, tall: .12, give: 2, walk: 14, stay: .35, land: .65 },

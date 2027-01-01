@@ -568,8 +568,6 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
-**`map.html` by itself does not open** (31 December, on GitHub Pages too): it has no import map, and something it loads asks for `three`. The map inside the game is not touched by this.
-
 **velscour.com/v2 loads more slowly than GitHub Pages** (1 January 2027). From one PC, once, with an empty cache: 12 to 15 seconds to the title and 10 to 12 into a land, against 11 and 4 on GitHub Pages. One measurement each; the cause has not been looked for. Online play and a real phone have not been tried there.
 
 **After the suits were gone over** (31 December). `paint.py` counts 34 suits above 26,000 triangles, 32 before (new: Whitewyrm, Rosewindow), because legs were added. `stowed.mjs` stops with an error and `inside.mjs` fails (147 times, 146 before): both did so with the old suits too. `webs.mjs` finds as much torn cloth as before on whole suits; it does not look at mixed ones. Small scraps were seen at the shins or ankles of a few suits (Necromancer, Death Knight, Wizard, Vampire).

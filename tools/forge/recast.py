@@ -67,6 +67,11 @@ TIGHT = {'arcane_sorcerer_eleventhhour': .70}          # a shaft that came throu
 SHEET = {'vampire_batlord'}          # a torn cape: a whole cloth between it and the back
 TABARD = {'totem_master_moonfeather': (-.35, .35, .3, .95, .04, .4), 'totem_master_stormantler': (-.35, .35, .3, .95, .04, .4)}          # all the large cloths of this suit are smeared; the one before his knees is not
 BOX = {'bard_foolscap': (-.60, -.12, -.15)}          # a box on the back that has no inner wall: its outer half is worn on both sides of its middle (x from and to, z up to)
+# Hair that was sculpted into a suit: locks out of a helmet and, cut off at the neck, their lower halves on the breastplate, in another colour as soon as two suits are mixed. (The owner: "Make sure the long hair disappears when they put on a helm!!!")
+# zones.py finds hair by the colour of the crown of the head; these are painted like the suit. Told by their shape: braids are objects of their own and go, locks grown to the back are pressed flat, and so are those that hang out of a helmet.
+BRAIDS = {'totem_master_riverbark', 'totem_master_hivefather', 'ranger_rotgarden'}          # one sculpture, three paints
+LOCKS = {'totem_master_riverbark', 'totem_master_hivefather', 'totem_master_standingstone'}          # the same for helmets
+MANE = {'barbarian_brokenchains': 'own', 'barbarian_icebreaker': 'grown'}          # a horse's tail down the back of a helmet: an object of its own, or one skin with it
 AXIS = {'legs': (('thigh', 'shin'),), 'boots': (('shin', 'foot'),), 'gloves': (('fore', 'hand'),)}
 
 
@@ -271,6 +276,51 @@ def chain(s, P):
     return X
 
 
+def shorn(s, lists):
+    """The breastplate without the locks that hung over it."""
+    o, S, q, z0 = s.at['neck'], s.s, zones.weld(s)[1], s.at['chest'][2]; n = 0
+    for l in lists:
+        F = l['chest']; i = zones.islands(q, F); c = (s.V[F] - o) / S; lo, hi = np.full((i.max() + 1, 3), 9.), np.full((i.max() + 1, 3), -9.); np.minimum.at(lo, i, c.min(1)); np.maximum.at(hi, i, c.max(1)); w = hi - lo; braid = (w[:, 1] > .18) & (w[:, 0] < .06) & (lo[:, 1] < -.2) & (hi[:, 1] > -.06); n += braid.sum(); l['chest'] = F[~braid[i]]
+    at = lambda y: np.interp(y, [-.24, -.20, -.10, -.05, 0, .04, .08], [.160, .167, .180, .176, .160, .135, .100]); base = len(s.new['POSITION'])
+    def fn(P):
+        x, y, d = (P[:, 0] - o[0]) / S, (P[:, 1] - o[1]) / S, (z0 - P[:, 2]) / S; t = at(y) - 1.7 * x * x; m = (np.abs(x) < np.interp(y, [-.10, -.06], [.128, .112])) & (y > -.235) & (y < .15) & (d > t + .003); Q = P.copy(); Q[m, 2] = z0 - S * (t[m] + .08 * (d[m] - t[m])); return Q
+    moved(s, lists, 'chest', fn)
+    for j in range(base, len(s.new['POSITION'])):
+        x, y = (s.new['POSITION'][j][0] - o[0]) / S, (s.new['POSITION'][j][1] - o[1]) / S; v = np.array([3.4 * x, -(at(y + .02) - at(y - .02)) / .04, -1.]); s.new['NORMAL'][j] = np.round(v / np.linalg.norm(v) * 127); u = np.cross((0, 1, 0), v); s.new['TANGENT'][j] = np.r_[np.round(u / np.linalg.norm(u) * 127), 127.]
+    return f'{n} braids off, locks pressed flat'
+
+
+def sleek(s, lists):
+    """A helmet whose locks lie flat on it: what hung behind and beside it under the headband is its neck guard now."""
+    o, S = s.at['neck'], s.s; base = len(s.new['POSITION']); F = lists[0]['helm']; i = zones.islands(zones.weld(s)[1], F); small = np.bincount(i)[i] < 60; gold = cKDTree(s.V[np.unique(F[small])]) if small.any() else None          # a comb on the headband is no lock
+    def fn(P):
+        x, y, z = ((P - o) / S).T; t = np.interp(y, [.02, .10, .20, .25], [.112, .104, .114, .135]); k = np.hypot(x / 1.02, (z + .012) / 1.06) / t; m = (y < .255) & ((z < .045) | (np.abs(x) > .108)) & (k > 1.02) & ((gold.query(P)[0] > 1e-5) | (y < .2) if gold else True); f = (1 + .06 * (k[m] - 1)) / k[m]; Q = P.copy(); Q[m, 0] = o[0] + S * x[m] * f; Q[m, 2] = o[2] + S * ((z[m] + .012) * f - .012); Q[m, 1] = o[1] + S * np.maximum(y[m], .035); return Q
+    moved(s, lists, 'helm', fn)
+    for j in range(base, len(s.new['POSITION'])):
+        x, y, z = (np.array(s.new['POSITION'][j]) - o) / S; v = np.array([x, .1 * np.hypot(x, z + .012) * (-1 if y > .1 else 1), z + .012]); s.new['NORMAL'][j] = np.round(v / np.linalg.norm(v) * 127); u = np.cross((0, 1, 0), v); s.new['TANGENT'][j] = np.r_[np.round(u / np.linalg.norm(u) * 127), 127.]
+    return 'locks pressed to the helmet'
+
+
+def maned(s, lists, how, px):
+    """A helmet without the horse's tail down its back."""
+    o, S, V = s.at['neck'], s.s, s.V; M = []; O = s.at['head'] + (0, .07 * S, 0)
+    for l in lists:
+        F = l['helm']; c = (V[F].mean(1) - o) / S; x, y, z = c.T; col = s.col[F].mean(1); i = zones.islands(zones.weld(s)[1], F); lo = np.full((i.max() + 1, 3), 9.); hi = -lo; np.minimum.at(lo, i, c); np.maximum.at(hi, i, c)
+        if how == 'own': m = ((lo[:, 2] < -.17) & (hi[:, 2] < .06) & (hi[:, 1] > .29) & (hi[:, 1] - lo[:, 1] > .2))[i] | (lo[i][:, 1] > .33)
+        else: r = np.sqrt(x ** 2 + (z + .01) ** 2 + np.maximum(y - .20, 0) ** 2); m = (z < .02) & (y > .02) & (x < .06) & ((r > .128) & (y > .14) | (z < -.10) & (y > .15) | (col[:, 0] > 1.22 * col[:, 1])); j = np.full(len(F), -1); j[~m] = zones.islands(zones.weld(s)[1], F[~m]); m |= (np.bincount(j + 1)[j + 1] < 40) & (z < 0) & (x < .09)          # and what is left of it
+        M.append(m)
+    F, m = lists[0]['helm'], M[0]; gone, keep = F[m], F[~m]; c = (V[keep].mean(1) - o) / S; back = keep[(c[:, 1] > .14) & (np.abs(c[:, 0]) > .06) & (s.col[keep].mean(1)[:, 0] < 1.25 * s.col[keep].mean(1)[:, 2])]
+    uv = s.A['TEXCOORD_0'].astype(float)[back]; e, f = uv[:, 1] - uv[:, 0], uv[:, 2] - uv[:, 0]; size = np.abs(e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0]); dark = np.abs(s.col[back].mean((1, 2)) - np.median(s.col[back])); k = np.argmax(size * (dark < .05)); ch = uv[k].mean(0), .25 * np.sqrt(size[k])          # the paint of his own iron
+    band = V[keep[(c[:, 1] > .16) & (c[:, 1] < .28)]].reshape(-1, 3); O = np.r_[(np.percentile(band, 4, 0) + np.percentile(band, 96, 0)) / 2]; O[1] = s.at['head'][1] + .07 * S; base = len(s.new['POSITION']); new = zones.closed(s, V, keep, gone, ch, True)[0]
+    for j in range(base, len(s.new['POSITION'])): d = np.array(s.new['POSITION'][j]) - O; r = np.linalg.norm(d); s.new['POSITION'][j] = O + d * min(1, .118 * S / r)
+    new = new[np.array(s.new['POSITION'])[new - len(V)][:, :, 1].min(1) > o[1] + .10 * S]
+    for l, m in zip(lists, M):
+        F = l['helm'][~m]; c = (V[F].mean(1) - o) / S; k = s.col[F].mean(1); bare = (c[:, 1] > .12) & (k[:, 0] > 1.5 * k[:, 2]) & (how == 'own'); u, inv = np.unique(F[bare], return_inverse=True)          # a brown crown of a head in an iron helmet: iron as well
+        if len(u): n = s.A['NORMAL'][u].astype(float); D = V[u] - O; a = np.arctan2(D[:, 0], D[:, 2]) * .1; F = np.concatenate([F[~bare], inv.reshape(-1, 3) + add(s, V[u], n, cloth(ch[0], ch[1], px, a, D[:, 1]), s.A['JOINTS_0'][u], s.A['WEIGHTS_0'][u], s.A['_AO'][u] if '_AO' in s.A else 210)])
+        l['helm'] = np.concatenate([F, new])
+    return f'{M[0].sum()} triangles of a tail off the helmet, {len(new)} close it'
+
+
 def four4(W): i = np.argsort(-W, 1)[:, :4]; X = np.zeros_like(W); np.put_along_axis(X, i, np.take_along_axis(W, i, 1), 1); return X / np.maximum(X.sum(1, keepdims=True), 1e-9)
 
 
@@ -439,6 +489,9 @@ def build(cls):
         if f'{cls}_{x}' in SHELL: [shelled(s, l) for l in (near, far)]; did.append('shells closed')
         if f'{cls}_{x}' in SHIFT: shifted(s, (near, far), f'{cls}_{x}'); did.append('moved into place')
         if f'{cls}_{x}' in COLLAR: moved(s, (near, far), 'helm', lambda P: pressed(s, P)); did.append('collar pressed to the helmet')
+        if f'{cls}_{x}' in BRAIDS: did.append(shorn(s, (near, far)))
+        if f'{cls}_{x}' in LOCKS: did.append(sleek(s, (near, far)))
+        if f'{cls}_{x}' in MANE: did.append(maned(s, (near, far), MANE[f'{cls}_{x}'], px))
         for k in ('boots', 'gloves', 'legs'):
             if x in R.get(k, {}): near[k], far[k] = borrow(s, A[R[k][x]], k, px); did.append(f'{k} from {R[k][x]}')
         if x in R.get('skirt', {}):                                                              # a skirt without a back gets a sister's

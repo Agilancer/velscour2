@@ -1,6 +1,7 @@
-// The trades of the Abandoned Barracks: two bullies welded back to back into one breastplate, and the surgeon who keeps the regiment up to strength. In the words of data/vale.js and anim/own_foes.js.
+// The trades of the Abandoned Barracks: two bullies welded back to back into one breastplate, and the surgeon who keeps the garrison up to strength. In the words of data/vale.js and anim/own_foes.js.
 import { T, M, B } from '../../render/fx.js';
 import { qMul, sstep } from '../../core/math.js';
+import { drill } from './lying.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), GRIT = [[.20, .21, .24], [.30, .32, .36], [.12, .12, .14]], WARN = [2.7, .3, .12], IRON = [.30, .31, .34], THREAD = [.62, .58, .50], BLOOD = [.20, .012, .010];
 const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
 const foe = (name, hp, dmg, r, speed, xp, voice, o, list) => ({ name, hp, dmg, r, speed, xp, blood: 1, voice, ...o, do: list });
@@ -20,7 +21,7 @@ const both = (W, k) => ({ ...W, more: { ...W.more, bhead: [[0, [0, 0, 0]], [.07,
 export const TRADES = {
   foes: {
     welded_bullies: foe('Welded Bullies', 210, 22, .82, 1.9, 46, 'barrpair', { heavy: 1.5, blood: 1.7 }, [strike('turn', 0, 3.1, 6.5, 'barrturn', { r: 3.1, far: 3.7, gap: .78 }), blow('atk', 3.0, 120, 2.2, { knock: 5 })]),
-    field_surgeon: foe('Regimental Sawbones', 74, 12, .42, 2.7, 26, 'barrsaw', { runs: 1, keeps: 4.0, blood: 1.2 }, [strike('fetch', 0, 14, 7.5, 'barrsew', { r: 7.5, k: .11, nerve: .22 }), strike('amputate', 1.0, 3.8, 4.4, 'barramputate', { l: 4.7, w: .52 }), blow('atk', 2.0, 60, 1.8, { bleed: .3 })]),
+    field_surgeon: foe('Garrison Sawbones', 74, 12, .42, 2.7, 26, 'barrsaw', { runs: 1, keeps: 4.0, blood: 1.2 }, [strike('fetch', 0, 14, 7.5, 'barrsew', { r: 7.5, k: .11, nerve: .22 }), strike('amputate', 1.0, 3.8, 4.4, 'barramputate', { l: 4.7, w: .52 }), blow('atk', 2.0, 60, 1.8, { bleed: .3 })]),
   },
   who: {
     welded_bullies: [G(.95, 9, { bob: 1.6, sway: 1.9, weave: .02 }), go('beast/breathing-idle', 'beast/walking', 'beast/run', { rest: .7, over: { walk: 'plain/walkingb', w: .4 }, keep: { hips: .35, spine: .3, chest: .3, right: [.92, .86, .86], left: [.5, .5, .5] }, add: { hips: [3, 0, 0], neck: [-2, 0, 0], head: [-2, 0, 0] } }), { atk: 'hew' }],
@@ -65,6 +66,8 @@ export const TRADES = {
     },
     // A stork: the knee comes up to the belt and is held there while the head thinks about it, and then the foot is put down as if the floor were wet. The saw hangs; the needle does not, it is kept clean.
     field_surgeon: {
+      // the saw goes in teeth down and straight ahead, and comes out the same way
+      pose: (r) => drill(r, { amputate: [[0, 0, 0, [-.1, -.4, .9]], [.60, 1, 0, [-.02, -.20, .98]], [.72, 1, 0, [.0, -.14, .99]], [.96, 1, 0, [.0, -.14, .99]], [1.16, 1, 0, [.0, -.10, .99]], [1.34, 0, 0, [.1, -.14, .98]]] }),
       round: .075, hurts: ['whip', { s: 1, k: 2.5, w: 1.2, a: { f: { aL: [.86, -.05, .50], fL: [.30, .62, .72] }, b: { aL: [.70, .10, .70], fL: [.30, .40, .86] }, l: { aL: [.95, .10, .20], fL: [.72, .48, .50], aR: [.92, -.34, .20], fR: [.72, -.10, .68], kR: [.34, .05, .04] }, r: { aL: [.80, -.50, .30], fL: [.10, -.30, .95] } } }], rise: ['claw', { s: -1, dur: 1.7 }], eyes: -26, weapon: { R: [.864, -.495, .10] },
       stance: { aR: [.40, -.90, .02], fR: [.14, -.66, .74], hR: [.24, -.52, .82], aL: [.36, -.86, .34], fL: [-.34, .50, .80], hL: [-.45, .55, .70] }, gaitOf: { carry: { R: [5, 4], L: [3, 3], turn: [5, 4], late: .1 } },
       beat: [['neck', [9, 0, 0], 2, .30, .5], ['head', [-8, 0, 0], 2, .34, .5], ['chest', [0, 0, 3], 1, .1], ['hips', [0, 0, -3], 1, .02]], sway: [['head', [3, 9, 7], .21], ['neck', [4, 5, 0], .21, .7], ['aL', [.03, .05, .02], .5]],
@@ -93,10 +96,10 @@ export const TRADES = {
         amputate: deed(1.92, [[.70, 'whoosh'], [.82, 'hit'], [1.08, 'whoosh']], [
           [.26, { root: [0, -.08, -.10], hips: [4, -18, 0], spine: [4, -6, 0], chest: [8, -20, 0], eyes: [6, 0, -10], aR: [.60, -.50, -.60], fR: [.16, -.40, .90], hR: [0, -.18, .98], aL: [.20, -.20, .95], fL: [.02, .08, .99], hL: [0, .5, .8], kL: [.08, 0, .14], kR: [.10, 0, -.26] }, 'o'],
           [.68, { root: [.02, -.24, -.24], hips: [10, -30, 0], spine: [6, -10, 0], chest: [14, -34, 0], eyes: [10, 0, -16], aR: [.56, -.34, -.76], fR: [.20, -.30, .93], hR: [0, -.12, .99], aL: [.10, -.14, .98], fL: [0, .04, 1], hL: [0, .5, .8], kL: [.08, .10, .20], kR: [.12, 0, -.40] }],
-          [.82, { root: [-.02, -.36, .50], hips: [17, 10, 0], spine: [5, 6, 0], chest: [9, 24, 0], eyes: [-6, 0, 6], aR: [.06, -.26, .96], fR: [-.02, -.10, .99], hR: [0, .02, 1], aL: [.74, -.30, -.50], fL: [.60, -.30, -.70], hL: [.5, .2, -.7], kL: [.08, 0, .86], kR: [.10, .05, -.62] }, 'i'],
-          [.94, { root: [-.02, -.41, .56], hips: [19, 12, 0], chest: [11, 28, 0], aR: [.04, -.28, .95], fR: [-.02, -.12, .99], kL: [.08, 0, .86], kR: [.10, .06, -.62] }, 'o'],
-          [1.14, { root: [.01, -.40, .36], hips: [18, -16, 0], spine: [6, -6, 0], chest: [10, -26, -4], eyes: [4, 0, -8], aR: [.60, -.44, -.62], fR: [.14, -.34, .93], hR: [0, -.20, .98], aL: [.40, -.40, .80], fL: [-.10, .30, .95], kL: [.08, 0, .80], kR: [.10, .04, -.50] }, 'i'],
-          [1.36, { root: [.01, -.32, .28], hips: [14, -14, 0], chest: [14, -18, 4], eyes: [16, 0, 14], aR: [.54, -.56, -.40], fR: [.10, -.30, .94] }, 'o'],
+          [.82, { root: [-.02, -.26, .42], hips: [17, 10, 0], spine: [5, 6, 0], chest: [9, 24, 0], eyes: [-6, 0, 6], aR: [.06, -.26, .96], fR: [-.02, -.10, .99], hR: [0, .02, 1], aL: [.74, -.30, -.50], fL: [.60, -.30, -.70], hL: [.5, .2, -.7], kL: [.08, 0, .68], kR: [.10, .04, -.50] }, 'i'],
+          [.94, { root: [-.02, -.30, .46], hips: [19, 12, 0], chest: [11, 28, 0], aR: [.04, -.28, .95], fR: [-.02, -.12, .99], kL: [.08, 0, .68], kR: [.10, .05, -.50] }, 'o'],
+          [1.14, { root: [.01, -.29, .28], hips: [18, -16, 0], spine: [6, -6, 0], chest: [10, -26, -4], eyes: [4, 0, -8], aR: [.60, -.44, -.62], fR: [.14, -.34, .93], hR: [0, -.20, .98], aL: [.40, -.40, .80], fL: [-.10, .30, .95], kL: [.08, 0, .64], kR: [.10, .04, -.42] }, 'i'],
+          [1.36, { root: [.01, -.24, .22], hips: [14, -14, 0], chest: [14, -18, 4], eyes: [16, 0, 14], aR: [.54, -.56, -.40], fR: [.10, -.30, .94] }, 'o'],
           [1.64, { root: [0, -.08, .06], hips: [4, 0, 0], chest: [10, 0, 0], eyes: [0, 0, 0], kL: [.08, .16, .30], kR: [.08, 0, -.10] }]], { home: 1.62 }),
         // a peck: the neck first and the needle under it
         atk: deed(1.02, [[.34, 'whoosh'], [.44, 'hit']], [

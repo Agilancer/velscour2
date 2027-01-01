@@ -283,6 +283,12 @@ The portraits of the bestiary (bestiary.html): one small picture of every enemy,
 A second or two for each; all of them: four at a time, part=1/4 ... part=4/4, three minutes. Afterwards look at them: sheet=<file.png> lays all there are side by side.
 ```
 
+### `tools/review/foestock.mjs`
+
+```text
+node tools/review/foestock.mjs [out.json] [land=<id>]   every enemy of the bestiary and what it has to move with: blows, deeds, hurts, falls, a rise, a run; and what is missing. No browser, a minute or two.
+```
+
 ### `tools/review/forms.html`
 
 ```text
@@ -375,7 +381,23 @@ Every keeper of Herrington Hollow as one sees them while trading: does the head 
 ### `tools/review/kiln.mjs`
 
 ```text
-A hero with all his moves as one plain GLB, to be looked at in Kiln Studio: there the owner stops a move, clicks on the body and writes what is wrong. It is the drawn hero, not the file: dressed, armed, with twist bones and cloth, thirty pictures a second as the game's own rig makes them.
+A hero or an enemy with all his moves as one plain GLB, to be looked at in Kiln Studio: there the owner stops a move, clicks on the body and writes what is wrong. It is the drawn hero, not the file: dressed, armed, with twist bones and cloth, thirty pictures a second as the game's own rig makes them.
+  node tools/review/kiln.mjs barbarian [only=swing1,slam] [lod=0] [suit=dawnguard, or mix0 to mix7: pieces of six suits] [out=kiln-studio] [stage=final]        writes <out>/<hero>/<hero>_<stage>.glb (never committed: .gitignore). stage=original for a before: Studio shows both as steps of one model
+  then: python <kiln>/studio/studio.py kiln-studio --asset <hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
+```
+
+### `tools/review/kiln.mjs`
+
+```text
+A hero or an enemy with all his moves as one plain GLB, to be looked at in Kiln Studio: there the owner stops a move, clicks on the body and writes what is wrong. It is the drawn hero, not the file: dressed, armed, with twist bones and cloth, thirty pictures a second as the game's own rig makes them.
+  node tools/review/kiln.mjs barbarian [only=swing1,slam] [lod=0] [suit=dawnguard, or mix0 to mix7: pieces of six suits] [out=kiln-studio] [stage=final]        writes <out>/<hero>/<hero>_<stage>.glb (never committed: .gitignore). stage=original for a before: Studio shows both as steps of one model
+  then: python <kiln>/studio/studio.py kiln-studio --asset <hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
+```
+
+### `tools/review/kiln.mjs`
+
+```text
+A hero or an enemy with all his moves as one plain GLB, to be looked at in Kiln Studio: there the owner stops a move, clicks on the body and writes what is wrong. It is the drawn hero, not the file: dressed, armed, with twist bones and cloth, thirty pictures a second as the game's own rig makes them.
   node tools/review/kiln.mjs barbarian [only=swing1,slam] [lod=0] [suit=dawnguard, or mix0 to mix7: pieces of six suits] [out=kiln-studio] [stage=final]        writes <out>/<hero>/<hero>_<stage>.glb (never committed: .gitignore). stage=original for a before: Studio shows both as steps of one model
   then: python <kiln>/studio/studio.py kiln-studio --asset <hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
 ```
@@ -1695,6 +1717,13 @@ Count graphics commands during a repeatable burst. This is a workload comparison
   wide selects the Wizard in the Forsaken Wilds at high quality, landscape. Otherwise use the Paladin in the Ruined Temple on mid.
 ```
 
+### `tools/tests/rests.mjs`
+
+```text
+Do the dead lie still? A body that has come down may not lift its breast again (critics' round 56: ten of twelve did).
+  node tools/tests/rests.mjs [names] [part=1/4] [v=1]        every fall of every enemy on two legs: how steeply the trunk lies (hips to neck, degrees over the floor) when it has come down and until 1.6 s after the clip; a fault is a trunk that had come down and ends steeper than 20 degrees: he sits
+```
+
 ### `tools/tests/ride.js`
 
 ```text
@@ -2305,6 +2334,24 @@ One recipe for each foe: BOOK[name](s), s a foepaint.Foe. Places in centimetres 
 What holds for all: one colour over most of a body, a second beside it, one loud spot; blood only where something happened; no metal but metal; nothing glows without a fire; a face that one finds from above.
 ```
 
+### `tools/forge/foebook_barrow.py`
+
+```text
+The paint of Thornwood Barrow and of the Den Mother (critics' round 56): moss lay over bone, iron, cloth and hair alike, and red was sprayed. Now every stuff has its own colour, moss lies only where it is damp (under a sixth of a body, never on a face), and blood comes out of something. The brushes: foepaint.py; how a recipe is written: foebook.py.
+```
+
+### `tools/forge/foebook_fields.py`
+
+```text
+Loud places on bodies of Crowfield and Drownmill (critics' rounds 54 and 55). These were painted with care when they were built: only what the critics named is touched, by its colour, the rest stays as it is. The brushes: foepaint.py.
+```
+
+### `tools/forge/foebook_orchard.py`
+
+```text
+The paint of the Weeping Orchard (critics' rounds 2 and 55): six who were one soldier's camouflage, green, cream and red in patches of one size. One calm ground each, moss only where rain would leave it, one wound each, and nothing that glows. The brushes: foepaint.py; how a recipe is written: foebook.py.
+```
+
 ### `tools/forge/foelook.py`
 
 ```text
@@ -2606,6 +2653,19 @@ part.sh <names...> : grips, cuts, mends and measures (see part.py). The softenin
 The Forge, part 4: anatomy and dress. Builders that return SDF trees, shared by the hero and the temple's dead.
 ```
 
+### `tools/forge/quiet.py`
+
+```text
+The bodies of the quick lands (tools/blend/quickbody.py, quickbeast.py) brought under the rules of the game's paint (docs/style/enemies.md): no neon, no two hundred pairs of the same black trousers, cloth that hangs in folds, mud at the hem.
+
+    export PY=... TMPDIR=... ; $PY tools/forge/quiet.py <name>... [--jobs 6]       paints and writes; afterwards: relief.py --add <names>
+    $PY tools/forge/quiet.py list                                                  who is made by those two and by nobody else
+    $PY tools/forge/quiet.py try <name> out.jpg                                    before and after with the ruler, nothing is written
+
+The old paint is always read from the commit in SRC, never from the file painted last: it may be run as often as one likes. A body that was built anew gets a line in FROM.
+What it does, by place on the body: dyes above SAT are pulled in (their lightness stays; dark blood and what gives light are left alone) · dark legs get one of eight cloths, by the name, and boots of leather · rough cloth gets long folds, in the colour and in the relief · mud from the hem upwards, dust on what looks up. OWN: numbers of its own for whoever needs them.
+```
+
 ### `tools/forge/recast.py`
 
 ```text
@@ -2620,7 +2680,7 @@ CAST says who takes what from whom; a class that is not in it is left alone. Rat
 ### `tools/forge/recast_all.sh`
 
 ```text
-recast_all.sh <scratch folder> [classes]: every suit from the models of origin/main anew. zones.py once (its result is kept in <scratch>/zoned), then recast.py, under.py and loose.py. Three minutes after the first time.
+recast_all.sh <scratch folder> [classes]: every suit anew from what it was before it was ever cut up (commit dc4c4e4c). zones.py once (its result is kept in <scratch>/zoned), then recast.py, under.py and loose.py. Three minutes after the first time.
 The Carrion Witch was cast before (commit 2ff65c98) and is left as she is: her first suit has no room for more points.
 ```
 
@@ -3408,6 +3468,7 @@ How a foe moves, in numbers and without a browser: what no picture tells. Some s
   node tools/motion/foes.mjs stand  <foe> ...          where chest, head and hands are while it stands, and which way the weapon points
   node tools/motion/foes.mjs wander <foe> ...          how far what it holds wanders in 14 s of standing (degrees; over 60 is MUCH), and how near its line comes to the head
   node tools/motion/foes.mjs tip    <foe>:atk,atk2 ... at the hit and round it: where the weapon points (x left, y up, z ahead), how high its tip is, how far the left hand is from its line. LEN=1.1 metres from fist to tip
+  node tools/motion/foes.mjs path   <foe>:atk ...      the same from the first picture to the last, twenty a second: tip, both hands, the head, the soles. What no height tells: how far the point is aside of the foe (deg)
   node tools/motion/foes.mjs turn   <foe>:atk ...      which way chest and hips look through a move, ten times a second, with the moments of its events
   node tools/motion/foes.mjs skid   <foe> ...          feet that are down while it walks and runs: metres a second along the way (+ dragged forward, - pushed back) and across. LEAP=, STEP= try another gait
   node tools/motion/foes.mjs fall   <foe> [die] [dead] the dying, five times a second: which way the chest lies, how high chest, head and hips are
@@ -3857,6 +3918,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/atelier.py`
 - `tools/blend/bake.py`
 - `tools/blend/bandit_stockade.py`
+- `tools/blend/barr_arms.py`
 - `tools/blend/barr_ground.py`
 - `tools/blend/barr_mounts.py`
 - `tools/blend/barr_rank.py`
@@ -3926,6 +3988,7 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/blend/lantern_eaves.py`
 - `tools/blend/leechwater.py`
 - `tools/blend/look.py`
+- `tools/blend/mailcloth.py`
 - `tools/blend/make.sh`
 - `tools/blend/millfloor.py`
 - `tools/blend/mire_mother_hunt.py`
@@ -4009,6 +4072,8 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/online/index.html`
 - `tools/online/password.test.mjs`
 - `tools/quests/script.mjs`
+- `tools/shims/meshoptimizer/serve.mjs`
+- `tools/shims/meshoptimizer/simplifier.py`
 - `tools/trial/lands.js`
 - `tools/trial/places.js`
 - `tools/tripo/bake.py`

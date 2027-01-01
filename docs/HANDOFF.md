@@ -296,6 +296,8 @@ Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's
 
 ## 10. Where everything stands
 
+**1 January 2027, the enemies of the Abandoned Barracks** (`claude/foes-critics`). Eleven bodies and 44 things are no longer soldiers of a real-world era; every move was filmed and cured. New tools of the trade: `drill` (`src/lands/barracks/lying.js`) steers a weapon in the room so that it is at the foe when the hit counts, `second` in a clip says when the left hand holds, `node tools/motion/foes.mjs path <foe>:<clip>` gives it in numbers. Next: the five critics on these eleven, two at a time, then the other lands by `docs/FOES_COURT.md`.
+
 **1 January 2027, the game on velscour.com/v2 is live.** GitHub publishes it with the owner's login, which no session needs. What a merge does to players: "Merging can publish" in [`CLAUDE.md`](../CLAUDE.md). Every link points there. **Next:** a real phone and online play there, the loading time, and then the owner turns GitHub Pages off: [`online/HOSTING.md`](online/HOSTING.md). Nobody was playing yet, so heroes from the old address need not come along and no notice is to be built.
 
 **1 January 2027, armour is swapped, and the bad pieces are cast anew** (`claude/suit-pieces`). Five tools, in this order: `hale.py` (coat from leg, once, long done), `zones.py` (each piece has what is its own and all of it; hair; loose bits), `recast.py` (what cannot be cut clean takes the closed shape of a sister suit's, in its own cloth; waists; what hangs on the back), `under.py` (the body under the armour, into the class's first suit), `loose.py` (what then still touches nothing goes, or is brought up to the body).
@@ -569,6 +571,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**The Barracks are hard on Auto** (1 January 2027). One whole walk, Barbarian from level 8, seed 3: 457 kills, guardian down, 18 deaths. The numbers of its enemies are those from before the rebuild. `unique.mjs --all` fails on the owner's Windows machine with 66,411 pairs of hero moves at distance 0, with and without that branch's change to `rig.js`; `rigid.mjs` names eight heroes. Cause of neither known.
+
 **velscour.com/v2 loads more slowly than GitHub Pages** (1 January 2027). From one PC, once, with an empty cache: 12 to 15 seconds to the title and 10 to 12 into a land, against 11 and 4 on GitHub Pages. One measurement each; the cause has not been looked for. Online play and a real phone have not been tried there.
 
 **Armour in pieces, what is open** (31 December, branch `claude/suit-pieces`). (1) Critics' round 2: the sheets are made by `judge.js ... suit=mix2` and the viewer; at most two agents at a time. (2) `node tools/review/icons.js <all classes>` with `PY=python`. (3) `armoury.js`, `webs.mjs` and a walk in the game with the new suits. (4) `pieces.py` names 12 suits with 270 to 870 cm2 of the body in no piece; the body under the armour covers it. (5) Seen by the author: the Wizard's parchment back has dark corners under a helmet, the Totem Master's is a plain brown panel, the three helmets that lost their hair have a smooth dome, Dragon Queen's back is ragged at the shoulder blades. (6) From round 1, not touched: pure black panels (Black Sun's tabard, Whale Jaw's back), stiff skirts that fan out in a lunge, two belts one above the other.
@@ -819,6 +823,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**1 January 2027, enemies.** The owner: five critics on every enemy, Blender and Kiln in use, and "You can make it 8 angles" (sixteen before). "Make sure to push PR and merge soon."
 
 **1 January 2027, velscour.com/v2.** The owner entered the login, rehearsed and published, and asked for fully automatic publishing ("Show me how to do fully automatic") and that every other account knows of it. They turn it on themselves: the variable `V2_AUTO`, and no required reviewer. Then: "It's fine to start over, no one is playing it yet", and "Switch the links", with GitHub Pages left on for now.
 

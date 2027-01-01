@@ -25,7 +25,7 @@ def _(g):
 @make
 def v_keel_plank(): return QB.body('v_keel_plank', tall=2.05, wide=1.3, bulk=1., lean=14, head='brute+blindfold', wears=['breeches', 'boots', ('shirt', ('dun', (.42, .12, .09))), 'belt', 'baldric'], R='cleaver', back='door', blood=.6)
 @make
-def v_keel_wraith(): return QT.beast('v_keel_wraith', 'ghost', like='torso', size=.95, hide='bald', tone=(.50, .66, .82), head='skull', arms=2, tatters=7, high=.12, robe=(.10, .16, .30), eyes='cold', blood=.3)
+def v_keel_wraith(): return QT.beast('v_keel_wraith', 'ghost', like='torso', size=.95, hide='bald', tone=(.50, .66, .82), head='skull', arms=2, tatters=7, robe=(.10, .16, .30), eyes='cold', blood=.3)
 @make
 def v_keel_topman(): return QB.body('v_keel_topman', tall=1.75, wide=.72, gaunt=.8, arm=1.75, leg=.85, lean=20, head='toothy+wraps', wears=[('breeches', ('dun', (.10, .10, .12))), ('sash', ('dun', (.50, .10, .07)))], R='hook', L='hook', feet='bare', skin=(.40, .26, .19), blood=.5)
 @make

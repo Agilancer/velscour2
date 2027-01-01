@@ -1,0 +1,14 @@
+// node tools/review/foestock.mjs [out.json] [land=<id>]   every enemy of the bestiary and what it has to move with: blows, deeds, hurts, falls, a rise, a run; and what is missing. No browser, a minute or two.
+const U = new URL('../../', import.meta.url).href; process.chdir(decodeURIComponent(new URL(U).pathname).replace(/^\/(?=[A-Za-z]:)/, ''));
+const { imp } = await import(U + 'tools/review/bare.mjs'), THREE = await import(U + 'vendor/three/three.module.js'), { Wardrobe } = await imp('src/game/body.js'), { CREATURES } = await imp('src/anim/creatures.js'), { FOES } = await imp('src/data/foes.js'), { bring } = await imp('src/lands/bring.js'), { LANDS } = await imp('src/data/bestiary.js');
+const args = process.argv.slice(2), out = args.find((a) => !a.includes('=')), only = (args.find((a) => a.startsWith('land=')) || '').slice(5);
+const W = new Wardrobe({ S: new THREE.Scene(), Q: { lod: 1 }, sight: { jobs: new Set() } }), FALL = /^(die|d_die)/, HURT = /^(hurt|stagger|stunned)/, BLOW = /^(atk\d?|cast|swing\d)$/, rows = [];
+for (const L of LANDS) for (const P of L.places) { if (only && only !== L.id && only !== P.id) continue; for (const [id, name, boss, from] of P.foes) {
+  const r = { id, name, boss, land: L.id, place: P.id, from: from || '' }; rows.push(r); if (id.startsWith('great:') || /^(uc|ap)_/.test(id)) { r.skip = 'own show'; continue; }
+  try { if (from) await bring(from); await W.fetch([id]); const F = FOES[id] || { do: [] }, b = W.take(id, CREATURES[id], { lod: 1 }), C = b.rig?.clips || {}, K = Object.keys(C).filter((k) => k[0] !== '~'), deeds = [...new Set((F.do || []).flatMap((a) => [a.clip].flat()).filter(Boolean))];
+    Object.assign(r, { clips: K.length, blows: K.filter((k) => BLOW.test(k)), deeds: deeds.filter((k) => C[k]), nodeed: deeds.filter((k) => !C[k]), hurts: K.filter((k) => HURT.test(k)), falls: K.filter((k) => FALL.test(k)), rise: !!C.rise, speed: F.speed || 0, runs: !!F.runs, rooted: !!F.rooted, own: !!CREATURES[id], tall: F.tall || 1 });
+    const fight = new Set([...r.blows, ...r.deeds]); r.lack = [fight.size < 2 && 'under two attacks', r.falls.length < 2 && 'under two falls', !r.hurts.length && 'no hurt', r.nodeed.length && 'deed without a move: ' + r.nodeed.join(' '), !r.own && 'no entry of its own', boss && !r.rise && 'guardian without a rise'].filter(Boolean);
+  } catch (e) { r.err = String(e.message).slice(0, 120); } } }
+const bad = rows.filter((r) => r.err || r.lack?.length); console.log(`${rows.length} enemies, ${rows.filter((r) => r.skip).length} with a show of their own, ${rows.reduce((s, r) => s + (r.clips || 0), 0)} moves; ${bad.length} lack something`);
+for (const r of bad) console.log(' ', r.id.padEnd(26), r.err ? '! ' + r.err : r.lack.join('; '));
+if (out) (await import('node:fs')).writeFileSync(out, JSON.stringify(rows)); process.exit(0);

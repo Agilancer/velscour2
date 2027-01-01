@@ -33,7 +33,7 @@ def _(g):
 @make
 def v_snake_cobra(): return QT.beast('v_snake_cobra', 'worm', like='snake', size=1.15, hide='scales', tone=(.30, .13, .22), upright=True, head='natural', eyes='ember', grows=[('feather', 'neck', 10, 1.5)], blood=.3)
 @make
-def v_snake_dancer(): return QT.beast('v_snake_dancer', 'ghost', like='rags', size=1.0, hide='cloth', tone=(.80, .22, .38), head='none', tatters=9, high=.25, blood=.3)
+def v_snake_dancer(): return QT.beast('v_snake_dancer', 'ghost', like='rags', size=1.0, hide='cloth', tone=(.80, .22, .38), head='none', tatters=9, blood=.3)
 @make
 def v_snake_guest(): return QB.body('v_snake_guest', tall=1.75, wide=1.6, deep=1.5, belly=1., breast=.5, head='fat+wraps', skin='skin', wears=[('loin', ('dun', (.42, .10, .20))), ('sash', ('dun', (.50, .36, .10))), 'cord'], R='cleaver', blood=.7)
 @make

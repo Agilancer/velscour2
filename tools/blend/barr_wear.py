@@ -19,10 +19,11 @@ def bare(T, keep, part=0, soft=1):
     P = T.P[part]; V, F = P['V'], P['F']; m = np.asarray(keep(V)); f = F[m[F].any(1)]; u = np.unique(f); mp = np.full(len(V), -1); mp[u] = np.arange(len(u)); P['V'], P['F'] = V[u], mp[f]
     if P['W'] is not None: P['W'] = P['W'][u]
     return P
-def shows(at, k=1., neck=-.005, hand=.07, foot=None, more=None):
+def shows(at, k=1., neck=-.005, hand=.07, foot=None, more=None, slim=None):
     """For bare(): head and neck, the hands from so far up the arm, the feet if he has no shoes, and whatever more(points) says."""
     def f(V):
         m = (V[:, 1] > at['neck'][1] + neck * k) & (~(np.abs(V[:, 0]) > abs(at['armL'][0]) * .72) | (V[:, 1] > at['neck'][1] + .08 * k))
+        if slim: m &= np.hypot(V[:, 0] - at['head'][0], (V[:, 2] - at['head'][2]) * .85) < slim * k * np.where(V[:, 1] > at['head'][1] - .030 * k, 1., .60)          # under a hood: nothing of the shoulders
         for q in 'LR':
             h, e = at['hand' + q], at['fore' + q]; d = unit(h - e); s = 1 if q == 'L' else -1; m |= ((V - h) @ d > -hand * k) & (V[:, 0] * s > 0) & (np.linalg.norm(V - h, axis=1) < .30 * k)
             if foot is not None: b, a = at['foot' + q], at['shin' + q]; m |= (V[:, 1] < b[1] + foot * k) & (V[:, 0] * s > 0)

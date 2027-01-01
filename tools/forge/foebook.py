@@ -103,3 +103,60 @@ def lintel_god(s):
     for i, (x, z, r) in enumerate(((-38, 2, 9), (12, -4, 7), (47, 3, 8))): a = s.ball((x, 200, z), (r, 9, r * .8), .1) * step(s.noise(9, 20 + i) + .3, 0, .1); s.over(a * stone * .45, rgb('#94866c'), .6, 0); b = s.ball((x + r, 200, z + 2), (r * 1.6, 12, r * 1.4), .6); s.over(b * stone * (1 - a) * .55, rgb('#1c1814'), .9, 0)
     s.over(stone * (s.y > 172) * s.box(y1=187) * step(.24 - s.l0, 0, .08) * .5, (.05, .04, .034), .95, 0); s.raw(belly, '#4a1310', k=.3, rough=.4); s.ground(rib, '#94856a', .7, .05, .72); s.ground(hood, '#3b332b', .9, .1, .9); s.ground(face, '#a08f72', .5, .03, .72); [s.socket(0, x, 173.6, 2.7, 2.3, eye=('#c8803a', .6, .5)) for x in (-3.0, 3.9)]; s.over(s.box(-.6, 1.5, 168, 171.5, 14, soft=.4) * .85, (.03, .018, .014), .8, 0); s.socket(0, .5, 165.4, 3.6, .9)
     s.gore(0, 0, 112, (14, 6), 52, 6, (1 - stone) * (1 - rib), 8, deep=16); s.mud(16, '#4d4133'); s.mud(50, '#3a3229', .6, 3, step(s.w('sk'), .2, .5)); s.deepen(k=.9)
+
+
+# ---- Gallows Road (critics' round 53: three values each, the red only where the wound is)
+@foe('flayed_watchman')                                                      # the night watch, skinned for sleeping, and sent out again in his coat
+def flayed_watchman(s):
+    red = flesh(s, 13, .50); head, arm = s.part['head'], np.maximum(s.part['armL'], s.part['armR']); gear = np.clip(s.part['gear'] + s.part['extra'] + step(s.x, 58, 60) + step(-s.x, 64, 66), 0, 1) * s.m; iron = s.soft(np.maximum(step(s.O0[..., 2], .35, .6), gear), .8); lit = s.soft(step(s.l0, .50, .62) * (s.x > 55) * step(s.hue0, 30, 44), .8); leg = np.maximum(s.part['legL'], s.part['legR'])
+    face = s.box(-7.5, 7.5, 148, 177, 0, soft=1) * head; skull = head * (s.y > 150) * (1 - iron); throat = s.box(-6, 6, 140, 152, 2, soft=1.2) * (1 - iron); fore = s.soft(arm * step(np.abs(s.x), 30, 36), 1.2) * (1 - iron) * (np.abs(s.x) < 66); bare = np.clip(np.maximum.reduce([skull, throat, fore]), 0, 1)
+    boot = leg * (s.y < 47) * (1 - step(s.w('sk'), .1, .3)); thigh = leg * (s.y >= 44) * (s.y < 84) * (1 - step(s.w('sk'), .1, .3))
+    s.ground(s.m * 1., '#2d2c2d', .9, .14, .9, 0, .07); s.ground(s.soft(thigh, 1.2), '#40382f', .85, .1, .9); s.ground(s.soft(boot, 1), '#5c4c3c', .85, .12, .8); s.worn(boot, 1.35, .7)
+    s.raw(bare, '#4c1210', '#a8957e', .42, .44); s.over(bare * step(-s.fine, .15, .5) * .5, rgb('#2b0807'), .5, 0)
+    s.ground(iron, '#4b4d51', .9, .05, .46, .85, .06); s.rust(iron, '#4a2716', .7); s.worn(iron, 1.7); s.B = s.B * (1 - lit[..., None]) + s.B0 * lit[..., None]; s.O[..., 2] *= 1 - lit
+    # the face one finds from above: two lidless eyes, bared teeth, a strip of skull, and where the skin was cut off round the neck
+    s.ground(s.box(-5, 5, 168, 177.5, -2, soft=1.2) * head * step(s.N[..., 1], .1, .5) * .9, '#b9a888', .6, .05, .6); [s.socket(0, x, 161.4, 2.5, 2.1, eye=('#c4b89a', 1.05)) for x in (-3.6, 3.6)]; [s.over(s.ball(s.spotted(0, x, 161.4), (.42, .42, 3)), (.02, .012, .01), .3, 0) for x in (-3.6, 3.6)]
+    s.teeth(0, 0, 151.6, 6.4, 2.6, 8, '#bdb092'); cut = s.box(-13, 13, 146.5, 150.5, soft=.8) * head * (1 - face); s.ground(cut, '#a8957c', .6, 0, .6)
+    # blood where it comes from: under the cut edge, down the coat from the throat, and on the hands
+    s.gore(0, 0, 141, (7, 3), 34, 6, 1 - bare, 2); s.gore(180, 0, 150, (9, 3), 30, 5, 1 - bare, 5, deep=22); s.soaked(s.soft(s.w('hand', 'fing', 'tip'), 1) * (1 - iron) * (1 - lit) * .85, 7); s.gore(0, -78, 133, (5, 4), 9, 3, step(-s.x, 64, 66), 9, deep=30); s.mud(15); s.mud(52, '#2c2620', .5, 3, 1 - bare); s.deepen()
+
+
+def stuff(s, a, r=12): """Where most of what is near and not blood is a: so that a stain of the old paint is counted to the stuff it lies on."""; free = 1 - np.maximum(s.red, flesh(s, 13, .5)); return s.soft(step(s.wide(a * free, r) / (s.wide(free, r) + 1e-3), .42, .58), 1.2)
+
+
+@foe('hookjaw')                                                              # a butcher's boy whose jaw came off its hinges and went on growing
+def hookjaw(s):
+    head, arm, leg = s.part['head'], np.maximum(s.part['armL'], s.part['armR']), np.maximum(s.part['legL'], s.part['legR']); hand = s.soft(s.w('hand', 'fing', 'tip'), 1.2); spike = s.soft(s.part['armR'] * step(s.z, 43, 46), .8)
+    apron = stuff(s, step(s.hue0, 25, 30) * step(s.l0, .20, .28)) * (1 - arm) * (1 - head * (s.z > 0)) * (s.y > 58) * (s.y < 157); belt = s.box(-30, 30, 103, 117, soft=1) * (1 - arm) * stuff(s, step(s.sat0, .42, .50) * step(s.l0, .2, .3), 5)
+    boot = s.soft(leg * (s.y < 37), 1.2); shank = leg * (s.y >= 35) * (1 - apron) * (1 - step(s.w('sk'), .1, .3))
+    old = np.maximum(s.red, flesh(s, 13, .45)); mouth = s.box(-11, 8, 143, 161, 26, soft=.8) * head; tooth = s.soft(mouth * step(s.l0, .50, .58) * (1 - old), .7); pit = mouth * (1 - step(s.l0, .10, .16))
+    s.ground(s.m * 1., '#766759', .8, .12, .8, 0, .06); s.ground(s.soft(old, 1.5), '#72645a', .2, .1, .8, 0, .05); s.ground(shank, '#4f4438', .85, .1, .84); s.ground(boot, '#57493a', .9, .12, .78); s.worn(boot, 1.4, .8)
+    s.ground(apron, '#4a4133', .9, .12, .9, 0, .08); s.ground(belt, '#3a2c1f', .9, .1, .8); s.ground(spike, '#8a7c62', .8, .05, .7); s.over(spike * (1 - step(s.z, 46, 60)) * .7, rgb('#2a1c14'), .8, 0)
+    # the face: two sockets at one height under the brow, the horn at the temple in the bone of the teeth, the mouth black behind them
+    s.ground(s.soft(head * old * (s.y > 165) * (s.x < -8), 1), '#a8987a', .6, .05, .7); s.ground(tooth, '#b3a383', .6, .03, .6); s.over(pit * .85, rgb('#160605'), .35, 0); [s.socket(0, x, y, 2.6, 1.8) for x, y in ((-4.8, 163.8), (2.8, 163.2))]
+    # blood where it comes from: out of the jaw down the throat and the bib, both hands to the wrist, and one old dry patch on the apron's back
+    c = rgb('#4a0a08'); jaw = s.soft(s.box(-12, 9, 140, 151.5, 22, soft=1) * head, 1) * (1 - tooth); s.soaked(jaw * .9, 2, wet=.6); s.gore(0, -2, 145, (7.5, 3), 34, 6, 1 - tooth, 3, deep=22, c=c); h = hand * (1 - spike); s.soaked(h * .9, 5, wet=.65); s.lift(h * step(s.sat, .5, .7), .92); s.gore(180, 0, 123, (11, 5), 10, 2, apron, 6, wet=0, c=rgb('#2e0807'), dry=rgb('#1c0605')); s.mud(13); s.mud(48, '#3a3229', .5, 3, leg); s.deepen()
+
+
+@foe('hook_pallbearer')                                                      # he hooks them off the gallows and carries them down the Road, lid and all
+def hook_pallbearer(s):
+    head, torso, armR = s.part['head'], s.part['torso'], s.part['armR']; arm, leg = np.maximum(s.part['armL'], armR), np.maximum(s.part['legL'], s.part['legR']); sk = step(s.w('sk'), .1, .3)
+    pole = s.soft(armR * s.box(-80, -49, 66, 80, soft=.5) * np.maximum(step(s.z, 36, 38), (1 - step(s.z, 5, 7)) * (1 - step(s.w('fore'), .3, .6))), .7); hand = s.soft(s.w('hand', 'fing', 'tip'), 1.2) * (1 - pole); fore = step(s.w('fore'), .4, .6) * arm * (1 - step(hand, .4, .6)) * (1 - pole); pauld = arm * step(s.y, 126, 129)
+    face = s.ball((-2.5, 154.5, 32), (6.3, 8.5, 8), .15) * head * s.box(-8.5, 3.8, soft=.4); coffin = s.soft(torso * s.box(-6, 31, 84, 158, 33, soft=.8), .8); panel = coffin * stuff(s, 1 - step(s.sat0, .14, .19), 5)
+    plate = np.clip(np.maximum.reduce([torso * step(s.y, 104, 107) * (1 - coffin), pauld, fore]), 0, 1); belt = torso * s.box(y0=95, y1=105.5, soft=.8) * (1 - coffin); legs = s.soft(leg * (1 - sk) * (1 - step(s.O0[..., 1], .60, .66)), 1.5); boot = legs * (s.y < 46); brass = s.soft(s.old_tint(48, 14, .30) * step(s.l0, .30, .40), .8); skin = np.clip(np.maximum.reduce([arm * (1 - plate) * (1 - pole), hand, face]), 0, 1)
+    s.ground(s.m * 1., '#2e251e', .9, .12, .9, 0, .07); s.ground(np.maximum(sk, s.m * (s.y < 96) * (1 - arm)), '#43382d', .9, .12, .88, 0, .07); s.ground(legs, '#4a3f33', .9, .12, .8); s.worn(boot, 1.4, .8); s.dust(boot, '#8c8072', .5)
+    s.ground(plate, '#4a4d52', .7, .08, .6, .85, .06); s.rust(plate, '#4a2c18', .7); s.worn(plate, 1.3, .6); s.ground(belt, '#3a2c1f', .9, .1, .8); s.ground(coffin, '#3a2c1f', .9, .1, .82); s.ground(panel, '#565a5f', .8, .05, .6, .7, .04); s.ground(brass, '#8a6d2f', .8, .05, .45, .9, .04); s.ground(pole, '#5a4a38', .9, .08, .75)
+    s.ground(skin, '#8a7a62', .8, .1, .74, 0, .05); v = 1 - step(np.abs(s.noise(7, 31) + .5 * s.noise(19, 32)), .02, .07); s.over(skin * v * .5, rgb('#4a4038'), .7, 0); [s.socket(0, x, 158.4, 1.7, 1.1) for x in (-5, .2)]
+    # blood where it comes from: both hands to the wrist and the last of the hook
+    end = pole * step(s.z, 50, 78); s.soaked(hand * .9, 4, wet=.65); s.soaked(end * .95, 8, wet=.6); s.lift(np.maximum(hand, end) * step(s.sat, .5, .7), .92); s.mud(12); s.deepen()
+
+
+@foe('rope_piper')                                                           # the hangman's piper: he played them up the ladder, and plays on
+def rope_piper(s):
+    head, torso = s.part['head'], s.part['torso']; arm, leg = np.maximum(s.part['armL'], s.part['armR']), np.maximum(s.part['legL'], s.part['legR']); sk = step(s.w('sk'), .1, .3); light = s.soft(step(s.wide(s.l0, 1.), .40, .48), .8); coarse = step(s.wide(s.O0[..., 1], 2.), .73, .78)
+    bone = light * np.maximum(s.box(-16, 13, 111, 139, 22, soft=.8), s.box(-8, 6, 138, 166, 24, soft=.6)); hole = s.soft(head * (1 - coarse) * (s.y > 143) * (s.z > 8), 1.); sack = np.clip(np.maximum.reduce([head * coarse, (1 - head) * s.box(y0=136, y1=163, soft=1) * light, arm * light * step(np.abs(s.x), 42, 46)]), 0, 1) * (1 - bone); shank = s.soft(leg * (1 - sk) * (s.y < 62), 1.2); hand = s.soft(s.w('hand', 'fing', 'tip'), 1.) * (1 - light)
+    s.ground(s.m * 1., '#3b372f', .9, .12, .88, 0, .07); s.ground(np.maximum(shank, hand), '#5d5447', .85, .1, .78); s.ground(shank * (1 - step(s.y, 8, 13)), '#3a2c1f', .85, .1, .9)
+    s.ground(sack, '#6b5a42', .85, .12, .92, 0, .08); s.grain(sack, .22, 30, (1, .25, 1)); s.ground(s.soft(hole, .8) * (1 - bone), '#5e5443', .9, .1, .7); s.B = s.B * (1 - (hole * s.red)[..., None]) + s.B0 * (hole * s.red)[..., None]; s.ground(bone, '#8a7c62', .75, .05, .72)
+    # the hood: a dark wet edge round the opening, a coarse seam over the crown; moss only where rain lies, on the top of hood and shoulders
+    rim = s.by(hole, 5.) * sack * head; s.over(rim * .72, rgb('#2b2218'), .45, 0); t = s.y * .6 + s.z; seam = head * sack * (s.y > 166) * (1 - rim); s.over(seam * (1 - step(np.abs(s.x + 1), .35, .7)) * .8, rgb('#2a2018'), .9, 0); s.over(seam * (1 - step(np.abs(s.x + 1), 1.6, 2.1)) * (1 - step(np.abs(t / 3.2 % 1 - .5), .10, .16)) * .8, rgb('#2a2018'), .9, 0)
+    s.moss(s.box(y0=140, soft=2) * (1 - bone) * (1 - hole), '#4a5236', .8); s.gore(0, -1, 157, (2.2, 1.5), 22, 2, bone, 2, deep=16, c=rgb('#4a0a08')); s.mud(16, '#3a2c1f'); s.mud(60, '#2f2a24', .45, 3, sk); s.deepen()

@@ -579,7 +579,7 @@ In the book: *Three men and a great boar lie behind the Dunnage farm. Rafe made 
 **Mab Tuckett:** My boy's ALIVE?  
 **Mab Tuckett:** I'm going to bloody murder him.
 
-Given: **Egg Cosy, Regimental** (helm). *Knitted for one egg, in the colours of his regiment. It goes over a head, for anybody who does not mind about the bobble.*  
+Given: **Egg Cosy, Garrison Issue** (helm). *Knitted for one egg, in the colours of his garrison. It goes over a head, for anybody who does not mind about the bobble.*  
 On the tablecloth: "After nine. He gets that from me."  
 From now on: I've boiled him an egg. It'll keep in my pocket.  
 In the book: *Mab thought her son was dead. For thirty years Dob Pugh has been answering to both names at roll call.*

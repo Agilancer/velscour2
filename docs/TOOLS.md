@@ -2841,6 +2841,15 @@ and what is still drawn out to more than pull= times its length and more than lo
 Also goes what then stands alone in the air: triangles of the leggings with less than lone= square centimetres of anything within 4 cm of them (never the plates of knee and calf; at 27 plates had holes and the tail had slits: look at rows=clay before and after), and, with wire=1, every long thin triangle of cloth with a free edge (the far level had some of 20 cm), and pieces of fewer than loose= triangles that hang on nothing and come 2.8 cm away from everything. Afterwards: scraps.py (what has lost its hold), tools/tests/skins.py, and a look at die.
 ```
 
+### `tools/forge/spare.py`
+
+```text
+A few triangles fewer in the near level of a suit, where they are least missed: python tools/forge/spare.py <suit model> <most> [piece=legs] [--fix]
+
+For a suit that is a little over what paint.py allows (26,000) after pelvis.py has closed it. thin.py does this for bodies with plain levels; a suit has a whole and six pieces that share their points, and both must stay the same surface.
+What whole and piece have in common is thinned with its rim and every seam of the paint held fast, and put back into both. No point is moved or made, so skin, paint and shade stay. The far level, the full thighs and cuts.under are not touched.
+```
+
 ### `tools/forge/stretch.py`
 
 ```text

@@ -2,6 +2,13 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## The Dragon Knight, made anew (1 January 2027)
+
+Every move of hers is cut from the owner's clips, and five critics passed her ([round 15](critics/ual_overhaul/round15)): animator 8.0, physiologist 8.1, weapon master 8.1, technical lead 8.1 for the motion and 8.0 for the whole, character artist 8.0. Under the skirt she has a closed seat and full thighs, the far level is lit like the near one, and the green cloth lies across both thighs when she is dead (`lap` in `rig.js`, silent for whoever does not ask for it). Eight of her recordings must name their makers and do so in [`CREDITS.md`](CREDITS.md).
+
+- Tested in a clean copy of `main` with her in it: all motion tests of one hero, the armoury (82 moves, 9 suits), `pieces`, `pack`, `skins`, `style`, `v2ship`, `looks`, 40 s of play. Lancer, Dragoon, Paladin and Barbarian: `whole` and `inside` as before.
+- **Red, and left:** `clash` 4 (swing1 and Dragon Fang Strike .55 to .63, Tail Swipe .70, Wyvern Spirit 1.08: the sword brushes her shield by millimetres; the critics call it a wish), `bites` 5 (swing5 and its twin and the signature are right as they are, both Wyrmfire Thrusts are rightly red), `arrives` 1 (Dragon Charge strikes with horns and shield), `landed` 1 (Dragon Wings, a flight), `door` 1 (stow: the sword lies under the shield), `wrists` 1 (swing3: 36 degrees), `human` 1 (Dragon Fear: left arm 7 degrees too far round for .08 s, **new since the physiologist looked**). `unique.mjs --all`: 46,194 pairs, 52,995 before; no two gestures alike.
+
 ## The Dragoon, made anew (1 January 2027)
 
 Every move of his is cut from the owner's clips, and five critics passed him ([round 15](critics/ual_overhaul/round15)): 8.0, 8.1, 8.1, 8.0, 8.0. He fights with both hands and without a shield. His left flank is closed, the torn strips hang from under the coat instead of beside it, the ribbons of the spear fall when he stands still (`tools/tests/ribbons.mjs`), and the skull hangs on a strap behind his hip, clear of the hand, and stays with him when he falls.

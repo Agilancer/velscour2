@@ -16,7 +16,7 @@ SRC = '5e1dfcb7'; FROM = {n: '6db59cb6' for n in ('v_keel_wraith', 'v_snake_danc
 HUES = [(0, .62, .135), (22, .58, .17), (45, .50, .235), (75, .42, .20), (120, .38, .165), (175, .36, .20), (215, .36, .165), (235, .33, .155), (255, .34, .150), (290, .36, .155), (330, .46, .145), (360, .62, .135)]      # at a hue: how colourful a dye may be, and how light a whole garment of it is: oxblood, rust, ochre, moss, bottle green, verdigris, slate, ink, plum, wine
 OVER = .18                                                                                       # how much of what is above that stays
 CLOTH = ['#7d6c57', '#6b5c4e', '#716e65', '#826750', '#62686a', '#74604f', '#7f7766', '#67626a']; BOOT = ['#6b4f38', '#5c4939', '#73553a', '#665747']
-OWN = {}
+OWN = {'v_cure_ticklord': dict(light=.42, sat=.9)}                                                   # a belly as smooth as skin, and it is no skin
 
 
 def who():

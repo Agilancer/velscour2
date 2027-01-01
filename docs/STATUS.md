@@ -15,6 +15,7 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 - All twenty classes are rebuilt (`bash tools/forge/recast_all.sh <scratch folder> ["class class"]`; how it works: HANDOFF, section 10). Merged at the owner's word ("Push PR and merge, then work on fixes") **before the critics were done**.
 - Critics' round 6 (artist, technical lead) passed 11 of 20 with both. Since then nearly every class has changed: scraps under the hems are off (`offcuts.json`), and hair that was sculpted into suits is gone (Totem Master, Ranger, Barbarian). **Round 7 on this build: the artist passes 11 of 20 ([verdict, 13 musts](critics/gear/round7/artist.md)); rejected are Paladin, Totem Master, Carrion Witch, Boomerang Knight, Lancer, Dragon Knight, Gunner, Ninja and Vampire.** The technical lead is still at it. Their musts are the next pull request; then the animator.
+- `afloat.py` names five whole pieces that end 2 to 3 cm from their neighbour (Ranger mix 0 helmet, Death Knight mix 5 gauntlets and skirt, Rogue mix 0 gauntlet); looked at from eight sides, no gap shows, the body under the armour closes it.
 - Known and not cured: a small pronged piece of the Vampire's Bloodglass boot hangs beside the left shin.
 - Not done on this build: the item pictures (`PY=python node tools/review/icons.js <classes>`, they still show the old pieces), a look in Blender and Kiln, and in the real game at 390x844, 844x390 and 1280x720.
 

@@ -9,14 +9,14 @@ import numpy as np
 from concurrent.futures import ProcessPoolExecutor
 from scipy.spatial import cKDTree
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path[:0] = [os.path.join(ROOT, 'tools', 'forge'), os.path.join(ROOT, 'tools', 'rig')]
-import hale, zones, loose
+import hale, zones, loose, recast
 MOST = 250          # cm2 of the body that may be in no piece. Strips of cape that hung on a sleeve do not count: they stand off the arm and leave no hole (they are told apart by how far). Below the belt nothing is counted: there hems are torn and rags cut off on purpose (hems, bars, RAGS in zones.py)
 
 
 def one(n):
     try:
         s = hale.Suit(os.path.join(ROOT, 'assets', 'models', n + '.glb'), n); X = s.X; bad = []; C = X['cuts']; F = s.tri(X['whole']); A = np.concatenate([s.tri(r) for k, r in C.items() if k != 'under']); p, i = zones.samples(s.V, F, .012); d = cKDTree(zones.samples(s.V, A, .007)[0]).query(p)[0] > ((.14 if n in loose.THINGS else .05) if 'recast' in X else .012)          # a suit cast anew has other gloves, sleeves and a drawn-in hem where its own were: there something must lie within a hand's breadth
-        a = zones.area(s.V, F) / np.bincount(i, minlength=len(F)); miss = a[i][d].sum() * 1e4; L = p[:, 0] > 0; off = np.min([np.where(L, hale.along(p, s.at[x + 'L'], s.at[y + 'L'])[0], hale.along(p, s.at[x + 'R'], s.at[y + 'R'])[0]) for x, y in (('arm', 'fore'), ('fore', 'hand'), ('hand', 'tip'))], 0); strip = (s.w('arm', 'fore', 'hand', 'fing', 'tip')[F].mean(1)[i] > .5) & (off > .115 * s.s); body = s.w('hips', 'thigh', 'shin', 'foot', 'sk')[F].mean(1)[i] < .5; miss = a[i][d & ~strip & body].sum() * 1e4
+        a = zones.area(s.V, F) / np.bincount(i, minlength=len(F)); miss = a[i][d].sum() * 1e4; L = p[:, 0] > 0; off = np.min([np.where(L, hale.along(p, s.at[x + 'L'], s.at[y + 'L'])[0], hale.along(p, s.at[x + 'R'], s.at[y + 'R'])[0]) for x, y in (('arm', 'fore'), ('fore', 'hand'), ('hand', 'tip'))], 0); strip = (s.w('arm', 'fore', 'hand', 'fing', 'tip')[F].mean(1)[i] > .5) & (off > .115 * s.s); body = s.w('hips', 'thigh', 'shin', 'foot', 'sk')[F].mean(1)[i] < .5; mane = (p[:, 1] > s.at['head'][1]) & (p[:, 2] < s.at['head'][2] + .05) & (cKDTree(zones.samples(s.V, s.tri(C['helm']), .007)[0]).query(p)[0] < .14) if n in recast.MANE else np.zeros(len(p), bool); miss = a[i][d & ~strip & body & ~mane].sum() * 1e4          # the mane at the back of two helmets was taken off on purpose; the closed helmet must lie within a hand's breadth under it
         if miss > (500 if 'recast' in X else MOST): bad.append(f'{miss:.0f} cm2 of the body in no piece')          # what was taken off a recast suit on purpose (a collar, a rag behind one shoulder) is no hole: his body lies under it
         if X.get('zones') != 2: bad.append('zones.py has not been here')
         if set(C) != set(X['cutsLow']): bad.append('near and far have different parts')

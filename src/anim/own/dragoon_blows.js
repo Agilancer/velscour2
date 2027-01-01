@@ -21,7 +21,7 @@ export const clips = {
   // block (UAL): the shaft across before his face, held out with both hands
   guard: act('block', [[0, 0], [.09, .18], [.30, .44], [.52, 1.10]], [], { fade: .05, tail: .18, haft: [[0, ON], [.09, { p: [.22, -.14, .30], az: -84, el: 38, gap: .50 }], [.30, { p: [.22, -.15, .28] }], [.62, ON]] }),
   // shield-bash (UAL): the point goes up and the shaft stands upright on his left
-  guard2: act('shield-bash', [[0, 0], [.10, .15], [.32, .44], [.56, .80]], [], { fade: .05, tail: .18, haft: [[0, ON], [.10, { p: [.10, -.36, .40], az: -60, el: 68, gap: .50 }], [.32, { p: [.11, -.35, .39] }], [.64, ON]] }),
+  guard2: act('shield-bash', [[0, 0], [.10, .15], [.32, .44], [.56, .80]], [], { fade: .08, tail: .18, haft: [[0, ON], [.07, { p: [.12, -.30, .36], az: -52, el: 60, gap: .47 }], [.15, { p: [.10, -.36, .40], az: -60, el: 68, gap: .50 }], [.32, { p: [.11, -.35, .39] }], [.64, ON]] }),
   // death (UAL) and ~k-knock (Custom Kine) as they fall; the front hand lets go at once, the right one keeps the spear
   die: act('death', [[0, .02], [.30, .30], [.58, .60], [.74, .71], [.90, .785], [1.08, .86], [1.24, .94], [1.44, 1.12], [2.60, 2.36]], [[1.22, 'fall']], { hold: true, deep: true, full: true, depth: 1, tail: 0, one: [[.06, 2.6]], home: undefined, bow: 180, haft: [[0, ON], [.20, { wl: 0, p: [.36, -.40, -.02], el: 16, az: -6 }], [.70, { el: -10, az: 8 }], [1.1, { w: 0 }]] }),
   die2: act('~k-knock', [[0, .06], [.10, .08], [.24, .12], [.38, .16], [.50, .20], [.59, .24], [.65, .28], [.70, .32], [.84, .40], [1.02, .50], [1.24, .66], [2.60, .83]], [[.72, 'fall']], { hold: true, deep: true, full: true, depth: 1, tail: 0, one: [[.06, 2.6]], home: undefined, bow: 180 }),

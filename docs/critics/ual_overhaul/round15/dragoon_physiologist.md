@@ -32,3 +32,29 @@ Fetch: the left arm left out as asked; right arm fine to look at, shoulders leve
 **A warning.** While I looked, the working copy of `rig.js` and `dragoon.js` changed (04:16): a new way of leading the left elbow, for all his deeds. My mark is for the state filmed, not for that one. A first measuring of it: Dragonfall's left arm then rises evenly (83, 92, 102, 116, 124), which would nearly cure must 1, but the hand jumps 18 cm @.667. In fetch the left arm went up to 163 @.08, 35 cm a picture. Musts 2 and 3 are right arms and stay as they are. Whoever keeps it must measure every two-handed deed again.
 
 Why 7.7: what he does a hundred times a fight is healthy now, and that is worth more than one leap. But one old must lives on and two strokes were made worse by being mended. Cure the three, and he stands at 8.2 to 8.3.
+
+## Second look, 1 January: 8.1 APPROVE
+
+Opened whole, all rows, front first: Storm Dive, great, Dragonfall, fetch (filmed 04:30, eight sides and the one from above), then swing4, swing5 and Thousandfold Impalement (filmed 00:13, before the left elbow was led anew; for that change I have only the measuring). Enlarged cuts of the first four on top. "This morning" is the state I judged then, kept as a copy; both states went through the same script, sixty pictures a second, every deed. His files and the rig did not change while I looked.
+
+**Tests:** `human` skills=1: 0 of 72. `elbows`, `jerk`: clean. `wrists` skills=1: 16 wrong, as this morning. `landed`: Storm Dive only, as explained above.
+
+**The three musts**
+1. Dragonfall, left arm @.533-.600: **cured**. It rises 92, 102, 116, 124, 127, no more than 14 a picture (63 before), and goes on to 160 with the collar bone at 16 to 20. A rest: at 116 (@.567) the collar bone is still at 4 and comes one picture late. That is no longer a dislocation.
+2. Storm Dive, right arm on landing: **cured**. Elbow 120 to 127 (152 before), upper arm never above 62 there (115 before), down by 14, 13, 13, 10 a picture (38 before). The highest fold is 142 @.667, in the air. The left elbow stays at 35 or more, so should 4 is cured too, its trembling as well. Rows 03 and 07 @.84: a long low lunge with the weight over the front foot and both hands on the shaft. Good.
+3. great, right arm on landing: **cured**. Elbow 122, 114, 115, 113 @.800-.850 (156 before), left 41 to 58 (6 to 90 before), no swing above 20 there. Both arms are bent and ready when the knees take the weight. Row 07 @.82 shows it well.
+
+**Better besides:** Comet Dive: the left arm no longer goes 55 across the breast (39), and its four jumps are gone. No left arm jumps any more in signature, Skyward Sweep, Rallying Standard, Flame Lash, Storm of Barbs and Sweeping Lance. Shoulders level and armpits whole in every picture I opened.
+
+**What has become worse, and what is left, worst first**
+1. [should] not on the sheet (it shows .58 and .76) | Dragonfall @.617-.700, NEW: overhead the left hand slips off the shaft, 8 cm at .65, is back in one picture (18 cm, upper arm 27 degrees) and off again at .70 (13 cm). This morning it held still there. The joints stay within their limits and the collar bone is up at 20, so it is no must; but a hand that loses the shaft at the top of the stroke is the first thing to mend. -> Hand on the shaft from .57 to .85, no more than 5 cm a picture, upper arm evenly from 127 to 155 over .15 s.
+2. [should] no new film | guard2 @.067, NEW: the left upper arm turns 42 degrees in one picture (13 this morning), from 14 to 55 out to the side, the hand moving only 10 cm. He is struck often, so it will be seen. -> Spread over .05 s, 15 a picture.
+3. [should] 01, 05, 07 | great @.883-.917: after the landing the right upper arm goes 66, 92, 100 up with the elbow at 140, 26 degrees in one picture, 32 behind the shoulders. Was part of must 3, much milder now. -> Over .10 s, 12 a picture, elbow 125. And @.683-.700, in the air, 23 and 25 a picture (18 and 22 this morning) -> 15. @.217 the elbow folds to 148 for one picture, as this morning, not named then -> 140.
+4. [should] 07 | Storm Dive @.983-1.000: getting up, the right upper arm swings 27 and 24 degrees while the hand stands still (19 at most this morning). -> Over .08 s, 12 a picture.
+5. [should] 04, 05, 07 | fetch @.100-.300: the right arm now waits for .2 s at 44 to 45 behind, elbow up to 138, shoulder blade not drawn back: just at the limit (31 behind, for a moment only, this morning). The left arm hangs quietly; the leap to 163 I warned of does not happen when he draws from peace. -> 35 behind, or the shoulder blade drawn back 10.
+6. [should] 15, 17, 18 | Thousandfold Impalement: unchanged, see 5 above.
+7. [should] Dragonfall: 6 and 7 above unchanged (right arm @.43-.47: 32 and 28 a picture, shaft 16; left arm @.883-.900: 42 and 39 a picture, elbow 8 @.833).
+8. [should] 15 | swing4: shaft 33 to 42 at the hit, as before. The left arm now goes 22 behind @.30 (11 this morning): harmless. swing5: as this morning, sound.
+9. [should] The shoulds of round 14 listed above as not cured.
+
+Why 8.1 and not the 8.2 to 8.3 I held out: the three musts are gone, and nothing he does now would put him in my surgery. But the left hand over his head in Dragonfall and the arm in guard2 are new faults, brought in by the cure.

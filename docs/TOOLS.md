@@ -867,6 +867,7 @@ All of them: part=1/4 ... part=4/4 side by side, two to three minutes. The page 
 
 ```text
 Does the BLADE meet the foe? Two things are asked of the edge at once: that it leads the flight of the head (45 degrees at most, or the axe slaps; and no higher than 1.85 m, or it goes over his head; and no further than 42 cm beside the line to him, or it goes past him), and that it looks at him (65 at most: a level cut comes from his side and bites into his flank, so it cannot do both to the full). The foe stands before him. At the instant of the hit: how far the head of the axe is out before the fist, and how far the edge looks away from the foe (0: straight at him, 90: he gets the flat, 180: the back of the axe). And as long as the axe is still out there after the hit: does it go on looking at him? No browser.
+A lance, a spear and a rapier (mainKind in src/data/hands.js) meet him with the POINT: the line of the shaft, from the fist through the head, must pass within 42 cm of him, between .35 and 1.85 m high, the head 30 cm or more before the fist. A mace, a hammer and a staff have no edge: only where the head is and how it flies is asked. A dagger may do either: go in point first (blade and way at most 50 degrees apart) or cut (edge 50 off its way at most, 75 off the foe; either edge, five of the six daggers have two), 45 cm out or more. A blow struck with the shield and not the weapon says `cuts: false` in its deed.
   node tools/tests/bites.mjs [heroes with axes: barbarian] [v=1: every blow] [near=1: at which hundredths round each hit it would pass] [when=1: at which second each blow would land best] [only=swing2 show=L: from picture to picture]
 ```
 
@@ -3279,6 +3280,13 @@ Reads and writes src/anim/own/<hero>_cover.js, the places a shield is held in: a
 
 ```text
 node tools/motion/deedlist.mjs <hero…>   every animation a hero has (about 70: clips, skills, both signs), its length and its moments: the list to tick off when all of them are redone
+```
+
+### `tools/motion/edges2.mjs`
+
+```text
+The sister of tools/tests/edges.mjs for a blade with TWO edges (great sword, daggers): either edge may lead, so no blade ever turns in the fist by more than a right angle. Works out how the blade must lie for every hit.
+  node tools/motion/edges2.mjs death_knight|rogue [hands=R: RL for a blade in each hand] [skills=1] [v=1] [write=1: writes src/anim/own/<hero>_edge.js; after every change of the blows, twice; the hero's file must hang it on with edged() and say edge: true or 'laid' in moves]
 ```
 
 ### `tools/motion/fit.py`

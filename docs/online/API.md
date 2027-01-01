@@ -75,7 +75,7 @@ This call reads the directory without sending mail or creating a room. A valid e
 
 ```sh
 curl --fail --silent --show-error \
-  -H 'Origin: https://agilancer.github.io' \
+  -H 'Origin: https://velscour.com' \
   -H 'Content-Type: text/plain;charset=UTF-8' \
   --data '{"action":"list"}' https://velscour.com/multiplayer/index.php
 ```

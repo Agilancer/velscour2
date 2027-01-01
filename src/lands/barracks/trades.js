@@ -1,7 +1,8 @@
 // The trades of the Abandoned Barracks: two bullies welded back to back into one breastplate, and the surgeon who keeps the garrison up to strength. In the words of data/vale.js and anim/own_foes.js.
 import { T, M, B } from '../../render/fx.js';
-import { qMul, sstep } from '../../core/math.js';
-import { drill, whole } from './lying.js';
+import { qMul, sstep, clamp } from '../../core/math.js';
+import { drill, ax } from './lying.js';
+import { limb, lay } from '../../anim/ground.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), GRIT = [[.20, .21, .24], [.30, .32, .36], [.12, .12, .14]], WARN = [2.7, .3, .12], IRON = [.30, .31, .34], THREAD = [.62, .58, .50], BLOOD = [.20, .012, .010];
 const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
 const foe = (name, hp, dmg, r, speed, xp, voice, o, list) => ({ name, hp, dmg, r, speed, xp, blood: 1, voice, ...o, do: list });
@@ -18,6 +19,15 @@ const O = [0, 0, 0], times = (v, k) => v.map((x) => x * k), reels = (at, tip, fo
   keys: [[.10, { [foot]: [far[0], .14, far[2] * .5], ...arm }, 'o'], [.20, { [foot]: far }]] });
 /** He behind answers whatever happens to the one in front, a moment later and further. */
 const both = (W, k) => ({ ...W, more: { ...W.more, bhead: [[0, [0, 0, 0]], [.07, [16 * k, 0, 0], 'o'], [.20, [-26 * k, 14, 12]], [.40, [-10 * k, 5, 4]], [.56, [0, 0, 0]]], barmL: [[0, [0, 0, 0]], [.13, [-34 * k, -20, -22], 'o'], [.34, [-14 * k, -8, -8]], [.56, [0, 0, 0]]], barmR: [[0, [0, 0, 0]], [.16, [-24 * k, 24, 20], 'o'], [.38, [-8 * k, 8, 6]], [.56, [0, 0, 0]]] } });
+/** The blind man has legs of his own. When the plate swings round he goes with it on them, a step at a time and never with both off the ground: he hung in it like a sack. */
+const tread = (r) => {
+  const L = r.layers.at(-1), on = L && /^(turn|atk)$/.test(L.name) ? L.w * (L.out !== null ? clamp(L.out / (L.ow ?? L.out ?? 1)) : 1) : 0, d = r.id, F = r.blind ||= {}, dt = Math.min(r.wdt || .016, .05); if (!(on > .01)) { F.L = F.R = null; return; }
+  for (const [s, g, o] of [['L', 1, 'R'], ['R', -1, 'L']]) {
+    const t = d['bthigh' + s], n = d['bshin' + s], f = d['bfoot' + s]; if (f === undefined) return; const A = t * 3, back = ax(r, d.hips, [0, 0, -1]), side = ax(r, d.hips, [-1, 0, 0]), m = (v) => Math.hypot(v[0], v[2]) || 1, B = [back[0] / m(back), back[2] / m(back)], R = [side[0] / m(side), side[2] / m(side)], y = .085 * r.sz, home = [r.wp[A] + B[0] * .10 * r.sz + R[0] * g * .05, r.wp[A + 2] + B[1] * .10 * r.sz + R[1] * g * .05], P = F[s] ||= { x: home[0], z: home[1], u: 1, a: home, b: home }, far = Math.hypot(home[0] - P.x, home[1] - P.z);
+    if (P.u >= 1 && far > .22 * r.sz && (F[o]?.u ?? 1) >= .85) { P.u = 0; P.a = [P.x, P.z]; } if (P.u < 1) { P.u = Math.min(1, P.u + dt / .17); const e = P.u * P.u * (3 - 2 * P.u); P.x = P.a[0] + (home[0] - P.a[0]) * e; P.z = P.a[1] + (home[1] - P.a[1]) * e; }
+    const w = on, lift = P.u < 1 ? Math.sin(P.u * Math.PI) * .10 * r.sz : 0; limb(r, [t, n, f], [P.x, y + lift, P.z], [B[0], 0, B[1]], w); lay(r, f, [0, 0, -1], [0, 1, 0], [B[0], 0, B[1]], [0, 1, 0], w);
+  }
+};
 export const TRADES = {
   foes: {
     welded_bullies: foe('Welded Bullies', 210, 22, .82, 1.9, 46, 'barrpair', { heavy: 1.5, blood: 1.7 }, [strike('turn', 0, 3.1, 6.5, 'barrturn', { r: 3.1, far: 3.7, gap: .78 }), blow('atk', 3.0, 120, 2.2, { knock: 5 })]),
@@ -39,7 +49,7 @@ export const TRADES = {
         // down on the foe and on down to the floor, where it lies until he has dragged it up again; and across, level at the breast when it counts
         atk: [[.50, 0, [-.30, 1.86, -.06], [0, .50, -.86]], [.58, 1, [-.28, 1.88, .22], [.0, .96, -.20]], [.64, 1, [-.20, 1.52, .62], [.02, .55, .83]], [.68, 1, [-.12, 1.16, .76], [.03, -.10, .99]], [.78, 1, [-.12, .74, .72], [.05, -.44, .89]], [1.05, 1, [-.12, .74, .70], [.05, -.44, .89]], [1.30, 0, [-.36, .90, .40], [-.10, -.30, .94]]],
         turn: [[.46, 0, [-.66, 1.36, -.30], [-.50, .70, -.50]], [.54, 1, [-.70, 1.34, -.10], [-.80, .50, -.30]], [.61, 1, [-.62, 1.22, .42], [-.80, .16, .58]], [.66, 1, [-.28, 1.14, .76], [-.10, .0, .99]], [.76, 1, [.08, 1.04, .70], [.84, -.06, .54]], [.94, 0, [-.10, .90, .60], [.60, -.40, .70]]],
-      }, undefined, undefined, { slow: .62, second: true }); },
+      }, undefined, tread, { slow: .62, second: true }); },
       beat: [['hips', [0, 0, 6], 1, .1], ['chest', [3, 0, 3], 1, .1], ['bhead', [0, 0, 9], 1, .3], ['bneck', [5, 0, 0], 2, .15], ['barmL', [9, 0, 5], 1, .1], ['barmR', [-9, 0, 4], 1, .15], ['bforeL', [8, 0, 0], 1, .25]],
       sway: [['bhead', [5, 34, 8], .19], ['bneck', [4, 12, 3], .19, .5], ['barmL', [12, 10, 6], .31, 1.2], ['bforeL', [10, 16, 0], .43], ['barmR', [5, 6, 4], .24, 2], ['bforeR', [7, 6, 0], .24, 2.6]],
       clips: {

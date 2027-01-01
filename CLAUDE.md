@@ -86,6 +86,7 @@ node tools/tests/hammers.js part=none,fire         # the Paladin's storm of hamm
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
 python tools/tests/pieces.py                      # every suit of armour: all of it is in one of its pieces, hair is a part of its own, a body lies under it; a minute. The cure: tools/forge/recast_all.sh (docs/HANDOFF.md, 10)
 python tools/tests/afloat.py paladin              # six pieces of six suits: does anything hang in the air beside him; no name: all twenty, half a minute. To look: node tools/review/mixes.js out paladin mix=0,1,2,3,4,5,6,7
+python tools/tests/silhouette.py                  # scraps of mixed gear that hang free beside him in walk and run; rungs=1: level strips from leg to leg; write=1, then python tools/forge/loose.py --trim <class>: off
 python3 tools/tests/skins.py                      # every model's skeleton and weights are whole (`. tools/meshy/env.sh` first)
 node tools/tests/graces.mjs part=1/3               # the people of the Hollow go from one gesture to the next without a jerk, and whoever sits stays seated; new gestures: src/anim/manners.js, look: node tools/review/bench.mjs out npc_weapons flow=1 rows=none
 node tools/tests/manner.mjs part=1/3               # nobody in the Hollow treads on the spot, holds a straight arm out or cups the wrong place for his ear

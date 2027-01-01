@@ -367,7 +367,7 @@ Photographs every piece of armour and every weapon for its button: node tools/re
 
 ```text
 What the critics see: a model in the game's own renderer, standing, walking, running, and moment by moment through everything it does.
-  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard, or mix0 to mix7: six pieces of six suits] [peace=1: standing with his weapons put away] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds] [ring=1: all the way round in sixteen steps and eight from above] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [wide=1.4: further off, for whoever is longer than high] [face=chest,-.1,.6: what the fourth picture looks at, how far over it and how much of him it shows (parts of his height), for whoever has no face on his head] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
+  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard, or mix0 to mix7: six pieces of six suits] [peace=1: standing with his weapons put away] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds; round: walk and run from eight sides and from above, only when named] [ring=1: all the way round in sixteen steps and eight from above] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [wide=1.4: further off, for whoever is longer than high] [face=chest,-.1,.6: what the fourth picture looks at, how far over it and how much of him it shows (parts of his height), for whoever has no face on his head] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
 Rows: four sides and the face; the game camera (the last one at the size of a phone); one stride of the walk, one of the run; then each deed (without clips=: five of its own, how it is hurt and gets up, and every way it dies), eight moments from first to last, the time written on it.
 ```
 
@@ -1807,6 +1807,15 @@ The castle of Thornwick Motte, laid out without a screen: the same twice, every 
   node tools/tests/siege.mjs            [map: any word prints the yard]  the layout is src/world/siege.js, drawn by world/ramparts.js, played by live/siege.js; the night itself is played through by tools/tests/night.js. Also: no two of the company move or strike alike, nor like the brood
 ```
 
+### `tools/tests/silhouette.py`
+
+```text
+What hangs in the air beside a hero in mixed gear, seen from eight sides while he walks and runs (his outline from behind is the one from the front, so four are drawn).
+    python tools/tests/silhouette.py [class ...] [least=12] [far=2.5]      -> piece, how large (cm2), how far off (cm), how often of 32 looks, and where it lies in the suit at rest (x, y, z from and to). Threads under 1.5 cm do not count as a hold
+    rungs=1: the other kind: thin strips of a skirt that run level from leg to leg under the hem, with air above and below (each end touches a leg, so the outline calls them held). Columns as above, far = how thick at most (cm), long=8 how long at least (cm)
+    write=1: puts them on the list tools/forge/offcuts.json, which python tools/forge/loose.py <class ...> --last then takes off
+```
+
 ### `tools/tests/skins.py`
 
 ```text
@@ -2503,7 +2512,7 @@ breadth is a rag and goes, if it is smaller than two hands, or is brought up to 
 Only looking: python tools/tests/afloat.py
 
     python tools/forge/loose.py <class ...> --stride          after that: the same while he walks and runs, in the game's own poses (strides.mjs). What is drawn out between two legs or between a leg and the cloth goes, and what then hangs in the air
-    only looking: python tools/tests/afloat.py stride=1
+    python tools/forge/loose.py <class ...> --last            at the very end: threads, and what the critics named by its place (LAST)
 ```
 
 ### `tools/forge/many.sh`

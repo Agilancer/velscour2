@@ -46,3 +46,33 @@ Opened whole: all 73 sheets that lie in the folder (67 p_, 6 f_; 74 were announc
 1. A blow built anew needs its clock set anew: the hit belongs to the picture in which arm and boot have arrived.
 2. After the blow she stands and shows it, .15 to .28 s, instead of being gone.
 3. A trunk that lies 70 degrees forward loses the face whatever the neck does: raise the trunk first.
+
+## Third look
+
+### rogue: 8.1 APPROVE
+
+(7.6, then 7.9 with two musts. 8.1 passes the gate of 8.0 without a must. It is not the 9 the owner asks of her.)
+
+Only the thirteen changed sheets were opened, each whole, nine rows, front first (films of 06:06 and 06:07); everything else stands as judged above and was not looked at again.
+
+**The two musts**
+
+| Must | State | What the films show |
+|---|---|---|
+| 1 great stroke, face | **cured** | row 01 @ 1.17, 1.34 and 1.50: brow, eyes and nose are there, she looks at the foe over her own blades. The trunk is higher, the lunge as deep as before. From the front right (row 08) @ 1.17 and 1.34 the hair still covers half of it |
+| 2 Backstab, clock | **cured as a must** | @ .26 the blade is level now, on the line, its point at belly to breast height and at the foe, where it stood 50 degrees up before. The picture at contact reads: one hand round his neck, one in his ribs. What I do not see is the long arm: @ .26 the elbow is still bent about 90 degrees and the front boot is just off the floor, both are done @ .33: should 1 |
+
+**The clocks**: Envenom .42, Ricochet Blade .385, first Throwing Knife .225, throw .32, swing1 .165, Cheap Shot .185 and Shadowstrike .465 now lie where hand or knee is before her: cured. swing2, swing3, Kidney Shot: I take the measurement that the blade has turned back by then. For Kidney Shot it may measure the wrong end, for the pommel strikes there, and the fist is farthest out @ .23 to .29.
+
+**Shoulds, new or changed** (5, 6, 8, 9, 10 and Mutilate of the second look stand)
+
+1. [should] rows 01, 03 | Backstab, hit .265 → .285, or elbow and front boot .02 s sooner: 15 to 20 cm more reach in the frozen picture.
+2. [should] rows 01, 03 | swing5 @ .19 to .27: the eyes are up from the floor, good; but at the hit she looks out to her left, 60 to 90 degrees past the foe, and finds him only @ .34 → head .06 s ahead of the shoulders.
+3. [should] row 03 | Kidney Shot: measure the pommel, not the point; if it is farther out at .205, hit there.
+4. [should] STILL rows 01, 03 | swing1 on planted boots; swing3 with the boots together at the hit; Hemorrhage's boot .06 s late.
+
+**To 9**: she strikes and is gone (no rest over .10 s, half a step off the line), the feet bring the blow in (swing1, swing3, Hemorrhage), no deed with the arms alone (guard, cast, Thousand Cuts), arms that swing in the armed walk, the leap's landing.
+
+**Made worse by the change**: nothing seen in these thirteen.
+
+Read off pictures, twelve moments a deed; the slowing in Ricochet Blade cannot be judged from them.

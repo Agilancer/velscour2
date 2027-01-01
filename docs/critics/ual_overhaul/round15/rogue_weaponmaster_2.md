@@ -54,3 +54,41 @@ Backstab's daggers now go through each other. I found nothing else worse.
 - Blood Dance and whirl: one arm high, one low, the blades well clear of her head; now two different deeds.
 - Ricochet, Between the Eyes, Poisoned Volley and the second Throwing Knife: the knife leaves from in front of her, and the hand is empty afterwards.
 - Stand, walk, guards and hurts: weapons before her, eyes on the foe, no crouch.
+
+## Third look
+
+**Score 8.7 of 10. REJECT.** Both Backstab musts are cured. One must stands, in Shadowstrike, and the last change made it.
+
+Opened whole, all nine rows, front first: Backstab, great, swing1, swing2, swing3, swing5, Kidney Shot, Envenom, Cheap Shot, Shadowstrike, Ricochet Blade, throw, Throwing Knife (13 sheets, filmed 06:06-06:07). Crops on top for Backstab, Shadowstrike, swing5, Envenom. All else stands as judged in the second look and was not opened again.
+
+### The two musts of the second look
+
+1. Backstab, daggers through each other: **cured.** `clash` is free, and at .12 and .19 the film shows the left high and the right low, well apart.
+2. Backstab, the stab: **cured.** The right fist gathers before her hip (98-103 high, .20-.23) and goes out; the point is 27, 20 and 12 degrees off its way at .233, .242, .25, and stands 106-112 out, 113-117 high at the hit, with 10-12 m/s. Rows 03 and 07 @ .26 show a level blade behind a level forearm. In the very last picture (.258) it is 26 off, at the hit 38, not 12-20 as announced: it begins to pull across. -> [should] tell the hit at .25.
+
+### Must
+
+1. [must] 03, 07, 09 | Shadowstrike @ .465: **made worse by the change.** Between .417 and .458 the blade whips 76 degrees round in the fist, from pointing to her right to pointing to her left. At the hit it does 7 m/s, its point is 84 degrees off its way and its edge 46: neither leads. (`bites` had the old stab 22 degrees off its way, the new one 94.) It was lowered only from 40 to 33 degrees. The film has pictures only at .38 and .48 and does not show the whip; this is from my trace. -> Either a true stab: point to the foe from .40 on, no more than 15 degrees up or aside, turning no more than 20 degrees until the hit, 10 m/s or more at .455. Or, cheaper, call it the snapping cut it now is and tell it at .44, where the blade is 4 beside, 114 out, does 10 m/s and its edge is 11 degrees off its way.
+
+### My shoulds that were worked on
+
+- throw @ .32: **cured**, the hand is about 7 beside and 70 out.
+- First Throwing Knife @ .225: **cured**, about 17 beside and 65 out, on its way to the foe.
+- swing1 @ .165: **cured**, 9-11 m/s (was 5), edge 9 degrees.
+- Cheap Shot @ .185: **cured**, told as the knee arrives.
+- swing5: **half.** The chin is up, no longer on the floor, but at .27 the face still looks to her left and not at the foe (row 01). Blade 95-103 high, as before. -> Turn the head 30-40 degrees further to the foe by .25.
+- great: the rest after the second hit is .15 s (was .17).
+
+### New should
+
+- [should] 01, 09 | Ricochet Blade @ .385 (was .36): now too late. The hand crosses the line to the foe at .365, 88 out; at .385 it is 31 to her right and coming back. -> .36.
+
+Still open from the second look: 5, 6, 10, 11, 12, 13 and 14. Kidney Shot's right pommel is still 7 in the belly @ .15-.17.
+
+### Tests
+
+clash, arrives, hops, flesh: pass. wrists: **FAILED, 1** (roar, unchanged). bites: **FAILED, 5**, the same five as before, which the film clears; it does not count Shadowstrike as wrong.
+
+### What is right
+
+Envenom's cast at .42 now falls in the lunge, where the right blade sweeps past the front. swing2, swing3, Kidney Shot and great are as good as they were. Backstab is now one of her best deeds.

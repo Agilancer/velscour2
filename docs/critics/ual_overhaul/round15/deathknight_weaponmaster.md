@@ -245,3 +245,48 @@ The way in, which you asked me to judge: the blade falls from 63 degrees to leve
 ## What opens the gate
 
 Purgatory @ 1.26 to 1.35 alone.
+
+# Fifth look
+
+**8.1 of 10. APPROVE.** No must. Purgatory is cured, and the musts of the looks before it are cured as well. The shoulds below stay open; they are real, and the first is the one I would mend next.
+
+## What I opened
+
+- Whole, all nine rows, front first: p_Purgatory (film of 11:25). Enlarged on top: rows 01, 03, 07 from .95 to 1.86.
+- **Not opened this time:** everything else; I was told that nothing else changed. The game was not run.
+
+## Tests
+
+| Test, skills=1 | Result |
+|---|---|
+| hops, flesh, inside, arrives | passed |
+| wrists | FAILED, 1: Glacial Advance, 116 @ .02 to .05 |
+| clash | FAILED, 15: the hilt on the belt's skull |
+| human | FAILED, 2 of 73: swing5 and the fifth Frost Strike @ .33 |
+
+bites, elbows, landed, jerk, covered, hafts and stowed I did not run this time.
+
+## The must of the fourth look
+
+Purgatory: **cured.** Measured at 60 pictures a second from 1.00 to 1.92, and at 120 from 1.05 to 1.55:
+
+- The point never jumps back. It rises in one arc out of the ground, out to his right and up into the stand, at most about 11 cm a picture until 1.80.
+- Two thirds up the blade it is never faster than 4.3 m/s until 1.83, and 5.8 on the last way into the stand @ 1.88. It was 21.
+- The right wrist rises evenly from 1.11 to 1.49 m with no jolt. The step of 5 cm a picture @ 1.88 is the stand taking him back, and it does not show as a jerk.
+- The right wrist is never outside 40 to 105. The left fist never leaves the grip by more than 1 cm, at 120 pictures a second, in the whole deed.
+- In the film the zigzag at the belt is gone. Both hands hold, he straightens his back and the slab comes up with him. That is how a man draws such a sword out of the ground.
+
+## Musts
+
+None.
+
+## Shoulds
+
+1. [should] Glacial Advance @ .03 to .08 and swing5 with the fifth Frost Strike @ .04 to .08: snatched out of the stand at 24 to 25 m/s; Glacial Advance with the wrist at 116. -> Spread over .03 to .20, at most 10 m/s, wrist under 105.
+2. [should] leap @ .63 to .83: edge mostly 37 to 70 off. -> Within 15.
+3. [should] swing5 @ .35 to .41: sets out twice, flat 46 to 62 off. -> One steady pull.
+4. [should] Obliterate: right wrist 108 to 112 @ .45 to .48; left hand up to 16 cm off the grip @ 1.42 to 1.50. -> Under 105; within 3 cm.
+5. [should] The hilt on the belt's skull, 15 deeds, slam the longest (.70 s), Plague Strike .43 s. -> Hands 4 cm further out, or the skull 5 cm further back.
+6. [should] Plague Strike @ .20 to .28: the blade comes down at 16 m/s. -> Begin at .14.
+7. [should] rows 01, 03 | Purgatory @ 1.25 to 1.31: halfway up the sword stands still for about .06 s, then goes on. Small. -> Carry it through at 2 m/s or more.
+8. [should] The smaller ones of the third look, numbers 7 to 10, without Purgatory, are as they were.

@@ -208,3 +208,38 @@ Why 7.9 and not 8: four faults of the second look are gone and the worst of them
 [body] Nothing new.
 
 Why 7.9: the shoulder is mended and the thrust is better than what it replaced. A wrist at 134 is outside what a wrist can do, and that is a must by the rule, however short. For the next look I need only the numbers and the film of Purgatory.
+
+## Fifth look, 1 January
+
+**8.2 of 10. APPROVE. No must.** The left wrist in Purgatory is cured, the right shoulder has stayed cured, and nothing new has come in its place.
+
+**Opened whole, all nine rows:** the new Purgatory. Enlarged cuts on top: 1.32, 1.50, 1.68 and 1.86 from five sides. For everything else the earlier looks stand.
+**Which state:** his files of 11:24 and older, the film of 11:25. I measured every deed again at sixty pictures a second: only Purgatory differs from the fourth look, the rest by a degree or a centimetre at most.
+**Tests, run by me, skills=1:** human 2 of 73 (swing5, Frost Strike e), wrists 1 (Glacial Advance), elbows, hops, landed 0, weight in order, jerk 1 (hurtR). Flesh and inside I did not run.
+
+### The old must
+
+**Purgatory, left wrist: cured.** From 1.10 to 2.10 it is bent 20 at most by the measure that showed 128 before, and turns 4 degrees a picture at most; the hand goes 3 cm a picture at most and never leaves the hilt. In the same stretch:
+- right upper arm 71 at most, turned 37 at most, right elbow never under 45: the old should 3 is cured too;
+- no upper arm faster than 10 degrees a picture, right wrist bent 14 at most in the whole deed.
+
+On the film he rises from the legs, draws the blade out to his right side and up over the shoulder in one arc, both fists closed, both shoulders low and full, no hollow armpit, knees over the boots. The blue line is no scribble any more.
+
+### Musts
+
+None.
+
+### Shoulds, worst first (none of them stands in the way)
+
+1. `[should] 01 | Host of the Damned @ .32 to .45`: left hand up to 22 cm off the hilt, right arm 31 degrees in one picture. -> Both fists closed, 12 degrees a picture.
+2. `[should] 01, 07 | great`: @ 2.07 left arm 33 degrees a picture; @ 1.02 to 1.03 right wrist bent 52 with the blade in the floor; @ .87 to 1.00 the hips sink at 3.6 m/s. -> 12; 25; 2.5 m/s.
+3. `[should] 01 | Glacial Advance @ .97 to 1.05`: the left hand lets go and comes back, elbow 93, 50, 90; right wrist @ .05. -> The cure of Purgatory fits here too: do not let go at all.
+4. `[should] 01 | Plague Strike @ .233`: left arm 30 degrees and hand 16 cm in one picture. -> 15.
+5. `[should] 01, 09 | swing5 and Frost Strike e @ .33`: left arm 45 across the breast, just at the limit. -> 36.
+6. `[should] 01 | Obliterate @ .633 and on the way home @ 1.43 to 1.47`: 26 degrees a picture; left hand 11 to 20 cm off.
+7. `[should] 01 | Purgatory @ .467`: left wrist bent 62 for two pictures on the way down; under the limit. -> 35.
+8. `[should] as before`: the small collar bone debts (signature, stow, Glacial Advance, Obliterate's way home), Soul Reaper's head, slam @ 1.383, and number 12 of the third look.
+
+[body] Nothing new.
+
+Why 8.2 and not more: every must of five looks is gone, and a strong man could do all his deeds unhurt. What is left are single pictures in which an arm is too quick, most of them on the way home. Numbers 1 to 3 are worth the next .3.

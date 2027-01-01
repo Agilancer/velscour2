@@ -89,3 +89,38 @@ The rest of point 6 of the first look stands.
 **Opened whole, all rows, front first:** hurtR, Wyrmfire Thrust (a, b), Dragon Scales, Dragon Fear, Fireball Spit, Dragon Claw (a, b), smite, push, signature, Cataclysm of Flame, Dragon Fang Strike (a to g, small; the blows a and d enlarged from the raw film). Crops on top.
 **Run again by me:** forearm (0 of 85), clash (5, as told), my two probes over all deeds. The other numbers told to me (human, flesh, inside, hops, elbows, jerk, landed, covered, wrists, door) I did not run again.
 **Not looked at:** channel in pictures; the other sheets, for which the first look stands; `paint.py`, the game's camera, effects.
+
+## Third look, 1 January
+
+### dragon_knight, the motion: 8.1 APPROVE
+### dragon_knight, the whole with the body in it: 8.0 APPROVE
+
+Works: in Dragon Fang Strike d the board now swings out of the way, the right arm comes round before her, and breast, shoulder and arm are whole from all nine sides; in Wyrmfire Thrust b the board stands before her and no longer in her.
+
+**The must: cured, none left.** Run again by me on the files as they are:
+
+| | second look | now |
+|---|---|---|
+| swing4, Fang Strike d, right shoulder before the face | 407 points, 33 cm | none; no line of arm or shoulder through the board |
+| Wyrmfire Thrust b, right shoulder | 456 points, 27 cm | 10 points, 3.5 cm @ .50 |
+| Wyrmfire Thrust b, right upper arm | 158 points, 24 cm | 15 points, 9.4 cm, .43 to .53 |
+| `forearm`, skills=1 | 0 of 85 | 0 of 85 |
+
+What is left in the thrust is the rim in the crook of the right arm for a tenth of a second (row 08 @ .46). From the front and from above I cannot see it: a should.
+
+**The shoulds, motion**
+1. NEW, from the cure | rows 01, 02 | Wyrmfire Thrust b @ .46, the hit: the board now stands so high that it hides her face up to the eyes; @ .36 and .56 the face is free. -> Board 8 to 10 cm lower from .40 to .52.
+2. Wyrmfire Thrust b: the rim in the right arm @ .43 to .53 (above), and the left shoulder touches the board again @ .15 to .25 (6.6 cm, 19 points, the horns; upper arm 3 cm). -> Board 5 cm further forward.
+3. wake: shield 25 cm in the floor @ .30. STILL.
+4. Dragon Claw b @ .37 to .40: right forearm 10 cm through the board, three pictures. STILL.
+5. Molten Fissure, Spiked Carapace: guard before her eyes. STILL.
+6. The sword grazes the shield (`clash`, 7): swing1 and Fang a @ .55 to .63; new swing4 and Fang d @ .43 (0.7 cm, two pictures; not to be seen in the film); Dragon Claw b, Tail Swipe, Wyvern Spirit.
+What the second look lists under 6 and the first under 6 stands.
+
+**The shoulds, body:** 7 to 11 of the first look, all open, the suits are locked: torn thumbs in both fists; far model with skirt and shoulder fur lit black; horns of the left shoulder piece 8 to 10 cm through the rim; slit at the belt in the far model; face without form. The 8.0 rests on the black in the far model being seen in clay only. **Look at it painted, on a phone, before she is called finished:** if it shows there, it is a must of the body and the whole falls under 8.
+
+**Dragon Fear**, the version in the files: nothing of the arm in the board, the way home is clean. The roll of the left upper arm told to me (7 degrees, .08 s) I do not see as a tear or a flip in the film.
+
+**Opened whole, all nine rows, front first:** swing4, Wyrmfire Thrust (a, b), Dragon Fear. Crops on top from the raw films.
+**Run again by me:** forearm, clash, my two probes. The other tests are as told to me.
+**Not looked at:** Dragon Fang Strike d in a new film of its own (measured the same as swing4); all other sheets, for which the looks before stand; `paint.py`, the game's camera, effects.

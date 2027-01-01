@@ -11,7 +11,7 @@ export const land = {
   brittle: {
   v_barr_crate: ['wood', 12, .45, .57, { goods: 'nails' }], v_barr_drums: ['wood', 12, .62, 1.1, { mix: 'flesh', fill: ['flies'] }], v_barr_letters: ['paper', 12, .55, .6, { fill: ['moths'] }], v_barr_marker: ['stone', 7, .22, .75, { along: 'y' }],
   v_barr_bucket: ['wood', 9, .24, .5, { mix: 'flesh', fill: ['flies'] }], v_barr_arms: ['wood', 13, .55, 1.9, { along: 'y', mix: 'iron', goods: 'nails' }], v_barr_stretcher: ['wood', 13, .85, 1.63, { mix: 'flesh', fill: ['flies'] }], v_barr_shot: ['iron', 15, .6, .78, { mix: 'bone', fill: ['bones'] }],
-  v_barr_file: ['ice', 15, .34, 1.9, { along: 'y', mix: 'flesh', rich: [1, .8, 1.6] }],          // whoever has been at attention since November comes apart along the buttons
+  v_barr_file: ['ice', 15, .34, 1.9, { along: 'y', mix: 'flesh', rich: [1, .8, 1.6] }],          // whoever has been at attention since November comes apart along the seams
   },
   litter: 'v_barr_crate:5 v_barr_letters:2 t_barrel:1.2 v_barr_marker:1.6 v_barr_drums:1.2 v_barr_bucket:2.6 h_sacks:2 v_barr_file:.5 v_barr_arms:.6',
 };

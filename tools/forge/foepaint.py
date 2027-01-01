@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import touch
 from touch import Body, Glb, OUT, ROOT, LUM, raster, step
 from touchhand import view, zbuf, ARM
-S = touch.S = 1024; SRC = 'dd031bb'; FROM = {}
+S = touch.S = 1024; SRC = 'dd031bb'; FROM = {n: '5e1dfcb7' for n in ('walking_rick', 'gleaner', 'mill_eel', 'straw_bride', 'den_mother', 'old_tuskfather', 'moor_wolf', 'goblin_drummer', 'goblin_sapper', 'kobold_digger', 'lost_pilgrim')}
 BLOOD, DRY = np.array([.350, .032, .025], np.float32), np.array([.140, .022, .017], np.float32)      # #590806 where it stood thick, #240604 at its edge
 rgb = lambda h: tuple(int(h.lstrip('#')[i:i + 2], 16) / 255 for i in (0, 2, 4)) if isinstance(h, str) else h
 
@@ -25,7 +25,7 @@ class Foe(Body):
         s.n, s.new, s.things, s.pieces, s.read, s.dry = n, {}, [], [], False, False; s.G = G = Glb(os.path.join(OUT, n + '.glb')); b = G.body(); a = b['prim']['attributes']; s.bn, s.at0, ex = b['bn'], b['at'], b['ex']; s.V, s.F = b['V'], b['F']; s.NV = G.view(a['NORMAL']).astype(float)[:, :3]; s.UV = G.view(a['TEXCOORD_0']).astype(float); s.W = b['W'] / np.maximum(b['W'].sum(1, keepdims=True), 1e-9)
         old = Glb.__new__(Glb); raw = subprocess.run(['git', '-C', ROOT, 'show', f'{FROM.get(n, SRC)}:assets/models/{n}.glb'], capture_output=True, check=True).stdout; tmp = os.path.join(os.environ.get('TMPDIR', '/tmp'), f'foepaint_{os.getpid()}.glb'); open(tmp, 'wb').write(raw); s.old = old = Glb(tmp); os.remove(tmp); u0 = old.view(old.body()['prim']['attributes']['TEXCOORD_0']).astype(float); f0 = old.body()['F']
         if len(f0) != len(s.F) or np.abs(u0[f0] - s.UV[s.F]).max() > 1e-4: print(f'{n}: the near level is not the one of {FROM.get(n, SRC)} ({len(f0)} and {len(s.F)} triangles): its paint is read by place on the sheet all the same', flush=True)
-        A, s.m = raster(s.UV % 1.0000001, s.F, np.column_stack([s.V, s.NV]), S); s.P, s.N = A[..., :3].astype(np.float32), A[..., 3:6].astype(np.float32); s.N /= np.linalg.norm(s.N, axis=-1, keepdims=True) + 1e-9; s._w = {}; s._seen = {}; s.at = {k: s.at0[i] for i, k in enumerate(s.bn)}; s.k = ex.get('neck', s.at['neck'][1]) / 1.5; s.X = s.P * (100 / s.k); s.x, s.y, s.z = (s.X[..., i] for i in range(3))
+        A, s.m = raster(s.UV % 1.0000001, s.F, np.column_stack([s.V, s.NV]), S); s.P, s.N = A[..., :3].astype(np.float32), A[..., 3:6].astype(np.float32); s.N /= np.linalg.norm(s.N, axis=-1, keepdims=True) + 1e-9; s._w = {}; s._seen = {}; s.at = {k: s.at0[i] for i, k in enumerate(s.bn)}; s.k = (ex.get('neck') or (s.at['neck'][1] if 'neck' in s.at else ex.get('height', 1.75) / 1.17)) / 1.5; s.X = s.P * (100 / s.k); s.x, s.y, s.z = (s.X[..., i] for i in range(3))
         pic = lambda k: np.asarray(s.source(k).convert('RGB').resize((S, S), Image.LANCZOS), np.float32) / 255; s.B, s.O, s.H = pic('base'), pic('orm').copy(), pic('normal'); s.E = pic('emissive') if any(i.get('name') == 'emissive' for i in old.g['images']) else np.zeros_like(s.B); s.H00 = s.H.copy(); s.B0 = s.B.copy(); s.O0 = s.O.copy(); s.l0 = s.B0 @ LUM; s.hue0, s.sat0 = s.hue, s.sat
         q, u = s.V[s.F] * 100 / s.k, s.UV[s.F]; area = np.linalg.norm(np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]), axis=1).sum(); ua = np.abs((u[:, 1, 0] - u[:, 0, 0]) * (u[:, 2, 1] - u[:, 0, 1]) - (u[:, 1, 1] - u[:, 0, 1]) * (u[:, 2, 0] - u[:, 0, 0])).sum(); s.cm = S * (ua / area) ** .5      # dots to a centimetre
         r = G.view(a['_REGION'], True).ravel().astype(int) if '_REGION' in a else np.zeros(len(s.V), int); s.part = {k: raster(s.UV % 1.0000001, s.F, (r == i).astype(float)[:, None], S)[0][..., 0].astype(np.float32) for i, k in enumerate(ex.get('regions', []))}; s.bump_ = False
@@ -109,7 +109,7 @@ def sheet(s, out, yaws, box=None, px=None, grid=None):
 
 
 if __name__ == '__main__':
-    import foebook; a = sys.argv[1:]
+    import foebook, foebook_orchard, foebook_barrow, foebook_fields; a = sys.argv[1:]
     if a and a[0] in ('map', 'try'):
         s = Foe(a[1]); a[0] == 'try' and foebook.BOOK[a[1]](s); box = [float(q) for q in a[4].split(',')] if len(a) > 4 else None; sheet(s, a[2], [float(q) for q in a[3].split(',')], box, float(a[5]) if len(a) > 5 else None)
     elif a:

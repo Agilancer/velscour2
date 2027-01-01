@@ -1,6 +1,8 @@
 // The Last Trumpeter at Muster: the guardian of the Abandoned Barracks. Three calls: reveille, charge, retreat. In the words of data/vale.js and anim/own_foes.js.
 import { T, M, B } from '../../render/fx.js';
 import { clamp, sstep } from '../../core/math.js';
+import { drill } from './lying.js';
+import { aim, limb, off, ramp, clip } from '../../anim/ground.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), RIME = [[.62, .70, .80], [.78, .84, .92], [.46, .54, .64]], SNOW = [[.50, .56, .66], [.38, .43, .52], [.62, .68, .78]], COLD = [.62, .82, 1.25], TOLD = [2.6, .5, .14];
 const deed = (dur, ev, keys, o = {}) => ({ dur, ev, keys, own: true, ...o }), O = [0, 0, 0];
 const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
@@ -8,6 +10,14 @@ const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit:
 const horn = (r) => {
   const d = r.id, b = d.hngbell, c = d.hngcape1; if (b === undefined) return; const p = r.phase || 0, q = r.horn ||= { s: 1, t: 0 }; q.s += ((1 + (p > 1 ? .24 : 0) + (r.call || 0) * .20) - q.s) * .22; q.t += 1; r.sc[b] = q.s * (1 + (r.call > .3 ? .035 * Math.sin(q.t * 1.9) : .012 * Math.sin(q.t * .05))); if (c !== undefined) r.sc[c] = p > 0 ? .001 : 1;
 };
+/** Where the mace goes in the room: the great stroke comes down before him and not beside him, and when he lies it lies too. */
+const WAYS = {
+  atk: [[.02, 0, [-.62, 1.34, .30], [-.10, .97, .20]], [.12, 1, [-.74, 1.42, .0], [-.66, .74, -.10]], [.36, 1, [-.62, 1.58, -.44], [-.62, .45, -.64]], [.50, 1, [-.62, 1.52, -.42], [-.62, .45, -.64]], [.60, 1, [-.80, 1.42, .0], [-.94, .28, -.18]], [.68, 1, [-.66, 1.32, .52], [-.86, .12, .50]], [.74, 1, [-.34, 1.28, .80], [-.12, .0, .99]], [.84, 1, [.04, 1.24, .78], [.80, -.04, .60]], [.96, 1, [.16, 1.16, .62], [.97, -.12, .10]], [1.22, 0, [-.34, 1.0, .60], [0, .80, .60]]],
+  atk2: [[.84, 0, [-.34, 1.50, .50], [-.10, .80, .60]], [.93, 1, [-.34, 1.50, .50], [-.10, .80, .60]], [1.00, 1, [-.24, .54, .46], [.10, -.40, .91]], [1.05, 1, [-.24, .59, .46], [.10, -.34, .93]], [1.12, 1, [-.24, .53, .46], [.10, -.40, .91]], [1.28, 1, [-.24, .53, .46], [.10, -.40, .91]], [1.60, 0, [-.34, .86, .60], [0, .50, .86]]],
+  die: [[2.86, 0, [-.80, .40, .90], [-.30, .10, .95]], [3.22, 1, [-.84, .10, 1.00], [-.24, .02, .97]], [4.0, 1, [-.84, .07, 1.00], [-.24, .02, .97]]],
+};
+/** Spent: the brass goes over on its side under him and no longer holds him up, and the left hand lies beside it. */
+const spent = (r) => { const D = clip(r, /^die$/); if (!D) return; const w = ramp([[2.90, 0], [3.24, 1]], D[0]) * D[1], d = r.id, k = r.sz; if (!(w > .004)) return; aim(r, d.hngbell, [0, .30, 1], [.86, -.10, .50], w); limb(r, [d.armL, d.foreL, d.handL], [.74 * k, .06 * k, 1.16 * k], [.6, .5, -.4], w); aim(r, d.handL, off(r, d.handL), [.30, -.04, .95], w); };
 export const TRUMPETER = {
   foes: {
     last_trumpeter: { name: 'The Last Trumpeter at Muster', hp: 6200, dmg: 28, r: 1.0, speed: 2.4, xp: 900, blood: 2, voice: 'barrhorn', title: 'He was never told', boss: 1, tall: 1.2, heavy: 9, glow: ['cold', .20], do: [
@@ -27,7 +37,7 @@ export const TRUMPETER = {
   own: {
     // the mace stands upright beside him and is put down with every second step; the chin is up because it cannot come down
     last_trumpeter: {
-      round: .10, pose: horn, weapon: { R: [0, .04, .999] },
+      round: .10, pose: (r) => { horn(r); drill(r, WAYS, undefined, spent, { slow: .68, drape: [['hngcape1', 'hngcape2'], ['hngcape2', 'hngcape3'], ['hngcape3', [0, -.60, -.06]], ['hngmane1', 'hngmane2'], ['hngmane2', [0, -.62, -.06]]] }); }, weapon: { R: [0, .04, .999] },
       stance: { kL: [-.05, 0, -.04], kR: [-.05, 0, .04], aR: [.40, -.88, .22], fR: [.08, -.02, .99], hR: [.06, .985, .12], aL: [.26, -.95, -.10], fL: [-.10, -.96, .20] },
       hurts: ['guard', { s: 1, k: 3.0, w: 2.6 }], beat: [['hR', [0, .10, .10], 1, 0], ['chest', [0, 5, 0], 1], ['root', [0, .012, 0], 2]], sway: [['chest', [2.2, 0, 0], .20], ['head', [1.5, 0, 0], .20, .4]],
       clips: {
@@ -44,8 +54,8 @@ export const TRUMPETER = {
           [3.16, { root: [0, -.03, 0], hips: O, chest: [2, 0, 0], eyes: O, aR: [.44, -.84, .30], fR: [.10, .0, .99], hR: [.06, .985, .12], aL: [.28, -.95, -.04], fL: [-.06, -.96, .24] }, 'o']], { full: true, fade: .01, out: .3, home: 3.18, lag: .6, live: [['chest', [1.4, 0, 1], 19, 2.38, 2.95]] }),
         // with the whole length of it, from behind his own back; the globe drags him round after it, and he has to put a foot out
         atk: deed(1.72, [[.58, 'whoosh'], [.74, 'hit']], [
-          [.26, { root: [.02, -.06, -.10], hips: [0, -26, -2], chest: [-4, -36, -3], eyes: [-4, 0, -4], aR: [.86, .08, -.42], fR: [.50, .34, -.78], hR: [.62, .50, -.60], aL: [.42, -.42, .80], fL: [-.40, .10, .90], kL: [.07, 0, .16], kR: [.08, 0, -.12] }, 'o'],
-          [.56, { root: [.03, -.12, -.16], hips: [2, -38, -3], chest: [-6, -52, -4], eyes: [-4, 0, -8], aR: [.80, .14, -.56], fR: [.42, .22, -.88], hR: [.52, .26, -.81], kL: [.07, 0, .24], kR: [.09, 0, -.18] }, 's'],
+          [.26, { root: [.02, -.06, -.10], hips: [0, -34, -2], chest: [-4, -24, -3], eyes: [-4, 0, -4], aR: [.86, .08, -.42], fR: [.50, .34, -.78], hR: [.62, .50, -.60], aL: [.42, -.42, .80], fL: [-.40, .10, .90], kL: [.07, 0, .16], kR: [.08, 0, -.12] }, 'o'],
+          [.56, { root: [.03, -.12, -.16], hips: [2, -50, -3], chest: [-6, -30, -4], eyes: [-4, 0, -8], aR: [.80, .14, -.56], fR: [.42, .22, -.88], hR: [.52, .26, -.81], kL: [.07, 0, .24], kR: [.09, 0, -.18] }, 's'],
           [.74, { root: [-.02, -.18, .30], hips: [8, 22, 3], chest: [10, 38, 5], eyes: [-6, 0, 4], aR: [.30, -.10, .95], fR: [-.10, .0, .99], hR: [-.24, .02, .97], aL: [.80, -.40, -.40], fL: [.50, -.30, -.60], kL: [.08, 0, .52], kR: [.08, 0, -.26] }, 'i'],
           [.92, { root: [-.05, -.17, .30], hips: [6, 40, 4], chest: [10, 64, 6], eyes: [-4, 0, 8], aR: [-.24, -.02, .96], fR: [-.86, .06, .48], hR: [-.95, .10, .28], kL: [.08, 0, .52], kR: [.10, 0, -.26] }, 'o'],
           [1.26, { root: [-.01, -.07, .08], hips: [0, 12, 1], chest: [0, 18, 2], eyes: O, aR: [.30, -.62, .72], fR: [-.10, .30, .95], hR: [-.10, .92, .36], aL: [.36, -.88, .10], fL: [-.05, -.80, .50], kL: [.06, .05, .16], kR: [.07, 0, -.08] }, 'o']], { home: 1.36, live: [['aR', [0, .015, 0], 9, .76, 1.05]] }),
@@ -71,7 +81,7 @@ export const TRUMPETER = {
           [1.10, { root: [0, .04, -.10], hips: [-7, 0, 0], chest: [-30, -10, 0], eyes: [-28, 0, 0] }], [1.60, { root: [0, .05, -.11], hips: [-7, 0, 0], chest: [-31, 12, 0], eyes: [-30, 0, 0], aR: [.90, .22, .36], fR: [.50, .30, .80], hR: [.06, .99, .06] }, 's'],
           [1.95, { root: [0, -.10, .02], hips: [3, 0, 0], chest: [10, 0, 0], eyes: [6, 0, 0], aR: [.66, -.60, .44], fR: [.20, -.24, .95], hR: [.02, .99, .08], aL: [.24, -.94, .20], fL: [-.10, -.90, .40], kL: [.05, 0, .04], kR: [.05, 0, 0] }, 'i'],
           [2.28, { root: [0, -.04, 0], chest: [-4, 0, 0], eyes: [-4, 0, 0] }, 'o']], { home: 2.38, live: [['chest', [.9, 0, .6], 21, .85, 1.7]] }),
-        // the charge: he turns the mace over like a sabre and shows them where; five short notes, and with the last he steps out himself
+        // the charge: he turns the mace over like a sword and shows them where; five short notes, and with the last he steps out himself
         charge: deed(2.30, [[.46, 'whoosh'], [1.05, 'cast']], [
           [.26, { root: [0, -.02, -.06], hips: [-2, -14, 0], chest: [-8, -22, 0], eyes: [-6, 0, 0], aR: [.70, .56, .10], fR: [.20, .96, .10], hR: [.06, .94, -.32], aL: [.40, -.50, .76], fL: [-.40, .40, .82], kL: [.06, 0, .10], kR: [.07, 0, -.08] }, 'o'],
           [.46, { root: [0, -.04, -.10], hips: [-3, -20, 0], chest: [-12, -30, 0], eyes: [-8, 0, 0], aR: [.74, .62, .06], fR: [.26, .95, -.12], hR: [.08, .78, -.60] }, 's'],
@@ -79,7 +89,7 @@ export const TRUMPETER = {
           ...[.76, .86, .95, 1.04].flatMap((t, i) => [[t - .05, { root: [0, -.10, .14], chest: [0, 24, 0], eyes: [-12, 0, 0] }, 'o'], [t, { root: [0, -.13, .19 + i * .01], chest: [8 + i * 1.5, 25, 0], eyes: [-8, 0, 0] }, 'i']]),
           [1.50, { root: [0, -.14, .22], hips: [7, 15, 0], chest: [10, 27, 0], eyes: [-8, 0, 0], aR: [.24, .08, .96], fR: [.04, .06, .99], hR: [.0, .06, .99] }, 's'],
           [1.86, { root: [0, -.07, .04], hips: [0, 4, 0], chest: [-2, 6, 0], eyes: [-4, 0, 0], aR: [.44, -.50, .66], fR: [.06, .30, .95], hR: [.04, .90, .42], aL: [.26, -.92, .10], fL: [-.10, -.80, .50], kL: [.05, .04, .12], kR: [.06, 0, -.06] }, 'o']], { home: 1.96 }),
-        // the retreat: he draws in what he has blown out for a hundred years, all of it, doubled over it, both arms round the brass; and lets it go upwards, off his feet
+        // the retreat: he draws in what he has blown out for thirty years, all of it, doubled over it, both arms round the brass; and lets it go upwards, off his feet
         retreat: deed(3.30, [[.50, 'cast'], [1.80, 'boom']], [
           [.40, { root: [0, -.12, -.04], hips: [8, 0, 0], chest: [24, 0, 0], eyes: [16, 0, 0], aR: [.72, -.50, .40], fR: [.10, .10, .99], hR: [.10, .97, .20], aL: [.40, -.44, .80], fL: [-.60, .30, .74], kL: [.10, 0, .14], kR: [.10, 0, -.12] }, 'o'],
           [1.10, { root: [0, -.24, -.10], hips: [14, 0, 0], chest: [38, 0, 0], eyes: [22, 0, 0], aR: [.66, -.40, .60], fR: [.0, .24, .97], hR: [.10, .96, .24], aL: [.36, -.36, .86], fL: [-.66, .30, .68], kL: [.13, 0, .18], kR: [.13, 0, -.18] }, 's'],
@@ -94,16 +104,16 @@ export const TRUMPETER = {
           [1.02, { root: [0, .04, -.08], hips: [-11, 0, 0], chest: [-35, 0, 0], eyes: [-28, 0, 0], arms: [.94, .02, -.24], fores: [.84, .30, .30] }, 'l'],
           [1.28, { root: [0, -.06, 0], hips: [2, 0, 0], chest: [4, 0, 0], eyes: [2, 0, 0], aR: [.46, -.80, .30], fR: [.08, .10, .98], hR: [.06, .98, .14], aL: [.34, -.92, .0], fL: [-.06, -.90, .30], kL: [.06, 0, .06], kR: [.06, 0, -.06] }, 'o']], { home: 1.36, live: [['chest', [1.6, 1, 1.4], 19, .56, 1.0]] }),
         // nobody has the breath for this: he falls in, as he was taught; the arm goes up to the helmet; and the note goes on after he has gone down under it
-        die: deed(4.0, [[.10, 'roar'], [1.30, 'quake'], [2.90, 'boom'], [3.10, 'quake'], [60, 'fall']], [
+        die: deed(4.0, [[.10, 'roar'], [1.30, 'quake'], [3.14, 'boom'], [3.36, 'quake'], [60, 'fall']], [
           [.24, { root: [0, .02, -.10], hips: [-8, 0, 0], chest: [-28, 8, 0], neck: [-6, 0, 0], head: [-14, 0, 6], aR: [.86, .10, .30], fR: [.40, .60, .60], hR: [.20, .95, .10], aL: [.86, -.10, .30], fL: [.40, .50, .70], kL: [.10, 0, .12], kR: [.10, 0, -.16] }, 'o'],
           [.80, { root: [-.02, -.14, -.02], hips: [6, 0, -3], chest: [20, 0, -5], neck: [6, 0, 0], head: [10, 0, -6], aR: [.50, -.40, .76], fR: [.0, .10, .99], hR: [.05, .97, .20], aL: [.30, -.50, .80], fL: [-.60, .20, .76], kL: [.10, 0, .10], kR: [.10, 0, -.16] }],
           [1.28, { root: [-.02, -.52, .02], hips: [4, 0, -2], chest: [14, 0, -4], neck: [4, 0, 0], head: [12, 0, -4], aR: [.46, .06, .88], fR: [-.06, .40, .91], hR: [.06, .97, .20], kL: [.12, 0, .30], kR: [.12, 0, -.44] }, 'i'],
           [1.44, { root: [-.02, -.50, .02], chest: [18, 0, -5], head: [16, 0, -5] }, 'o'],
           [2.00, { root: [0, -.48, 0], hips: [-2, 0, 0], chest: [-8, 0, 0], neck: [-6, 0, 0], head: [-6, 0, 0], aL: [.84, .16, .40], fL: [-.72, .60, .20], hL: [-.80, .50, .10] }, 'o'],
           [2.56, { root: [0, -.48, -.02], hips: [-4, 0, 0], chest: [-12, 0, 0], neck: [-8, 0, 0], head: [-10, 0, 0], aL: [.84, .18, .38], fL: [-.74, .60, .16] }, 's'],
-          [2.90, { root: [.10, -.86, .40], hips: [68, 0, 6], chest: [14, 0, 4], neck: [-10, 0, 0], head: [-14, 10, 0], aR: [.90, -.10, .40], fR: [.90, -.10, .40], hR: [.30, .10, .94], aL: [.80, .50, .20], fL: [-.20, .70, .60], kL: [.12, 0, -.30], kR: [.12, 0, -.60] }, 'i'],
-          [3.04, { root: [.10, -.90, .44], hips: [82, 0, 6], chest: [6, 0, 3], neck: [-8, 14, 0], head: [-8, 26, 0], aR: [.84, .10, .52], fR: [.84, .10, .52], hR: [.20, -.02, .98], aL: [.46, .20, .86], fL: [.50, .46, .73], kL: [.13, 0, -.44], kR: [.13, 0, -.62] }, 'o'],
-          [3.30, { root: [.10, -.92, .44], hips: [84, 0, 6], chest: [4, 0, 3], neck: [-6, 20, 0], head: [-6, 38, 0] }], [4.0, { root: [.10, -.92, .44], hips: [84, 0, 6], chest: [4, 0, 3], neck: [-6, 20, 0], head: [-6, 40, 0] }]], { full: true, hold: true, home: 99, fade: .08 }),
+          [3.14, { root: [.10, -.86, .40], hips: [68, 0, 6], chest: [14, 0, 4], neck: [-10, 0, 0], head: [-14, 10, 0], aR: [.90, -.10, .40], fR: [.90, -.10, .40], hR: [.30, .10, .94], aL: [.80, .50, .20], fL: [-.20, .70, .60], kL: [.12, 0, -.30], kR: [.12, 0, -.60] }, 'i'],
+          [3.30, { root: [.10, -1.02, .44], hips: [82, 0, 6], chest: [6, 0, 3], neck: [-8, 14, 0], head: [-8, 26, 0], aR: [.84, .10, .52], fR: [.84, .10, .52], hR: [.20, -.02, .98], aL: [.46, .20, .86], fL: [.50, .46, .73], kL: [.13, 0, -.64], kR: [.13, 0, -.62] }, 'o'],
+          [3.54, { root: [.10, -1.05, .44], hips: [84, 0, 6], chest: [4, 0, 3], neck: [-6, 20, 0], head: [-6, 38, 0] }], [4.0, { root: [.10, -1.05, .44], hips: [84, 0, 6], chest: [4, 0, 3], neck: [-6, 20, 0], head: [-6, 40, 0] }]], { full: true, hold: true, home: 99, fade: .08 }),
       },
     },
   },

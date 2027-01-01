@@ -357,7 +357,7 @@ export const QUESTS = [
       { do: 'listen', who: ['sergeant_crale', 'dob_pugh'], where: 'side', label: 'Listen to the roll call', lines: [['sergeant_crale', 'Private Tuckett!'], ['dob_pugh', 'Here, Sarge!'], ['sergeant_crale', 'Private Pugh!'], ['dob_pugh', 'Here, Sarge.']] },
       { do: 'meet', who: 'dob_pugh', where: 'side', label: 'Question Dob Pugh about Kit', lines: ['Keep it down. I stand in for Kit. He\'s fetching water.', 'Asked me to answer once. Deep voice. Like this. HERE, SARGE!', ['hero', 'How many years have you been doing that?'], 'Why? Is he back with the bucket?'] } ],
     home: true, end: ['You there, with the spear. Was my Kit on parade?', ['hero', 'Pugh answers for him. Kit never came back with the water.'], 'My boy deserted?', 'My boy\'s ALIVE?', 'I\'m going to bloody murder him.'],
-    pay: { gold: 1, xp: 1, thing: { name: 'Egg Cosy, Regimental', slot: 'helm', text: 'Knitted for one egg, in the colours of his regiment. It goes over a head, for anybody who does not mind about the bobble.' } },
+    pay: { gold: 1, xp: 1, thing: { name: 'Egg Cosy, Garrison Issue', slot: 'helm', text: 'Knitted for one egg, in the colours of his garrison. It goes over a head, for anybody who does not mind about the bobble.' } },
     hour: 'After nine. He gets that from me.', after: ['I\'ve boiled him an egg. It\'ll keep in my pocket.'], book: 'Mab thought her son was dead. For thirty years Dob Pugh has been answering to both names at roll call.' },
 
   // A deserter has come back with the water he was sent for, and does not dare to go in.  Leaves: one straightens one's back. The best end in the book.  A tale of two privates and a bucket.

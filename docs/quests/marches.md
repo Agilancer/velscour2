@@ -62,7 +62,7 @@ In the book: *Both Varleys are dead. Muriel has been writing as Joan for seven y
 **Sim Colley:** Oh, thank you. I thought I'd be here for good.  
 **Sim Colley:** Hang on. Who relieves you?
 
-Given: **Greatcoat, Relief, One** (chest). *It was cut for a larger man. So was the order.*  
+Given: **Mail Coat, Relief, One** (chest). *It was cut for a larger man. So was the order.*  
 On the tablecloth: "Mondays if you can tell me when I'm relieved."  
 From now on: Still got my orders. Nice to have an end to them.  
 In the book: *Sim Colley relieved the entire garrison. I relieved Sim Colley. He's the only one who asked who takes my place.*
@@ -771,7 +771,7 @@ In the book: *The village starved while the carts waited. Its bread went on to P
 ## The people
 
 - **Muriel Pollard** (`muriel_pollard`), Reads and writes for people. woman of fifty, thin, two shawls, ink to the second knuckle, a folding desk on her knees that she closes when anybody looks *Bad news is a penny. Nobody wants a second page of it. / I put in a comma where I think they'll need a good cry.*
-- **Sim Colley** (`sim_colley`), The relief. nineteen, thin, a greatcoat cut for a much larger man, an order in a tin tube round his neck *I've kept the colonel's orders dry all the way here. / They gave me a whistle. No idea who's meant to come running.*
+- **Sim Colley** (`sim_colley`), The relief. nineteen, thin, a mail coat cut for a much larger man, an order in a tin tube round his neck *I've kept the colonel's orders dry all the way here. / They gave me a whistle. No idea who's meant to come running.*
 - **Sergeant Godfrey Mott** (`godfrey_mott`), Buys left boots. fifty, heavy, the right leg ash wood from the knee, one boot polished like a mirror, a brush in his fist *Got a medal for losing my leg. They buried the leg with a bigger one. / Which leg hurts? Depends on the weather.*
 - **Rhoda Coyle** (`rhoda_coyle`), Gunner, on the other side. forty-eight, arms like a smith, grey plait, sits on a little gun carriage and pushes the wheels herself *I was never much of a runner anyway. / I hope somebody tells me when the war ends. I'd hate to keep firing.*
 - **Captain Dudley Garth** (`captain_garth`), Lost his horn, once. eighty-one, straight as a nail, white moustache, on his belt an iron ring with nothing hanging in it *Everybody knows about the horn. Some of them were even there. / Forty wedding invitations on account of one morning.*

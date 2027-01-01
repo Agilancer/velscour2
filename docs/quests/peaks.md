@@ -251,7 +251,7 @@ In the book: *Valentin takes firewood to the grandmother now. He's courting the 
 2. **Follow the trail**: Recover three patched coats {n}/{of} (at The Abandoned Barracks)
    *Sergeant's coat. Whoever darned the elbows stitched them shut in a temper.*  
    *A recruit's. Twice let out, enough hem left for another inch.*  
-   *A bullet went through this captain's chest. Somebody mended both holes.*
+   *A bolt went through this captain's chest. Somebody mended both holes.*
 
 **The end** (back with Lisandra)  
 **YOU:** Someone patched this after he was shot.  

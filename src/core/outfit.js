@@ -4,11 +4,15 @@
 import * as THREE from 'three'; import { twistOn, twisted, skeleton } from './twist.js';
 
 export const WORN = ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots'];
+/** Long hair of a hero's own is a part of its own (tools/forge/zones.py): it is there when his own head is bare, and gone under any helmet. Without it his coat has a back of its own. */
+const mane = (model, slots) => { const X = model.extras.cuts; return !X?.hair || slots.includes('hair') || slots.includes('hairShort') || slots.includes('back') ? slots : slots.includes('helm') ? [...slots, slots.includes('chest') || !X.hairOver ? 'hair' : 'hairOver'] : slots.includes('chest') ? [...slots, 'back'] : slots; };
+/** His own mantle over somebody else's breastplate (tools/forge/under.py, over): the shape that lies further out. */
+const mantle = (model, slots) => (model.extras.cuts?.mantle && slots.includes('shoulders') && !slots.includes('chest') ? slots.map((s) => (s === 'shoulders' ? 'mantle' : s)) : slots);
 
 /** The triangles of some pieces of a model, sharing its vertices. All six: the figure as it was made, without the overlaps. */
 export function subset(model, slots, low = false) {
-  const key = (slots.length === 6 ? 'whole' : slots.slice().sort().join()) + (low ? '-' : ''); model.cuts ||= {}; if (model.cuts[key]) return model.cuts[key];
-  const I = model.geo.index.array, X = model.extras, pick = (l) => (slots.length === 6 ? [(l && X.wholeLow) || X.whole || [0, I.length]] : slots.map((s) => ((l && X.cutsLow) || X.cuts)[s])), sum = (P) => P.reduce((n, p) => n + p[1], 0), fine = pick(low), coarse = X.cutsLow && !low ? pick(true) : [], a0 = sum(fine), out = new I.constructor(a0 + sum(coarse)); let o = 0; for (const [a, n] of [...fine, ...coarse]) { out.set(I.subarray(a, a + n), o); o += n; }
+  const all = WORN.every((s) => slots.includes(s)); if (!all) slots = mantle(model, mane(model, slots)); const key = (all ? (slots.includes('under') ? 'whole under' : 'whole') : slots.slice().sort().join()) + (low ? '-' : ''); model.cuts ||= {}; if (model.cuts[key]) return model.cuts[key];
+  const I = model.geo.index.array, X = model.extras, pick = (l) => (all ? [(l && X.wholeLow) || X.whole || [0, I.length], ...(slots.includes('under') ? [((l && X.cutsLow) || X.cuts).under] : [])] : slots.map((s) => ((l && X.cutsLow) || X.cuts)[s])), sum = (P) => P.reduce((n, p) => n + p[1], 0), fine = pick(low), coarse = X.cutsLow && !low ? pick(true) : [], a0 = sum(fine), out = new I.constructor(a0 + sum(coarse)); let o = 0; for (const [a, n] of [...fine, ...coarse]) { out.set(I.subarray(a, a + n), o); o += n; }
   const g = new THREE.BufferGeometry(); g.lod = [0, a0]; g.low = coarse.length ? [a0, out.length - a0] : g.lod; g.setDrawRange(0, a0); for (const k in model.geo.attributes) g.setAttribute(k, model.geo.attributes[k]); g.setIndex(new THREE.BufferAttribute(out, 1)); g.boundingBox = model.geo.boundingBox; g.boundingSphere = model.geo.boundingSphere; return (model.cuts[key] = g);
 }
 
@@ -31,11 +35,14 @@ export class Outfit {
   take(slot) { delete this.worn[slot]; return this; }
   apply() {
     const use = new Map(); for (const s of WORN) { const m = this.worn[s] || this.own; if (!use.has(m)) use.set(m, []); use.get(m).push(s); }
+    if (this.own.extras.cuts?.under) { if (!use.has(this.own)) use.set(this.own, []); use.get(this.own).push('under'); }          // pieces of two suits do not always meet: his own body is under whatever he puts on (tools/forge/under.py), his own first suit included, for that is hollow at the hips where a leg goes up high
+    if (this.own.extras.cuts?.hairShort && (this.worn.helm || this.own) === this.own && this.worn.chest?.extras.cape) use.get(this.own).push('hairShort');          // under a cape his hair ends at the collar
     for (const [m, k] of this.meshes) if (!use.has(m)) { if (m === this.own) k.visible = false; else { k.removeFromParent(); k.skeleton.dispose(); this.meshes.delete(m); } }
     for (const [m, slots] of use) {
       let k = this.meshes.get(m); const g = this.o.twist ? twisted(m, subset(m, slots, this.low)) : subset(m, slots, this.low); if (k) { k.geometry = g; k.visible = true; continue; }
       if (!this.mats.has(m)) this.mats.set(m, this.matOf(m)); const h = this.o.mesh; k = new THREE.SkinnedMesh(g, this.mats.get(m)); k.bind(skeleton(bonesOf(this.o, m), fit(this.own, m), this.o.twist, m), new THREE.Matrix4()); k.frustumCulled = false; k.castShadow = h.castShadow; k.receiveShadow = h.receiveShadow; k.renderOrder = h.renderOrder; k.customDepthMaterial = h.customDepthMaterial; k.layers.mask = h.layers.mask; this.o.root.add(k); this.meshes.set(m, k);
     }
+    this.o.mesh.userData.under = use.get(this.own)?.[0] === 'under';          // of his own suit nothing is worn but the body under it
     return this;
   }
   each(f) { for (const m of this.meshes.values()) if (m.visible) f(m); }

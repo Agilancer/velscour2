@@ -30,12 +30,22 @@ A fresh machine: `bash tools/setup.sh`. **At the end of every piece of work brin
 9. **Look at it.** No visual change is finished until its author has seen it in a picture taken from the game.
 10. **Say what is true.** A failed test, a skipped check or a rejected model is reported as exactly that.
 
+## Merging can publish: velscour.com/v2
+
+The game is also served from the owner's own server at `https://velscour.com/v2/`. GitHub sends it there; no session needs, asks for or ever sees the login. Everything about it: [`docs/online/HOSTING.md`](docs/online/HOSTING.md).
+
+- **Switched on by the owner on 1 January 2027, without an approval click.** If the repository variable `V2_AUTO` is `yes`, every merge to `main` goes live for players, with nobody asked unless the environment `velscour-v2` has a required reviewer. See how it stands before you merge: `gh api repos/Agilancer/velscour2/actions/variables/V2_AUTO --jq .value` ("Not Found" means it is off). So: test before the merge, not after it.
+- **After the merge look at the run**: `gh run list --repo Agilancer/velscour2 --workflow v2-publish.yml --limit 1`. Red, or waiting for the owner's approval: tell the owner. Going back is a revert on `main`.
+- **Never change a game file on the server.** GitHub is the source; the server only receives, and nothing is pulled from it.
+- **`velscour.com/multiplayer` is not part of this**: `tools/online/index.php` and `index.html` are uploaded by hand ([`docs/online/OPERATIONS.md`](docs/online/OPERATIONS.md)), and the players' online saves exist only there.
+
 ## Run and test
 
 ```bash
 python3 -m http.server 8123                       # from the repo root, then http://localhost:8123
 node tools/tests/syntax.mjs                       # seconds: every module parses, every import exists
 node tools/tests/style.mjs                        # seconds: colours, faces, words, links between the papers, weight
+node tools/tests/v2ship.mjs                       # seconds: the upload to velscour.com/v2 does what it should and never more (docs/online/HOSTING.md)
 node tools/tests/world.mjs                        # every area and scenario of the first game has a home
 node tools/tests/area.mjs                         # generates hundreds of areas; all must be walkable
 node tools/tests/walls.mjs                        # a wall, a low wall or a fence on every edge of every floor, and no holes in any

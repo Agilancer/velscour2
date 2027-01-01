@@ -1,6 +1,6 @@
 # Playing Velscour 2 online
 
-[Play online](https://agilancer.github.io/velscour2/#online) · [Open the game normally](https://agilancer.github.io/velscour2/) · [Play on a local network](LAN.md)
+[Play online](https://velscour.com/v2/#online) · [Open the game normally](https://velscour.com/v2/) · [Play on a local network](LAN.md)
 
 **A desktop hosts up to 8 players, an iPhone or iPad up to 4.** The host is one of them and plays along. Every other phone and tablet can join or play solo online. Everyone opens the same game in a browser. A party needs no installer, command window, port forwarding or separate computer to run it.
 
@@ -136,6 +136,7 @@ The host controls combat. The service checks save ownership and limits implausib
 | I need to… | Read |
 | --- | --- |
 | Deploy, recover player data or troubleshoot mail on IONOS | [Operations and recovery](online/OPERATIONS.md) |
+| Publish the game itself at velscour.com/v2 | [Hosting](online/HOSTING.md) |
 | Understand sign-in, character separation, backup format or conflicts | [Accounts and saves](online/SAVES.md) |
 | Change networking, party rules, guest rewards or performance | [Party simulation and networking](online/NETWORK.md) |
 | Check a request, response, size limit or error | [HTTP API reference](online/API.md) |

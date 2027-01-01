@@ -15,7 +15,7 @@ const root = fileURLToPath(new URL('../../',import.meta.url));
 const interfaces = () => Object.values(networkInterfaces()).flat().filter(n => n.family === 'IPv4' && !n.internal && localIP(n.address));
 const mime = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.woff2':'font/woff2', '.webp':'image/webp', '.mp3':'audio/mpeg', '.png':'image/png', '.webmanifest':'application/manifest+json', '.wasm':'application/wasm' };
 function allowed(origin, host, port) {
-  return origin === 'http://' + host || origin === 'https://agilancer.github.io' ||
+  return origin === 'http://' + host || origin === 'https://agilancer.github.io' || origin === 'https://velscour.com' ||
     origin === 'http://localhost:' + port || origin === 'http://127.0.0.1:' + port;
 }
 async function serve(req,res) {

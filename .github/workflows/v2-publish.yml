@@ -1,0 +1,65 @@
+# Publishes the game at velscour.com/v2/. Setting it up and using it: docs/online/HOSTING.md
+# Until the owner has entered the login this can only fail harmlessly. By itself, after a merge, it runs only when the variable V2_AUTO says yes.
+name: Publish to velscour.com/v2
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'rehearse asks the server and changes nothing; publish makes it live'
+        type: choice
+        options: [rehearse, publish]
+        default: rehearse
+      allow_removal:
+        description: 'Allow a release that removes more than a fifth of the files'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: velscour-v2
+  cancel-in-progress: false
+jobs:
+  v2:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.V2_AUTO == 'yes')
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment:
+      name: velscour-v2
+      url: https://velscour.com/v2/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The upload tool does what it should
+        run: node tools/tests/v2ship.mjs
+      - name: Send
+        env:
+          MODE: ${{ github.event_name == 'push' && 'publish' || inputs.mode }}
+          V2_ALLOW_REMOVAL: ${{ inputs.allow_removal && 'yes' || 'no' }}
+          V2_HOST: ${{ secrets.V2_HOST }}
+          V2_PORT: ${{ secrets.V2_PORT || '22' }}
+          V2_USER: ${{ secrets.V2_USER }}
+          V2_DIR: ${{ secrets.V2_DIR }}
+          KEY: ${{ secrets.V2_KEY }}
+          KNOWN: ${{ secrets.V2_KNOWN_HOSTS }}
+          SSHPASS: ${{ secrets.V2_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$V2_HOST" ] || [ -z "$KNOWN" ]; then echo "::error::The login is not set yet: docs/online/HOSTING.md. Nothing was sent."; exit 1; fi
+          umask 077
+          printf '%s\n' "$KNOWN" > "$RUNNER_TEMP/known"; export V2_KNOWN_HOSTS="$RUNNER_TEMP/known"
+          if [ -n "$KEY" ]; then printf '%s\n' "$KEY" > "$RUNNER_TEMP/key"; export V2_KEY="$RUNNER_TEMP/key"; unset SSHPASS
+          else sudo apt-get install -y -q sshpass >/dev/null; fi
+          unset KEY KNOWN
+          if [ "$MODE" = publish ]; then node tools/ship/v2.mjs publish; else node tools/ship/v2.mjs plan; fi
+      - name: Look at what the server hands out
+        if: github.event_name == 'push' || inputs.mode == 'publish'
+        run: node tools/ship/v2.mjs check https://velscour.com/v2/
+      - name: Put the login away
+        if: always()
+        run: rm -f "$RUNNER_TEMP/key" "$RUNNER_TEMP/known"

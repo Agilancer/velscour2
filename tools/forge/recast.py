@@ -38,6 +38,7 @@ ONESIDED = {'dragoon_cliffporter', 'lancer_lasttourney', 'rogue_magpie'}
 KEEP = {'bard_stringwing', 'rogue_ratcatcher', 'necromancer_skeletonkeys', 'dragon_knight_whitewyrm'}          # strings, tails and teeth of keys are small and meant
 CAPE = {'bard_stringwing': 'L', 'bard_scorebearer': 'L'}          # a cape that was sculpted over a box: its good half on both sides
 LINED = {'paladin_candlemartyr', 'barbarian_whalejaw', 'gunner_brimstone', 'gunner_redbattery', 'vampire_batlord', 'monk_cloudstep', 'monk_shrinegate', 'death_knight_oldcolours', 'death_knight_hourglass', 'boomerang_knight_peregrine', 'necromancer_vertebral', 'arcane_sorcerer_eleventhhour', 'barbarian_tusker', 'barbarian_whitebear'}          # skirts with tears: dark cloth behind them. Before an open skirt it would stand as a black board
+MATT = {'lancer_lasttourney': True, 'barbarian_tusker': False, 'barbarian_whitebear': False, 'dragon_knight_furnaceheart': False}          # shone like lacquer. True: only the red
 COLLAR = {'barbarian_glacierheart', 'barbarian_prizefighter'}          # a helmet that kept the collar of the cloak
 TWIN = {'lancer_lastbastion': 'L', 'lancer_rosewindow': 'L'}
 PAIR = {'wizard_compassrose': 'L', 'necromancer_vertebral': 'R', 'barbarian_whitebear': 'L', 'boomerang_knight_mooncrescent': 'R'}          # the same for a pair of shoulders          # one shin is whole, the other in shards: the whole one is worn on both legs
@@ -205,6 +206,14 @@ def twinbox(s, l, at):
     base = add(s, Q, s.A['NORMAL'][u] * (-1., 1, 1), s.A['TEXCOORD_0'][u], s.A['JOINTS_0'][u], s.A['WEIGHTS_0'][u], s.A['_AO'][u] if '_AO' in s.A else 210); l['chest'] = np.concatenate([F[~box | out], inv.reshape(-1, 3)[:, ::-1] + base])
 
 
+def matt(s, red):
+    """Cloth and fur that shone like lacquer: rough, and no metal. red: only what is red, the rest of the suit is steel."""
+    import io; from PIL import Image; j = s.j; m = j['materials'][0]['pbrMetallicRoughness']; at = lambda t: j['images'][j['textures'][t]['extensions']['EXT_texture_webp']['source']]['bufferView']
+    def pic(n): v = j['bufferViews'][n]; o = v.get('byteOffset', 0); return Image.open(io.BytesIO(bytes(s.b[o:o + v['byteLength']]))).convert('RGB')
+    n = at(m['metallicRoughnessTexture']['index']); R = np.asarray(pic(n)).copy(); b = np.asarray(pic(at(m['baseColorTexture']['index'])).resize(R.shape[1::-1])).astype(float)
+    k = (b[..., 0] > 45) & (b[..., 0] > 1.8 * b[..., 1]) & (b[..., 0] > 1.8 * b[..., 2]) if red else R[..., 2] < 90; R[k, 1] = np.maximum(R[k, 1], 195); R[k, 2] = np.minimum(R[k, 2], 10); f = io.BytesIO(); Image.fromarray(R).save(f, 'WEBP', quality=90, method=6); s.swap = {n: f.getvalue()}
+
+
 def pressed(s, P):
     """The spikes of a collar that stayed on a helmet: no wider than the dome over them. Cut off they leave a hole."""
     y = P[:, 1] - s.at['neck'][1]; top = P[(y > .285) & (y < .34)]; z, x = np.percentile(top[:, 2], 2) - .03, np.abs(top[:, 0]).max() + .012; m = (y < .285) & (P[:, 2] < .05); Q = P.copy(); Q[m, 2] = np.maximum(P[m, 2], z); Q[m, 0] = np.clip(P[m, 0], -x, x); return Q
@@ -350,6 +359,7 @@ def build(cls):
         if did: s.X['recast'] = 1; s.todo = {'cuts': (s.tri(s.X['whole']), near), 'cutsLow': (s.tri(s.X['wholeLow']), far)}; done.append(f'{x}: ' + ', '.join(did))
     for n in names:                                                                            # written last: a sister lends her shape as it was
         s = A[n.split('_')[-1]]
+        if n in MATT: matt(s, MATT[n])
         if hasattr(s, 'todo'): hale.save(s, s.todo, os.path.join(hale.OUT, n + '.glb'))
     return done
 if __name__ == '__main__':

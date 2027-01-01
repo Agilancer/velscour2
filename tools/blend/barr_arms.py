@@ -7,6 +7,7 @@ STUFFS = dict(
     barr_quilt=(OWN + 'quilt_c.webp', .36, (.66, .655, .66), .95, 0),
     barr_quilt2=(OWN + 'quilt_c.webp', .36, (.40, .43, .50), .95, 0),          # the same, dyed once
     barr_lining=(OWN + 'quilt_c.webp', .36, (.70, .70, .71), .96, 0),          # the same from the inside
+    barr_inside=((.066, .056, .048), 1, one, .92, 0),          # what one sees when a sleeve or a skirt stands open: the cloth from inside, in the dark of itself. It was black, and a sleeve an empty pipe
     barr_hood=(OWN + 'linen_c.webp', .42, (.215, .074, .072), .95, 0),          # madder that has been rained on for thirty years
     barr_goose=((.285, .280, .270), 1, one, .92, 0), barr_goose2=((.235, .085, .066), 1, one, .92, 0),
     barr_match_cord=((.34, .30, .22), 1, one, .95, 0),          # slow match, wound round his hood so that it stays dry
@@ -73,14 +74,14 @@ def coif(T, p, hk, at, k, stuff='barr_mail', open_=(.060, .070), low=.105, tris=
 
 
 # ------------------------------------------------------------------------------------------------ for the trunk
-def mantle(T, at, k, part=-1, stuff='barr_hood', low=.20, off=.012, flare=.026, torn=.30, seed=1, front=.8, lining='pit', hem_=True):
+def mantle(T, at, k, part=-1, stuff='barr_hood', low=.20, off=.012, flare=.026, torn=.30, seed=1, front=.8, lining='barr_inside', hem_=True):
     """A short cape over the shoulders, cut out of whatever he has on and laid a finger's breadth over it: so it can neither sink into it nor stand off. part: which of the parts on him it lies on."""
     P = T.P[part]; V, F = P['V'], P['F']; n = at['neck']; N = normals(V, F); a = np.arctan2(V[:, 0], V[:, 2] - n[2]); d = (n[1] + .03 * k - V[:, 1]) / k; L = low * (front + (1 - front) * (.5 - .5 * np.cos(a))) * (1 - torn * np.abs(nz(np.column_stack([np.cos(a) * 1.9, np.sin(a) * 1.9, a * 0 + seed]), 1.6, seed)) - torn * .35 * (.5 + .5 * np.sin(a * 13 + seed))); t = np.clip(d / low, 0, 1); keep = (d < L) | (np.hypot(V[:, 0], V[:, 2] - n[2]) < .10 * k)
     X = V + N * (off + flare * t ** 2)[:, None] * k; u, f = hem(X, F, keep); x = X[u]; w = None if P['W'] is None else P['W'][u]; T.add((x, f, None), stuff, bone='*', W=w, fine=(x, normals(x, f))); T.add((x - normals(x, f) * .006 * k, f[:, ::-1], None), lining, bone='*', W=w); return x, f
-def skirt(T, at, body, stuff='barr_quilt', seed=1, long=.48, torn=.20, flare=1.20, tris=1300, gap=(.015, .075), off=.014, lining='pit', **o):
+def skirt(T, at, body, stuff='barr_quilt', seed=1, long=.48, torn=.20, flare=1.20, tris=1300, gap=(.015, .075), off=.014, lining='barr_inside', **o):
     """The coat below the belt: it closes in front, is slit behind, and was never cut away for anybody's breeches."""
     n0 = len(T.P); L = tails(T, at, body, stuff, lining, seed=seed, long=long, gap=gap, flare=flare, torn=torn, off=off, tris=tris, turned=0., split=.06, **o); [P.update(hang=True) for P in T.P[n0:]]; return L
-def tabard(T, at, body, stuff='barr_tabard', seed=1, wide=.165, long=.46, torn=.34, sides=(1, -1), tris=1000, off=.010, flare=.05, waist=None, lining='pit', neck=.098, no='17', mark=(.50, .47, .40), h=.115, y_no=0., rows=(6, 11, 9), cols=12, back_no=False):
+def tabard(T, at, body, stuff='barr_tabard', seed=1, wide=.165, long=.46, torn=.34, sides=(1, -1), tris=1000, off=.010, flare=.05, waist=None, lining='barr_inside', neck=.098, no='17', mark=(.50, .47, .40), h=.115, y_no=0., rows=(6, 11, 9), cols=12, back_no=False):
     """A strip of the house's cloth before and behind, as wide as the breast, open at both sides, over the shoulders in one piece. It lies on whatever he has on; from the hip it hangs."""
     g = np.random.default_rng(seed); k = at['neck'][1] / 1.56; v0, f0, _ = many([(v, f, None) for v, f in body]); tree = on(v0, f0).tree; n = at['neck']; hp = at['hips']; yw = (hp[1] + at['spine'][1]) / 2 if waist is None else waist; r1, r2, r3 = rows; out = []; ySh = at['armL'][1]
     def hit(o, d): q = tree.ray_cast(Vector(o), Vector(d)); return None if q[0] is None else vec(q[0])

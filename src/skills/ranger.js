@@ -29,9 +29,33 @@ export default {
     pal: [lime, bark], trail: false, from: L, fast: 17, snd: { cast: [['bow', .7, .9], ['crate', .35, 1.45, .04], ['crate', .3, 1.75, .09], ['~hiss', .3, 700, 2600, .3, 2]], hit: [['arrowhit', .5, 1.2], ['crate', .2, 2.1]] },
     cast(s) { const h = s.hand('L'); s.bits(T.leaf, h.x, h.y, h.z, 9, { v: [.6, 2.6], g: 2, s: [.06, .12], spin: 7, life: [.5, 1.1], c: mul(lime.c, .30) }); s.light(h.x, h.y, h.z, 12, 3, .2); },
     shot(s, q) {
-      const X = q.x, Z = q.z, Y = q.y, l = Math.hypot(q.vx, q.vz) || 1, a = Math.atan2(q.vx, q.vz), c = s.c.yaw, w = Math.sin(a - c), f = (d) => { const e = 1 - Math.exp(-d * .75); return [X + Math.sin(a) * d - Math.cos(c) * w * 1.5 * e * Math.exp(-d * .12), Math.max(.10, Y - .10 * d + Math.sin(d * 2.4 + q.i * 2) * .07), Z + Math.cos(a) * d + Math.sin(c) * w * 1.5 * e * Math.exp(-d * .12)]; }; let D = 0;
-      s.fly(q, 'greenshoot', [2.5, 1.25, 2.5], { mat: 'living', c: mul(lime.c, .22), d: [.13, .20, .045], twirl: 5, back: .55 }); s.strand('vine', (u) => .15 * (1.12 - u * .6), (u) => { if (!q.gone) D = Math.hypot(q.x - X, q.z - Z); return f(u * D); }, { life: 1.3, draw: 0, out: .35, c: mul(lime.c, .30), d: [.17, .13, .05] });
-      let e = 0, n = 0; q.tick = (dt) => { if ((e += l * dt) > 1.05 && n < 4) { e = 0; n++; const p = f(D), b = a + (n % 2 ? 1 : -1) * rnd(.6, 1); s.form('greenshoot', p[0], p[1], p[2], [2.1, rnd(.55, .85), 2.1], { p: 0, mat: 'living', c: mul(lime.c, .20), d: [.12, .20, .045], dir: [Math.sin(b), rnd(.1, .5), Math.cos(b)], life: 1.0, in: .12, how: 'tall', out: .25, bye: 'tall' }); } };
+      // Five horn heads on five green twigs. The outer two bow away
+      // from the string first. Every tip stays on the actual missile.
+      const X = q.x, Z = q.z, Y = q.y;
+      const l = Math.hypot(q.vx, q.vz) || 1, dx = q.vx / l, dz = q.vz / l;
+      const side = q.n > 1 ? 2 * q.i / (q.n - 1) - 1 : 0;
+      const tint = q.i % 2 ? goose.c : silver.c;
+      s.fly(q, 'arrow', [3.12, 1.33, 3.12], { mat: 'bone', c: tint, d: [.48, .36, .16], back: .71 });
+      s.fly(q, 'shard', [.38, .44, .38], { mat: 'metal', c: tint, d: [.35, .39, .44], back: .19, roll: side, linger: .08 });
+      const p = [0, 0, 0];
+      const twig = u => {
+        const bow = side * Math.sin(Math.PI * u) * Math.min(1, Math.hypot(q.x - X, q.z - Z) * .42);
+        p[0] = lerp(X, q.x, u) + dz * .88 * bow;
+        p[1] = lerp(Y, q.y, u) + bow * .45;
+        p[2] = lerp(Z, q.z, u) - dx * .88 * bow;
+        return p;
+      };
+      s.strand('vine', u => .071 * (1.05 - .68 * u), twig,
+        { life: .81, draw: 0, out: .42, c: mul(lime.c, .31), d: bark.d });
+      s.strand('silk', u => .086 * Math.sin(Math.PI * u), u => twig(.74 + u * .26),
+        { c: tint, a: .86, life: .49, draw: 0, out: .31 });
+      let old = 0;
+      q.tick = dt => {
+        if ((old += dt) < .085) return;
+        old = 0;
+        s.one(T.leaf, q.x - dx * .78, q.y, q.z - dz * .78, {
+          vx: -dx, vz: -dz, vy: .42, g: 3, s: .093, s1: .01, spin: 4, life: .49, c: mul(lime.c, .34) });
+      };
     },
     die(s, q) { s.bits(T.leaf, q.x, q.y, q.z, 4, { v: [.5, 2], g: 2.4, s: [.06, .11], spin: 6, life: [.6, 1.2], c: mul(lime.c, .28) }); s.chips(q.x, q.y, q.z, 2, { c: bark.d, v: [1, 3] }); },
     hit(s, u, h) { const a = Math.atan2(h.dx, h.dz); stuck(s, u, h, 'greenshoot', [2.5, .95, 2.5], { mat: 'living', c: mul(lime.c, .2), d: [.13, .20, .045], life: 1.2 }); for (const e of [-.5, .5]) s.form('greenshoot', h.x + h.dx * .25, h.y, h.z + h.dz * .25, [1.6, .7, 1.6], { p: 1, mat: 'living', c: mul(blood.c, .3), d: [.24, .10, .04], dir: [Math.sin(a + e), .45, Math.cos(a + e)], life: .9, in: .09, how: 'tall', out: .3, bye: 'burn' }); s.gush(h.x, h.y, h.z, 7, { dir: [h.dx, .5, h.dz], cone: .5, v: [2, 7] }); },

@@ -2,6 +2,38 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## What a blow leaves behind (1 January 2027)
+
+One ordinary skill in every book, all twenty signatures and all twenty great strokes. The [forty signs](look/great_strokes.jpg) and [thirty techniques](research/strike.md) are a way into the work. The attack, its sound, its damage and the timing of the hero stay in their own books. Missile trails elsewhere benefit from the change to how movement is sampled.
+
+- A real fist of jointed plates for the Paladin. The wheel above him opens in sections. Meteor leaves hot stone and smoke. The Wizard's coils dim where the hero stands. The Witch's birds bank separately and fly out of the wound. Multishot has five distinct tips, Cross Cut a shear for each foot, Shotgun Blast three hot tracks through the smoke. Moonless Night leaves tapered slivers. A saffron lotus opens above the Monk’s palms, with the second ripple travelling around the rim.
+- A fixed interval between samples in a wake. Four effects lists now retire entries in place. Decorative pieces yield to a busy pool. Marks and single-scale forms use fewer short-lived arrays. A previous target or its blood no longer carries over to the next cast in the review tool.
+- Tested 720 regular looks and 40 signs, including both ranks 1 and 20 on the selected sixty. The engine test covers 15, 24, 30, 60, 90, 120 and 144 Hz. The syntax, style, engine, cost, clock, tablet, verdict, area (20), walls (4), world, road, scale, Auto and shipping checks passed. **The combined uniqueness test fails** with the same report on 70038a0 and this change. No duplicate looks or sounds. 66,411 pairs of movements, recorded in [the handoff](HANDOFF.md). The headless test also warns that the banner cloth URL cannot be read.
+- Software Chromium, WebGL2. Paladin 390 × 844, Wizard 844 × 390 and Barbarian 1280 × 720. The Wizard at medium, 390 × 844, seed 3, 14 s in the Ruined Temple was within budget both times. Before, 157 draws, 269k triangles, textures 184 MB, buffers 10 MB, 9 awake. After, 120 draws, 160k triangles, textures 186 MB, buffers 9 MB, none awake. Different moments, so no inference of a speedup. Check heat and frame rate on the device.
+- Forced WebGPU. In the default software Vulkan launch both builds lost the device during loading. Using SwiftShader for ANGLE and Vulkan, with the GPU watchdog disabled for the headless test, both completed the same five-frame burst. Draw counts before 76 / 110 / 78 / 110 / 80. Draw counts after 99 / 144 / 101 / 144 / 101. Repeating the test with the random stream reset at the start of play gave 88 / 127 / 90 / 127 / 90 before and 72 / 104 / 76 / 107 / 76 after. The two cameras finished 1.83 m apart. The difference in workload changed direction between runs. Neither run is a timing result. There is no new renderer switch in the game.
+- Ten separate runs of the quest ledger with simulated room completions and misses from 0 to 27 percent finished 199 quests apiece, 13 of them main quests. Ten level 100 heroes on Auto separately beat all four forms in The Throne Above with no deaths. No continuous run from the opening to the throne was possible. The remaining main quests include lands still to be made.
+
+### A second look at the blows
+
+Three independent critics compared the images at full size and reduced for a phone. [Round 61](critics/round61/) was the prototype. A parenthesised score below is a rejection. Each link carries that critic's findings. In rounds 63 to 66 the unit is a class across its three casts. Round 72 also scores each class. The remaining rounds return to individual changes. Round 62 is Meteor, Confluence, Supernova, Fist of the Heavens, Judgement and Divine Smite in that order. The critics judged sampled pictures, without live frame timing. The revised flock still needs a check over a large dark pool.
+
+| Round | In picture order | Character artist | Creature animator | Technical art |
+|---|---|---|---|---|
+| 62 | Wizard & Paladin, six casts | [8 / 8 / (7.5) / (7.5) / 8 / 8.5](critics/round62/effects_artist.md) | [8.5 / 8.5 / 8 / 8 / 8.5 / 8](critics/round62/effects_animator.md) | [8 / 8.5 / (7.5) / 8 / (7.5) / 8](critics/round62/effects_techart.md) |
+| 63 | Barbarian, Ranger, Necromancer, Dragoon | [(7.5) / (7.5) / 8 / 8](critics/round63/effects_artist.md) | [(7.5) / (7.5) / 8 / 8.5](critics/round63/effects_animator.md) | [(7) / (7.5) / 8 / 8.5](critics/round63/effects_techart.md) |
+| 64 | Totem Master, Death Knight, Arcane Sorcerer, Carrion Witch | [8 / 8 / (7) / (6.5)](critics/round64/effects_artist.md) | [(7.5) / 8 / (7.5) / (6.5)](critics/round64/effects_animator.md) | [8 / 8 / (7) / (6.5)](critics/round64/effects_techart.md) |
+| 65 | Bard, Slime Lord, Boomerang Knight, Lancer | [8 / 8 / (7.5) / 8](critics/round65/effects_artist.md) | [8 / 8 / (7.5) / 8.5](critics/round65/effects_animator.md) | [(7.5) / 8 / (7.5) / 8.5](critics/round65/effects_techart.md) |
+| 66 | Dragon Knight, Gunner, Monk | [8 / (7) / (7.5)](critics/round66/effects_artist.md) | [8 / (7.5) / 8.5](critics/round66/effects_animator.md) | [8 / (7) / (7.5)](critics/round66/effects_techart.md) |
+| 67 | Supernova, Fist of the Heavens, Judgement | [8 / (7.5) / 8.5](critics/round67/effects_artist.md) | [8.5 / 8 / 8.5](critics/round67/effects_animator.md) | [8 / 8.5 / 8](critics/round67/effects_techart.md) |
+| 68 | Ground Stomp, Multishot, Thunderhead | [8 / 8 / 8.5](critics/round68/effects_artist.md) | [8 / 8 / 8.5](critics/round68/effects_animator.md) | [8 / 8 / 8.5](critics/round68/effects_techart.md) |
+| 69 | Arcane Sorcerer, Carrion Witch | [8.5 / (7.5)](critics/round69/effects_artist.md) | [8.5 / (7.5)](critics/round69/effects_animator.md) | [8.5 / 8](critics/round69/effects_techart.md) |
+| 70 | Encore, Cross Cut | [8 / 8](critics/round70/effects_artist.md) | [8 / 8.5](critics/round70/effects_animator.md) | [8 / 8.5](critics/round70/effects_techart.md) |
+| 71 | Fist of the Heavens, Crow Swarm | [8 / 8](critics/round71/effects_artist.md) | [8.5 / 8.5](critics/round71/effects_animator.md) | [8.5 / 8.5](critics/round71/effects_techart.md) |
+| 72 | Rogue, Ninja, Vampire | [8 / (7.5) / 8](critics/round72/effects_artist.md) | [8 / 8.5 / 8](critics/round72/effects_animator.md) | [8 / 8.5 / 8](critics/round72/effects_techart.md) |
+| 73 | Shotgun Blast, Palm of Enlightenment | [8 / (7.5)](critics/round73/effects_artist.md) | [8 / 8.5](critics/round73/effects_animator.md) | [8.5 / 8](critics/round73/effects_techart.md) |
+| 74 | Moonless Night | [8](critics/round74/effects_artist.md) | [8.5](critics/round74/effects_animator.md) | [8.5](critics/round74/effects_techart.md) |
+| 75 | Palm of Enlightenment | [8](critics/round75/effects_artist.md) | [8](critics/round75/effects_animator.md) | [8.5](critics/round75/effects_techart.md) |
+
 ## Enemies: the Abandoned Barracks in the dress of this game (1 January 2027, branch `claude/foes-critics`)
 
 - Done: all eleven bodies and 44 things without muskets, shakos and knapsacks; every move filmed from sixteen sides and cured; checked in Blender and Kiln. How a weapon is steered in the room: `drill` in `src/lands/barracks/lying.js`; when the left hand holds: `second` in a clip (`src/anim/foes_rig.js`); in numbers: `node tools/motion/foes.mjs path <foe>:<clip>`.
@@ -14,9 +46,12 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 ## Suits cast anew: where it stands (1 January 2027, branch claude/suit-pieces)
 
 - All twenty classes are rebuilt (`bash tools/forge/recast_all.sh <scratch folder> ["class class"]`; how it works: HANDOFF, section 10). Merged at the owner's word ("Push PR and merge, then work on fixes") **before the critics were done**.
-- Critics' round 6 (artist, technical lead) passed 11 of 20 with both. Since then nearly every class has changed: scraps under the hems are off (`offcuts.json`), and hair that was sculpted into suits is gone (Totem Master, Ranger, Barbarian). **Round 7 on this build: the artist passes 11 of 20 ([verdict, 13 musts](critics/gear/round7/artist.md)); rejected are Paladin, Totem Master, Carrion Witch, Boomerang Knight, Lancer, Dragon Knight, Gunner, Ninja and Vampire.** The technical lead is still at it. Their musts are the next pull request; then the animator.
+- Critics' round 6 (artist, technical lead) passed 11 of 20 with both. Since then nearly every class has changed: scraps under the hems are off (`offcuts.json`), and hair that was sculpted into suits is gone (Totem Master, Ranger, Barbarian). **Round 7 on this build: the artist passes 11 of 20 ([verdict, 13 musts](critics/gear/round7/artist.md)); rejected are Paladin, Totem Master, Carrion Witch, Boomerang Knight, Lancer, Dragon Knight, Gunner, Ninja and Vampire.** Their musts are the next pull request; then the animator.
+- **After round 7: merged at the owner's word ("Push pr and merge then continue"), looked at standing in all 160 mixes, NOT filmed and NOT judged yet.** Both verdicts: [artist](critics/gear/round7/artist.md) 11 of 20, [technical lead](critics/gear/round7/techart.md) 12 of 20. Built since: hair sculpted into six helmets pressed flat (`SKULL`, `capped()`), a plated back on the two Barbarian helmets that lost a tail (`DOME`), points of chests and helmets tied to impossible bones put right (`sound()`), closed boots for Swallowtail, Red Battery, Brass Boiler and Bellows Pack, boards, chips and banner tips off (`OFF`, `offcuts.json`).
+- **Next:** (1) the Carrion Witch's Ossuary shoulders are still hollow from behind: `shelled()` is switched off (`SHELL` is empty), its mirrored half stood before the arm; its model is the merged one. (2) Sheets and films of all twenty, look at all of them, then the critics again, two at a time, then the animator. (3) Blender, Kiln, the game at three sizes, item pictures, pull request.
+- Five suits belong to the heroes' session until they are on main (`HELD` in `recast_all.sh`): never build over them.
 - `afloat.py` names five whole pieces that end 2 to 3 cm from their neighbour (Ranger mix 0 helmet, Death Knight mix 5 gauntlets and skirt, Rogue mix 0 gauntlet); looked at from eight sides, no gap shows, the body under the armour closes it.
-- Known and not cured: a small pronged piece of the Vampire's Bloodglass boot hangs beside the left shin.
+- Known and not cured: some chest pieces, mostly those with a cape, are still drawn out in the stride (Scorebearer, Plague Bell, Cloudstep up to 28 cm); not yet looked at in films.
 - Not done on this build: the item pictures (`PY=python node tools/review/icons.js <classes>`, they still show the old pieces), a look in Blender and Kiln, and in the real game at 390x844, 844x390 and 1280x720.
 
 ## Playable now

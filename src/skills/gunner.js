@@ -1,5 +1,5 @@
 // The Gunner's book. Prayers are slow, powder is not: he has thrown the prayer book out of its case and keeps cartridges in it. Everything here was made by hand on one bench: turned, filed, stamped, and tried on somebody.
-import { discharge } from './discharge.js';
+import { discharge, spare } from './discharge.js';
 // So a shot is a thing: it has a case, and the case falls down, and it lies there afterwards. What is large comes on a sheet of blue paper first. Nothing glows that is not burning. See kit.js for the words.
 import * as THREE from 'three';
 import { P, K as G, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
@@ -46,6 +46,22 @@ export default voiced({
     pal: [orange, signal], trail: false, fast: 15, snd: { cast: [['gun', 1.1, .62], ['slam', .5, 1.2], ['rattle', .6, 1.7, .03], ['iron', .3, 1.4, .34], ['wood', .4, 1.5, .42]], hit: [['hit', .4, .8], ['iron', .2, 2.4]] },
     shot(s, q) {
       const a = Math.atan2(q.vx, q.vz), S = Math.sin(a), C = Math.cos(a), [sh, k, mat, d] = [['rustnail', .46, 'metal', RUST], ['latchkey', .42, 'metal', BRASS], ['molar', .36, 'bone', [.62, .56, .40]], ['hexnut', .27, 'metal', IRON], ['bentspoon', .48, 'metal', STEEL], ['rustnail', .40, 'metal', [.17, .10, .07]], ['molar', .30, 'bone', [.50, .42, .27]]][q.i % 7], r = [rnd(-16, 16), rnd(-9, 9), rnd(-16, 16)], Q = new THREE.Quaternion();
+      // The hot edges ride three of the seven actual pellets. Freeze their
+      // ends at collision and let the smoke hang for another quarter second.
+      if ((q.i === 0 || q.i === 3 || q.i === 6) && spare(s, 2)) {
+        const x = q.x, y = q.y, z = q.z, side = (q.i - 3) / 3;
+        const p = [x, y, z];
+        const plume = (u, t) => {
+          p[0] = x + (q.x - x) * u;
+          p[1] = y + (q.y - y) * u + u * (.42 * side + t * .55);
+          p[2] = z + (q.z - z) * u;
+          return p;
+        };
+        s.strand('light', u => (.04 + .122 * Math.sin(u * Math.PI)) * (side ? 1 : .62), plume,
+          { c: side ? flash.c : signal.c, d: RED, life: .38, out: .19, draw: .07 });
+        s.strand('smoke', u => .08 + .38 * u, plume,
+          { c: mul(powder.c, .52), d: DARK, a: .64, life: .67, out: .44, draw: .16 });
+      }
       s.fly(q, sh, k, { mat, d, c: mul(orange.c, .10), face: 0, in: .02, on: (f, t) => { f.q = Q.setFromEuler(EU.set(t * r[0], a + t * r[1], t * r[2], 'YXZ')); f.c = mul(orange.c, Math.max(.03, .4 - t * 2)); } }); if (q.i % 2) s.tail(q, 'smoke', .05, { n: 6, c: [.20, .17, .14], d: [.06, .05, .045] });
       if (q.i) return; const x = q.x + S * .1, z = q.z + C * .1; muzzle(s, x, q.y, z, a, 1.9, { cone: .42 }); for (let i = 0; i < 7; i++) { const g = a + (i - 3) * .13; puff(s, x, q.y, z, 2, { dir: [Math.sin(g), .08, Math.cos(g)], cone: .06, v: [3, 8], d: 4, s1: [.6, 1.1] }); } s.quake(.22); s.wave(x + S * .6, z + C * .6, .5, .2, .22);
       const h = s.hand('R'), v = [-C * 1.6 - S * .7, 3.4, S * 1.6 - C * .7], sp = [-13, 3, 9], o = { spin: sp, life: 4.4, out: .8, land: .07 }; s.after(.16, () => { shed(s, 'paperhull', h.x, h.y + .1, h.z, .34, v, { ...o, mat: 'paper', d: RED, c: [.02, .003, .002] }); shed(s, 'hullbase', h.x, h.y + .1, h.z, .34, v, { ...o, d: BRASS, c: mul(brass.c, .06) }); puff(s, h.x, h.y + .1, h.z, 2, { s: [.05, .12], s1: [.2, .4] }); });

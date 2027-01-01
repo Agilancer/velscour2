@@ -120,11 +120,13 @@ Nobody is finished, nothing of it is merged. Marks of round 14 (verdicts: `docs/
 
 Verdicts: `docs/critics/ual_overhaul/round15/`. Nobody is merged yet. All bodies are open: no suit may be touched until `claude/suit-pieces` is on `main`.
 
-- **Lancer**: animator 8.2, weapon master 8.2, physiologist 8.1 and technical lead 8.0 (round 14). Open: artist (body).
-- **Dragoon**: animator 8.0, physiologist 8.1, weapon master 8.1. Filmed anew, not looked at since. Open: technical lead, artist.
-- **Rogue**: animator 8.1, weapon master 8.9, technical lead 8.1 for the motion (7.6 whole: sheaths and thumbs). Physiologist 7.9 with one must, the left arm in the great stroke; cured and filmed since (upper arm 119 degrees at most), he has NOT seen it. Then the artist.
-- **Death Knight**: physiologist 7.8, two musts: Obliterate @ .483-.517 (left upper arm 47 degrees in one picture, right wrist 79); arm up over a level shoulder in stow @ .80, Glacial Advance @ 1.11, Purgatory @ 1.52. Weapon master was looking when this was written. Then animator, technical lead, artist.
-- **Dragon Knight** (a woman): the leap, the thrusts and the shield in the shoulder are new; filmed whole. No critic has seen round 15. Known and not cured: the upper arm turns 58 to 77 degrees in one picture in swing6, swing7, great, pray, Wyvern Spirit, Dragon Tempest, Sovereign Roar, Sunfall (a search over the keys did not help; look in `rig.js`, late roll); great, left groin 17 over @ .17; slam, shield 7 cm in the left thigh @ .13; Dragon Wings, both boots 7 cm up till .52.
+- **Lancer**: motion passed by all four: animator 8.2, weapon master 8.2, physiologist 8.1 and technical lead 8.0 (the last two in round 14). Open: artist (body).
+- **Dragoon**: motion passed by all four: animator 8.0, physiologist 8.1, weapon master 8.1, technical lead 8.1 (7.7 with the body). Open: artist; the strips at the hip are a must.
+- **Rogue**: motion passed by all four: animator 8.1, weapon master 8.9, technical lead 8.1 (7.6 with the body: sheaths and thumbs), physiologist 8.2. Since then the left sleeve in Mutilate was cured (178 degrees in one picture, now 49); no critic has seen that. Open: artist.
+- **Dragon Knight** (a woman): motion passed by all four: animator 8.0, physiologist 8.1, weapon master 8.1, technical lead 8.1 (8.0 with the body, on condition that the black skirt and fur of the far model do not show on a phone). Since then the shield in Wyrmfire Thrust b no longer hides her face and nothing goes through it in Dragon Claw b; no critic has seen that. Open: artist. Shoulds: wake (shield 25 cm in the floor), guard before her eyes in Molten Fissure and Spiked Carapace, the sword grazes the shield in swing1, Dragon Charge hits late, legs of signature, Sunfall, leap.
+- **Death Knight**: weapon master 7.9 and physiologist 7.9 in the fourth look, one must each, both in Purgatory; cured and filmed since, their fifth look was running when this was written. Then animator, technical lead, artist. Shoulds: Host of the Damned @ .32-.45, great @ 2.07 and 1.02, Glacial Advance and swing5 out of the stand, edge of the leap, Obliterate's wrist @ .45 and its way home, hilt on the belt skull.
+
+What helped, for whoever comes after: (1) `forearm.mjs` asks only about the arm; shoulder and breast can stand through the shield while it says 0: count the skin of `clavR` and `chest` before the board too. (2) A sleeve that flips is mostly one hand-set key too many: take it out before searching. (3) A search in small steps never leaves a bad place; let it take worse steps at first. (4) A hand that is to let go of a hilt needs its fist open first; often it is better that it stays.
 
 ## 3. Where everybody stands
 

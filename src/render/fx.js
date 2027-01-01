@@ -23,6 +23,24 @@ export function sendRange(buf, count) { if (!count) return; buf.clearUpdateRange
 export const send = (q, n) => { q.g.instanceCount = n; sendRange(q.buf, n * q.n); };
 export const LIT = 'uniform highp sampler2D tGrid, tLights; uniform vec4 uGrid; vec3 lamp(vec3 w){ vec3 s = vec3(0.); vec2 c = (w.xz - uGrid.xy) / uGrid.w; if (c.x < 0. || c.y < 0. || c.x >= uGrid.z || c.y >= uGrid.z) return s; vec4 q = floor(texelFetch(tGrid, ivec2(c), 0) * 255. + .5); for (int j = 0; j < 4; j++) { int i = int(q[j]); if (i == 0) break; vec4 a = texelFetch(tLights, ivec2(i - 1, 0), 0), b = texelFetch(tLights, ivec2(i - 1, 1), 0); vec3 d = a.xyz - w; float r2 = dot(d, d), k = max(0., 1. - r2 * a.w * a.w); s += b.rgb * k * k / (1. + r2 * b.w); } return s * .16; }';
 
+// Stable compaction matters for premultiplied layers. Avoid allocating four
+// new arrays and closures per frame. Arcs expire at zero, owned marks do not.
+export function ageEffects(list, dt, kind) {
+  const arcs = kind === 'arc', marks = kind === 'mark', delayed = arcs || kind === 'sigil';
+  let w = 0;
+  for (let i = 0; i < list.length; i++) {
+    const k = list[i];
+    k.t += dt;
+    if (delayed && k.wait) {
+      if (k.t < k.wait) { list[w++] = k; continue; }
+      k.t -= k.wait; k.wait = 0;
+    }
+    if ((marks && k.gone) || ((arcs || k.life) && k.t >= k.life)) continue;
+    list[w++] = k;
+  }
+  list.length = w;
+}
+
 // ------------------------------------------------------------------------------------------------ particles
 export class Particles {
   constructor(tex, cap = 3000) {
@@ -49,9 +67,11 @@ export class Particles {
   }
   /** Many at once. o.n of them; ranges as [from, to]; o.r how far round the point; o.v speed; o.dir [x,y,z] with o.cone 0..1 */
   burst(x, y, z, o) {
+    if (o.weak && this.n >= this.cap) return;
     this.swarm?.echo(x, y, z, o, T);
     const p = (v, d) => (v === undefined ? d : Array.isArray(v) ? rnd(v[0], v[1]) : v), n = o.n * (o.exact ? 1 : Particles.amount), q = { ...o }; // one() copies the numbers straight into P
     for (let k = 0; k < n; k++) {
+      if (o.weak && this.n >= this.cap) break;
       if (n - k < 1 && R() > n - k) break; let dx = rnd(-1, 1), dy = rnd(-1, 1), dz = rnd(-1, 1); const l = Math.hypot(dx, dy, dz) || 1; dx /= l; dy /= l; dz /= l; if (o.dir) { const w = o.cone ?? .35; dx = o.dir[0] + dx * w; dy = o.dir[1] + dy * w; dz = o.dir[2] + dz * w; } else if (o.up) dy = Math.abs(dy) * o.up; const v = p(o.v, 1), r = p(o.r, 0), a = R() * 6.28, C = o.cs ? o.cs[R() * o.cs.length | 0] : o.c;
       q.x = x + (o.flat ? Math.cos(a) * r : dx * r); q.y = y + (o.flat ? p(o.h, 0) : Math.max(-y + .03, dy * r)); q.z = z + (o.flat ? Math.sin(a) * r : dz * r);
       q.vx = dx * v + (o.vx || 0); q.vy = dy * v + p(o.vy, 0); q.vz = dz * v + (o.vz || 0); q.s = p(o.s, .1); q.s1 = o.s1 === undefined ? undefined : p(o.s1); q.life = p(o.life, 1); q.t = Array.isArray(o.t) ? o.t[R() * o.t.length | 0] : o.t; q.c = C; q.spin = o.spin ? rnd(-o.spin, o.spin) : 0; q.a = p(o.a, 1); this.one(q);
@@ -173,13 +193,13 @@ export class Marks {
   add(o) { const k = { type: 0, y: .04, yaw: 0, tilt: 0, roll: 0, c: [1, 1, 1], a: 1, life: 1, t: 0, add: 1, seed: R() * 10, fin: .08, fout: .35, ...o }; if (this.all.length >= this.cap) this.all.shift(); this.all.push(k); return k; }
   remove(k, fade = .25) { if (k && !k.dead) { k.life = k.t + fade; k.fout = 1; k.dead = true; k.t0 = k.t; } }
   update(dt) {
-    const A0 = this.q.buf.array, A1 = this.wide.buf.array; let j0 = 0, n = 0, j1 = 0, n1 = 0; this.all = this.all.filter((k) => { k.t += dt; return !(k.life && k.t >= k.life) && !k.gone; }); this.all.sort((a, b) => a.add - b.add);
+    const A0 = this.q.buf.array, A1 = this.wide.buf.array; let j0 = 0, n = 0, j1 = 0, n1 = 0; ageEffects(this.all, dt, 'mark'); if (this.all.length > 1) this.all.sort((a, b) => a.add - b.add);
     for (const k of this.all) {
       const f = k.life ? k.t / k.life : 0, g = k.grow ? 1 + (k.grow - 1) * (1 - (1 - f) ** 2) : 1, rx = (k.w ?? k.r) * g, ry = (k.l ?? k.r) * g, cy = Math.cos(k.yaw), sy = Math.sin(k.yaw), ct = Math.cos(k.tilt), sn = Math.sin(k.tilt), cr = Math.cos(k.roll), sr = Math.sin(k.roll);
       // flat on the ground: x runs to the right of its facing, y forwards; tilt lifts the front edge, roll the side
-      const X = [cy * cr + sy * sn * sr, -sr * ct * -1, -sy * cr + cy * sn * sr], Y = [sy * ct, sn, cy * ct]; let al = k.a * Math.min(1, k.fin ? k.t / k.fin : 1); if (k.life) { const e = 1 - f; if (e < k.fout) al *= e / k.fout; } if (k.follow) { k.x = k.follow.x; k.z = k.follow.z; }
+      let al = k.a * Math.min(1, k.fin ? k.t / k.fin : 1); if (k.life) { const e = 1 - f; if (e < k.fout) al *= e / k.fout; } if (k.follow) { k.x = k.follow.x; k.z = k.follow.z; }
       const far = LIFT.on && n1 < 40 && Math.max(rx, ry) > 4, A = far ? A1 : A0; let j = far ? j1 : j0;
-      A[j++] = k.x; A[j++] = k.y; A[j++] = k.z; A[j++] = X[0] * rx; A[j++] = X[1] * rx; A[j++] = X[2] * rx; A[j++] = Y[0] * ry; A[j++] = Y[1] * ry; A[j++] = Y[2] * ry; A[j++] = k.c[0]; A[j++] = k.c[1]; A[j++] = k.c[2]; A[j++] = al; A[j++] = k.type; A[j++] = k.p ?? (k.life ? f : Math.min(1, k.t)); A[j++] = k.add; A[j++] = k.seed; if (far) { j1 = j; n1++; } else { j0 = j; n++; }
+      A[j++] = k.x; A[j++] = k.y; A[j++] = k.z; A[j++] = (cy * cr + sy * sn * sr) * rx; A[j++] = sr * ct * rx; A[j++] = (cy * sn * sr - sy * cr) * rx; A[j++] = sy * ct * ry; A[j++] = sn * ry; A[j++] = cy * ct * ry; A[j++] = k.c[0]; A[j++] = k.c[1]; A[j++] = k.c[2]; A[j++] = al; A[j++] = k.type; A[j++] = k.p ?? (k.life ? f : Math.min(1, k.t)); A[j++] = k.add; A[j++] = k.seed; if (far) { j1 = j; n1++; } else { j0 = j; n++; }
     }
     send(this.q, n); this.broad.visible = n1 > 0; send(this.wide, n1);
   }
@@ -218,7 +238,7 @@ export class Beams {
   add(o) { const k = { type: 0, w: .15, c: [1, 1, 1], k: 1, life: .3, t: 0, add: 1, seed: R() * 10, fin: 0, ...o }; if (this.all.length >= this.cap) this.all.shift(); this.all.push(k); return k; }
   remove(k, fade = .15) { if (k) { k.life = k.t + fade; k.fade = fade; } }
   update(dt) {
-    const A = this.q.buf.array; let j = 0, n = 0; this.all = this.all.filter((k) => { k.t += dt; return !(k.life && k.t >= k.life); });
+    const A = this.q.buf.array; let j = 0, n = 0; ageEffects(this.all, dt, 'beam');
     for (const k of this.all) { let e = k.k * (k.fin ? Math.min(1, k.t / k.fin) : 1); if (k.life) e *= k.fade ? Math.min(1, (k.life - k.t) / k.fade) : (1 - k.t / k.life) ** (k.pow ?? .8); const g = k.thin ? 1 - k.t / k.life * k.thin : 1; A[j++] = k.a[0]; A[j++] = k.a[1]; A[j++] = k.a[2]; A[j++] = k.w * g; A[j++] = k.b[0]; A[j++] = k.b[1]; A[j++] = k.b[2]; A[j++] = (k.w2 ?? k.w) * g; A[j++] = k.c[0]; A[j++] = k.c[1]; A[j++] = k.c[2]; A[j++] = e; A[j++] = k.type; A[j++] = k.t; A[j++] = k.add; A[j++] = k.seed; n++; } send(this.q, n);
   }
   clear() { this.all.length = 0; }

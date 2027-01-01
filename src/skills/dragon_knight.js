@@ -1,5 +1,6 @@
 // The Dragon Knight's book. She killed one and made a coat of it, and she did it properly: with a forge, a rivet gang and a ledger. Nothing of the beast was thrown away and not all of it is dead.
 // So her fire comes out of a gland on a bellows, her teeth out of a socket, her wings off a lath frame; and every now and then a scale lifts and somebody looks out. See kit.js for the words.
+import { impact } from './aftershock.js';
 import * as THREE from 'three';
 import { P, K as G, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { voiced } from './noise.js';
@@ -69,7 +70,7 @@ export default voiced({
       const [ax, az] = s.ahead(.72), y0 = s.c.yaw + HALF, T0 = lead; s.form('anvilstump', ax, 0, az, .98, { mat: 'stone', d: [.072, .068, .070], c: mul(orange.c, .10), yaw: y0, life: 1.15, in: .10, how: 'rise', out: .3, bye: 'burn' });
       const Q = new THREE.Quaternion(), K = 1.35; s.form('sledge', ax, 0, az, K, { mat: 'metal', d: [.085, .080, .082], c: mul(molten.c, .06), life: .62, in: .04, out: .2, bye: 'burn', tick: (k, u, dt, t) => { const q = clamp(t / T0), a = q < 1 ? lerp(1.9, -.02, q * q * q) : -.02 + .34 * Math.sin(clamp((t - T0) / .3) * Math.PI * .5), S = Math.sin(y0), C = Math.cos(y0); k.x = ax - S * 1.02; k.z = az - C * 1.02; k.y = .84; k.q = Q.setFromEuler(EU.set(HALF - a, y0, 0, 'YXZ')); } }); s.form('billet', ax, .78, az, [.30, .12, .30], { mat: 'metal', d: [.3, .1, .03], c: hot(.9), yaw: y0, life: .9, in: .1, out: .3, tick: (k, u, dt, t) => { if (t > T0) { k.s = [.42, .05, .42]; k.c = hot(Math.max(.05, .9 - (t - T0) * 1.3)); } } });
     },
-    land(s, x, z, r) {
+    land(s, x, z, r) { impact(s, x, z, r);
 
       // Jets peel away from a central furnace like the teeth of a spinning gear.
       s.ring(7, (a, i) => {

@@ -146,6 +146,15 @@ export default voiced({
     pal: [copper, blood], trail: false, beat: .13, snd: { cast: [['slash', .5, 1.35], ['bone', .3, 1.9, .03]], again: [['slash', .5, 1.6], ['bone', .3, 2.2, .03]], hit: [['squelch', .4, 1.4]] },
     blow(s, b) {
       const m = b.i % 2 ? -1 : 1, [dx, dz] = fwd(s, b.yaw), X = b.x + dx * 1.65, Z = b.z + dz * 1.65, at = (q) => { const e = lerp(-1, 1, q); return [X + RX * m * e * .95 - BX * .15, 1.95 - q * 1.55 - Math.sin(q * Math.PI) * .12, Z + RZ * m * e * .95 - BZ * .15]; }, go = (t) => ease(clamp((t - .03) / .17)), D = .42;
+      // One long shear per foot, catching the light where the two meet.
+      const edge = [0, 0, 0];
+      s.strand('light', u => .034 + .224 * Math.sin(Math.PI * u), u => {
+        const d = (2 * u - 1) * m * 1.88;
+        edge[0] = X + RX * d + BX * .26;
+        edge[1] = 3.12 - 3 * u;
+        edge[2] = Z + RZ * d + BZ * .26;
+        return edge;
+      }, { c: m > 0 ? mint.c : steel.c, d: copper.d, life: .54, draw: .14, out: .30 });
       const pose = (t) => { const q = go(t), p = at(q); return { x: p[0], y: p[1] + .30, z: p[2], yaw: CAM + m * .5, pitch: .15, roll: m * lerp(.75, -.55, q) }; }, grip = (t) => lerp(-.65, .55, clamp((t - .05) / .15)), base = { life: D, in: .04, how: 'fade', out: .16, bye: 'burn' };
       piece(s, 1.12, base, pose, [['stoopshank', { mat: 'paper', d: [.135, .120, .115], c: NONE }], ...[[-.62, 1], [0, 1.15], [.62, 1], [Math.PI, .85]].map(([a, k]) => ['stooptoe', { mat: 'paper', d: a === 0 ? [.215, .185, .15] : [.165, .145, .125], c: NONE, at: [Math.sin(a) * .06, .02, Math.cos(a) * .06], rot: (t) => [grip(t), a, 0], sz: [k, k, k] }])]);
       for (let j = -1; j <= 1; j++) s.strand('blood', (u) => .048 * Math.sin(u * Math.PI) ** .6 * (1 - Math.abs(j) * .3), (u, t) => { const p = at(u); return [p[0] + j * .13 - RX * m * .1, Math.max(.05, p[1] - .10 + j * m * .16 - Math.max(0, t - .2) ** 2 * 5 * (.4 + .6 * Math.abs(Math.sin(u * 17 + j)))), p[2] - BZ * .1]; }, { p: 1, wait: .06, life: .50, draw: .12, out: .2, c: mul(blood.c, .7), d: WET });

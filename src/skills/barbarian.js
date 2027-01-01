@@ -1,5 +1,6 @@
 // The Barbarian, born in the pit. Hide drums, meat hooks, pit dust, split stone, steam of breath, teeth, war paint: ochre, charcoal, raw red.
 // Everything here is heavy and has been used before. Most of it comes up out of the floor, because that is where he came up himself.
+import { impact } from './aftershock.js';
 import { spare } from './discharge.js';
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { voiced } from './noise.js';
@@ -263,10 +264,10 @@ export default voiced({
   // he stamps, and the print is the size of a cart
   'Ground Stomp': {
     pal: [slate, ochre], snd: { cast: [['whoosh', .5, .5]], land: [['slam', 1.2, .42], ['~tone', .8, 62, 28, .8, 'sine'], ['~hiss', .4, 500, 90, .9, .6, .05]] },
-    land(s, x, z, r) {
-      const w = s.c.yaw, L = r * 1.06; s.form('sole', x, .035, z, [L * 1.12, .5, L], { mat: 'void', d: [.10, .06, .03], c: [.03, .02, .012], yaw: w, life: 3.8, in: .04, how: 'slam', out: 1.1, bye: 'burn' }); s.form('treadlip', x, 0, z, [L * 1.12, L * .8, L], { mat: 'bone', d: [.29, .23, .165], c: [.10, .05, .02], yaw: w, life: 3.8, in: .08, how: 'tall', out: 1.0, bye: 'tall', tick: (k, u, dt, t) => { const e = Math.exp(-t * 7); k.s = [L * 1.12 * (1 + e * .05), L * (.44 + e * .8), L * (1 + e * .05)]; } });
+    land(s, x, z, r) { impact(s, x, z, r);
+      const w = s.c.yaw, L = r * 1.06; s.form('sole', x, .035, z, [L * 1.12, .5, L], { mat: 'void', d: [.10, .06, .03], c: [.03, .02, .012], yaw: w, life: 3.8, in: .04, how: 'slam', out: 1.1, bye: 'burn' }); s.form('treadlip', x, 0, z, [L * 1.12, L * .55, L], { mat: 'bone', d: [.29, .23, .165], c: [.10, .05, .02], yaw: w, life: 3.8, in: .08, how: 'tall', out: 1.0, bye: 'tall', tick: (k, u, dt, t) => { const e = Math.exp(-t * 7); k.s = [L * 1.12 * (1 + e * .05), L * (.29 + e * .46), L * (1 + e * .05)]; } });
       s.sigil(x, z, r * 1.05, { rings: 0, fill: 'cracks', life: 3.4, in: .10, out: 1.4, c: mul(ochre.c, .28), d: [.02, .014, .009] }); s.ring(9, (a) => { const d = r * rnd(.62, .92), k = rnd(.25, .60); s.form('boulder', x + Math.cos(a) * d * .5, .2, z + Math.sin(a) * d * .5, k, { mat: 'stone', d: pick([STONE, [.38, .35, .31]]), c: [.14, .08, .04], v: [Math.cos(a) * rnd(3, 6), rnd(4, 9), Math.sin(a) * rnd(3, 6)], g: 18, spin: [rnd(-8, 8), 3, rnd(-8, 8)], land: k * .3, life: rnd(1.8, 2.6), in: 0, out: .5, bye: 'burn' }); });
-      silt(s, x, z, 44, { flat: true, r: [r * .3, r * .55], v: [4, 10], s: [.45, .8], s1: [1.2, 2.3], c: [.28, .235, .19], a: [.35, .6] }); s.chips(x, .1, z, 44, { flat: true, r: [r * .3, r * .6], v: [2, 7], vy: [4, 9], s: [.05, .16], c: [.34, .30, .25] }); s.light(x, 2.2, z, 14, r * 1.9, .25); s.wave(x, z, 1.2, .7); s.quake(.66, x, z);
+      silt(s, x, z, 44, { flat: true, r: [r * .3, r * .55], v: [4, 10], s: [.45, .8], s1: [1.2, 2.3], c: [.28, .235, .19], a: [.35, .6] }); s.chips(x, .1, z, 44, { flat: true, r: [r * .3, r * .6], v: [2, 7], vy: [4, 9], s: [.05, .16], c: [.34, .30, .25] }); s.light(x, 2.2, z, 14, r * 1.9, .25); s.wave(x, z, .65, .42); s.quake(.66, x, z);
     },
     hit(s, u, h) { s.gush(h.x, h.y, h.z, 11, { up: 2, v: [2, 7] }); s.chips(h.x, .2, h.z, 6, { up: 2.2 }); },
   },

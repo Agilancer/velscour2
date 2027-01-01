@@ -38,6 +38,17 @@ is the reference for quality and for how much a look contains.
 
 ## The parts
 
+### At the hand, at the stone
+
+The twenty rows in [aftershock.js](../src/skills/aftershock.js) name one ordinary skill per class and the material that comes off it. The book keeps the attack. A row chooses a particular path for the signature, a ground pattern for the great stroke and the pieces which travel along those paths. The [sheet](look/great_strokes.jpg) has both signs of each class. [The weight of a strike](research/strike.md) lists the thirty techniques and how to see them again.
+
+- Call `release` once, with the hand or weapon in position. The effect of a great stroke lands only when its book lands. A signature can have many beats. Leave those to its own book.
+- Use `impact(s, x, z, r)` at the first landing of an area strike. The first contact of a projectile or blade already goes through `contact`. Neither owns damage or an extra timer. Several victims must leave only one set of broken pieces.
+- Give a large ribbon `cover: clearSight(s)` when it would hide the hero. It fades at the silhouette using the camera basis. Do not hide a warning or a damaging projectile this way. Give a weak burst room to be refused when the pool fills.
+- Test both ranks and a crowded room with `node tools/tests/accents.mjs`. Check `node tools/tests/engine.mjs` for trails at 15 through 144 Hz. For pictures use `node tools/review/skills.js class=gunner skills="Shotgun Blast" t=.13,.2,.34,.54,.8`. The still targets can take a blow. To see the old pose without hits, pass `fixed=1`.
+
+### What the book can draw
+
 | part | call | what for |
 |---|---|---|
 | solid | `s.form(shape, x, y, z, size, {mat, ...})` | things with a body: 126 shapes in `render/shapes.js`, 19 matters in `render/forms.js` |

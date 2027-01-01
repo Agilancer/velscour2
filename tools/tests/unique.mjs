@@ -69,5 +69,15 @@ if (near) { console.log(`nearest that pass (limit ${LIM.pic} / ${LIM.move}):`); 
 // every gesture of the game against every other, books or not
 const A = []; for (const cls in CLASS_SKILLS) for (const k of CLASS_SKILLS[cls]) { const s = S.find((q) => q.k === k), g = s ? s.clips : bare.includes(cls) && !only ? (gestureOf(cls, k, null, HEROES[cls].clips.cast) || []).map(pose) : []; if (!g.length && !only && bare.includes(cls)) bad.push(`${k.id} ${k.name}: no gesture`); for (const p of g) A.push([k, p]); }
 const mute = bad.filter((b) => / no gesture$/.test(b)); if (mute.length) show('skills that move like nobody taught them', mute, String);
-const alike = []; if (!only) for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) { if (A[i][0] === A[j][0]) continue; const [p, q] = [A[i][1], A[j][1]]; let s = 0; for (let n = 0; n < p.length; n++) { s += Math.abs(p[n] - q[n]); if (s > LIM.move * p.length) break; } if (s / p.length < LIM.move && !mv.some((m) => (m.a.k === A[i][0] && m.b.k === A[j][0]) || (m.a.k === A[j][0] && m.b.k === A[i][0]))) alike.push([s / p.length, A[i][0], A[j][0]]); } show(`gestures alike among ${A.length}`, alike.sort((a, b) => a[0] - b[0]), ([d, a, b]) => `${d.toFixed(3)}  ${a.id} ${a.name}  ~  ${b.id} ${b.name}`);
+// A fallback clip can appear in thousands of pairs. Index the pairs just
+// reported instead of searching that entire list for every matching take.
+// Use the same object identities and both orders as the original comparison.
+const reported = new Map();
+for (const { a, b } of mv) {
+  if (!reported.has(a.k)) reported.set(a.k, new Set());
+  if (!reported.has(b.k)) reported.set(b.k, new Set());
+  reported.get(a.k).add(b.k);
+  reported.get(b.k).add(a.k);
+}
+const alike = []; if (!only) for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) { if (A[i][0] === A[j][0]) continue; const [p, q] = [A[i][1], A[j][1]]; let s = 0; for (let n = 0; n < p.length; n++) { s += Math.abs(p[n] - q[n]); if (s > LIM.move * p.length) break; } if (s / p.length < LIM.move && !reported.get(A[i][0])?.has(A[j][0])) alike.push([s / p.length, A[i][0], A[j][0]]); } show(`gestures alike among ${A.length}`, alike.sort((a, b) => a[0] - b[0]), ([d, a, b]) => `${d.toFixed(3)}  ${a.id} ${a.name}  ~  ${b.id} ${b.name}`);
 const fail = alike.length + tw.length + mv.length + sn.length + bad.length + names.length + (all ? bare.length : 0); console.log(fail ? `FAILED: ${fail}` : 'ok'); process.exit(fail ? 1 : 0);

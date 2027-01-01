@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { WORLD } from './surface.js';
 import { UP as HIGH, UPGLSL } from './lift.js';
-import { LIT, premul, quadGeo, send, sendRange, thin } from './fx.js';
+import { ageEffects, LIT, premul, quadGeo, send, sendRange, thin } from './fx.js';
 import { shape } from './shapes.js';
 import { GPU } from './gpu.js';
 
@@ -127,9 +127,9 @@ export class Forms {
     for (const s of this.sets.values()) s.n = 0; let w = 0; const L = this.all;
     for (let i = 0; i < L.length; i++) {
       const k = L[i]; k.t += dt; if (k.wait) { if (k.t < k.wait) { L[w++] = k; continue; } k.t -= k.wait; k.wait = 0; } if ((k.life && k.t >= k.life) || k.dead) continue; L[w++] = k; const u = k.life ? k.t / k.life : 0; if (k.v) { if (k.g) k.v[1] -= k.g * dt; k.x += k.v[0] * dt; k.y += k.v[1] * dt; k.z += k.v[2] * dt; if (k.land && k.y < k.land && k.v[1] < 0) { k.y = k.land; k.v[0] = k.v[2] = k.v[1] = 0; k.g = 0; k.spin = null; } } if (k.spin) { k.pitch += k.spin[0] * dt; k.yaw += k.spin[1] * dt; k.roll += k.spin[2] * dt; } if (k.at) { k.x = k.at.x + (k.ox || 0); k.z = k.at.z + (k.oz || 0); if (k.ride) k.y = (k.at.y || 0) + k.ride; } if (k.tick && k.tick(k, u, dt, k.t) === false) { w--; continue; }
-      let a = k.a, z = 1, y = k.y, rev = 1, dis = k.dis || 0; const S = Array.isArray(k.s) ? k.s : [k.s, k.s, k.s]; let sy = 1; const ph = (how, p) => { if (how === 'fade') a *= p; else if (how === 'pop') z *= Math.max(.001, EASE.pop(p)); else if (how === 'grow') z *= Math.max(.001, EASE.out(p)); else if (how === 'slam') { z *= EASE.slam(p); a *= Math.min(1, p * 4); } else if (how === 'rise') { y -= (1 - EASE.out(p)) * S[1] * 1.05; } else if (how === 'draw') rev = p; else if (how === 'burn') dis = Math.max(dis, 1 - p); else if (how === 'thin') { sy = 1; z *= 1; a *= p; S[0] *= 1; } else if (how === 'tall') sy *= Math.max(.001, EASE.out(p)); };
+      let a = k.a, z = 1, y = k.y, rev = 1, dis = k.dis || 0; const S = Array.isArray(k.s) ? k.s : null; let sy = 1; const ph = (how, p) => { if (how === 'fade') a *= p; else if (how === 'pop') z *= Math.max(.001, EASE.pop(p)); else if (how === 'grow') z *= Math.max(.001, EASE.out(p)); else if (how === 'slam') { z *= EASE.slam(p); a *= Math.min(1, p * 4); } else if (how === 'rise') { y -= (1 - EASE.out(p)) * (S ? S[1] : k.s) * 1.05; } else if (how === 'draw') rev = p; else if (how === 'burn') dis = Math.max(dis, 1 - p); else if (how === 'thin') { a *= p; } else if (how === 'tall') sy *= Math.max(.001, EASE.out(p)); };
       if (k.in && k.t < k.in) ph(k.how, k.t / k.in); if (k.life && k.life - k.t < k.out) ph(k.bye, (k.life - k.t) / k.out); if (k.to !== undefined) z *= 1 + (k.to - 1) * EASE.out(u);
-      const solid = MAT[k.mat] >= SOLID ? 1 : 0, st = this.set(k.shape, solid); if (st.n >= st.cap) continue; const A = st.q.buf.array; let j = st.n++ * 24; const q = k.q || quat(k); A[j++] = k.x; A[j++] = y; A[j++] = k.z; A[j++] = MAT[k.mat] ?? 0; A[j++] = q.x; A[j++] = q.y; A[j++] = q.z; A[j++] = q.w; A[j++] = S[0] * z; A[j++] = S[1] * z * sy; A[j++] = S[2] * z; A[j++] = a; A[j++] = k.c[0]; A[j++] = k.c[1]; A[j++] = k.c[2]; A[j++] = 0; A[j++] = k.d[0]; A[j++] = k.d[1]; A[j++] = k.d[2]; A[j++] = 0; A[j++] = k.seed; A[j++] = rev; A[j++] = dis; A[j++] = k.twist;
+      const solid = MAT[k.mat] >= SOLID ? 1 : 0, st = this.set(k.shape, solid); if (st.n >= st.cap) continue; const A = st.q.buf.array; let j = st.n++ * 24; const q = k.q || quat(k); A[j++] = k.x; A[j++] = y; A[j++] = k.z; A[j++] = MAT[k.mat] ?? 0; A[j++] = q.x; A[j++] = q.y; A[j++] = q.z; A[j++] = q.w; A[j++] = (S ? S[0] : k.s) * z; A[j++] = (S ? S[1] : k.s) * z * sy; A[j++] = (S ? S[2] : k.s) * z; A[j++] = a; A[j++] = k.c[0]; A[j++] = k.c[1]; A[j++] = k.c[2]; A[j++] = 0; A[j++] = k.d[0]; A[j++] = k.d[1]; A[j++] = k.d[2]; A[j++] = 0; A[j++] = k.seed; A[j++] = rev; A[j++] = dis; A[j++] = k.twist;
     }
     L.length = w; for (const s of this.sets.values()) { send(s.q, s.n); s.m.visible = s.n > 0; }
   }
@@ -189,7 +189,7 @@ export class Arcs {
   /** o: x y z centre, yaw pitch roll of its plane (flat = ground), from, to angles in degrees (0 ahead, + left), r outer, w width, mat, c, d, a, life, lift (helix, m), dome */
   add(o) { const k = { x: 0, y: 1, z: 0, from: -70, to: 70, r: 2, w: 1.1, mat: 'light', a: 1, c: [1, 1, 1], d: [.2, .2, .2], life: .3, lift: 0, dome: 0, t: 0, seed: R() * 9, ...o }; if (this.all.length >= this.cap) this.all.shift(); this.all.push(k); return k; }
   update(dt) {
-    const A = this.q.buf.array; let j = 0, n = 0; this.all = this.all.filter((k) => { k.t += dt; if (k.wait) { if (k.t < k.wait) return true; k.t -= k.wait; k.wait = 0; } return k.t < k.life; });
+    const A = this.q.buf.array; let j = 0, n = 0; ageEffects(this.all, dt, 'arc');
     for (const k of this.all) { if (k.wait) continue; const u = k.t / k.life, q = quat(k); if (k.at) { k.x = k.at.x; k.z = k.at.z; } const g = k.grow ? 1 + (k.grow - 1) * u : 1; A[j++] = k.x; A[j++] = k.y; A[j++] = k.z; A[j++] = k.seed; A[j++] = q.x; A[j++] = q.y; A[j++] = q.z; A[j++] = q.w; A[j++] = k.from * Math.PI / 180; A[j++] = k.to * Math.PI / 180; A[j++] = Math.max(.02, k.r - k.w) * g; A[j++] = k.r * g; A[j++] = k.lift; A[j++] = k.dome; A[j++] = ARC[k.mat] ?? 0; A[j++] = u; A[j++] = k.c[0]; A[j++] = k.c[1]; A[j++] = k.c[2]; A[j++] = k.a; A[j++] = k.d[0]; A[j++] = k.d[1]; A[j++] = k.d[2]; A[j++] = 0; n++; } send(this.q, n);
   }
   clear() { this.all.length = 0; }
@@ -251,7 +251,7 @@ export class Sigils {
   add(o) { const k = { x: 0, y: .05, z: 0, r: 2, yaw: 0, tilt: 0, roll: 0, n: 0, st: 1, pet: 0, rings: 1, spokes: 0, band: 'none', fill: 'none', em: -1, spin: .2, c: [1, 1, 1], d: [.2, .2, .2], a: 1, cov: 1, life: 1, in: .2, out: .3, how: 'grow', t: 0, seed: R() * 9, ...o }; if (crossed(k.n, k.st)) k.n++; if (this.all.length >= this.cap) this.all.shift(); this.all.push(k); return k; }
   remove(k, out = .25) { if (k && !k.gone) { k.gone = true; k.life = k.t + out; k.out = out; } }
   update(dt) {
-    const A = this.q.buf.array; let j = 0, n = 0; this.all = this.all.filter((k) => { k.t += dt; if (k.wait) { if (k.t < k.wait) return true; k.t -= k.wait; k.wait = 0; } return !(k.life && k.t >= k.life); });
+    const A = this.q.buf.array; let j = 0, n = 0; ageEffects(this.all, dt, 'sigil');
     for (const k of this.all) {
       if (k.wait) continue; const f = k.life ? k.t / k.life : 0, g = k.to !== undefined ? 1 + (k.to - 1) * (1 - (1 - f) ** 2) : 1, r = k.r * g, cy = Math.cos(k.yaw), sy = Math.sin(k.yaw), ct = Math.cos(k.tilt), sn = Math.sin(k.tilt), cr = Math.cos(k.roll), sr = Math.sin(k.roll); if (k.at) { k.x = k.at.x; k.z = k.at.z; } let a = k.a; if (k.life && k.life - k.t < k.out) a *= (k.life - k.t) / k.out; const t = k.in ? Math.min(1, k.t / k.in) : 1;
       A[j++] = k.x; A[j++] = k.y; A[j++] = k.z; A[j++] = k.seed; A[j++] = (cy * cr + sy * sn * sr) * r; A[j++] = sr * ct * r; A[j++] = (-sy * cr + cy * sn * sr) * r; A[j++] = 0; A[j++] = sy * ct * r; A[j++] = sn * r; A[j++] = cy * ct * r; A[j++] = 0; A[j++] = k.c[0]; A[j++] = k.c[1]; A[j++] = k.c[2]; A[j++] = a; A[j++] = k.d[0]; A[j++] = k.d[1]; A[j++] = k.d[2]; A[j++] = k.cov; A[j++] = k.n; A[j++] = k.st; A[j++] = k.pet; A[j++] = k.rings; A[j++] = k.spokes; A[j++] = BAND[k.band] ?? 0; A[j++] = FILL[k.fill] ?? 0; A[j++] = k.em; A[j++] = 1 - (1 - t) ** 2; A[j++] = { grow: 0, sweep: 1, close: 2, fade: 3 }[k.how] ?? 0; A[j++] = k.spin; A[j++] = 0; n++;
@@ -262,6 +262,38 @@ export class Sigils {
 
 // ------------------------------------------------------------------------------------------------ strands
 const SEG = 18;
+// A tail represents (max - 1) sixtieths of a second, never a number of
+// screen refreshes. Keep the leading point locked to the moving projectile.
+// Fill skipped samples on slow frames and reuse the retired triples.
+function sampleFlight(k, dt) {
+  const h = k.feed, s = k.src, y = s.y + (k.up || 0);
+  const age = (k.phase || 0) + dt * 60, steps = Math.floor(age + 1e-7);
+  k.phase = Math.max(0, age - steps);
+  if (s.gone) { h.length = Math.max(0, h.length - steps); return; }
+  if (!h.length) { h.push([s.x, y, s.z]); k.phase = 0; return; }
+  const p = h[0], x0 = p[0], y0 = p[1], z0 = p[2];
+  if (steps) {
+    const start = k.boundary ||= [x0, y0, z0];
+    for (let j = Math.min(steps, k.max); j >= 0; j--) {
+      const t = Math.min(1, (j + k.phase) / (60 * dt || 1));
+      if (j && k.max < 2) continue;
+      const v = j ? (h.length >= k.max ? h.pop() : [0, 0, 0]) : start;
+      if (j === steps) {
+        v[0] = start[0]; v[1] = start[1]; v[2] = start[2];
+      } else {
+        v[0] = s.x + (x0 - s.x) * t;
+        v[1] = y + (y0 - y) * t;
+        v[2] = s.z + (z0 - s.z) * t;
+      }
+      if (j) {
+        for (let i = h.length; i > 1; --i) h[i] = h[i - 1];
+        h[1] = v;
+      }
+    }
+  } else if (!k.boundary) k.boundary = [x0, y0, z0];
+  p[0] = s.x; p[1] = y; p[2] = s.z;
+}
+
 export class Strands {
   constructor(cap = 44) {
     this.cap = cap; this.all = []; const n = cap * SEG * 2, g = this.g = new THREE.BufferGeometry(), at = (k, s) => { const a = new THREE.BufferAttribute(new Float32Array(n * s), s); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, a); return a; }; this.P = at('position', 3); this.T = at('dir', 4); this.U = at('u4', 4); this.C = at('c', 4); this.D = at('d', 3);
@@ -309,10 +341,13 @@ export class Strands {
   add(o) { const k = { w: .12, mat: 'light', a: 1, c: [1, 1, 1], d: [.2, .2, .2], life: 1, draw: .15, out: .25, t: 0, seed: R() * 9, n: SEG, ...o }; if (this.all.length >= this.cap) this.all.shift(); this.all.push(k); return k; }
   remove(k, out = .25) { if (k && !k.gone) { k.gone = true; k.life = k.t + out; k.out = out; } }
   update(dt) {
-    const P = this.P.array, T = this.T.array, U = this.U.array, C = this.C.array, D = this.D.array; let w = 0; const L = this.all; for (let i = 0; i < L.length; i++) { const k = L[i]; k.t += dt; if (k.wait) { if (k.t < k.wait) { L[w++] = k; continue; } k.t -= k.wait; k.wait = 0; } if (k.feed) { const s = k.src; if (!s.gone) { k.feed.unshift([s.x, s.y + (k.up || 0), s.z]); if (k.feed.length > k.max) k.feed.pop(); } else { if (!k.gone) this.remove(k, k.out); k.feed.pop(); } } if ((k.life && k.t >= k.life) || (k.feed && !k.feed.length)) continue; L[w++] = k; } L.length = w; let q = 0;
+    const P = this.P.array, T = this.T.array, U = this.U.array, C = this.C.array, D = this.D.array; let w = 0; const L = this.all; for (let i = 0; i < L.length; i++) { const k = L[i]; k.t += dt; if (k.wait) { if (k.t < k.wait) { L[w++] = k; continue; } k.t -= k.wait; k.wait = 0; } if (k.feed) { if (k.src.gone && !k.gone) this.remove(k, k.out); sampleFlight(k, dt); } if ((k.life && k.t >= k.life) || (k.feed && !k.feed.length)) continue; L[w++] = k; } L.length = w; let q = 0;
     for (const k of L) {
       if (k.wait) continue; let a = k.a; if (k.life && k.life - k.t < k.out) a *= (k.life - k.t) / k.out; const dr = k.draw ? Math.min(1, k.t / k.draw) : 1, p0 = k.bye && k.life - k.t < k.out ? 1 - (k.life - k.t) / k.out : 0, pt = k.pts ||= Array.from({ length: SEG }, () => [0, 0, 0]); let len = 0; for (let i = 0; i < SEG; i++) { const v = k.at(p0 + (dr - p0) * i / (SEG - 1), k.t, k); pt[i][0] = v[0]; pt[i][1] = v[1]; pt[i][2] = v[2]; }
-      for (let i = 0; i < SEG; i++) { const p = pt[i], A = pt[Math.max(0, i - 1)], B = pt[Math.min(SEG - 1, i + 1)], u = i / (SEG - 1); if (i) len += Math.hypot(p[0] - A[0], p[1] - A[1], p[2] - A[2]); const wd = typeof k.w === 'function' ? k.w(u, k.t) : k.w * (k.taper ? 1 - u * k.taper : 1); for (let s = 0; s < 2; s++) { const o = (q * SEG + i) * 2 + s; P[o * 3] = p[0]; P[o * 3 + 1] = p[1]; P[o * 3 + 2] = p[2]; T[o * 4] = B[0] - A[0]; T[o * 4 + 1] = B[1] - A[1]; T[o * 4 + 2] = B[2] - A[2]; T[o * 4 + 3] = wd; U[o * 4] = k.flow ? (len - k.t * k.flow) / Math.max(.05, wd * 2) : len / Math.max(.05, (typeof k.w === 'number' ? k.w : wd) * 2); U[o * 4 + 1] = s * 2 - 1; U[o * 4 + 2] = YARN[k.mat] ?? 0; U[o * 4 + 3] = k.seed; C[o * 4] = k.c[0]; C[o * 4 + 1] = k.c[1]; C[o * 4 + 2] = k.c[2]; C[o * 4 + 3] = a * (k.soft ? Math.sin(u * Math.PI) : 1); D[o * 3] = k.d[0]; D[o * 3 + 1] = k.d[1]; D[o * 3 + 2] = k.d[2]; } } if (++q >= this.cap) break;
+      for (let i = 0; i < SEG; i++) { const p = pt[i], A = pt[Math.max(0, i - 1)], B = pt[Math.min(SEG - 1, i + 1)], u = i / (SEG - 1); if (i) len += Math.hypot(p[0] - A[0], p[1] - A[1], p[2] - A[2]); // Only the few large ornaments that request it thin near the hero.
+        // Sample once at each centreline point, before writing either edge.
+        const fade = k.cover ? k.cover(p[0], p[1], p[2]) : 1;
+        const wd = typeof k.w === 'function' ? k.w(u, k.t) : k.w * (k.taper ? 1 - u * k.taper : 1); for (let s = 0; s < 2; s++) { const o = (q * SEG + i) * 2 + s; P[o * 3] = p[0]; P[o * 3 + 1] = p[1]; P[o * 3 + 2] = p[2]; T[o * 4] = B[0] - A[0]; T[o * 4 + 1] = B[1] - A[1]; T[o * 4 + 2] = B[2] - A[2]; T[o * 4 + 3] = wd; U[o * 4] = k.flow ? (len - k.t * k.flow) / Math.max(.05, wd * 2) : len / Math.max(.05, (typeof k.w === 'number' ? k.w : wd) * 2); U[o * 4 + 1] = s * 2 - 1; U[o * 4 + 2] = YARN[k.mat] ?? 0; U[o * 4 + 3] = k.seed; C[o * 4] = k.c[0]; C[o * 4 + 1] = k.c[1]; C[o * 4 + 2] = k.c[2]; C[o * 4 + 3] = a * fade * (k.soft ? Math.sin(u * Math.PI) : 1); D[o * 3] = k.d[0]; D[o * 3 + 1] = k.d[1]; D[o * 3 + 2] = k.d[2]; } } if (++q >= this.cap) break;
     }
     const n = q * SEG * 2; sendRange(this.P, n * 3); sendRange(this.T, n * 4); sendRange(this.U, n * 4); sendRange(this.C, n * 4); sendRange(this.D, n * 3);
     this.g.setDrawRange(0, q * (SEG - 1) * 6); this.mesh.visible = q > 0;

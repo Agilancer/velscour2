@@ -1,4 +1,5 @@
 // The Necromancer's book. An archive: drawers, ledgers, toe tags, ribs and femurs, coffin lids, rubber stamps, red ink and grave damp. See kit.js for the words.
+import { impact } from './aftershock.js';
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { voiced } from './noise.js';
 const HALF = Math.PI / 2, CAM = Math.PI / 4;                                      // CAM: the yaw that faces whoever is looking
@@ -63,7 +64,7 @@ export default voiced({
   'Blood Nova': {
     pal: [red, bone], lead: .05, trail: false, snd: { cast: [['water', .8, .5], ['heart', 1, .8]], land: [['water', 1, .7], ['~tone', .6, 90, 38, .5, 'sine'], ['drip', .5, .8, .5], ['drip', .4, 1.1, .7]], hit: [['squelch', .5, 1]] },
     wind(s) { const c = s.c; s.form('gout', c.x, 3, c.z, .3, { mat: 'flesh', d: [.34, .012, .010], c: mul(red.c, .30), life: .36, in: .04, out: 0, tick: (k, u, dt, t) => { const g = ease(clamp(t / .24)), f = clamp((t - .25) / .10) ** 2, w = Math.sin(t * 30) * .05 * g; k.x = c.x; k.z = c.z; k.s = [(.35 + g * .75) * (1 + w) * (1 - f * .35), (.45 + g * .95) * (1 - w) * (1 + f * .5), (.35 + g * .75) * (1 + w) * (1 - f * .35)]; k.y = lerp(2.35 - g * .1, -.4, f); } }); s.during(.24, () => { for (let i = 0; i < 2; i++) { const a = rnd(0, TAU), d = rnd(1, 1.9); s.one(T.drop, c.x + Math.cos(a) * d, rnd(.1, .5), c.z + Math.sin(a) * d, { c: [.40, .014, .011], add: 0, lit: 1, vx: -Math.cos(a) * d * 3, vz: -Math.sin(a) * d * 3, vy: 9, g: 5, st: .12, s: rnd(.05, .10), life: .3 }); } }); },
-    land(s, x, z, r) {
+    land(s, x, z, r) { impact(s, x, z, r);
       const B = [.30, .010, .008]; for (const [w, q0, q1, h, life, dk] of [[0, .16, .96, 3.9, .66, 1], [.10, .10, .56, 2.7, .56, .72]]) s.form('coronet', x, 0, z, 1, { mat: 'flesh', d: mul(B, dk), c: mul(red.c, .22), yaw: rnd(0, 6), wait: w, life, in: 0, out: 0, tick: (k, u, dt, t) => { const e = 1 - (1 - clamp(t / life)) ** 2, R = r * lerp(q0, q1, e) * 2, H = h * Math.sin(Math.PI * clamp(u * .94 + .05)) ** .75; k.s = [R, Math.max(.02, H), R]; k.y = -.03; if (u > .35 && u < .9) for (let i = 0; i < 2; i++) { const a = rnd(0, TAU), d = R * .57; s.one(T.drop, x + Math.cos(a) * d, H * .40, z + Math.sin(a) * d, { c: [.42, .014, .011], add: 0, lit: 1, vx: Math.cos(a) * 2.4, vz: Math.sin(a) * 2.4, vy: rnd(1, 3), g: 12, land: 2, st: .10, s: rnd(.06, .13), life: 1 }); } } });
       s.sigil(x, z, r * 1.02, { rings: 0, fill: 'ripple', life: 2.0, in: .46, out: 1.1, c: mul(red.c, .22), d: [.17, .006, .005] }); s.gush(x, .3, z, 30, { flat: true, r: [.3, .8], v: [3, 8], vy: [2, 6], s: [.04, .13] }); s.light(x, 1.6, z, 20, r * 2, .35); s.quake(.25, x, z); s.wave(x, z, .5, .4); s.after(.60, () => s.ring(14, (a) => { const X = x + Math.cos(a) * r * .95, Z = z + Math.sin(a) * r * .95; s.gush(X, .15, Z, 5, { v: [.8, 3], up: 1.5, s: [.04, .12] }); s.pool(X, Z, rnd(.6, 1.1), .9); }, rnd(0, 6)));
     },

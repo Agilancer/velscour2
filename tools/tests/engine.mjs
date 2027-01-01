@@ -92,3 +92,48 @@ for (const mode of ['disabled', 'quota', 'slow']) {
   await assert.rejects(uploads.submit(1, () => { throw Error('interrupted'); }), /interrupted/);
 }
 console.log('ok');
+
+// Feed the same projectile in real seconds on a hot phone or a fast monitor.
+// The first sample is the launch; the rest cover the same fraction of a second.
+for (const hz of [15, 24, 30, 60, 90, 120, 144]) {
+  const ribbons = new Strands(), src = { x: 0, y: 1, z: 0 }, feed = [];
+  const strand = ribbons.add({ feed, src, max: 14, at: u => feed[Math.min(feed.length - 1, Math.round(13 * u))], life: 0, out: .25 });
+  ribbons.update(0);
+  for (let frame = 1; frame <= hz; frame++) {
+    src.x = 12 * frame / hz; ribbons.update(1 / hz);
+    assert.equal(feed[0][0], src.x);
+  }
+  assert.equal(feed.length, 14);
+  for (let i = 0; i < 14; i++) assert.ok(Math.abs(feed[i][0] - (12 - .2 * i)) < 1e-5, hz + ' Hz, sample ' + i);
+  const points = new Set(feed);
+  src.x += 1; ribbons.update(.5);
+  assert.ok(feed.every(p => points.has(p)), 'reuse the previous samples');
+  src.gone = true; ribbons.update(.1);
+  assert.equal(feed.length, 8);
+  assert.ok(strand.gone);
+  ribbons.update(.16);
+  assert.equal(ribbons.all.length, 0);
+}
+console.log('Flight, sample reuse and tail expiry agree at seven frame rates.');
+
+// Compaction keeps the original array and layer order. Waiting is a property
+// of arcs and sigils only. A mark can belong to a live field indefinitely.
+{
+  const { ageEffects } = await import('../../src/render/fx.js');
+  for (const kind of ['arc', 'mark', 'beam', 'sigil']) {
+    const delayed = kind === 'arc' || kind === 'sigil';
+    const first = { t: 0, life: .6, wait: .2 }, last = { t: 0, life: 1.5 };
+    const list = [{ t: .6, life: .7 }, first, { t: .25, life: .4 }, last];
+    ageEffects(list, .15, kind);
+    assert.deepEqual(list, [first, last]);
+    ageEffects(list, .5, kind);
+    assert.equal(first.wait, delayed ? 0 : .2);
+    assert.deepEqual(list, delayed ? [first, last] : [last]);
+    ageEffects(list, 1, kind);
+    assert.equal(list.length, 0);
+    const owned = [{ t: 0, life: 0 }, { t: 0, life: 0, gone: true }];
+    ageEffects(owned, 1, kind);
+    assert.equal(owned.length, kind === 'arc' ? 0 : kind === 'mark' ? 1 : 2);
+  }
+}
+console.log('Stable effect order, waits, unowned and expired entries passed.');

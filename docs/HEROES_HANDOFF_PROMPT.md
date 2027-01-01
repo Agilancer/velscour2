@@ -135,20 +135,22 @@ What helped, for whoever comes after: (1) `forearm.mjs` asks only about the arm;
 
 ## 3. Where everybody stands
 
+**1 January 2027: the Lancer is done.** What is written about him further down as open is history. Next: Dragoon, Rogue, Dragon Knight and Death Knight, whose motion all four judges of motion have passed; their bodies are under repair (`pelvis.py`, `snags.py`, a tool for hung strips) and go to the artist after that.
+
 **Finished** means: five critics at 8.0 or more and APPROVE with no "must" left, eight sides and above looked at, suite run, clay check done, blade check (`bites.mjs`) for whoever swings an axe, hammer or mace, pull request merged, shown to me.
 
 | Hero | Where | State | What is left |
 |---|---|---|---|
 | **Barbarian** | `main` | **finished** 31 December: my fifteen notes cured, `bites` 0, round 13: animator 8.0, technical lead 8.0, physiologist 8.1, weapon master 8.2, character artist 8.0, all APPROVE, no must | nothing, unless I write new notes; wishes of the critics in section 15 |
 | **Paladin** | `main` | motion approved by five and by me | his mace has **not** been held against the blade law: `bites.mjs` counts 23 (a mace has no edge: see section 8, "Maces"); one weapon hop; Lightwell hides his face .10 s; clay check |
-| **Lancer** | branch | built. Round 12: physiologist 8.4, weapon master 8.2 APPROVE, animator 7.4 REJECT | four musts of the animator, 3 `flesh` faults, slam: hip, a boot that hangs, clay, artist, technical lead |
+| **Lancer** | `main` | **finished** 1 January 2027: round 15 and 14 ([verdicts](critics/ual_overhaul/round15)): animator 8.2, physiologist 8.1, weapon master 8.2, technical lead 8.0, character artist 8.0, all APPROVE, no must | wishes only: calf rims, a split on the inner right shin, a flap on the far left thigh plate, bare eyes and mouth; `flesh.mjs` 1 (Valiant Leap, the shield in his left shin for one picture at 1.47), `flinch.mjs` 1 (hurt2: breast back 18 degrees), `landed.mjs` 1 (Lance Charge) |
 | **Dragoon** | branch | built. Round 12: physiologist 8.4, weapon master 8.4 APPROVE, animator 7.5 REJECT | four musts of the animator, `inside` 2, pray: collar bone, clay, artist, technical lead |
 | **Rogue** | branch | built, never judged | every sheet looked at, Razor Trance and channel better, wrists of the reversed dagger (28), clay, her own five critics |
 | **Death Knight** | branch | built, never judged | `bites`, human 1, whips 2, twins 1, wrists 1, clay, five critics |
 | **Dragon Knight** | branch | built, never judged | clash 11, human, landed 4, whips 3, arrives 2, flesh 1, ankles 1, weight 1, her right arm nearer to the clips, credits, clay, five critics |
 | Ninja, Monk, Boomerang Knight, Vampire, Ranger, Gunner, Bard, Slime Lord, Totem Master, Wizard, Necromancer, Arcane Sorcerer, Carrion Witch | plain base | **not begun**: they stand, walk and fight on the plain base (`src/anim/ual/base.js`) that everybody without a file of their own shares | everything, in this order, one pull request each |
 
-"Branch" is `claude/ual-heroes`. On `main` only Barbarian and Paladin are entered in `src/anim/own/all.js`; on the branch all seven are.
+"Branch" is `claude/ual-heroes`. On `main` only Barbarian, Paladin and Lancer are entered in `src/anim/own/all.js`; on the branch all seven are.
 
 **The suite, measured on 31 December on the branch** (what was red; everything not named was green):
 

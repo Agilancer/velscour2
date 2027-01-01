@@ -92,3 +92,18 @@ clash, arrives, hops, flesh: pass. wrists: **FAILED, 1** (roar, unchanged). bite
 ### What is right
 
 Envenom's cast at .42 now falls in the lunge, where the right blade sweeps past the front. swing2, swing3, Kidney Shot and great are as good as they were. Backstab is now one of her best deeds.
+
+## Fourth look
+
+**Score 8.9 of 10. APPROVE** by the gate of the round (8.0 and no [must]). No must is left. It is a tenth short of the 9 the owner wishes for her; what is missing is named below.
+
+Opened whole, all nine rows, front first: Shadowstrike (filmed 06:12), Ricochet Blade (06:10). Crops on top for Shadowstrike. All else stands as judged before and was not opened again.
+
+- Shadowstrike, my must: **cured.** The point leads now: 18, 14, 21, 26 and 21 degrees off its way from .408 to .442 by my trace (`bites` says 25; the 15 announced is a little kind). 13-14 m/s in the thrust, 121-124 out and 3 beside at the hit. The whip in the fist is gone: from .417 to .458 the blade turns about 34 degrees, it was 76. Rows 02, 03 and 07: point towards the foe at .38, arm long behind the blade at .48, the legs driving her forward. The film has no picture between .38 and .48, so the thrust itself is judged by the trace.
+- Ricochet Blade @ .36: **cured.** The hand is about 8 beside and 83 out, moving through the line to the foe.
+
+[should] 03, 07 | Shadowstrike @ .445: the blade is down from 13 m/s (.433) to 7 -> tell the hit at .435.
+
+**What keeps her from 9**, in this order: roar's left wrist at 117 degrees (11); the run's left blade standing out level (10); Hemorrhage slow and high (6); Mutilate's left dead at the hit (5); swing5's face off the foe; the long rests of Fangs, Death from Above and Shadowstep (12); the small touches of her own body (14). Shadowstep's short reach (13) is open too. The numbers are those of the second look.
+
+Tests: clash, arrives, hops, flesh, shiver pass. wrists: **FAILED, 1** (roar, unchanged). bites: **FAILED, 5**, the same five, which the film clears.

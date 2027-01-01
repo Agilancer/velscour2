@@ -1,6 +1,6 @@
 # Velscour 2 multiplayer service
 
-The game runs on [GitHub Pages](https://agilancer.github.io/velscour2/#online). This folder contains the [IONOS service](https://velscour.com/multiplayer/) and the local tests that exercise it.
+The game runs at [velscour.com/v2](https://velscour.com/v2/#online). This folder contains the [IONOS service](https://velscour.com/multiplayer/) and the local tests that exercise it.
 
 **Deploy only [index.php](index.php) and [index.html](index.html)** under the site’s `/public/multiplayer/` directory. The PHP file is the only executable entry point. The HTML file is the public landing page. Leave the site root and unrelated files alone. Merging this repository does not update IONOS.
 

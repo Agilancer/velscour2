@@ -6,7 +6,7 @@ The host’s game runs the world and owns seat 0. Guests take seats 1–7 when a
 
 ```mermaid
 flowchart TD
-  Pages[GitHub Pages game] --> Host[Host’s game and simulation]
+  Pages[velscour.com/v2 game] --> Host[Host’s game and simulation]
   Pages --> Guest[Guest browser]
   Host <-->|Account and room requests| API[IONOS PHP service]
   Guest <-->|Account and room requests| API
@@ -23,7 +23,7 @@ The relay and the account service share one PHP endpoint. A direct connection st
 | Entry point | Discovery and admission | Game traffic | Roster |
 | --- | --- | --- | --- |
 | Online Multiplayer | IONOS directory, code or invitation, verified account | HTTPS relay, with optional direct WebRTC upgrade | Online |
-| Local Network Multiplayer on GitHub Pages | PeerJS introduction by code, QR or optional shared-gateway discovery | Direct WebRTC. No IONOS gameplay relay. | Device |
+| Local Network Multiplayer from velscour.com/v2 | PeerJS introduction by code, QR or optional shared-gateway discovery | Direct WebRTC. No IONOS gameplay relay. | Device |
 | [Optional offline LAN helper](../LAN.md) | Desktop loopback host, local IP or mDNS on port 8787 | Local WebSocket through the desktop helper | Device for that origin |
 
 The public LAN page can need internet even when players share Wi-Fi. Automatic discovery depends on browser network visibility. A failed probe should leave code and QR joining available. The online menu deliberately uses room codes instead of private IPs.

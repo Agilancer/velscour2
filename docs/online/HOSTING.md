@@ -2,7 +2,7 @@
 
 [Operations of the multiplayer service](OPERATIONS.md) · [Accounts and saves](SAVES.md) · [Upload tool](../../tools/ship/v2.mjs) · [Server rules](../../tools/ship/v2.htaccess)
 
-GitHub Pages carries one gigabyte, and the game has reached it. So the code stays on GitHub and the game is played from the owner's IONOS webspace (358 GB, with SSH). **Live since 1 January 2027.** The first upload took twelve minutes. IONOS allows every line of `.htaccess`, and its SFTP replaces a file in one step. Played there by Auto at 390x844, 844x390 and 1280x720 with nothing missing. From one PC, once, with an empty cache: 12 to 15 seconds to the title and 10 to 12 into a land, against 11 and 4 on GitHub Pages. Until the switch below, the game people play is the one on GitHub Pages.
+GitHub Pages carries one gigabyte, and the game has reached it. So the code stays on GitHub and the game is played from the owner's IONOS webspace (358 GB, with SSH). **Live since 1 January 2027.** The first upload took twelve minutes. IONOS allows every line of `.htaccess`, and its SFTP replaces a file in one step. Played there by Auto at 390x844, 844x390 and 1280x720 with nothing missing. From one PC, once, with an empty cache: 12 to 15 seconds to the title and 10 to 12 into a land, against 11 and 4 on GitHub Pages. Every link has pointed here since that day.
 
 ## How it works
 
@@ -59,14 +59,13 @@ The SSH user can probably reach the whole webspace, the multiplayer database inc
 
 **Going back:** revert the commit on `main` and publish again. **Taking it down:** delete the folder `v2` in the file manager; nothing else depends on it.
 
-## The switch from GitHub Pages
+## What is left of the switch from GitHub Pages
 
-Heroes kept on a device belong to the address they were played at, and do not come along. Online heroes do; their players sign in once more. So, in this order:
+Nobody was playing yet, so the owner decided that heroes kept on a device at the old address need not come along (1 January 2027): **no notice and no time of transition are to be built.** Online heroes are on the account and work at both addresses. The links in the repository point here.
 
-1. Play it at velscour.com/v2 on an iPhone, an Android phone and a PC: a new hero, a land, sound, online play as host and as guest. Compare the time to the title with GitHub Pages over a phone's connection.
-2. Put a notice on the old address that shows how to take heroes along (**Characters & storage → Encrypted backup**). Not built yet.
-3. Change the links: [README](../../README.md), [ONLINE](../ONLINE.md), [OPERATIONS](OPERATIONS.md), [NETWORK](NETWORK.md), [the online landing page](../../tools/online/index.html), which is uploaded by hand.
-4. Leave the old address up for some weeks. It has to stop growing by then: it is full.
+1. The owner uploads [the online landing page](../../tools/online/index.html) to `/public/multiplayer/`: its link leads here, and it is not part of the automatic upload.
+2. Play it at velscour.com/v2 on a phone: a new hero, sound, online play as host and as guest.
+3. Then the owner turns GitHub Pages off (Settings → Pages → Unpublish). The repository stays as it is. From then on the limit of one gigabyte is gone, and `https://agilancer.github.io` can leave `tools/online/index.php`, `tools/lan/server.mjs` and their tests.
 
 The repository itself keeps growing (2.6 GB with its history on 31 December 2026). This does not cure that.
 

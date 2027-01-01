@@ -104,10 +104,10 @@ Not explained. Three rows more to split it: the scene, the bodies plain, and nob
 - `?frames`: renderer, quality, size, pictures a second, the 95th interval, median, worst, how many over 50 ms, script (average and worst), the card's lag under WebGPU, the rung.
 - `?bench` or `?bench=40`: after so many seconds of play the game is held still and each part of a picture is drawn twelve times and timed, then it plays on four seconds at a time with one thing taken away. Half a minute, then one screenshot. `q=` and `gpu=` choose what is measured.
 - **A phone may run the old game for ten minutes after a new one is published.** `sw.js` now asks anew for code every time, but the first load after that cure may still be old. A private tab always has the new one. Give every new build a mark the owner can see (a new row, a new line) and ask for it.
-- GitHub Pages needs two to three minutes after a merge: `gh api "repos/agilancer/velscour2/actions/runs?per_page=1"` says when.
+- The live game is [velscour.com/v2](https://velscour.com/v2/). A merge reaches it when the workflow **Publish to velscour.com/v2** has gone green: `gh run list --repo Agilancer/velscour2 --workflow v2-publish.yml --limit 1` says when ([`online/HOSTING.md`](online/HOSTING.md)).
 - A phone that has measured for half an hour is warm and slower. Low Power Mode (a yellow battery) halves Safari's rate to thirty. Ask.
 - Nothing in a cloud container says what a phone's card does. `cost.js` and `bench.js` there count passes, draws and script; every row of `?bench` costs the same in software.
-- The owner merges nothing themselves and tests on the live site: each round is a pull request, a merge they agree to, three minutes, a screenshot.
+- The owner merges nothing themselves and tests on the live site: each round is a pull request, a merge they agree to, a publish, a screenshot.
 
 ### The day's log
 

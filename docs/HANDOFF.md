@@ -38,7 +38,7 @@ For the Claude session that takes over, on another account and another machine. 
 
 ## 2. What this is, in numbers
 
-A grimdark isometric action RPG in full 3D that plays itself, in the browser, on phones both ways up and on PCs. Plain JavaScript modules and three.js r188 (vendored), **no build step**: what is in the repository is what runs. GitHub Pages is switched on for the repository; the address should be `https://agilancer.github.io/velscour2/` (nobody has been able to open it from a cloud machine: the network there refuses it).
+A grimdark isometric action RPG in full 3D that plays itself, in the browser, on phones both ways up and on PCs. Plain JavaScript modules and three.js r188 (vendored), **no build step**: what is in the repository is what runs. It is played at [velscour.com/v2](https://velscour.com/v2/), the owner's own server: [`online/HOSTING.md`](online/HOSTING.md).
 
 | | |
 |---|---|
@@ -80,7 +80,7 @@ A grimdark isometric action RPG in full 3D that plays itself, in the browser, on
 - A Claude cloud container: 4 cores, about 15 GB of memory, no graphics card, Node 22, Python 3.13, Chromium with Playwright **already installed** (`chromium.launch()` just works; never `playwright install`). It is thrown away when idle: **what is not pushed is gone**.
 - **No graphics card** means a picture takes 0.3 to 6 seconds. Script time per step can be measured; frames per second cannot. Never judge speed by how long a screenshot took.
 - At most three browsers at once, two if helpers are working. Pictures at `q=high` alone. Every browser script inside `timeout 170`. A run over a minute goes to the background.
-- **Network:** GitHub, npm, PyPI, `api.meshy.ai`, `assets.meshy.ai` and `www.meshy.ai` were reachable (the last three because the owner allowed them in the environment: a new environment needs them again); `agilancer.github.io`, `docs.meshy.ai`, most game wikis and Mixamo were not. The environment's owner can allow hosts. Worth asking for once, near the end of a piece of work: `agilancer.github.io` (to see the page served), and for research `maxroll.gg`, `www.poewiki.net`, `poedb.tw`, `www.gamedeveloper.com`, `arxiv.org`.
+- **Network:** GitHub, npm, PyPI, `api.meshy.ai`, `assets.meshy.ai` and `www.meshy.ai` were reachable (the last three because the owner allowed them in the environment: a new environment needs them again); `agilancer.github.io`, `docs.meshy.ai`, most game wikis and Mixamo were not. The environment's owner can allow hosts. Worth asking for once, near the end of a piece of work: `velscour.com` (to see the page served), and for research `maxroll.gg`, `www.poewiki.net`, `poedb.tw`, `www.gamedeveloper.com`, `arxiv.org`.
 - **GitHub:** only the REST side works (`gh api`); `gh pr` does not. The commands are in section 5.
 - Python: `/opt/bl/venv/bin/python` has bpy, scipy, numba, xatlas, scikit-image; the system's `python3` has Pillow and numpy. `. tools/meshy/env.sh` sets `$PY`, `$MESHY_RAW`, `$MESHY_REF` and must be in the **same command** that uses them.
 - Paths: the reference repositories are looked for in `/home/user/agilancer/<name>` (or `$VELSCOUR`, `$SISTERS`).
@@ -296,7 +296,7 @@ Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's
 
 ## 10. Where everything stands
 
-**1 January 2027, the game on velscour.com/v2 is live.** GitHub publishes it with the owner's login, which no session needs. What a merge does to players: "Merging can publish" in [`CLAUDE.md`](../CLAUDE.md). **Next:** a real phone and online play there, the loading time, then the switch from GitHub Pages: [`online/HOSTING.md`](online/HOSTING.md). GitHub Pages stays the address people are given until that switch.
+**1 January 2027, the game on velscour.com/v2 is live.** GitHub publishes it with the owner's login, which no session needs. What a merge does to players: "Merging can publish" in [`CLAUDE.md`](../CLAUDE.md). Every link points there. **Next:** a real phone and online play there, the loading time, and then the owner turns GitHub Pages off: [`online/HOSTING.md`](online/HOSTING.md). Nobody was playing yet, so heroes from the old address need not come along and no notice is to be built.
 
 **31 December, the pieces of the suits** (`claude/hopeful-ritchie-icyn59`). `tools/forge/hale.py` has gone over all 180 suits; its head says what it does. It marks a suit (`extras.hale`) and leaves a marked one alone: to do one again, start from the suit as it was before (`--from <rev>`, the commit before this one). A whole suit keeps the bones it had, only the pieces have new ones. Next: look at mixed outfits of all twenty, front and back, run `armoury.js`, hold a critics' round.
 
@@ -570,7 +570,7 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 **`map.html` by itself does not open** (31 December, on GitHub Pages too): it has no import map, and something it loads asks for `three`. The map inside the game is not touched by this.
 
-**velscour.com/v2 loads more slowly than GitHub Pages** (1 January 2027). From one PC, once, with an empty cache: 12 to 15 seconds to the title and 10 to 12 into a land, against 11 and 4 on GitHub Pages. One measurement each; the cause has not been looked for. Online play and a real phone have not been tried there. Heroes kept on a device do not move to the new address by themselves; the notice that says so on the old one is not built.
+**velscour.com/v2 loads more slowly than GitHub Pages** (1 January 2027). From one PC, once, with an empty cache: 12 to 15 seconds to the title and 10 to 12 into a land, against 11 and 4 on GitHub Pages. One measurement each; the cause has not been looked for. Online play and a real phone have not been tried there.
 
 **After the suits were gone over** (31 December). `paint.py` counts 34 suits above 26,000 triangles, 32 before (new: Whitewyrm, Rosewindow), because legs were added. `stowed.mjs` stops with an error and `inside.mjs` fails (147 times, 146 before): both did so with the old suits too. `webs.mjs` finds as much torn cloth as before on whole suits; it does not look at mixed ones. Small scraps were seen at the shins or ankles of a few suits (Necromancer, Death Knight, Wizard, Vampire).
 
@@ -821,7 +821,7 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 
 ## 14. What was on the table
 
-**1 January 2027, velscour.com/v2.** The owner entered the login, rehearsed and published, and asked for fully automatic publishing ("Show me how to do fully automatic") and that every other account knows of it. They turn it on themselves: the variable `V2_AUTO`, and no required reviewer.
+**1 January 2027, velscour.com/v2.** The owner entered the login, rehearsed and published, and asked for fully automatic publishing ("Show me how to do fully automatic") and that every other account knows of it. They turn it on themselves: the variable `V2_AUTO`, and no required reviewer. Then: "It's fine to start over, no one is playing it yet", and "Switch the links", with GitHub Pages left on for now.
 
 **31 December, velscour.com/v2.** The owner: "The main reason is because the game is getting too big to be hosted on Github. I own velscour.com and have access to the server hosted by ionos", then "Build it", with nothing going live without their login and approval. They have SSH and 358 GB there. Next: they enter the login and start a rehearsal.
 

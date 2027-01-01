@@ -183,10 +183,11 @@ function mounts(o, rig, hold, profile) {
       q.setFromAxisAngle(e1.set(1, 0, 0), Math.atan(k)).multiply(turn);
       p.set(x, y, -out).sub(at.copy(mid).applyQuaternion(q)); M.compose(p, q, m.scale);
     };
+    const hull = profile.sheath && hold.sheath, skin = (each) => { surface(m.userData.g, M, each); if (hull) surface(hull.userData.g, M, each); };          // what it sleeps in hangs in the same frame, and lies on him before the blade does
     const half = box.getSize(new V()).y * m.scale.y * .5; let best = [9, 0, 9];          // how far out, how far aslant, what that is worth
     // Its two faces, field by field, as it hangs straight; leaning, each field goes in or out by its height.
     const near = new Map(), far = new Map(); put(0, 0);
-    surface(m.userData.g, M, (u, v, d) => { const c = cell(u, v); if (c < 0) return; if (!(near.get(c) < d)) near.set(c, d); if (!(far.get(c) > d)) far.set(c, d); });
+    skin((u, v, d) => { const c = cell(u, v); if (c < 0) return; if (!(near.get(c) < d)) near.set(c, d); if (!(far.get(c) > d)) far.set(c, d); });
     // k: how far its upper end leans in towards him, for every metre up.
     for (let i = -6; i <= 6; i++) {
       const k = lean * i / 6; let need = -9;
@@ -202,8 +203,9 @@ function mounts(o, rig, hold, profile) {
     }
     if (best[0] > 8) best = [.13, 0];
     put(best[1], best[0]);
-    surface(m.userData.g, M, (u, v, d) => { const c = cell(u, v); if (c >= 0) ground[c] = Math.max(ground[c], d); });
+    skin((u, v, d) => { const c = cell(u, v); if (c >= 0) ground[c] = Math.max(ground[c], d); });
     if (bone === 'hips') p.add(toHips);
+    if (hull) { put(best[1], best[0]); if (bone === 'hips') M.setPosition(p.add(toHips)); if (s === 'R') { M.decompose(hull.position, hull.quaternion, hull.scale); hull.visible = true; } else { hull.updateMatrix(); hull.children.find((c) => c.name === 'other').matrix.copy(hull.matrix).invert().multiply(M); } }
     slots.push({ m, s, bone: o.byName[bone], mount: new THREE.Matrix4().compose(p, q, new V(1, 1, 1)), p: new V(), q: new THREE.Quaternion() });
   }
   return {
@@ -361,7 +363,8 @@ export function arm(o, rig, hold, kind, what) {
   if (hold.R && left === 'lute') { o.byName.chest.add(hold.R); hold.R.position.set(-.011, -.171, .215); hold.R.quaternion.setFromEuler(new THREE.Euler(-.217, -.155, -1.02)); hold.R.updateMatrix(); }
   if (hold.R && !/bow|lute/.test(left) && hold.R.userData.g.geo.boundingBox.min.y * hold.R.scale.y < -.6) { S.cane = left === 'both' ? 'post' /* a spear for two hands stands on the floor only where a deed says so (post) */ : true; S.mid = hold.R.userData.mid?.clone() || new V(); hold.R.userData.slid = 0; }
   if (hold.back) { o.points.back.add(hold.back); hold.back.position.set(-.04, -.02, -.05); hold.back.rotation.set(.12, Math.PI, -.42); }
-  if (hold.sheath) { const m = hold.sheath, P = (S.sheath = strapped(rig, D.peace.slung)); m.scale.set(P.wide[0], hold.R?.scale.y || 1, P.wide[1]); o.byName.chest.add(m); m.position.copy(P.p); m.quaternion.copy(P.q); }          // empty in the fight, and it stays where it is
+  if (hold.sheath && !D.peace.slung) { const m = hold.sheath, l = new THREE.Mesh(m.geometry, m.material); m.visible = false; l.castShadow = l.receiveShadow = true; l.customDepthMaterial = m.customDepthMaterial; l.layers.mask = m.layers.mask; l.matrixAutoUpdate = false; l.name = 'other'; m.add(l); o.byName.hips.add(m); }          // two of them on the belt: mounts() says where
+  else if (hold.sheath) { const m = hold.sheath, P = (S.sheath = strapped(rig, D.peace.slung)); m.scale.set(P.wide[0], hold.R?.scale.y || 1, P.wide[1]); o.byName.chest.add(m); m.position.copy(P.p); m.quaternion.copy(P.q); }          // empty in the fight, and it stays where it is
   if (hold.L && left === 'both') { o.byName.hips.add(hold.L); if (STICKS.test(hold.L.userData.g.name || '')) { const m = hold.L, k = m.scale.y * .56, b = (S.belt = new THREE.Mesh(m.geometry, m.material)); b.customDepthMaterial = m.customDepthMaterial; b.castShadow = m.castShadow; b.receiveShadow = m.receiveShadow; b.layers.mask = m.layers.mask; b.userData = m.userData; b.scale.setScalar(k); b.position.set(.0, .055, -.135); b.rotation.set(.12, 0, 1.74); o.byName.hips.add(b); m.add(new THREE.Object3D()); m.removeFromParent(); seat(o, rig, 'L', m); m.visible = false; } else { hold.L.position.set(...(D.charm || [.21, -.08, .08]).slice(0, 3)) /* charm: [x, y, z, turned, in degrees]: where on the belt it hangs, if the left hand needs that place for itself */; const b = hold.L.userData.g.geo.boundingBox; S.charm = { dip: D.charm && b.max.z - b.min.z > b.max.y - b.min.y ? .72 : 0 /* a skull with a long snout hangs by the back of its head, snout down */, turn: (D.charm?.[3] || 0) * Math.PI / 180, p: hold.L.position.clone(), r: Math.min(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z) * hold.L.scale.x / 2 }; hold.L.userData.charm = true; hold.L.add(loop(hold.L, b)); } }          // two sticks on a chain are thrust through the belt behind him, and in his hand only for a deed that swings them (a clip's `flail`)
   const fist = (s, y) => { const m = hold.R, w = haft(m.userData.g, y / m.scale.y); return hollow(o, rig, s, w.r * (m.scale.x + m.scale.z) / 2, false, s1.set(0, 0, 1)).add(o.points['hand' + s].position); };
   const low = hold.R && !hold.R.userData.up ? hold.R.userData.g.geo.boundingBox.min.y * hold.R.scale.y + .088 : -9, pole = left === 'both' && hold.R && up2 > up1 ? { y: up1, l: up2, a: 0, t: 0, due: 0, off: [0, 0, 0], c: 0 } : null, under = pole ? up2 : Math.min(up1 - .092, Math.max(up2, low));          // the second hand stays on the haft: a hand's half breadth from its end, and below the first
@@ -415,6 +418,7 @@ export function arm(o, rig, hold, kind, what) {
   return { hold, left, grip, /** The flask he drinks from (flask.js), once it is there. */ cup(mesh) { S.cup = flask(o, rig, mesh, { L: hollow(o, rig, 'L', .085, true), R: hollow(o, rig, 'R', .085, true) }); }, down(dt) { if (S.buckle > 0) buckled(rig.shield, dt, (S.buckle = Math.max(0, S.buckle - dt / .2))); if (swing) swing(dt, root.getWorldPosition(g1).y, 4); if (hold.back) hold.back.position.z = -.05 + .09 * (rig.fell || 0); },          // on the dead: a loose stick falls by itself, and what is on the back lies on it
     update(dt = .016) { S.back?.(); S.edge?.off(); this.go(dt); S.edge?.on(dt);
       if (D.peace?.mounts) {
+        if (hold.sheath && D.peace.mounts.sheath && rig.dressed !== dressed) { dressed = rig.dressed; packs = [mounts(o, rig, hold, D.peace.mounts)]; }          // empty or not, it hangs there from the first picture
         if (rig.away.R || rig.away.L) {
           // slung on his back in the middle of a fight (slings): then his shield is on his arm and not underneath
           const lone = !rig.easy && hold.L && !(rig.away.L > 0) && rig.layers.some((l) => l.c.slings) ? 1 : 0;

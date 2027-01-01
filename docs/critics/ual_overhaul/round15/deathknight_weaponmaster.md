@@ -332,3 +332,51 @@ None.
 4. [should] swing5 @ .52 to .55: from 19 to 3.6 m/s in .03 s. -> Brake over .10.
 5. [should] Death Strike @ .52 to 1.15: the hilt against the skull for .65 s, new. Measured by the test, not seen. -> Skull 4 cm further back, or hands 4 cm further out.
 6. [should] Open as before: leap's edge @ .63 to .83, Plague Strike coming down @ .20 to .28, Purgatory's short halt @ 1.25, and the smaller ones of the third look.
+
+# After the changes (second set, films of 15:37 to 15:43)
+
+**7.9 of 10. REJECT. The mark does not stand, because of one new must.** The blows themselves are better than when I passed him: on those alone he would have 8.3. But Dark Runeweapon now holds the slab out in one hand with a folded wrist.
+
+## What I opened
+
+- Whole, all nine rows, front first: b_swing5, b_swing2, b_Obliterate, b_GlacialAdvance, b_RuneStrike, b_DeathStrike, b_ChainsofIce, b_DarkRuneweapon, f_peacestand.
+- Enlarged on top, three rows each: swing5, swing2, Glacial Advance, Death Strike, Chains of Ice, Dark Runeweapon.
+- **Not opened:** every other sheet, among them b_great, b_slam, b_die and b_die2, which lie in the folder but were not on my list; walk and run; the bodies without paint, the bare hands. The game was not run. human, inside, hafts, landed, jerk, elbows and covered I did not run.
+
+## Tests
+
+| Test, skills=1 | Result |
+|---|---|
+| clash, arrives, hops, flesh, stowed | passed. clash for the first time: no hilt touches the skull any more |
+| bites | FAILED, 1: great, into the ground, not counted |
+| wrists | FAILED, 4 (it was 1): Dark Runeweapon 32, a fifth of the deed; Host of the Damned 27; swing1 and the first Frost Strike 31 |
+
+## Musts
+
+1. [must] rows 01, 03, 07 | Dark Runeweapon @ .43 to .58 and .78 to .88 (cast .50): the right hand alone holds the slab out before him, blade 15 to 20 degrees down, and the wrist is folded to 32 to 39 between forearm and haft; in between it is only 41 to 44. It is a slow hold, half a second long, with the whole weight hanging on that wrist, and the left hand idles at the hip. In my look before these changes this deed had no such fold. Nobody holds a two-handed slab out like that. -> Wrist at 50 or more from .35 to .95: right elbow 10 to 12 cm higher and further out, or the blade 15 degrees higher. Better still the left hand on the hilt until .90.
+
+## Shoulds
+
+2. [should] Host of the Damned @ .45 to .48: wrist 27, as before. Measured, not opened again. -> 45 or more.
+3. [should] swing1 and the first Frost Strike @ 1.02 to 1.05, on the way home: wrist 31 to 38, a little worse (it was 34 to 36). Measured only. -> 45.
+4. [should] row 09 | Glacial Advance: the blade crosses the foe's middle at .415 and the hit counts at .44, when it is 40 cm past him. Level at 1.20 m, still no sweep along the floor. -> Hit at .415, or the cut .025 s later; .80 to .90 m high.
+5. [should] rows 01, 03 | swing5 @ .34 to .41: the blade hangs almost still, flat 60 to 84 off, before it sets out; @ .52 to .56 it goes from 20 to 5 m/s in .03 s. -> Carry it through at 4 m/s or more; brake over .08.
+6. [should] Chains of Ice @ .22 to .27: wrist 36 to 38, one hand. -> 45.
+7. [should] The left fist is up to 6 cm off the grip on the way home: swing5 @ 1.35, Obliterate @ 1.46, Glacial Advance @ 1.21. -> Within 3.
+8. [should] Not changed, still open: leap's edge, Plague Strike coming down, Purgatory's short halt, the smaller ones of the third look.
+
+## [body]
+
+- Chains of Ice @ .45 to .70: the right fist lies about 60 cm behind him at 1.24 m, elbow bent. For the physiologist; not in my mark.
+
+## What is right
+
+- swing5 and Obliterate no longer go for the face: 1.30 and 1.37 m at the hit by the test (they were 1.60 and 1.44). Edge at most 6 off from .46 to .52 in swing5, at most 14 off from .41 to .59 in Obliterate. **Cured.**
+- swing2: one level cut at 1.31 m, edge 0 to 7 off from .39 to .58, a step into it, and it runs out over .10 s.
+- Death Strike: a slanting cut from above, straight through the foe, edge 1 to 4 off at the hit and at most 14 after it, both fists end before the belly on the right, back leg stretched behind it. Good weight.
+- Rune Strike: as good as before. Obliterate ends before him on the left and waits there, ready to strike again.
+- The slab lies slanting on his back with the hilt over the right shoulder, clear of cloak, arm and skull.
+
+## What opens the gate
+
+Dark Runeweapon's wrist alone.

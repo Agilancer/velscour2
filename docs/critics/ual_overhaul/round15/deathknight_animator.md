@@ -69,3 +69,31 @@ Works: the must is cured. Rune Strike now stands on both boots, and nothing else
 
 **What this rests on:** the seven new sheets opened whole, all nine views, and crops of Rune Strike, Runic Shield, die and die2; Dancing Rune Weapon, Blood Strike and swing5 as crops of the older films. Measured again: the ways of point, hands, hips and boots. Run again with skills: twins 0 pairs, arrives 0, hops 0, whips 0, landed 0; jerk still 1 of 68 (hurtR); bites names only the great stroke, which goes into the ground.
 **Not looked at:** the other 68 sheets (not filmed anew, the skull there still in its old place), moving film, clay and grip sheets, other suits. Not run again: human, wrists, flesh, inside, clash, covered.
+
+## After the changes
+
+### death_knight: 8.0 APPROVE
+
+The mark stands. Nothing that was changed is worse than before, three things are better, and there is no must.
+
+**Better:**
+- **Rune Strike** goes through the foe with the body again: hips 14 cm forward and down to 99 cm after the hit, point 136 cm high at .42 instead of 153. Point 1 of the second look is cured.
+- **Death Strike** is the best of the ten: a true lunge, hips from 105 down to 90 cm, the point falls from 246 to 53 cm and ends before him, fists at the belly.
+- **The skull** lies against the cloth in the stand and in the walk, snout down, clear of hands and slab. The tail is gone there.
+
+**Chains of Ice:** slab out to his right and low, clear of the leg; the left arm reaches straight at the foe. Good. **swing2** ends in a lunge with the blade low on his right. **Dark Runeweapon**, peace and walk: as approved.
+
+**No must. What is left, worst first:**
+
+1. [should] rows 3, 7 | **Rune Strike** @ .50 to .85: the lean is back at the very edge. The weight is over the front boot, 7 to 9 cm behind its toes (my reckoning, the slab left out), so he stands and this is not the old must; but he is held there a third of a second -> front boot 10 to 15 cm further forward, or hips back by 6 cm from .60 on.
+2. [should] STILL | rows 1, 3, 8 | the slab stands upright and waits: **Rune Strike** @ .70 to 1.00, **swing5** @ .62 to 1.28 (the point stays between 229 and 258 cm high for .65 s) -> both .2 s shorter, or swing5's blade 25 degrees further out to his left.
+3. [should] STILL | row 7 | **swing5** @ .33 to .42: the blade halts 66 to 75 cm high before it sets out into the blow -> one pull, the lowest point passed at speed.
+4. [should] STILL | rows 1, 3 | **Glacial Advance** @ .42 to .82: the point stays 110 to 143 cm high; nothing goes into the ice -> 0 to 20 cm by .60.
+5. [should] STILL | rows 1, 2 | **Obliterate** @ .62 to .82: the end is still held about .2 s, then the blade creeps up until 1.22 -> .15 s shorter on the way home.
+6. [should] rows 3, 7 | **the skull** still tilts with the hips when he stoops (Obliterate @ .67 to .85, swing2 @ .47 to .76): it stands off 30 to 45 degrees from plumb -> let it hang plumb, 10 to 15 degrees late.
+7. [should] rows 3, 7 | **Chains of Ice** @ .33 to .68: hips and boots do not move at all while he hauls -> 5 cm back and 8 degrees of trunk with the pull.
+
+The older shoulds above that were not touched stand as written.
+
+**What this rests on:** the ten new sheets opened whole, all nine views, front first; crops of all ten. The ways of point, hands, hips and boots measured again, without a browser; while I did so the working copy held unsaved changes in `src/anim/arms.js`, `rig.js` and `travel.js`, so single numbers may differ a little from the films. Run with skills: twins 0 pairs, arrives 0, hops 0, whips 0, landed 0, glide 0 of 58; jerk 1 of 68 (hurtR) and faces 1 frozen, both as before.
+**Not looked at:** every other sheet (b_die, b_die2, b_great and b_slam lie there new, but were not named to me), so what I wrote of the skull in the deaths is unjudged; moving film, clay and grip sheets, other suits. Not run: human, wrists, flesh, inside, clash, covered, bites.

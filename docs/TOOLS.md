@@ -2242,6 +2242,14 @@ slot.sh <command...>: at most $N heavy jobs at once on this machine, whoever sta
 
 ## Making: bodies, suits, things, paint (`tools/forge`)
 
+### `tools/forge/apron.py`
+
+```text
+A short apron that lies on the lap. Cut from one skin with trousers and belly it folds into the groin in every squat, whatever it shares between hips and thighs.
+    python tools/forge/apron.py <suit> [belt=1.035] [side=.135] [look=out.png] [--fix]
+Its front (sk7a, sk0a, sk1a) gets its hinge at the belt instead of a hand's breadth below, and the outer face of the panel hangs on it; the inner face goes over from hem to trousers. The other half: moves.apron in the hero's file (src/anim/rig.js, dangle): in front it may rise as far as the thigh under it.
+```
+
 ### `tools/forge/armourer.py`
 
 ```text
@@ -2284,44 +2292,6 @@ The sheet grows by a quarter at its foot for the new stuff, everything that was 
 ```text
 Things the armourer bolts on (armourer.py): shapes of our own, about a metre big, +Y out of the body, +Z to the front, foot at the origin.
 A shape is a function that returns one mesh (points, paint coordinates, triangles), or a list of them: then each part of the list takes its own look from the recipe, in the order written behind it.
-```
-
-### `tools/forge/bones.py`
-
-```text
-Gives every weapon and off-hand thing (assets/models/w_*.glb) a skeleton of its own, in the file, so that it opens in Blender as an armature with its mesh bound to it.
-
-  python tools/forge/bones.py                 binds all of them anew (a minute; asks the game itself where each is held: grips.mjs)
-  python tools/forge/bones.py w_a w_b         only these: after a weapon was made, bought or changed, and after a line of the table below was changed
-  python tools/forge/bones.py --check         writes nothing; fails if one has no skeleton, or another than this tool would give it
-  python tools/forge/bones.py --prove DIR     holds the models here against those in DIR (an older copy): places, normals, tangents, sheet and triangles must be the same number for number, the pictures byte for byte
-  python tools/forge/bones.py --look x.png w_a ...    a picture: each from the front and the side with its joints, every joint's share in its own colour, and once more with everything that moves swung out as far as it may go
-
-The joints:
-  grip          the root: the middle of the leading fist, its y along the haft or blade (a boomerang: along the arm that is held). Of what is not in a fist: where the strap, the bar, the ring or the palm has it.
-  tip, butt     the two ends, without weight; grip2 where a second hand holds the haft. Markers for whoever wants them.
-  all others    parts that really move: they are in MOVES, one line each. What is stiff hangs on `grip` with all its weight and can neither bend nor stretch.
-What is in MOVES and why: a part hangs free and is ten centimetres long or more in the hand. Shorter ones (a medal, the ring of a pistol, rags on a mace) are six pixels in the game and stay stiff, and so does what lies against a haft or is wound round it.
-The packed block (glb.py) is opened, and only the tables of joints and weights are put into it: nothing else is touched, so nothing else can change. The game reads the skeleton in src/core/glb.js and moves the parts in src/anim/sway.js; tests: tools/tests/bones.mjs, rigid.mjs.
-```
-
-### `tools/forge/bones.py`
-
-```text
-Gives every weapon and off-hand thing (assets/models/w_*.glb) a skeleton of its own, in the file, so that it opens in Blender as an armature with its mesh bound to it.
-
-  python tools/forge/bones.py                 binds all of them anew (a minute; asks the game itself where each is held: grips.mjs)
-  python tools/forge/bones.py w_a w_b         only these: after a weapon was made, bought or changed, and after a line of the table below was changed
-  python tools/forge/bones.py --check         writes nothing; fails if one has no skeleton, or another than this tool would give it
-  python tools/forge/bones.py --prove DIR     holds the models here against those in DIR (an older copy): places, normals, tangents, sheet and triangles must be the same number for number, the pictures byte for byte
-  python tools/forge/bones.py --look x.png w_a ...    a picture: each from the front and the side with its joints, every joint's share in its own colour, and once more with everything that moves swung out as far as it may go
-
-The joints:
-  grip          the root: the middle of the leading fist, its y along the haft or blade (a boomerang: along the arm that is held). Of what is not in a fist: where the strap, the bar, the ring or the palm has it.
-  tip, butt     the two ends, without weight; grip2 where a second hand holds the haft. Markers for whoever wants them.
-  all others    parts that really move: they are in MOVES, one line each. What is stiff hangs on `grip` with all its weight and can neither bend nor stretch.
-What is in MOVES and why: a part hangs free and is ten centimetres long or more in the hand. Shorter ones (a medal, the ring of a pistol, rags on a mace) are six pixels in the game and stay stiff, and so does what lies against a haft or is wound round it.
-The packed block (glb.py) is opened, and only the tables of joints and weights are put into it: nothing else is touched, so nothing else can change. The game reads the skeleton in src/core/glb.js and moves the parts in src/anim/sway.js; tests: tools/tests/bones.mjs, rigid.mjs.
 ```
 
 ### `tools/forge/bones.py`
@@ -2750,18 +2720,6 @@ thighs=1: the thighs of under.py are as thin as the narrowest of nine suits allo
 The triangles under.py made stay as they are, the bowl comes after them in cuts.under. May be run again: an old bowl is replaced. Needs nothing afterwards but tools/tests/skins.py and a look at die2 from straight above.
 ```
 
-### `tools/forge/pelvis.py`
-
-```text
-The seat of the body under the armour: python tools/forge/pelvis.py <class>... [--dry] [cloth=2c2018] | <class> thighs=1 cloth=2c2018 [--dry]
-
-under.py gives a hero a trunk that ends at the hip joints and two thighs that begin below them. Nothing joined the three: when a leg went up, or he lay dead with his legs apart, one saw the floor through his groin and the sky through his buttock (the artist, round 15, Lancer). Here a closed
-bowl is set between them: its rim a hand above the hip joints, under the belt, its bottom a hand below them; a finger narrower than the narrowest of the nine suits of the class, so it stands out of none. It hangs on the hips, and a little on the thigh towards each side.
-cloth=: everything of the body under the armour from the hips down is then painted from one calm patch of the hero's own sheet, the one nearest to that colour: taken piece by piece it was a barcode where the skirt is torn.
-thighs=1: the thighs of under.py are as thin as the narrowest of nine suits allows (8 cm), and where the breeches are torn there was air between seat and thigh. This lays full thighs into the leggings of his first suit alone, as wide as these let them be, 10 cm up into the seat, capped; once only. net=10x12: rings and points a ring, fewer for a suit near the 26,000 triangles a suit may have.
-The triangles under.py made stay as they are, the bowl comes after them in cuts.under. May be run again: an old bowl is replaced. Needs nothing afterwards but tools/tests/skins.py and a look at die2 from straight above.
-```
-
 ### `tools/forge/quiet.py`
 
 ```text
@@ -2836,6 +2794,14 @@ Paint, roughness and creases are carried over by place, so nothing is painted an
 Nothing is written when the far levels are not better than before.
 ```
 
+### `tools/forge/rogue_sheath.py`
+
+```text
+The Rogue's sheath, out of numbers like the Ninja's (ninja_arms.py does the building): dark leather, iron mouth and tip, a seam, two straps.
+    py tools/forge/rogue_sheath.py [out=...]       -> assets/models/w_rogue_sheath.glb
+One for all her daggers, in their own frame: grip at 0,0,0, blade along +Y. The mouth is at y = .098, under every guard; 6.4 cm wide inside, for the widest of them.
+```
+
 ### `tools/forge/scraps.py`
 
 ```text
@@ -2889,6 +2855,15 @@ Where a torn hem was modelled against a shin guard the two share points, and poi
 round 15, Lancer). Here every point of the leggings and boots below at= (in parts of the height of the hip joints) goes wholly with the leg or wholly with the cloth, whichever it mostly does; then the hero is laid through his falls, his leap and his blows by the game's own rig (falls.mjs),
 and what is still drawn out to more than pull= times its length and more than long= centimetres between leg and cloth is cut, near and far, in the whole and in its piece. Cloth that only swings with cloth is left alone.
 Also goes what then stands alone in the air: triangles of the leggings with less than lone= square centimetres of anything within 4 cm of them (never the plates of knee and calf; at 27 plates had holes and the tail had slits: look at rows=clay before and after), and, with wire=1, every long thin triangle of cloth with a free edge (the far level had some of 20 cm), and pieces of fewer than loose= triangles that hang on nothing and come 2.8 cm away from everything. Afterwards: scraps.py (what has lost its hold), tools/tests/skins.py, and a look at die.
+```
+
+### `tools/forge/spare.py`
+
+```text
+A few triangles fewer in the near level of a suit, where they are least missed: python tools/forge/spare.py <suit model> <most> [piece=legs] [--fix]
+
+For a suit that is a little over what paint.py allows (26,000) after pelvis.py has closed it. thin.py does this for bodies with plain levels; a suit has a whole and six pieces that share their points, and both must stay the same surface.
+What whole and piece have in common is thinned with its rim and every seam of the paint held fast, and put back into both. No point is moved or made, so skin, paint and shade stay. The far level, the full thighs and cuts.under are not touched.
 ```
 
 ### `tools/forge/stretch.py`

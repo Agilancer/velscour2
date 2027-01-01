@@ -116,6 +116,16 @@ Nobody is finished, nothing of it is merged. Marks of round 14 (verdicts: `docs/
 
 **Bodies of all five wait**: every suit is changed on `claude/suit-pieces` (another session). Not before it is on `main`: Lancer hips, skirt scraps, thumb; Dragoon left flank, belt skull, skirt strips; Rogue thumb, sheaths, apron; Death Knight skirt in die2, skull; Dragon Knight shield in her shoulder, thumbs, front cloth. Blender and Kiln for the clay were ordered and not used yet.
 
+### Critics' round 15, as it stands (1 January 2027; eight angles and one from above)
+
+Verdicts: `docs/critics/ual_overhaul/round15/`. Nobody is merged yet. All bodies are open: no suit may be touched until `claude/suit-pieces` is on `main`.
+
+- **Lancer**: animator 8.2, weapon master 8.2, physiologist 8.1 and technical lead 8.0 (round 14). Open: artist (body).
+- **Dragoon**: animator 8.0, physiologist 8.1, weapon master 8.1. Filmed anew, not looked at since. Open: technical lead, artist.
+- **Rogue**: animator 8.1, weapon master 8.9, technical lead 8.1 for the motion (7.6 whole: sheaths and thumbs). Physiologist 7.9 with one must, the left arm in the great stroke; cured and filmed since (upper arm 119 degrees at most), he has NOT seen it. Then the artist.
+- **Death Knight**: physiologist 7.8, two musts: Obliterate @ .483-.517 (left upper arm 47 degrees in one picture, right wrist 79); arm up over a level shoulder in stow @ .80, Glacial Advance @ 1.11, Purgatory @ 1.52. Weapon master was looking when this was written. Then animator, technical lead, artist.
+- **Dragon Knight** (a woman): the leap, the thrusts and the shield in the shoulder are new; filmed whole. No critic has seen round 15. Known and not cured: the upper arm turns 58 to 77 degrees in one picture in swing6, swing7, great, pray, Wyvern Spirit, Dragon Tempest, Sovereign Roar, Sunfall (a search over the keys did not help; look in `rig.js`, late roll); great, left groin 17 over @ .17; slam, shield 7 cm in the left thigh @ .13; Dragon Wings, both boots 7 cm up till .52.
+
 ## 3. Where everybody stands
 
 **Finished** means: five critics at 8.0 or more and APPROVE with no "must" left, eight sides and above looked at, suite run, clay check done, blade check (`bites.mjs`) for whoever swings an axe, hammer or mace, pull request merged, shown to me.

@@ -24,3 +24,22 @@ Sheets opened: all 73 (6 f_, 67 p_), eighteen rows each; the changed deeds also 
 
 1. What is held after the hit is too often the same picture: door left, arm out, lance level.
 2. A door as high as his eyes swallows the face whenever a wind-up lifts it by a hand's breadth.
+
+## Second look
+
+### lancer: 7.7 REJECT
+
+This replaces the 8.1 APPROVE above, which was given to an older Sunspear. Seen: the sheets of Knight Captain and swing4 of 18:44, guard and Sunspear of 19:00, all eighteen rows, large where in doubt; beside them swing5, throw, Sweeping Cleave, Radiant Thrust b, Sunlance Volley.
+
+- Knight Captain: **cured**. @ .48 and .81 the shaft lies across the face of the door, guard at its near rim (rows 1, 3, 7, 9, 13); what air is left is a few centimetres. It is his own picture, and it reads from the game's height.
+- swing4: **cured**. The point stays before him from .39 to .66, about 10 to 15 degrees to his left, where Sweeping Cleave runs on to some 50 (row 13). Two endings now.
+- guard: **still cured**. Door square, eyes over the rim, fist at the hip, elbow bent beside the ribs, wrist straight, both shoulders calm.
+- Sunspear: **broken again**. Its own stroke is gone. It is no longer swing5 (other step, deeper lunge), but it is throw with the lance left in the hand.
+
+1. [must] rows 2, 3, 7, 9, 13 | Sunspear @ .14 to .71: the wind-up, the lunge, the door and the arm are those of throw @ .12 to .52, picture for picture; what differs is the lance. From the game's height its hold is also that of Radiant Thrust b @ .41 to .68. -> A stroke of its own, led by a recording as the law wants: an overhand throw, fist beside the ear @ .23, released above the shoulder. If there is none, the legs and trunk of this one with the shoulder-high arm of the sheet of 18:28, which read at once.
+2. [must] rows 1, 7, 8 | Sunspear @ .33 to .71: the lance points at the floor. It leaves the hip 15 to 20 degrees down, and at the throw (.38) and after it the point is at the foe's knee or lower instead of at his breast, 1.15 m. From the front it stands before his own boot. -> From the hip: level or 3 to 5 degrees up. From over the shoulder: 10 to 15 degrees down, so that the line meets 1.15 m at 1.7 m.
+3. [should] row 13 | Knight Captain @ .38 to .48 and .70 to .81: three metres of lance come round by 85 to 100 degrees, seen from above, in a tenth of a second, out of a still trunk; quicker than any of his real blows. -> .16 s for each beat, started .06 s earlier, the trunk turning 6 to 8 degrees with it; the door gives 3 cm when it is struck.
+4. [should] rows 1, 7, 9 | guard @ .16 to .39: nearly one picture for a quarter of a second. -> Sink 1 to 2 cm and give 2 cm backwards through the hold.
+5. [should] rows 1, 17 | Sunspear @ .14 to .23: STILL the door before his face from straight ahead. -> 12 to 15 cm lower in the wind-up.
+
+Points 3 to 6 of the first look stand for the moves not touched since; its points 1 and 2 are done. With Sunspear mended he is over the line again: nothing else is a must. Angles, heights and centimetres are read off the pictures, no test was run. Whether throw is ever played beside Sunspear in the game I do not know; the rule against two deeds from the same seconds holds either way.

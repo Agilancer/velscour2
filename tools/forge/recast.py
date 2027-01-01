@@ -485,6 +485,9 @@ def backed(s, near):
     if (~up).any(): s.W[v[~up]] += chain(s, s.V[v[~up]]) * w[~up, None]
 
 
+HIPPED = {'totem_master_stormantler'}
+
+
 def sound(s, lists):
     """No point of a helmet or a breastplate follows a bone it cannot belong to: a collar a foot, a belt an arm. backed() sees the old points only; those that were moved (moved(), hem, waist) kept what they had, and the stride drew them out to spikes."""
     B = s.bn; S = s.s; N = len(s.V); at = s.at; k_ = lambda *q: [j for j, b in enumerate(B) if b in q or b[:-1] in q]; LEG = k_('thigh', 'shin', 'foot') + [j for j, b in enumerate(B) if b.startswith('sk') and b[2:3].isdigit() and b[3:] in ('b', 'c')]; ARM = k_('arm', 'fore', 'hand', 'fing', 'tip'); SK = [j for j, b in enumerate(B) if b.startswith('sk')]; n = 0
@@ -494,6 +497,7 @@ def sound(s, lists):
     u = pts('helm'); bad = LEG + SK + ARM + k_('hips', 'spine'); w = W[np.ix_(u, bad)].sum(1); W[np.ix_(u, bad)] = 0; up = P[u, 1] > at['neck'][1]; W[u, np.where(up, B.index('head'), B.index('chest'))] += w
     u = pts('chest'); y = P[u, 1]; w = W[np.ix_(u, LEG)].sum(1); W[np.ix_(u, LEG)] = 0; low = (y < at['hips'][1] - .10 * S) & (w > 1e-3); W[u[~low], np.where(y > (at['hips'][1] + at['chest'][1]) / 2, B.index('chest'), B.index('hips'))[~low]] += w[~low]
     if low.any(): W[u[low]] += chain(s, P[u[low]]) * w[low, None]
+    if s.name in HIPPED: v = u[y > at['hips'][1] - .10 * S]; W[v, B.index('hips')] += W[np.ix_(v, SK)].sum(1); W[np.ix_(v, SK)] = 0       # a rear hem above the hips that hung on the skirt's joints stood 8 cm behind everybody else's body
     m = (y < at['armL'][1] - .10 * S) | (P[u, 2] < at['armL'][2] - .13 * S); v = u[m]; W[v, B.index('chest')] += W[np.ix_(v, ARM)].sum(1); W[np.ix_(v, ARM)] = 0; v = u[y < at['neck'][1] - .03 * S]; W[v, B.index('chest')] += W[v, B.index('head')]; W[v, B.index('head')] = 0
     did = np.abs(W - O).sum(1) > .01; old = np.where(did[:N])[0]; s.W[old] = W[old]
     for v in np.where(did[N:])[0]: q = np.argsort(-W[N + v])[:4]; z = W[N + v][q]; s.new['JOINTS_0'][v] = q.astype(float); s.new['WEIGHTS_0'][v] = np.round(z / z.sum() * full[v]) if full[v] > 2 else z / z.sum() * full[v]

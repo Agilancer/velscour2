@@ -571,6 +571,7 @@ The skills' card with no point and with three to spend: pictures, and which of a
 
 ```text
 Films skills in the real game: every row a skill, every column a moment.
+Targets stand still and take hits. Add fixed=1 for the old untargetable pose.
   node tools/review/skills.js class=paladin [skills=0-8 | "Zeal,Smite" | signs] [t=.12,.3,.5,.8,1.3,2] [out=dir] [rows=6] [zoom=.62] [cell=300x250] [q=low] [dist=5: how far the foes stand] [turn=0,45,90,...: every skill once for each of these turns of the hero, degrees: the game's camera stands still, so this is how to see a skill with all its effects from every side]
 ```
 

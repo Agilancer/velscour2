@@ -98,3 +98,23 @@ lancer_gatewarden, dragoon_cliffporter, rogue_nightblade, dragon_knight_scalesmi
 4. Boot shafts that follow the foot (barbarian 5 and 6): weight them to the shin.
 5. Blocks behind the heel (slime_lord 1, rogue 4).
 6. Ruled cuts where one piece ends and no cloth overlaps it (vampire 3, barbarian 3, carrion_witch 7): give the edge teeth, or tuck it under.
+
+## Second look
+The pictures of these seven classes were taken anew after the repairs (1 January 2027, 14:41 to 14:43). Seen: all eight mixes of barbarian and totem_master whole, standing, walk and run; of the other five the legs of all eight mixes from front, back and side, in two steps of the walk and three of the run, and every suspect beside `gear_r15`. The upper bodies of those five were not looked at again. What stands above is the first look and stays as it was.
+
+| class | first look | second look | verdict | what I see |
+|---|---|---|---|---|
+| barbarian | 7.5 | 8 | APPROVE | must cured: in mixes 5 and 6 the shaft leans with the shin in every step, closed all round, no daylight |
+| totem_master | 7.5 | 8 | APPROVE | the free leaves of mix 2 are gone from walk and run; the wedge of mix 1 is **not** gone, see below |
+| vampire | 8 | 8 | APPROVE | new boots in mixes 2 and 3 close on the leg; the dark flap behind the calf in mix 3 is gone; nothing new |
+| bard | 8 | 8 | APPROVE | nothing new, no bare knee |
+| dragoon | 8 | 8 | APPROVE | nothing new, no bare knee |
+| wizard | 8 | 8 | APPROVE | mix 3: the long tail before the shin is shorter and better for it; nothing new |
+| gunner | 8 | 8 | APPROVE | nothing new; the known crumb of mix 7 does not count |
+
+All twenty stand at 8 or more from my side. No must is left that blocks.
+
+Open, and not blocking:
+1. [should] totem_master mix 1, standing, column 3: the grey wedge behind the belt, STILL, for the fourth time. Laid beside `gear_r15` the two crops are alike, although Moon Feather was changed at 14:35. So what was taken off was something else. In the two files I find no single part that stands out there, so I cannot name the piece; the chest, Storm Antler, is worn in this mix only and is the next to try. → Switch the pieces off one by one in this picture until the wedge goes, then delete what it was. Only seen at rest, in walk and run it does not show: that is why it does not hold him back, as I said in the first look.
+2. [should] totem_master mix 2, standing, column 5: one small brown leaf hangs free beside the left hip, a rest of the cutting; column 4: a white thorn sticks out level from the leaf at the right hip (walk 2 and 3, column 8 too). → Delete both.
+3. [should] dragoon mix 0, walk 3, column 7: a small red tassel hangs free before the shin. Old, it was there in round 7. → Delete it.

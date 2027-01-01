@@ -72,3 +72,30 @@ None that I would hold against a piece. Weapons, shields and the walk and run th
 ## What these pictures cannot show
 
 Three moments of each gait, each a still. So I did not judge: how far cloth lags and whether it settles, flutter or trembling from picture to picture, pops where the cycle closes, sliding feet, the speed of a swing. Nor was anything but walk and run there: blows, deaths, sitting and turning with mixed armour are unseen. The wide fans, coffins, shields and packs hide part of the backs of ninja, vampire mix 2, lancer and dragon_knight.
+
+## Second look
+
+Same round, new pictures of 1 January 2027, 14:43. Seen again: all eight mixes of these seven classes, walk and run; the front leg at the heel strike side by side; every earlier fault of theirs enlarged at its old place. The marks here replace those in the table above for these seven.
+
+| Class | Mark | Verdict | What is different |
+|---|---|---|---|
+| vampire | 8.5 | APPROVE | Both musts cured. Mix 7 (Sacred Heart) and mix 0 (First Communion): the shaft is closed round the calf in walk and run, from both sides, on the leading and on the trailing leg. |
+| barbarian | 8.5 | APPROVE | The boots that look new, in mixes 5 and 6, sit close and bend at the ankle; nothing stands off. |
+| totem_master | 8 | APPROVE | Mix 2: the teal feather in the air behind the hip is gone. |
+| bard | 8 | APPROVE | Mix 2: the front strips are shorter and no longer point ahead of the shin. |
+| dragoon | 8 | APPROVE | Mix 3: the red shards behind the front shin no longer stick out. |
+| wizard | 8 | APPROVE | Mix 3: the front strips end at the knee and stay by the leg. |
+| gunner | 8 | APPROVE | Mix 7: the spike behind the calf is gone. |
+
+**Musts:** none. I found nothing that the changes broke.
+
+**Cause of the boots:** I had taken the open shaft for wrong weights. That was a guess from pictures, and the builder found the boot open by its shape. The fix I named under the musts is void; what had to be seen is there now.
+
+**Wishes still open in these classes** (none blocks):
+- bard mix 7, legs (Scorebearer): the pale music strip still swings ahead of the shin as one stiff slat, `bard_67.jpg` row 1 columns 3 and 4. The most visible one left.
+- dragoon mix 2: the long front tabard still points ahead like a blade, `dragoon_23.jpg` row 1 column 2.
+- wizard mix 7: the edge of the front panel still kinks in a sharp zigzag, `wizard_67.jpg` row 4 column 4.
+- totem_master mix 5: pale flecks still seem loose beside the skirt from behind, `totem_master_45.jpg` row 4 column 5.
+- gunner mix 3: the red tiers still part into thin bands behind the thigh, `gunner_23.jpg` row 4 column 3.
+
+What stills cannot show is the same as above.

@@ -40,3 +40,33 @@ Physiologist, round 15, first look. Opened whole: all 73 sheets (67 `p_`, 6 `f_`
 **What the pictures do not show:** must 1 wholly, the jumps of 3 and the speeds of 7 and 8 (one picture in four to fourteen is on a sheet), the boots of 5. Not filmed: hurt3, hurtB, steps to the side.
 
 **Why 7.8:** five musts have become two, the poses are right nearly everywhere, and both musts that are left are small places: one elbow for .05 s, one wrist for .05 s. With these two cured and nothing new I see 8.3 and APPROVE. What is then between her and 9 is speed: she reaches good poses faster than flesh can.
+
+## Second look
+
+### Rogue: 7.9 REJECT
+
+Opened whole, all nine rows, front first: great, Cloak of Shadows and stow, newly filmed. Filmed closer for myself (not in the project): great .95 to 1.13 from nine sides and 1.0 to 1.1 with both shoulders and hands large, Cloak of Shadows .04 to .28, stow .10 to .34. Measured anew, sixty pictures a second; must 1 with three throws of chance, the same each time. The other 70 sheets I did not open again.
+
+**Tests:** `human` skills=1: 0 of 76. `elbows`: 0 (1 before). `wrists` skills=1: FAILED, 10 (11 before, Cloak of Shadows is off the list). `ankles`: FAILED, 1, Fangs of the Earth trembles as before. `landed` skills=1: FAILED, 2, great and Night of Knives as before.
+
+| Must of the first look | State | Measured now |
+|---|---|---|
+| 1 great, left arm at the landing | **half** | The elbow is no longer straight at 1.00 (34, before 8) and the turn outwards at the hit is less: 111 @ 1.033 and 85 @ 1.05 (152 and 99). But it is bent to the wrong side, and now for longer. See the must |
+| 2 Cloak of Shadows, right wrist | **cured** | Haft 42 to 77 in the first .2 s, hand 6 degrees a picture at most there. The 42 is her stand; I accept it. Row 07 shows blade and forearm as two lines again. Rest: 38 to 41 @ .25 to .35, 2 under the limit, no fault to the eye |
+
+**A word on my own number.** The 102, 85 and 66 degrees a picture of the first look were the turn of the bone as the game keeps it (136, 83 and 66 now), not that of a real upper arm. Told by where the forearm lies, which is what a shoulder feels, the arm turns 16 a picture at most, and did 14 before. So the speed of the turn was never the injury; where the arm stands is. The same holds for Mutilate in should 3: its 85 is the bone, a real arm turns 15 there, so that line falls away. Slam's turn is real, 65 in one picture @ .833.
+
+**About the count I was given** (elbow 44 to 48, 22 a picture at most, .90 to 1.13): that is not the left arm. The left elbow goes 21, 48, 34, 45, 31 and is at 17 from 1.10 on. 44 to 48 is what the right elbow does in that time. Please look whether the two were exchanged.
+
+**Must**
+
+1. [must] 01, 05 | great stroke @ .95 to 1.05, hit 1.045: the left upper arm stands beside the ear, raised 149 to 169, and the bent forearm (34 to 48) lies outwards, away from the head, with the point of the elbow towards the face. To be seen from the front and the back @ .96 to .98: upper arm upright, forearm flat out to the side. With the arm up there the forearm can go behind the head or over it, never outwards. Eight pictures on end, .933 to 1.05; before the change it was one, because the elbow was straighter; no other deed of hers has it. At 1.033 that is 111 turned outwards, where 70 to 90 is the end. `human` is silent because it does not judge the turn above 150 and forgives three pictures. Torn: capsule and cuff, pressed under the roof of the shoulder. Besides, at 1.033 and 1.05 the forearm leaves the sleeve on the side of the elbow's point (172 and 98 degrees off the hinge); the cloth hides it. And the arm jumps from 149 to 169 in one picture @ 1.017. -> Keep the bend, turn its side: from .90 to 1.05 the point of the elbow forwards and outwards, the forearm above the head or behind it, then falling over the top, the fist last. Upper arm 125 at most, 25 to 35 outwards from the middle, no more than 50 turned outwards at the hit, elbow 35 to 45 till 1.12. If that is hard: take the 36 degrees of added bend out again and hold the upper arm at 110 to 125, so that forearm and upper arm are nearly one line going up and out.
+
+**Stow, judged as new: sound.** Both elbows go out and back, the fists pass the hips and come to the small of the back. Left upper arm 43 behind the breast @ .30 (45 is the end at that height), right 23; turned inwards 54 and 71, as a hand behind the back needs; elbows 64 to 78; no turn over 17 a picture, no hand over 10 while it holds a dagger. Shoulders level and in their sockets from the front, the back and above; armpits closed. Two small things:
+
+- [should] 06, 07 | stow @ .15 to .20: the right dagger turns over in a closed fist, half round in .18 s, and lies in the line of the forearm @ .167. The wrist stands still, so nothing is hurt, but a fist cannot do it. -> Thumb and two fingers open from .10 to .24.
+- [should] 01, 03 | stow @ .30: the left arm is 2 degrees from its end with the blade not drawn back. -> Left shoulder 2 cm back, or the breast 8 degrees to the left.
+
+**Shoulds of the first look:** 3 stands without Mutilate's 85; 4 to 13 were not worked on as far as I was told, and where I measured again (speeds of arms, neck in the great stroke 56 back, wrists, landings) the numbers are the same.
+
+**Why 7.9:** one must is gone, stow is good, the wrist of the cloak is right. The other must was treated in the right place but bent the wrong way. With that arm turned round and nothing new: 8.3 and APPROVE, as I said before.

@@ -321,7 +321,7 @@ def torn(q, F):
 
 
 # Helmets that were a mask before a bald skull: the sister whose helmet lends the back; None: a plain round one
-BALD = {'carrion_witch_plaguebell': None, 'vampire_nightveil': 'vampire_roseduke', 'barbarian_prizefighter': 'barbarian_glacierheart', 'barbarian_brokenchains': 'barbarian_icebreaker'}
+BALD = {'dragoon_whitecrane': 'dragoon_skyshrine', 'carrion_witch_plaguebell': None, 'vampire_nightveil': 'vampire_roseduke', 'barbarian_prizefighter': 'barbarian_glacierheart', 'barbarian_brokenchains': 'barbarian_icebreaker'}
 # Skirts and capes with a blurred sheet sewn in behind
 DULL = {'carrion_witch_plaguebell', 'carrion_witch_silkwidow', 'totem_master_stormantler', 'death_knight_nightvigil', 'bard_stringwing', 'rogue_hundredknives', 'totem_master_spiritwing'}
 # Gowns and capes that were sawn through at the belt

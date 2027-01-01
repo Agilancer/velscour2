@@ -122,6 +122,7 @@ def over(own, suits, key, new_key, lists):
     def see(P): d = P - O; return (np.arctan2(d[:, 0], d[:, 2]) / 2 / np.pi * m) % m, (P[:, 1] - lo) / dy, np.hypot(d[:, 0], d[:, 2])
     R = np.zeros((n, m))
     for s in suits[1:]:
+        if 'cape' in s.X or s.name == 'vampire_emptymirror': continue
         k = s.part == 'chest'; x, y, r = see(s.on[k]); ok = (y > -.5) & (y < n - .5) & (r < .30 * S) & ~s.high[k]; c = np.round(y[ok]).astype(int) * m + np.round(x[ok]).astype(int) % m; o = np.argsort(c); u, st = np.unique(c[o], return_index=True); M = np.zeros(n * m)
         for j, q in zip(u, np.split(r[ok][o], st[1:])): M[j] = np.percentile(q, 85) if len(q) > 3 else 0
         R = np.maximum(R, M.reshape(n, m))
@@ -137,7 +138,8 @@ def over(own, suits, key, new_key, lists):
         D = np.clip(D, 0, .10 * S)
         for _ in range(3): D = np.maximum(D, (np.roll(D, 1, 1) + np.roll(D, -1, 1) + np.vstack([D[:1], D[:-1]]) + np.vstack([D[1:], D[-1:]])) / 4)
         push = D[i0, np.round(x).astype(int) % m] * back * np.clip((at['neck'][1] + .02 * S - P[:, 1]) / (.05 * S), 0, 1); d = P - O; d[:, 1] = 0; d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-9; Q = P + d * push[:, None]; to = dict()
-        for a, q in zip(v, Q):
+        for a, q, z in zip(v, Q, push):
+            if z < .002 and a not in made: to[a] = a; continue                                 # what stays where it is needs no second point
             if a not in made:
                 made[a] = len(own.V) + len(own.new['POSITION'])
                 for kk in own.new: own.new[kk].append(np.asarray(q if kk == 'POSITION' else own.A[kk][a], float).ravel())
@@ -156,6 +158,8 @@ def build(cls, dry=False):
     for T in tubes(own): R, fat, out = width(own, suits, T); lay(own, T, R, new); say.append(f"{T['name']} {fat:.2f} ({out:.0%} out)")
     new = np.array(new, int); lists = {key: (own.tri(X[w]), {**{k: own.tri(r) for k, r in X[key].items()}, 'under': new}) for key, w in (('cuts', 'whole'), ('cutsLow', 'wholeLow')) if key in X}
     if 'hair' in X['cuts']: say.append(f"hair over a foreign chest {over(own, suits, 'hair', 'hairOver', lists)} points")
+    if 'hair' in X['cuts'] and any('cape' in s.X for s in suits):                               # under a cape his hair ends at the collar
+        for ck in lists: F = lists[ck][1]['hair']; lists[ck][1]['hairShort'] = F[own.V[F][:, :, 1].mean(1) > own.at['neck'][1] - .005 * own.s]
     if cls in MANTLE: say.append(f"mantle {over(own, suits, 'shoulders', 'mantle', lists)} points")
     if len(own.V) + len(own.new['POSITION']) > 65535: raise ValueError('too many points')
     if not dry: hale.save(own, lists, os.path.join(OUT, names[0] + '.glb'))

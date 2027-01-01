@@ -5,7 +5,7 @@ import * as THREE from 'three'; import { twistOn, twisted, skeleton } from './tw
 
 export const WORN = ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots'];
 /** Long hair of a hero's own is a part of its own (tools/forge/zones.py): it is there when his own head is bare, and gone under any helmet. Without it his coat has a back of its own. */
-const mane = (model, slots) => { const X = model.extras.cuts; return !X?.hair || slots.includes('hair') || slots.includes('back') ? slots : slots.includes('helm') ? [...slots, slots.includes('chest') || !X.hairOver ? 'hair' : 'hairOver'] : slots.includes('chest') ? [...slots, 'back'] : slots; };
+const mane = (model, slots) => { const X = model.extras.cuts; return !X?.hair || slots.includes('hair') || slots.includes('hairShort') || slots.includes('back') ? slots : slots.includes('helm') ? [...slots, slots.includes('chest') || !X.hairOver ? 'hair' : 'hairOver'] : slots.includes('chest') ? [...slots, 'back'] : slots; };
 /** His own mantle over somebody else's breastplate (tools/forge/under.py, over): the shape that lies further out. */
 const mantle = (model, slots) => (model.extras.cuts?.mantle && slots.includes('shoulders') && !slots.includes('chest') ? slots.map((s) => (s === 'shoulders' ? 'mantle' : s)) : slots);
 
@@ -36,6 +36,7 @@ export class Outfit {
   apply() {
     const use = new Map(); for (const s of WORN) { const m = this.worn[s] || this.own; if (!use.has(m)) use.set(m, []); use.get(m).push(s); }
     if (this.own.extras.cuts?.under) { if (!use.has(this.own)) use.set(this.own, []); use.get(this.own).push('under'); }          // pieces of two suits do not always meet: his own body is under whatever he puts on (tools/forge/under.py), his own first suit included, for that is hollow at the hips where a leg goes up high
+    if (this.own.extras.cuts?.hairShort && (this.worn.helm || this.own) === this.own && this.worn.chest?.extras.cape) use.get(this.own).push('hairShort');          // under a cape his hair ends at the collar
     for (const [m, k] of this.meshes) if (!use.has(m)) { if (m === this.own) k.visible = false; else { k.removeFromParent(); k.skeleton.dispose(); this.meshes.delete(m); } }
     for (const [m, slots] of use) {
       let k = this.meshes.get(m); const g = this.o.twist ? twisted(m, subset(m, slots, this.low)) : subset(m, slots, this.low); if (k) { k.geometry = g; k.visible = true; continue; }

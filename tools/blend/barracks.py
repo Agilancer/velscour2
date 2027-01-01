@@ -52,12 +52,14 @@ def gore(T, p, k=1., runs=3, L=.30, n=(0, 0, 1), down=(0, -1, 0), spat=7, wet=.4
 def bow_(cx, cy, rx, ry, a0, a1, n=5): a = np.radians(np.linspace(a0, a1, n + 1)); return [(cx + rx * math.cos(t), cy + ry * math.sin(t)) for t in a]
 # army stencil: round letters cut out of a tin, so that each has its bridges. Every stroke is a line of points in a box one wide and one high
 SEG = {'0': [bow_(.5, .5, .48, .5, 104, 256, 7), bow_(.5, .5, .48, .5, -76, 76, 7)], '1': [[(.20, .76), (.52, .98)], [(.56, .90), (.56, .10)], [(.28, .02), (.84, .02)]], '2': [bow_(.48, .72, .44, .28, 168, -28, 6) + [(.52, .34)], [(.40, .22), (.10, .03)], [(.24, .02), (.96, .02)]], '3': [bow_(.45, .75, .44, .25, 150, -62, 6), bow_(.45, .27, .49, .27, 62, -150, 7)], '4': [[(.62, .98), (.06, .34)], [(.10, .27), (.58, .27)], [(.72, .98), (.72, .38)], [(.72, .18), (.72, .02)], [(.86, .27), (.98, .27)]], '5': [[(.20, .98), (.92, .98)], [(.16, .90), (.12, .58)], bow_(.44, .32, .50, .30, 112, -142, 7)], '6': [bow_(.86, .34, .80, .64, 96, 172, 4), bow_(.50, .29, .44, .29, 168, 280, 5), bow_(.50, .29, .44, .29, -58, 140, 6)], '7': [[(.06, .98), (.96, .98)], [(.90, .86), (.58, .44), (.42, .02)]],
-    '8': [bow_(.5, .75, .38, .24, 106, 254, 5), bow_(.5, .75, .38, .24, -74, 74, 5), bow_(.5, .26, .47, .26, 106, 254, 5), bow_(.5, .26, .47, .26, -74, 74, 5)], '9': [bow_(.14, .66, .80, .64, -84, -8, 4), bow_(.50, .71, .44, .29, -12, 100, 5), bow_(.50, .71, .44, .29, 122, 320, 6)], '-': [[(.15, .5), (.85, .5)]]}
+    '8': [bow_(.5, .75, .38, .24, 106, 254, 5), bow_(.5, .75, .38, .24, -74, 74, 5), bow_(.5, .26, .47, .26, 106, 254, 5), bow_(.5, .26, .47, .26, -74, 74, 5)], '9': [bow_(.14, .66, .80, .64, -84, -8, 4), bow_(.50, .71, .44, .29, -12, 100, 5), bow_(.50, .71, .44, .29, 122, 320, 6)], '-': [[(.15, .5), (.85, .5)]],
+    'X': [[(.04, .98), (.96, .02)], [(.96, .98), (.04, .02)]], 'V': [[(.02, .98), (.50, .02)], [(.98, .98), (.50, .02)]], 'I': [[(.18, .98), (.18, .02)]]}
+ROMAN = {'17': 'XVII', '3': 'III'}          # this garrison cuts its number with a knife; nobody in this world writes the other kind
 def number(T, s, at, h=.6, col=INK, r=None, x=(1, 0, 0), y=(0, 1, 0), k=.93, sewn=None):
     """A stencil and a brush. at: the middle; x, y: which way the writing runs, which way is up. Paint is thin where the brush began and runs where it stopped. sewn: in stitches this long, across the line."""
-    x, y = unit(x), unit(y); w = h * .56; gap = h * .30; r = r or h * .072; L = len(s) * w + (len(s) - 1) * gap; g = np.random.default_rng(len(T.spots) + 5)
+    s = ROMAN.get(s, s); x, y = unit(x), unit(y); w = h * .56; gap = h * (.30 if s.isdigit() else .17); r = r or h * .072; wide = [w * (.36 if c == 'I' else 1) for c in s]; at_x = np.r_[0, np.cumsum(np.array(wide) + gap)]; L = at_x[-1] - gap; g = np.random.default_rng(len(T.spots) + 5)
     for i, ch in enumerate(s):
-        o = np.array(at, float) + x * (i * (w + gap) - L / 2) - y * h / 2; p = lambda q: o + x * q[0] * w + y * q[1] * h
+        o = np.array(at, float) + x * (at_x[i] - L / 2) - y * h / 2; p = lambda q: o + x * q[0] * w + y * q[1] * h
         for S in SEG.get(ch, ()):
             if sewn:
                 for a, b in zip(S[:-1], S[1:]):

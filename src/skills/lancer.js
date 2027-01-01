@@ -1,4 +1,5 @@
 // The Lancer's book. The gate fell; what he fights with is what was left of it: arrow slits, bolts, a drawbridge, the lion off the door, the keys, the town no higher than his knee.
+import { impact } from './aftershock.js';
 import { discharge } from './discharge.js';
 // And the order he rode with, who are dead, and bright as noon: horses of bone, boots with nobody in them, a road of light and all of them riding home on it. See kit.js for the words.
 import * as THREE from 'three';
@@ -188,7 +189,7 @@ export default voiced({
   'Bulwark Nova': {
     pal: [electrum, moss], trail: false, lead: .10, snd: { cast: [['stone', .9, .6]], land: [['slam', 1.2, .5], ['stone', 1.2, .5, .05], ['drum', .9, .6]], hit: [['stone', .6, .9], ['hit', .7, .7]] },
     mark(s, x, z, r, lead) { s.sigil(x, z, r, { rings: 1, n: 8, st: 3, spokes: 8, life: .8, in: lead, out: .5, spin: 0, c: mul(electrum.c, .32), d: electrum.d }); },
-    land(s, x, z, r) {
+    land(s, x, z, r) { impact(s, x, z, r);
       const T1 = .34, yaw = rnd(0, 1); for (const m of [0, 1]) s.form('starfort', x, 0, z, 1, { mat: 'stone', d: m ? [.24, .25, .22] : [.33, .32, .28], c: mul(electrum.c, .06), yaw: yaw + m * .39, life: 1.15 - m * .15, wait: m * .11, in: .02, how: 'fade', out: .5, bye: 'burn', tick: (k, u, dt, t) => { const q = ease(clamp(t / T1)), R = r * lerp(.24, m ? .62 : 1, q); k.s = [R, lerp(.7, 2.5, Math.sin(clamp(t / (T1 * 1.5)) * Math.PI) ** .6 * .55 + .28) * (m ? .8 : 1), R]; k.y = -.5 * clamp((t - .55) / .5) ** 2; } });
       s.during(T1, (dt, t) => { const R = r * lerp(.24, 1, ease(clamp(t / T1))); for (let i = 0; i < 3; i++) { const a = rnd(0, TAU); grit(s, x + Math.cos(a) * R, z + Math.sin(a) * R, 1, { v: [1, 3], dir: [Math.cos(a), .3, Math.sin(a)], cone: .4 }); } s.ring(1, () => { const a = (Math.random() * 8 | 0) / 8 * TAU + yaw; s.chips(x + Math.sin(a) * R * .9, .4, z + Math.cos(a) * R * .9, 2, { c: ASHLAR, v: [1, 4] }); }); });
       s.wave(x, z, 1.0, .35, .5); s.quake(.6, x, z); s.light(x, 1.2, z, 18, r * 1.3, .25);

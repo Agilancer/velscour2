@@ -10,7 +10,7 @@ Read first, in this order: the ten rules in `CLAUDE.md`; [`human_swings.md`](hum
 1. **The clips lead.** "YOU SHOULD BE USING THE CLIPS MORE THAN DOING THIS BY HAND." Every move starts as the bare clip: legs, hips, trunk, the striking arm and the timing as recorded. Typed keys only for what no clip can know: a second weapon, the face of a shield, the edge, the grip, two hands on one shaft, a joint past a man's limit, clipping. If a clip does not fit, take another clip, do not pose over it.
 2. **Go through EVERY clip** of all three sources (UAL 1, UAL 2, Custom Kine) before choosing. Write down in `docs/briefs/clips/<hero>.md`, one line a clip: what you used it for, or in five words why not. Then one line for each move: clip and cut, and what was set by hand.
 3. Nothing of the old motion: no `*_old`, no copying from git history, no KayKit, no Mesh2Motion, no Mixamo.
-4. **Sixteen angles every single time**, at least 9 moments (12 for a blow), front first, at full size. A move not seen from all sixteen sides is not finished. This holds for quick looks as well.
+4. **Eight angles and one from above, every single time** (the owner, 1 January 2027; it was sixteen), at least 9 moments (12 for a blow), front first, at full size. A move not seen from all nine is not finished. This holds for quick looks as well.
 5. **Film only what you changed**, once it is worth looking at. Try numbers without a browser first (`bare.mjs`, `human.mjs only=`). Do not run the whole suite after each edit: only the tests of the move in hand, the suite when the hero is whole.
 6. Human bodies: no dislocated shoulder, no broken wrist, nobody bends as a man cannot (`human.mjs` 0). The breast turns the weapon, not the shoulder.
 7. **Nobody crouches** in the stand, the walk or the run. Upright is not limp: step, hips and reach of the blow stay.
@@ -37,7 +37,7 @@ python -I tools/motion/kine_read.py deal .lab/kine <hero> .lab/raw_<hero> name=c
 python tools/motion/fit.py <hero> .lab/raw_<hero> .lab/fit_<hero>
 python tools/motion/steady.py .lab/fit_<hero> <Hero> run run-easy yaw=.3 tuck=22 cross=18 drive=1.15
 python tools/motion/pack.py .lab/fit_<hero> assets/motion
-bash tools/motion/lab/gate.sh node tools/review/bench.mjs .lab/<out> <hero> rows=deeds raw=<set>/<clip> round=16 n=12     # the bare clip on the hero: look at the WHOLE clip before cutting it
+bash tools/motion/lab/gate.sh node tools/review/bench.mjs .lab/<out> <hero> rows=deeds raw=<set>/<clip> round=9 n=12     # the bare clip on the hero: look at the WHOLE clip before cutting it
 bash tools/motion/lab/film.sh <hero> m_ "<deed>" <from> <to> 14      # one deed, eighteen views, on one sheet: .lab/sheets/<hero>/m_<deed>.jpg
 bash tools/motion/lab/filmall.sh <hero> k_;  bash tools/motion/lab/gaits.sh <hero>       # every deed; stand, walk and run, armed and at peace
 bash tools/motion/lab/round.sh <hero>                                # after a change of a blow: bite, edges twice, and the tests of a blade (13 seconds)
@@ -65,7 +65,7 @@ How to use them all, who stands where, and what comes next: [`../HEROES_HANDOFF_
 - Prune the `.bin` at the end: only clips that are used.
 
 ## Finished means
-Every clip, all 36 skills, both signs, stand, walk, run and sideways, armed and at peace, seen from sixteen sides; the suite at 0 except what the base causes; `looks.js`, `armoury.js classes=` and forty seconds of `play.js` without a fault; `docs/briefs/clips/<hero>.md` written. Do not commit, do not switch the branch, do not touch files of another hero or shared code: if shared code needs a change, say so. Report in at most 25 lines: what is done, what fails, what was set by hand, what you did not do.
+Every clip, all 36 skills, both signs, stand, walk, run and sideways, armed and at peace, seen from eight sides and from above; the suite at 0 except what the base causes; `looks.js`, `armoury.js classes=` and forty seconds of `play.js` without a fault; `docs/briefs/clips/<hero>.md` written. Do not commit, do not switch the branch, do not touch files of another hero or shared code: if shared code needs a change, say so. Report in at most 25 lines: what is done, what fails, what was set by hand, what you did not do.
 
 **What hangs on a belt** (Dragoon, Death Knight: a skull) is called `L` by `flesh.mjs` and `clash.mjs`. That is meant: it shall sink into no leg and no shaft shall go through it. It is not the left hand; do not cure the hand for it. `wrists.mjs` leaves it out.
 

@@ -101,3 +101,91 @@ Game.prototype.ultimate.call(arena, hero, { name: 'BANNER', el: 'fire', r: 3, go
 assert.equal(used, 6);
 assert.equal(pending, 1);
 console.log('Five signatures fired and one ultimate scheduled without a title call. Kite absent.');
+
+// The epic beats use the real class palettes and geometry. No timeouts,
+// borrowed lamp slots or marks left on the next map, even under pressure.
+const { VOICES, impact } = await imp('src/skills/aftershock.js');
+const { Lights } = await imp('src/render/lights.js');
+const { YARN } = await imp('src/render/forms.js');
+const lamps = new Lights();
+G.stage = { lights: lamps };
+const paths = new Set(), fields = new Set();
+for (const [cls, v] of Object.entries(VOICES)) {
+  c.cls = cls;
+  paths.add(v.sign); fields.add(v.end);
+  const { default: book, signature, ultimate } = await imp('src/skills/' + cls + '.js');
+  const k = CLASS_SKILLS[cls].find(k => k.name === v.skill);
+  assert.ok(k && book[k.name], cls);
+  for (const [kind, look] of [['signature', signature], ['ultimate', ultimate], ['regular', book[k.name]]]) {
+    for (const rank of [1, 20]) {
+      const cast = new Show(G, c, kind === 'regular' ? k : null, { ...look, key: cls + '.' + kind }, rank);
+      G.t++;
+      release(cast, !cast.k);
+      if (kind === 'regular' && cls === 'ranger') {
+        // Multishot now puts the five strokes on the actual arrows.
+        const first = fx.r.all.length;
+        for (let i = 0; i < k.m.n; i++) {
+          const q = { x: 0, y: 1, z: 0, vx: 8, vz: 0, n: k.m.n, i };
+          look.shot(cast, q);
+          q.x = 2;
+          q.tick(.11);
+          tick(.01);
+          q.gone = true;
+        }
+        const tips = fx.r.all.slice(first).filter(a => a.mat === 'vine');
+        assert.equal(tips.length, 5);
+        assert.equal(new Set(tips.map(a => a.at(.5)[2])).size, 5);
+      }
+      if (kind === 'regular' && cls === 'boomerang_knight') {
+        // The two cuts belong to separate footfalls, not to cast release.
+        const first = fx.r.all.length;
+        for (let i = 0; i < 2; i++) look.blow(cast, { i, yaw: c.yaw, x: 0, z: 0 });
+        const edges = fx.r.all.slice(first).filter(a => a.mat === 'light');
+        assert.equal(edges.length, 2);
+        assert.deepEqual([...edges[0].at(.5)], [...edges[1].at(.5)]);
+        assert.ok(Math.abs(edges[0].at(1)[0] - edges[1].at(1)[0]) > 2);
+      }
+      if (kind !== 'signature') {
+        impact(cast, 1, 2, rank === 1 ? 3 : 4.8);
+        const before = counts();
+        impact(cast, 2, 2, 3);
+        assert.deepEqual(counts(), before);
+      }
+      assert.ok(fx.r.all.length > 0, cls);
+      for (const a of fx.r.all) assert.ok(a.mat in YARN, a.mat);
+      for (const a of fx.f.all) assert.ok(a.shape in SHAPES && a.mat in MAT, a.shape);
+      assert.ok(lamps.all.size <= 1);
+      for (let j = 0; j < 60; j++) { tick(1 / 30); lamps.update(1 / 30, 0, 0); }
+      assert.equal(lamps.all.size, 0);
+      assert.deepEqual(counts(), [0, 0, 0, 0, 0], cls + ' ' + kind);
+    }
+  }
+}
+assert.equal(paths.size, 20); assert.equal(fields.size, 20);
+console.log('Twenty release paths and twenty landings, 60 looks at two ranks. All pieces and lights retired.');
+
+// The camera moves underneath the running spell. A point on the shoulder
+// should be dark even after the view or the player moves.
+{
+  const { clearSight } = await imp('src/skills/aftershock.js');
+  const view = new THREE.Matrix4(), h = { x: 0, y: 0, z: 0 };
+  const cover = clearSight({ c: h, G: { stage: { C: { matrixWorldInverse: view } } } });
+  assert.equal(cover(0, 1, -2), 0);
+  assert.equal(cover(2, 1, 0), 1);
+  view.makeRotationY(Math.PI / 2);
+  assert.equal(cover(2, 1, 0), 0);
+  assert.equal(cover(0, 1, -2), 1);
+  h.z = -2;
+  assert.equal(cover(0, 1, -2), 0);
+  const ribbons = new Strands();
+  ribbons.add({ at: u => [0, 1, u * 6 - 2], draw: 0, cover });
+  ribbons.update(1 / 60);
+  assert.equal(ribbons.C.array[3], 0);
+  assert.equal(ribbons.C.array[35 * 4 + 3], 1);
+  for (const shape of ['votiveFist', 'chapelBay']) {
+    const geo = SHAPES[shape]();
+    assert.ok(geo.attributes.position.count < 9500, shape + ' triangle cost');
+    for (const k of ['position', 'normal']) finite(geo.attributes[k].array, geo.attributes[k].array.length);
+  }
+}
+console.log('Hand and chapel geometry, camera turn and travelling sight gap passed.');

@@ -41,6 +41,19 @@ A new sword: measure where its guard begins, take 5.5 cm off, write it into `HIL
 
 Shields have a back, a strap and a grip, and one sees them. Off-hands: *float* over the palm (skull, orb, tome), *hang* (lantern), *cup* (chalice). What floats is at most 10 cm late and never before the head.
 
+## Worn: one piece for another
+
+1. A new piece **takes the place** of the old one. Nothing of the old one is seen under it, beside it or through it.
+2. **A helmet hides the hair, all of it** (the owner, 31 December 2026). None falls out behind, and no helmet has hair of its own. A plume or a horse's tail on a helmet is no hair.
+3. A bare head stands free: no chin guard, no muzzle, no collar before the mouth on a breastplate.
+4. Any six pieces of six suits close: nobody is looked through at the neck, the arm, the waist or the calf.
+5. **The breastplate lies over the skirt**, the skirt is tied at the waist under it. No wasp waist, no ruled edge.
+6. **Nothing floats.** What is worn on the back touches the back; a rag that touches nothing is taken off.
+7. **One object, one piece.** An organ, a belfry, a fan, a pair of wings belongs to the chest as a whole, never a third of it to the shoulders.
+8. **A boot is a boot, a glove is a glove**: closed all round, the same left and right, no rags of a coat on it. If it cannot be cut clean it is cast from a sister suit's (`tools/forge/recast.py`).
+9. **Nothing that hangs in front reaches below mid shin**: in the step it stands out before the foot like a board. A boot's shaft is closed all round the calf.
+10. It is looked at in eight mixes, from eight sides and from above (`tools/review/mixes.js`), and tested (`tools/tests/afloat.py`, `pieces.py`).
+
 ## Stowed: where it is when nobody fights
 
 The owner: "Make sure when he's not in combat, he's stowing his weapon on his hip and his shield on his back." The Paladin is the first who does it; how it is done, word for word for the next hero: [`../briefs/paladin_state.md`](../briefs/paladin_state.md).

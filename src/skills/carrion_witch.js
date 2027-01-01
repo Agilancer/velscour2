@@ -126,10 +126,51 @@ export default {
     pal: [crowb, bruise, blood], trail: false, fast: 9, snd: { cast: [['shriek', .35, 1.5], ['whoosh', .35, 1.1]], hit: [['bow', .3, 1.7], ['shriek', .16, 1.8]] },
     cast(s) { const h = s.hand('R'); down(s, h.x, h.y, h.z, 7, { v: [1, 4] }); },
     shot(s, q) {
-      const b = s.G.beast?.('beast_raven', 'shadow', .03), ph = q.i * 2; if (b?.b?.u?.uRimK) b.b.u.uRimK.value = .7; const pose = (t) => { const a = Math.atan2(q.vx, q.vz); return { x: q.x, y: q.y + .35 * Math.sin(Math.min(1, t * 2) * Math.PI) + Math.sin(t * 9 + ph) * .10, z: q.z, yaw: a, pitch: .18, roll: Math.sin(t * 5 + ph) * .35, f: .15 + Math.sin(t * 26 + ph) * .75, gone: q.gone }; };
-      if (b) { let T0 = 0; s.during(5, (dt) => { if (q.gone) return; T0 += dt; const p = pose(T0); b.at(dt, { ...p, scale: 2.2, vx: q.vx, vz: q.vz }); }); let off = 0; s.during(5, () => { if (q.gone && !off) { off = 1; b.end(.12); } }, () => { if (!off) b.end(.1); }); } else s.fly(q, 'swoopcrow', 1.1, { ...inky(1.5), on: (k, t) => { const p = pose(t); k.y = p.y; k.yaw = p.yaw; k.roll = p.roll; k.s = [1.1, 1.8 * Math.sin(t * 22 + ph), 1.1]; } }); s.tail(q, 'smoke', .20, { n: 12, c: mul(bruise.c, .20), d: [.02, .02, .035], a: .85 }); for (const m of [1, -1]) s.fly(q, 'orb', .07, { p: 2, mat: 'plasma', c: mul(blood.c, .9), on: (k, t) => { const p = pose(t), [dx, dz] = V(p.yaw); k.x = q.x + dx * .52 + dz * m * .07; k.z = q.z + dz * .52 - dx * m * .07; k.y = p.y + .10; } }); let e = 0; q.tick = (dt) => { if ((e -= dt) < 0) { e = .09; down(s, q.x, q.y, q.z, 1, { v: [.2, .8] }); } };
+      const b = s.G.beast?.('beast_raven', 'shadow', .03), ph = q.i * 2; if (b?.b?.u?.uRimK) {
+        b.b.u.uRimK.value = 1.63;
+        b.b.u.uEdge.value.setRGB(.76, .52, 1.12);
+      }
+      // Three distinct heights on approach. Keep the homing point and
+      // velocity intact. Each wing banks out of the plane of its neighbour.
+      const lane = q.i - 1, camera = s.G.stage?.yaw ?? CAM;
+      const pose = t => {
+        const a = Math.atan2(q.vx, q.vz), bank = Math.sin(Math.min(1, t * 2.1) * Math.PI);
+        const d = lane * 1.08 * bank;
+        return { x: q.x + Math.cos(camera) * d, z: q.z - Math.sin(camera) * d,
+          y: q.y + (.22 + 1.48 * q.i) * bank + Math.sin(t * 9 + ph) * .14,
+          yaw: a, pitch: .18, roll: lane * .32, f: .15 + Math.sin(t * 19 + ph) * .72, gone: q.gone };
+      };
+      // A hooked silver edge on each wing, banked separately. Follow the
+      // bird on the way in and peel the two edges apart as it hits.
+      const wing = [1.27, .97, 1.72], fade = q.i * .013;
+      for (const side of [-1, 1]) {
+        const p = [0, 0, 0];
+        s.strand('silk', u => .047 + .066 * Math.sin(Math.PI * u), (u, t) => {
+          const f = pose(t), sweep = Math.sin(Math.PI * u), d = side * u * (1.02 + .13 * f.f);
+          const back = .24 - .69 * u * u;
+          p[0] = f.x + Math.cos(camera) * d + Math.sin(f.yaw) * back;
+          p[1] = f.y + .36 + .32 * sweep + .54 * u * f.f;
+          p[2] = f.z - Math.sin(camera) * d + Math.cos(f.yaw) * back;
+          return p;
+        }, { c: wing, d: crowb.d, life: .63, wait: fade, out: .25, draw: .105, a: .88 });
+      }
+      if (b) { let T0 = 0; s.during(5, (dt) => { if (q.gone) return; T0 += dt; const p = pose(T0); b.at(dt, { ...p, scale: 2.78, vx: q.vx, vz: q.vz }); }); let off = 0; s.during(5, () => { if (q.gone && !off) { off = 1; b.end(.12); } }, () => { if (!off) b.end(.1); }); } else s.fly(q, 'swoopcrow', 1.1, { ...inky(1.5), on: (k, t) => { const p = pose(t); k.y = p.y; k.yaw = p.yaw; k.roll = p.roll; k.s = [1.1, 1.8 * Math.sin(t * 22 + ph), 1.1]; } }); s.tail(q, 'smoke', .20, { n: 12, c: mul(bruise.c, .20), d: [.02, .02, .035], a: .85 }); for (const m of [1, -1]) s.fly(q, 'orb', .07, { p: 2, mat: 'plasma', c: mul(blood.c, .9), on: (k, t) => { const p = pose(t), [dx, dz] = V(p.yaw); k.x = q.x + dx * .52 + dz * m * .07; k.z = q.z + dz * .52 - dx * m * .07; k.y = p.y + .10; } }); let e = 0; q.tick = (dt) => { if ((e -= dt) < 0) { e = .09; down(s, q.x, q.y, q.z, 1, { v: [.2, .8] }); } };
     },
-    die(s, q) { down(s, q.x, q.y, q.z, 7); },
+    die(s, q) {
+      down(s, q.x, q.y, q.z, 7);
+      // They turn away from the wound, each with its own flap and bank.
+      if (s.G.fx.f.all?.length > 88) return;
+      const a = s.G.stage?.yaw ?? CAM, lane = q.i - 1;
+      const dx = Math.cos(a) * lane, dz = -Math.sin(a) * lane;
+      s.form('swoopcrow', q.x, q.y, q.z, 1.7, { mat: 'metal', d: [.065, .027, .098], c: [.35, .203, .50],
+        yaw: a + 2.4 * lane, life: .65, in: .07, out: .27, bye: 'burn',
+        tick(k, u, dt, t) {
+          const d = .41 + 3.36 * u;
+          k.x = q.x + dx * d; k.z = q.z + dz * d;
+          k.y = q.y + (lane ? .38 : 1.12) + Math.sin(u * 2) * (lane ? 1.28 : 2.96);
+          k.s = [1.76, 1.43 * Math.sin(20 * t + q.i), 1.76]; k.roll = lane * (.72 - u);
+        } });
+    },
     hit(s, u, h) { s.gush(h.x, h.y + .2, h.z, 7, { dir: [-h.dx, .7, -h.dz], cone: .6, v: [2, 6] }); down(s, h.x, h.y, h.z, 5, { v: [1, 4] }); s.arc('claw', { p: 2, x: h.x - h.dx * .5, z: h.z - h.dz * .5, y: h.y, yaw: Math.atan2(h.dx, h.dz), pitch: HALF * .7, r: .62, w: .30, from: -55, to: 55, life: .16 }); },
   },
   // she opens the cage. It was never locked; it was only polite
@@ -444,7 +485,19 @@ export const signature = {
     const c = s.c; if (!i) { const v = s.hand('L').clone(), S = 2.2, D = 1.25, st = s.doll = [c.x, 2.4, c.z, CAM]; for (const [sh, o] of [['poppet', rag()], ['poppetheart', { mat: 'flesh', d: [.40, .02, .03], c: mul(blood.c, .3) }]]) s.form(sh, c.x, 2, c.z, S, { ...o, life: D, in: .1, how: 'grow', out: .2, bye: 'burn', tick: (k, u, dt, t) => { c.body.at('handL', v); const e = back(clamp(t / .20)), q = clamp((t - .16) / .18), p = q * (1 - clamp((t - .9) / .3) * .3), j = Math.sin(t * 62) * .04 * q; st[0] = c.x - .35; st[1] = lerp(v.y, 2.0, e); st[2] = c.z - .35; st[3] = CAM; k.x = st[0] + j; k.y = st[1]; k.z = st[2] - j; k.yaw = CAM; k.pitch = -.35; k.s = [S * (1 - .34 * p), S * (1 + .16 * p), S * (1 - .24 * p)]; k.roll = j * 2; } }); HOLES.forEach((H, j) => s.form('hatpin', c.x, 2, c.z, S * .52, { p: j % 2, mat: 'metal', d: j % 2 ? [.30, .48, .10] : [.60, .10, .12], c: mul(s.p[j % 2].c, .4), life: D, in: .1, out: .1, tick: (k, u, dt, t) => { const q = clamp((t - .16) / .18), out = clamp((t - .36 - j * .05) / .5), h = hole(...st, S * (1 - .35 * q), H, .06 + out * 4); k.x = h.x; k.y = h.y - out * out * 2.5; k.z = h.z; k.dir = h.dir; if (out >= 1) return false; } })); s.after(.34, () => { for (let j = 0; j < 7; j++) s.after(j * .07, () => { const h = hole(...st, S * .7, HOLES[j % 6]); s.gush(h.x, h.y, h.z, 9, { dir: h.dir, cone: .22, v: [3, 8] }); }); s.light(st[0] + .5, st[1] + .5, st[2] + .5, 16, 4.5, .4); s.say([['squelch', 1, .5], ['shriek', .3, .6]], c.x, c.z); }); }
     const u = (s.G.foes || []).filter((f) => !f.dead).sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0], X = () => (u && Math.hypot(u.x - x, u.z - z) < 3 ? [u.x, u.z] : [x, z]);
     s.strand('silk', (q) => .05 + .03 * Math.sin(q * 40), (q, t) => { const [ax, az] = X(), d = s.doll || [c.x, 2, c.z], sg = Math.sin(q * Math.PI) * .4 * Math.max(0, 1 - t / lead) + Math.sin(q * 30 + t * 90) * .03; return [lerp(d[0], ax, q), lerp(d[1] + .4, 1.05, q) - sg, lerp(d[2], az, q)]; }, { life: lead + .22, draw: Math.min(.10, lead * .4), out: .14, c: mul(blood.c, .75), d: blood.d });
-    for (let j = 0; j < 4; j++) s.strand('silk', .045, (q, t) => { const [ax, az] = X(), a = q * TAU, R = lerp(1.15, .20, ease(clamp(t / lead))) * (1 + .03 * Math.sin(a * 9)); return [ax + Math.cos(a) * R, .45 + j * .36 + Math.sin(a + j) * .10, az + Math.sin(a) * R]; }, { p: j % 2 ? 0 : 1, life: lead + .30, draw: 0, out: .10, c: mul(s.p[j % 2 ? 0 : 1].c, .55), d: blood.d });
+    for (const side of [-1, 1]) {
+      // The loops pull the opposite way around the chest, then snap.
+      const p = [0, 0, 0];
+      s.strand('stitch', q => .064 + .056 * Math.sin(Math.PI * q), (q, t) => {
+        const [ax, az] = X(), a = q * 4.84 + side * 1.57 + t * 2;
+        const radius = lerp(1.16, .29, clamp(t / lead) ** 2) + .83 * clamp((t - lead) * 6);
+        p[0] = ax + Math.cos(a) * radius;
+        p[1] = 1 + side * (.83 - q * 1.33);
+        p[2] = az + Math.sin(a) * radius;
+        return p;
+      }, { c: side < 0 ? pale.c : bruise.c, d: blood.d, life: lead + .22,
+        draw: .143, bye: true, out: .20 });
+    }
   },
   land(s, x, z, r, i) { s.gush(x, 1.0, z, 30, { flat: true, v: [4, 11] }); s.gush(x, 1.2, z, 12, { v: [2, 7], up: 1.6 }); s.pool(x, z, 1.1); s.ring(6, (a) => s.arc('blood', { p: 0, x: x + Math.cos(a) * .2, z: z + Math.sin(a) * .2, y: 1.0, yaw: HALF - a, pitch: HALF * .6, r: .9, w: .20, from: -35, to: 35, life: .22, c: mul(blood.c, .6) }), i); s.G.fx.p.burst(x, 1, z, { n: 6, t: T.crow, c: [.03, .025, .04], add: 0, rot: 0, v: [1, 4], vy: [1.5, 4], s: [.16, .3], life: [.5, 1.1] }); drip(s, x, 1, z, 8); s.light(x, 1.1, z, 13, 3.4, .2); s.quake(.12, x, z); if (i < 4) s.form('gobbet', x, 1, z, rnd(.3, .5), { ...meat(), v: [rnd(-4, 4), rnd(3, 6), rnd(-4, 4)], g: 14, spin: [8, 4, -7], land: .08, life: 1.8, in: 0, out: .4, bye: 'burn' }); },
   hit(s, u, h) { s.gush(h.x, h.y, h.z, 16, { v: [3, 9] }); },

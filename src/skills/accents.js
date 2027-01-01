@@ -1,6 +1,7 @@
 // Supplemental choreography at three moments of a cast. All positions come
 // from the live rig or a confirmed hit. Never move a missile or infer damage.
 // The book still owns the actual spell, its main silhouette and all its sound.
+import { flourish, impact } from './aftershock.js';
 import { T, mul, clamp, lerp } from './kit.js';
 import { discharge, spare, sparks } from './discharge.js';
 
@@ -83,6 +84,7 @@ export function release(s, great = false) {
   const foot = [h.x + dx * .4, .13 + (h.y || 0), h.z + dz * .4], chest = [h.x, foot[1] + .95, h.z];
   const forward = [dx, .23, dz], fan = 1.25 + tree * .31, bank = sign * (.23 + .18 * tree);
   const c = s.a, tint = s.p[1]?.c || c;
+  flourish(s, great, p);
   switch (h.cls) {
     case 'wizard': {
       const school = [coal, sky, [.18, .31, 3.3], violet][tree];
@@ -129,10 +131,20 @@ export function release(s, great = false) {
       break;
     }
     case 'ranger':
+      if (k?.name === 'Multishot') {
+        // The book draws five flights. Keep the front edge free of leaves.
+        spray(s, p, tint, T.leaf, 4, [-dx, -.12, -dz], 1.75, .073, 2);
+        break;
+      }
       splinters(s, p, c, 'living', 'spike', a, 5, .83 * r, fan * .68);
       spray(s, p, tint, T.leaf, n, forward, 5.6, .13, 3);
       break;
     case 'barbarian':
+      if (k?.name === 'Ground Stomp') {
+        // His weight comes down. A crossing sweep would read as a cut.
+        sparks(s, ...foot, tint, 9, 3);
+        break;
+      }
       splinters(s, foot, tint, 'molten', 'basalt', a, 5, r, fan);
       cut(s, chest, a, c, 1.75 * r, bank, 'blood');
       sparks(s, ...foot, coal, n + 4, 6.5);
@@ -151,6 +163,10 @@ export function release(s, great = false) {
       spray(s, p, sky, T.ice, n, forward, 5, .113);
       break;
     case 'arcane_sorcerer':
+      if (great || k?.name === 'Big Bang') {
+        spray(s, p, tint, T.mote, 7, forward, 2.4, .076, .4);
+        break;
+      }
       for (const side of [-1, 1]) {
         const angle = a + side * .72;
         s.form('hoop', ...p, 1.45 * r, { mat: 'prism', c: side < 0 ? c : violet, d: ink,
@@ -221,6 +237,7 @@ export function release(s, great = false) {
 export function contact(s, x, y, z, dx, dz) {
   if (s.answered || !s.c.hero || !s.k) return;
   s.answered = true;
+  if (s.k.kind === 'proj' || s.k.kind === 'melee' || s.k.kind === 'whirl') impact(s, x, z, 1.32, y);
   const k = s.k, p = [x, y, z], c = s.a, a = Math.atan2(dx, dz), strength = .83 + k.row * .23;
   if (k.el === 'light') {
     discharge(s, p, [x + dz * .47, .08, z - dx * .47], { core: pearl, color: c, width: .084, life: .23, forks: 1 });

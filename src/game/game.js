@@ -1,4 +1,5 @@
 // The run of play: an area, who is in it, time, blows and what they do, deaths, and the way through. Everything else asks this for what it needs.
+import { impact } from '../skills/aftershock.js';
 import { soon } from '../core/heart.js';
 import * as THREE from 'three';
 import { Body, Wardrobe, ASSETS, REG, cutGeo } from './body.js';
@@ -206,7 +207,7 @@ export class Game {
   // ------------------------------------------------------------------------------------------- great moments
   ultimate(h, U2, t) {
     const x = t.x, z = t.z, e = EL[U2.el]; this.slowmo(.35, .45); this.stage.punch = 1.2; const L = greatOf(h.cls), S = L ? new Show(this, h, null, L) : null; if (!L?.snd?.cast || !this.audio?.lib?.on) this.sound('ult', x, z, 1); if (S) { release(S, true); if (L.snd?.cast) S.say(L.snd.cast, x, z); L.mark?.(S, x, z, U2.r, .76); } else this.fx.m.add({ type: M.circle, x, z, r: U2.r, c: e.c, a: 1, life: 1.3 }); const l = this.stage.lights.add({ x, z, y: 4, c: e.l, p: 0, r: 16 }); this.during(1.6, (dt, q) => { l.p = (q < .75 ? q * 60 : 90 * (1.6 - q)) * (S ? .28 : 1); }, () => this.stage.lights.remove(l)); U2.go(h, this, x, z, S);
-    this.after(.76, () => { this.striking = true; let struck = 0; if (S) { if (L.snd?.land) S.say(L.snd.land, x, z); L.land?.(S, x, z, U2.r); } else this.vfx.boom(x, z, U2.r, U2.el, 2); this.stage.quake(1, x, z); this.hitstop(.1); this.stage.post.wave(x, 1, z, 1.2, .9, .8); const [a, b] = h.hit(h.basicK()); this.circle(h, x, z, U2.r, (u) => { struck++; const s = u.F.boss ? .10 : u.champion ? .4 : 1.1, v = Math.max((a + b) * 6, u.hpMax * s); this.hurt(u, { c: h, el: U2.el, d: [v, v * 1.15], crit: h.crit, critD: h.critD, m: { stun: true }, big: true, knock: 9, s: S }, u.x - x, u.z - z); }); this.striking = false; this.vigil.emit('ultend', struck); });
+    this.after(.76, () => { this.striking = true; let struck = 0; if (S) { if (L.snd?.land) S.say(L.snd.land, x, z); L.land?.(S, x, z, U2.r); impact(S, x, z, U2.r); } else this.vfx.boom(x, z, U2.r, U2.el, 2); this.stage.quake(1, x, z); this.hitstop(.1); this.stage.post.wave(x, 1, z, 1.2, .9, .8); const [a, b] = h.hit(h.basicK()); this.circle(h, x, z, U2.r, (u) => { struck++; const s = u.F.boss ? .10 : u.champion ? .4 : 1.1, v = Math.max((a + b) * 6, u.hpMax * s); this.hurt(u, { c: h, el: U2.el, d: [v, v * 1.15], crit: h.crit, critD: h.critD, m: { stun: true }, big: true, knock: 9, s: S }, u.x - x, u.z - z); }); this.striking = false; this.vigil.emit('ultend', struck); });
   }
   /** The Vampire lets out what waits beneath. */
   horror(h, sec, done) {

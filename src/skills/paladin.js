@@ -1,4 +1,5 @@
 // The Paladin's book. Burnt gold, stained glass, church iron, candle wax and old blood. See kit.js for the words.
+import { clearSight, impact } from './aftershock.js';
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { discharge, sparks, spare } from './discharge.js';
 const gold = P('#ffc45a', 2.6, '#7a3206', .9), pale = P('#fff0cc', 2.4, '#8a6a34', .8), ruby = P('#ff4a30', 2.4, '#5a0608', .9), blue = P('#6a9cff', 2.2, '#0c1c5c', 1), iron = P('#ffb060', 1.6, '#4a443e', .9), brass = P('#ffd890', 1.8, '#a06a22', .9), ember = P('#ff8a2c', 3, '#7a1404', .9), dawn = P('#ff9a7a', 2.4, '#7a1e4c', .8), black = P('#ffb648', 2.8, '#120a06', 1), frost = P('#a8dcff', 2.2, '#17406e', 1), storm = P('#a8b8ff', 3, '#20247c', 1), marble = P('#ffe6b0', 2, '#8c8276', 1), crimson = P('#ff5040', 1.7, '#8a0c10', 1), wax = P('#ffdf9a', 2.4, '#b89a68', .8);
@@ -51,12 +52,57 @@ export const signature = {
     };
   },
   mark(s, x, z, r, lead) {
-    s.sigil(x, z, r, { p: 1, rings: 2, n: 7, fill: 'none', band: 'teeth', life: lead + .1, in: lead * .8, how: 'close', c: [.9, .22, .05] }); const big = s.form('corona', x, 9, z, r * 1.9, { p: 1, mat: 'metal', d: [.10, .085, .072], life: 1.5, in: .08, how: 'fade', out: .4, bye: 'burn', yaw: rnd(0, 6), pitch: .10, tick: (k, u, dt, t) => { const e = clamp(t / lead); k.y = lerp(10, .55, e * e * e); k.pitch = t > lead ? Math.sin((t - lead) * 17) * .07 * Math.exp(-(t - lead) * 4) : .16 * (1 - e); k.yaw += dt * (t > lead ? 0 : .9); } }), l = s.lamp(x, 8, z, 40, 9, lead + 1.2);
-    s.during(lead, () => { l.y = big.y + .6; for (let i = 0; i < 7; i++) { const a = i / 7 * TAU - big.yaw; s.one(pick([21, 22, 23, 24]), x + Math.cos(a) * r * .95, big.y + r * .62, z + Math.sin(a) * r * .95, { s: .55, s1: .15, vy: 2, a: .9, life: .22, rot: 0 }); } });
-    for (let i = 0; i < 3; i++) { const a = i / 3 * TAU + .5; s.strand('chain', .11, (u) => [x + Math.cos(a) * r * .5 * (1 - u), big.y + r * .9 + u * 9, z + Math.sin(a) * r * .5 * (1 - u)], { p: 1, life: lead, in: .05, out: .15 }); }
+    // A hanging chapel. When the hammer falls, the bay above the
+    // Paladin opens and the others shudder outwards in sequence.
+    const cover = clearSight(s), reach = r * .715, turn = rnd(0, TAU);
+    const fall = t => 7.85 * (1 - clamp(t / lead) ** 3) + .13;
+    const L = s.lamp(x, 8, z, 38, 9, lead + 1.2);
+    s.sigil(x, z, r, { p: 1, rings: 1, n: 7, band: 'teeth', life: lead + .1,
+      in: lead * .8, how: 'close', c: [.9, .22, .05] });
+    const bays = [];
+    for (let i = 0; i < 7; i++) {
+      const a = turn + TAU * i / 7, size = [reach, reach, reach];
+      bays.push(s.form('chapelBay', x, 8, z, size, { mat: 'metal', c: brass.c, d: [.16, .07, .032],
+        life: 1.52, in: .09, how: 'burn', out: .46, bye: 'burn',
+        tick(k, u, dt, t) {
+          const after = Math.max(0, t - lead), bounce = Math.sin(after * 17) * Math.exp(-after * 6);
+          k.yaw = a + .78 * Math.min(t, lead);
+          const dx = Math.sin(k.yaw), dz = Math.cos(k.yaw);
+          const gap = 1 - cover(x + dx * reach, fall(t) + .79, z + dz * reach);
+          const d = reach + .31 * Math.abs(bounce) - gap * 1.12;
+          k.x = x + d * dx; k.z = z + d * dz;
+          k.y = fall(t) + Math.abs(bounce) * .54;
+          k.pitch = .12 * bounce + gap * .35;
+          size[0] = size[2] = reach * (1 - .35 * gap);
+          size[1] = reach * (1 - .84 * gap);
+        } }));
+    }
+    s.form('corona', x, 8, z, r * .46, { mat: 'metal', c: gold.c, d: [.21, .121, .05],
+      life: 1.35, in: .1, out: .5, bye: 'burn', tick(k, u, dt, t) {
+        k.y = fall(t) + .12; k.yaw = turn - Math.min(lead, t) * 1.57;
+      } });
+    s.during(lead, (dt, t) => {
+      L.y = fall(t) + .6;
+      for (const b of bays) {
+        const y = b.y + b.s[1] * .54;
+        if (cover(b.x, y, b.z) > .72) s.one(pick([21, 22, 23, 24]), b.x, y, b.z,
+          { s: .46, s1: .1, vy: 1.6, a: .81, life: .22, rot: 0 });
+      }
+    });
+    for (const b of [bays[0], bays[2], bays[5]]) s.strand('chain', .10, u =>
+      [lerp(b.x, x, u), b.y + b.s[1] * .40 + u * 9, lerp(b.z, z, u)],
+      { p: 1, life: lead, in: .05, out: .15, cover });
   },
   land(s, x, z, r) {
-    s.quake(1, x, z); s.wave(x, z, 1.2, .8, .55); s.light(x, 1.4, z, 90, r * 2.6, .45); s.sigil(x, z, r * 1.25, { rings: 0, fill: 'cracks', life: 5, in: .06, out: 2, c: mul(ember.c, .7), d: [.012, .01, .008] }); s.dust(x, .2, z, 18, { flat: true, r: [r * .7, r], v: [2, 7] }); s.chips(x, .1, z, 30, { flat: true, r: [r * .6, r], v: [3, 9] });
+    // The iron stops first. Seven panes jump out of its sockets.
+    s.ring(7, (a, i) => {
+      const dx = Math.sin(a), dz = Math.cos(a);
+      s.form('shard', x + dx * r * .69, .28, z + dz * r * .69, [1, 1.35, .55], {
+        mat: 'glass', c: i % 2 ? mul(gold.c, .58) : mul(blue.c, .57), d: [.062, .04, .09],
+        v: [dx * 1.33, 2.2 + i * .29, dz * 1.33], g: 12, land: .08, in: .06,
+        spin: [4.2, 1.3, -.72], life: .94, out: .39, bye: 'burn' });
+    });
+    s.quake(1, x, z); s.wave(x, z, .62, .65, .43); s.light(x, 1.4, z, 90, r * 2.6, .45); s.sigil(x, z, r * 1.25, { rings: 0, fill: 'cracks', life: 5, in: .06, out: 2, c: mul(ember.c, .7), d: [.012, .01, .008] }); s.dust(x, .2, z, 18, { flat: true, r: [r * .7, r], v: [2, 7] }); s.chips(x, .1, z, 30, { flat: true, r: [r * .6, r], v: [3, 9] });
     s.ring(7, (a) => { const X = x + Math.cos(a) * r * .95, Z = z + Math.sin(a) * r * .95; s.bits([21, 22, 23, 24], X, .3, Z, 9, { v: [.5, 2.5], up: 2.2, s: [.25, .6], s1: .05, life: [.3, .8] }); s.bits(T.gob, X, .5, Z, 6, { p: 2, add: 0, lit: 1, c: [.75, .55, .30], v: [2, 5], up: 1, g: 12, land: 2, s: [.05, .13], life: 1.6 }); });
     for (let i = 0; i < 3; i++) { const a = rnd(0, TAU), b = a + rnd(1.2, 2.2); s.strand('chain', .12, (u, t) => [x + lerp(Math.cos(a) * r * .4, Math.cos(b) * r * 1.3, u) , .08 + Math.max(0, 2.6 * (1 - t * 2.6)) * Math.sin(u * 3.1) + .05 * Math.sin(u * 9), z + lerp(Math.sin(a) * r * .4, Math.sin(b) * r * 1.3, u) + Math.sin(u * 7 + i) * .35], { p: 1, life: 2.4, in: .02, out: .8 }); }
   },
@@ -70,15 +116,15 @@ export const signature = {
 export const ultimate = {
   pal: [pale, marble, gold], snd: { cast: [['~tone', .5, 55, 41, 1.0, 'sawtooth'], ['wind', .9, .5], ['choir', .5, .8]], land: [['slam', 1.5, .38], ['gate', 1, .35], ['bell', .8, .35], ['~hiss', .7, 900, 120, 1.6, .7, .05]] },
   mark(s, x, z, r, lead) {
-    s.sigil(x, z, r * 1.05, { rings: 0, band: 'none', fill: 'pool', life: lead + .3, in: lead, how: 'fade', c: [.02, .02, .03], d: [.004, .004, .006], a: .8 }); s.beam('pillar', [x, 0, z], [x, 16, z], r * .55, { k: .16, life: lead + .35, p: 0 });
-    const g = s.statue('t_angel_statue', x, 15, z, 2.1, 4.6, (k, dt, t) => { const e = clamp(t / lead); k.y = lerp(15, -.3, e * e * e); k.roll = t > lead ? .05 * Math.sin((t - lead) * 13) * Math.exp(-(t - lead) * 3.4) + .05 * clamp((t - lead) * 2) : .10 * (1 - e); }, { yaw: Math.PI / 4, out: 1 });
+    s.sigil(x, z, r * 1.05, { rings: 0, band: 'none', fill: 'pool', life: lead + .3, in: lead, how: 'fade', c: [.02, .02, .03], d: [.004, .004, .006], a: .8 }); s.beam('pillar', [x, 0, z], [x, 16, z], r * .42, { k: .17, life: lead + .66, p: 0 });
+    const g = s.statue('t_angel_statue', x, 15, z, 1.56, 4.6, (k, dt, t) => { const e = clamp(t / lead); k.y = lerp(12.5, -.21, e * e * e); k.roll = t > lead ? .05 * Math.sin((t - lead) * 13) * Math.exp(-(t - lead) * 3.4) + .05 * clamp((t - lead) * 2) : .10 * (1 - e); }, { yaw: Math.PI / 4, out: 1 });
     s.during(lead, () => { for (let i = 0; i < 3; i++) { const [a, b] = s.spot(x, z, r * .5); s.one(T.feather, a, g.y + rnd(2, 6), b, { p: 0, vy: 3, s: .22, s1: .1, a: .8, life: .5, spin: 4, rot: rnd(0, 6) }); } });
   },
   land(s, x, z, r) {
     s.light(x, 3, z, 46, r * 2, .4); s.sigil(x, z, r * 1.5, { rings: 0, fill: 'cracks', life: 7, in: .05, out: 2.5, c: mul(gold.c, .8), d: [.012, .01, .009] }); for (let i = 0; i < 3; i++) s.sigil(x, z, r, { y: .06 + i * .5, wait: i * .05, rings: 1, band: 'none', life: .55, in: .02, to: 1.9, how: 'fade', c: mul(pale.c, .7 - i * .18) });
     s.ring(14, (a, i) => { const d = r * rnd(.55, 1.05), k = rnd(.35, .95); s.form('boulder', x + Math.cos(a) * d * .4, .3, z + Math.sin(a) * d * .4, k * .55, { p: 1, mat: 'stone', d: [.26, .24, .21], c: [.5, .34, .14], v: [Math.cos(a) * rnd(3, 7), rnd(5, 10), Math.sin(a) * rnd(3, 7)], g: 17, spin: [rnd(-6, 6), rnd(-6, 6), 3], land: k * .22, life: 3.4, in: 0, out: .7 }); });
     s.dust(x, .3, z, 26, { flat: true, r: [r * .5, r], v: [3, 9], s: [.4, .8], s1: [1.1, 2], a: [.15, .35], c: [.09, .08, .07] }); s.chips(x, .2, z, 50, { v: [4, 13], up: 1.8, s: [.05, .16] }); s.bits(T.feather, x, 3, z, 40, { p: 0, v: [1, 5], up: 1.4, g: .8, d: 1.2, s: [.12, .26], life: [1.4, 2.8], spin: 3, a: .8, c: [1.1, .95, .7] });
-    s.after(.5, () => { s.ring(2, (a, i) => { const X = x + (i ? .22 : -.22); s.one(T.flare, X, 6.1, z + .5, { s: .5, s1: .3, life: 1.8, a: .8, p: 2 }); }); s.light(x, 5, z, 30, 9, 1.6); });
+    s.after(.5, () => { s.ring(2, (a, i) => { const X = x + (i ? .22 : -.22); s.one(T.flare, X, 4.55, z + .38, { s: .5, s1: .3, life: 1.8, a: .8, p: 2 }); }); s.light(x, 5, z, 30, 9, 1.6); });
     s.after(3.6, () => { s.chips(x, 1.5, z, 40, { r: [0, 1.2], h: [0, 4], v: [.5, 3], s: [.05, .18] }); s.dust(x, .6, z, 16, { r: [0, 1.6], h: [0, 3], v: [.5, 2] }); });
   },
   hit(s, u, h) { s.gush(h.x, h.y, h.z, 26, { v: [4, 12], up: 1.8 }); s.pool(u.x, u.z, 2.4, .95); },
@@ -159,21 +205,21 @@ export default {
   // a gauntlet the size of a pulpit comes down
   'Fist of the Heavens': {
     pal: [storm, brass, pale], lead: .30, beat: .16, snd: { cast: [['~hiss', .4, 300, 3000, .4, 2], ['~tone', .3, 60, 180, .4, 'sawtooth']], land: [['thunder', .7, .8], ['slam', .8, .6]] },
-    mark(s, x, z, r, lead) { s.sigil(x, z, r, { n: 3, rings: 2, band: 'dash', life: lead + .25, in: lead, how: 'close', spin: 2.4, c: mul(storm.c, .6) });
+    mark(s, x, z, r, lead) { s.sigil(x, z, r, { n: 3, rings: 1, band: 'dash', life: lead + .084, in: lead * .74, how: 'close', spin: 1.2, c: mul(storm.c, .36) });
       // The knuckles face the camera and the cuff trails the descending hand.
-      const angle = (s.G.stage?.yaw ?? Math.PI * .25) + .22;
-      const hand = t => [x - Math.sin(angle) * .82, lerp(9.5, 1.32, clamp(t / lead) ** 2.6), z - Math.cos(angle) * .82];
-      s.form('fist', x, 8.2, z, 1.92, { p: 1, mat: 'metal', pitch: Math.PI + .59, yaw: angle + Math.PI,
-        c: mul(brass.c, .61), d: [.27, .115, .035], life: lead + .275, in: .05, how: 'fade', out: .17, bye: 'burn',
+      const angle = (s.G.stage?.yaw ?? Math.PI * .25) + .11;
+      const hand = t => [x - Math.sin(angle) * 1.52, lerp(8.5, 1.93, clamp(t / lead) ** 2.15), z - Math.cos(angle) * 1.52];
+      s.form('votiveFist', x, 8.2, z, 3.02, { p: 1, mat: 'metal', pitch: Math.PI + .68, yaw: angle + Math.PI, roll: .055,
+        c: mul(brass.c, .38), d: [.24, .091, .036], life: lead + .18, in: .05, how: 'fade', out: .10, bye: 'fade',
         tick: (k, u, dt, t) => { [k.x, k.y, k.z] = hand(t); } });
       for (const m of [-1, 1]) discharge(s, [x + m * 1.7, 9, z - m * .5], hand,
-        { life: lead + .23, width: .15, color: m > 0 ? gold.c : blue.c, core: pale.c, forks: 2, bend: .08 });
+        { life: lead + .105, width: .125, color: m > 0 ? gold.c : blue.c, core: pale.c, forks: 2, bend: .08 });
     },
-    land(s, x, z, r) { s.sigil(x, z, r * 1.6, { rings: 0, fill: 'cracks', life: 2.6, in: .08, out: 1.4, c: mul(storm.c, .7), d: [.01, .01, .02] });
+    land(s, x, z, r) { impact(s, x, z, r); s.sigil(x, z, r * 1.6, { rings: 0, fill: 'cracks', life: 2.6, in: .08, out: 1.4, c: mul(storm.c, .7), d: [.01, .01, .02] });
       gild(s, x, .3, z, r * .93, s.c.yaw);
-      s.ring(4, (a, i) => discharge(s, [x, .36, z], [x + Math.sin(a) * r * 1.38, .08, z + Math.cos(a) * r * 1.38],
-        { flat: true, life: .36, width: .097, forks: 0, bow: .25, color: blue.c, core: i % 2 ? pale.c : gold.c, veil: false }), s.c.yaw);
-      s.chips(x, .1, z, 12, { v: [3, 8] }); s.dust(x, .1, z, 7, { r: r * .5, flat: true }); s.light(x, 1, z, 33, 6, .22); s.wave(x, z, .7, .35); s.quake(.4, x, z); },
+      s.ring(3, (a, i) => discharge(s, [x, .36, z], [x + Math.sin(a) * r * 1.38, .08, z + Math.cos(a) * r * 1.38],
+        { flat: true, life: .24, width: .077, forks: 0, bow: .25, color: blue.c, core: i % 2 ? pale.c : gold.c, veil: false }), s.c.yaw);
+      s.chips(x, .1, z, 12, { v: [3, 8] }); s.dust(x, .1, z, 7, { r: r * .5, flat: true }); s.light(x, .4, z, 16, 4.9, .19); s.wave(x, z, .7, .35); s.quake(.4, x, z); },
   },
   // the sun through every window of a drowned nave, one behind the other
   'Judgment Beam': {

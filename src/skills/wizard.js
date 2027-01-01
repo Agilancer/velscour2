@@ -1,5 +1,6 @@
 // The Wizard's book. The cartographer of fire: maps set alight, lines of equal height, brass dividers and mapping pins, furnaces and crucibles, icebergs under the waterline,
 // weather charts, branching discharges, burning glasses. See kit.js for the words.
+import { clearSight, impact } from './aftershock.js';
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { discharge, sparks, spare } from './discharge.js';
 /** A sign on the floor. One wider than three metres that stays has its bright moment and then cools, so that the fight on top of it can be seen. */
@@ -44,6 +45,15 @@ export const signature = {
   },
   land(s, x, z, r, i = 0) {
     if (i === 0) {
+      // Three currents meet at a hot seam. Frost replaces it from below.
+      for (let j = 0; j < 3 && spare(s, 1); j++) {
+        const a = y0 => j * TAU / 3 + y0 * 2.45;
+        s.strand(['flame', 'water', 'volt'][j], u => .25 * Math.sin(Math.PI * u),
+          (u, t) => {
+            const q = a(u + t), d = (.35 + 1.62 * u) * (1 - .37 * t);
+            return [x + d * Math.sin(q), .27 + 3.2 * u, z + d * Math.cos(q)];
+          }, { p: j, c: s.p[j].c, life: 1.08, wait: j * .052, draw: .32, out: .44, bye: true });
+      }
       s.con = []; for (let j = 0; j < 9; j++) { const a = j * 2.39996, d = j ? .35 + Math.sqrt(j / 9) * r * .42 : 0; s.con.push({ x: x + Math.cos(a) * d, z: z + Math.sin(a) * d, s: [2.5 - d * .4, (j ? 3.9 : 5.4) * rnd(.8, 1.05) * (1 - d / r * .35), 2.5 - d * .4], dir: [Math.cos(a) * d * .22, 1, Math.sin(a) * d * .22], roll: rnd(0, 6), seed: rnd(0, 7), wait: d * .03 }); }
       for (const o of s.con) s.form('flameTongue', o.x, -.1, o.z, o.s, { mat: 'molten', c: mul(melt.c, .75), dir: o.dir, roll: o.roll, seed: o.seed, twist: .5, wait: o.wait, life: 1, in: .10, how: 'rise', out: .1 }); s.bits(FL, x, .6, z, 20, { v: [2, 7], up: 1.3, d: 1.5, s: [.6, 1.4], s1: .15, life: [.3, .6], a: .8 }); s.bits(T.gob, x, 1, z, 24, { c: mul(melt.c, .85), v: [2, 7], up: 1.6, g: 12, land: 2, s: [.05, .14], life: 1.6 }); seal(s, x, z, r * 1.2, { rings: 0, fill: 'cracks', life: 3.6, in: .06, out: 1.6, c: mul(coal.c, .9), d: [.012, .008, .007] }); s.light(x, 1.6, z, 120, r * 2.6, .45); s.wave(x, z, 1.1, .8, .5); s.quake(.6, x, z); return;
     }
@@ -60,12 +70,36 @@ const SUN = -.92, SU = [Math.SQRT1_2, 0, -Math.SQRT1_2], SV = [Math.SQRT1_2 * Ma
 export const ultimate = {
   pal: [furn, melt, noon, coal], snd: { cast: [['~tone', .5, 41, 82, .76, 'sawtooth'], ['~hiss', .7, 200, 4200, .76, 1], ['choir', .4, .6], ['bell', .3, .35]], land: [['fire_boom', 1.4, .45], ['slam', 1.2, .4], ['thunder', .7, .5, .06], ['~hiss', .8, 3000, 90, 2.2, .7, .05], ['gate', .4, .5, .7]] },
   mark(s, x, z, r, lead) {
-    const S = 5.1, Y = (t) => lerp(.6, 3.5, ease(clamp(t / (lead * .55)))), siz = (t) => S * (t < lead * .86 ? .25 + .75 * ease(clamp(t / (lead * .5))) : 1 - .62 * clamp((t - lead * .86) / (lead * .14))); seal(s, x, z, r * 1.05, { p: 3, rings: 0, fill: 'pool', life: lead + .1, in: lead * .8, how: 'fade', c: [.02, .012, .01], d: [.006, .004, .004], a: .85 }); seal(s, x, z, r, { n: 12, st: 5, rings: 3, spokes: 12, band: 'eyes', life: lead + .06, in: lead * .7, how: 'close', spin: .8, c: mul(furn.c, .5) });
+    const S = 3.65, Y = (t) => lerp(1.55, 4.08, ease(clamp(t / (lead * .68)))), siz = (t) => S * (t < lead * .86 ? .25 + .75 * ease(clamp(t / (lead * .5))) : 1 - .62 * clamp((t - lead * .86) / (lead * .14))); seal(s, x, z, r * 1.05, { p: 3, rings: 0, fill: 'pool', life: lead + .1, in: lead * .8, how: 'fade', c: [.02, .012, .01], d: [.006, .004, .004], a: .85 }); seal(s, x, z, r, { n: 12, st: 5, rings: 1, spokes: 0, band: 'eyes', life: lead + .06, in: lead * .7, how: 'close', spin: .8, c: mul(furn.c, .23) });
     s.form('mapsun', x, 1, z, S, { mat: 'metal', c: mul(furn.c, .8), d: [.70, .40, .12], yaw: CAM, pitch: SUN, life: lead, in: .10, how: 'grow', out: 0, tick: (k, u, dt, t) => { k.y = Y(t); k.s = siz(t); k.roll = Math.sin(t * 3) * .10 + (t > lead * .8 ? Math.sin(t * 95) * .03 : 0); k.c = mul(furn.c, .6 + u * u * 4); } }); for (const e of [1, -1]) s.form('orb', x, 1, z, .3, { p: 1, mat: 'plasma', c: mul(noon.c, 2), wait: lead * .42, life: lead * .58, in: .12, how: 'pop', out: 0, tick: (k, u, dt, t) => { const T0 = t + lead * .42, q = siz(T0), y = Y(T0); k.x = x + (SU[0] * e * .10 + SV[0] * .050 + SN[0] * .115) * q; k.y = y + (SV[1] * .050 + SN[1] * .115) * q; k.z = z + (SU[2] * e * .10 + SV[2] * .050 + SN[2] * .115) * q; k.s = [q * .085, q * .085 * clamp(t / .16), q * .085]; } });
-    const L = s.lamp(x, 3, z, 20, r * 2.6, lead); s.ring(10, (a, i) => s.strand('flame', (u) => .34 * Math.sin(u * 3), (u, t) => { const e = clamp(t / lead), R = lerp(r * 1.25, .5, clamp(e * 1.3 - .3 + u * .5)), w = a + u * 1.4 + e * 2.2; return [x + Math.cos(w) * R, .25 + (1 - R / r) * 3 * Math.max(0, u), z + Math.sin(w) * R]; }, { p: i % 2, life: lead, draw: .2, out: .06, a: .8 })); s.wave(x, z, -1, .6, lead); s.during(lead, (dt, t) => { L.p = 18 + 62 * (t / lead) ** 2; L.y = Y(t) + 1; for (let i = 0; i < 6; i++) { const a = rnd(0, TAU), d = r * rnd(.7, 1.2), y = rnd(.1, 5); s.one(i % 3 ? T.ember : T.ash, x + Math.cos(a) * d, y, z + Math.sin(a) * d, { p: i % 2, vx: -Math.cos(a) * d * 2.6, vz: -Math.sin(a) * d * 2.6, vy: (3.4 - y) * 2.4, s: rnd(.03, .09), st: .07, life: .36, ...(i % 3 ? {} : { c: [.10, .08, .07], add: 0, lit: 1 }) }); } });
+    // The astronomer's copper armillary winds down around the sun.
+    // Leave a dark gap where the meridians pass in front of the caster.
+    const L = s.lamp(x, 3, z, 20, r * 2.6, lead), cover = clearSight(s);
+    for (let i = 0; i < 3 && spare(s, 1); i++) {
+      const side = i === 1 ? -1 : 1, point = [0, 0, 0];
+      s.strand(i === 0 ? 'flame' : 'light', u => .035 + .12 * Math.sin(Math.PI * u), (u, t) => {
+        const e = clamp(t / lead), a = i * TAU / 3 + (u * 4.7 + e * 2.45) * side;
+        const d = (1.89 + .57 * i) * (1.24 - .82 * e ** 4);
+        point[0] = x + Math.sin(a) * d;
+        point[1] = Y(t) + Math.cos(a) * d * .53 * (i - 1);
+        point[2] = z + Math.cos(a) * d * (i === 1 ? .45 : .85);
+        return point;
+      }, { c: i === 1 ? mul(noon.c, .69) : melt.c, d: coal.d, life: lead,
+        draw: .29, out: .16, a: .85, cover });
+    }
+    s.wave(x, z, -.36, .48, lead); s.during(lead, (dt, t) => { L.p = 18 + 62 * (t / lead) ** 2; L.y = Y(t) + 1; for (let i = 0; i < 6; i++) { const a = rnd(0, TAU), d = r * rnd(.7, 1.2), y = rnd(.1, 5); s.one(i % 3 ? T.ember : T.ash, x + Math.cos(a) * d, y, z + Math.sin(a) * d, { p: i % 2, vx: -Math.cos(a) * d * 2.6, vz: -Math.sin(a) * d * 2.6, vy: (3.4 - y) * 2.4, s: rnd(.03, .09), st: .07, life: .36, ...(i % 3 ? {} : { c: [.10, .08, .07], add: 0, lit: 1 }) }); } });
   },
   land(s, x, z, r) {
-    s.form('mapsun', x, 3.4, z, 2.6, { p: 1, mat: 'ember', c: mul(coal.c, .5), a: .5, yaw: CAM, pitch: SUN, life: .24, in: 0, out: .20, to: 1.7, bye: 'fade' }); s.light(x, 2.6, z, 48, r * 2.6, .4); s.wave(x, z, 1.7, 1, .8);
+    const cover = clearSight(s);
+    // Two thin sides of a copper orrery spring out after the sun has fallen in.
+    for (const side of [-1, 1]) {
+      if (!spare(s, 1)) break;
+      s.strand('flame', u => .27 * Math.sin(Math.PI * u), (u, t) => {
+        const a = (u + .09) * 2.62 + t * 1.83, d = 1.1 + 3.6 * ease(clamp(t * 2.55));
+        return [x + side * d * Math.sin(a), .25 + u * (1 - u) * 6.2, z + side * d * Math.cos(a)];
+      }, { c: melt.c, d: coal.c, cover, wait: .084, draw: .22, life: .89, out: .46, bye: true });
+    }
+    s.form('mapsun', x, 3.4, z, 2.6, { p: 1, mat: 'ember', c: mul(coal.c, .5), a: .5, yaw: CAM, pitch: SUN, life: .24, in: 0, out: .20, to: 1.7, bye: 'fade' }); s.light(x, 2.6, z, 48, r * 2.6, .4); s.wave(x, z, .54, .56, .48);
     s.ring(12, (a, i) => { const k = i % 2 ? 1 : .72, X = Math.cos(a), Z = Math.sin(a); s.form('flameTongue', x + X * .8, .55, z + Z * .8, [2.1 * k, 3.7 * k, 2.1 * k], { p: i % 2 ? 0 : 3, mat: 'molten', c: mul(furn.c, .55), dir: [X, .16, Z], roll: i, twist: 1.2, v: [X * 11 * k, 1.2, Z * 11 * k], life: .56, in: .05, how: 'tall', out: .36, bye: 'burn' }); }, CAM); for (let i = 0; i < 2; i++) s.arc('flame', { x, z, y: .25 + i * .4, r: 1.6, w: .7, from: -180, to: 180, grow: r * (1.15 - i * .18) / 1.4, wait: i * .05, life: .45, p: i % 2 ? 1 : 0, a: .34 });
     seal(s, x, z, r * 1.25, { p: 3, rings: 0, fill: 'ash', life: 8, in: .08, out: 3, c: mul(coal.c, .4), d: [.010, .007, .006] }); seal(s, x, z, r * 1.2, { rings: 0, fill: 'cracks', life: 7, in: .12, out: 3, c: mul(coal.c, .9), d: [.012, .008, .006] }); seal(s, x, z, r * 1.05, { rings: 0, fill: 'fire', life: 2.6, in: .5, out: 1.6, c: mul(coal.c, .5) }); for (let j = 0; j < 6; j++) isoline(s, x, z, r * (.24 + j * .165), { ph: 2.4 + j * .12, wait: .08 + j * .06, life: 6.6 - j * .5, draw: .35, out: 2.4, c: mul(melt.c, .62 - j * .07), w: .05 });
     for (let i = 0; i < 24; i++) { const a = rnd(0, TAU), v = rnd(8, 17); s.one(pick(FL), x + Math.cos(a), rnd(.4, 2), z + Math.sin(a), { p: i % 2, vx: Math.cos(a) * v, vz: Math.sin(a) * v, vy: rnd(0, 3.4), d: 1.7, s: rnd(.4, .85), s1: .1, a: .42, life: rnd(.22, .45), rot: rnd(0, 6), spin: 2 }); } s.bits(T.ember, x, 1, z, 90, { p: 1, v: [4, 16], up: 1.4, g: 7, land: 3, st: .09, s: [.025, .08], life: [1, 2.6] }); s.dust(x, .4, z, 26, { flat: true, r: [1, r * .7], v: [4, 10], c: [.07, .055, .045], s: [.5, .9], s1: [1.3, 2.2], a: [.2, .45] }); s.chips(x, .3, z, 40, { v: [5, 14], s: [.06, .18] });
@@ -155,13 +189,13 @@ export default {
       s.form('worldglobe', q.x, q.y, q.z, 2.5, { p: 1, mat: 'molten', c: mul(coal.c, 1.4), life: lead, in: 0, out: 0, tick: (k, u, dt, t) => { at(t); k.x = q.x; k.y = q.y - 1.2; k.z = q.z; k.yaw = t * 7; k.roll = .4; L.x = q.x; L.z = q.z; L.y = q.y; } }); s.form('orb', q.x, q.y, q.z, 3.0, { p: 1, mat: 'ember', a: .35, life: lead, in: 0, out: 0, tick: (k, u, dt, t) => { k.x = q.x; k.y = q.y - .1; k.z = q.z; k.dir = [5.5, 13, -6]; } }); s.tail(q, 'flame', 1.15, { p: 1, n: 13, a: .7 }); s.tail(q, 'smoke', 1.4, { n: 20, out: .8, c: [.16, .10, .07], d: [.05, .04, .035] }); s.after(lead, () => { q.gone = true; });
       s.during(lead, () => { for (let i = 0; i < 2; i++) s.one(pick(FL), q.x + rnd(-.8, .8), q.y + rnd(-.6, 1), q.z + rnd(-.8, .8), { p: 1, vx: 2.4, vy: 5, vz: -2.6, s: rnd(.5, 1), s1: .1, a: .8, life: rnd(.25, .5), rot: rnd(0, 6) }); });
     },
-    land(s, x, z, r) {
+    land(s, x, z, r) { impact(s, x, z, r);
       // The bolide arrives obliquely. Molten ejecta skip in its direction of travel.
-      for (let j = 0; j < 6; j++) {
+      for (let j = 0; j < 3; j++) {
         const a = -.83 + rnd(-.72, .72), dx = Math.sin(a), dz = Math.cos(a), length = rnd(1.4, 3.2);
-        if (spare(s, 1)) s.strand('flame', u => .19 * (1 - .87 * u), u => [x + dx * u * length,
+        if (spare(s, 1)) s.strand('flame', u => .13 * (1 - .94 * u), u => [x + dx * u * length,
           .12 + (1 - u * .66) * Math.abs(Math.sin(5.9 * u)) * length * .59, z + dz * u * length],
-          { life: .58, draw: .24, wait: j * .018, out: .32, c: melt.c, d: kiln.c, bye: true });
+          { life: .46, draw: .24, wait: j * .018, out: .26, c: mul(melt.c, .76), d: kiln.c, bye: true });
       }
       sparks(s, x, .48, z, melt.c, 32, 9);
       s.quake(.85, x, z); s.wave(x, z, 1.3, .22 * r, .6); s.light(x, 1.5, z, 130, r * 2.6, .5); s.form('shell', x, .30, z, 2.7, { p: 1, mat: 'molten', c: mul(coal.c, 1.2), pitch: Math.PI + .35, yaw: .8, life: 3, in: 0, out: 1, bye: 'burn' }); s.ring(8, (a, i) => { const v = rnd(3, 7); s.form('boulder', x + Math.cos(a) * .7, .8, z + Math.sin(a) * .7, rnd(.35, .75), { p: 1, mat: 'molten', v: [Math.cos(a) * v, rnd(4, 8), Math.sin(a) * v], g: 17, spin: [6, 4, 5], land: .16, life: rnd(1.8, 2.8), in: 0, out: .8, bye: 'burn' }); }, rnd(0, 6));

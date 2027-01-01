@@ -20,7 +20,7 @@ const WHO = {
   paladin: ['shield', { straps: { arm: [.18, .055], at: [-.035, .008], deep: .095, way: 20 }, hangs: { back: { y: -.20, roll: 4 }, hip: { at: [-.02, .13], way: [-.95, -.05] } } }],
   dragon_knight: ['shield', { straps: { way: 20, at: [-.10, .05], deep: .095, arm: [.18, .055] } }], lancer: ['spear', { straps: { way: 48, at: [.06, .16], deep: .095, arm: [.18, .055] } }],
   ninja: ['iai', { chains: [...SKIRT, SCARF], hangs: { slung: { sheath: 'night_scabbard', tails: 'ninja_shadow', at: [-.2242, .2546, -.1902], q: [.956, .2877, .0165, .0548] } } }],
-  dragoon: ['great', { grip1: -.12, grip2: .36 }], death_knight: ['great'], barbarian: ['twin'], rogue: ['twin'], boomerang_knight: ['twin'], ranger: ['bow'], gunner: ['guns'], bard: ['lute'], monk: ['fists'], vampire: ['duel'], slime_lord: ['off'],
+  dragoon: ['great', { grip1: -.12, grip2: .36, charm: [.125, -.06, -.205, 150] }], death_knight: ['great'], barbarian: ['twin'], rogue: ['twin'], boomerang_knight: ['twin'], ranger: ['bow'], gunner: ['guns'], bard: ['lute'], monk: ['fists'], vampire: ['duel'], slime_lord: ['off'],
   wizard: ['staff'], totem_master: ['staff'], carrion_witch: ['staff'], necromancer: ['caster'], arcane_sorcerer: ['caster'],
 };
 // breath is a speed, not seconds: 6.28 divided by the seconds one breath lasts (1.8 is 3.5 s, .9 is 7 s); above 2.2 he pants (feet.mjs). A man walks or he runs: half of each at once is a lope with one leg left behind, so between walkTo and runAt it goes over quickly
@@ -32,7 +32,7 @@ const struck = (C, left) => { for (const n in C) if (/^hurt(\d?|[BLR])$/.test(n)
 
 const make = (k, [style, fit = {}]) => {
   const H = HOLDS[style], own = OWN[k], hangs = { ...(MOUNTS[k] && { mounts: MOUNTS[k] }), ...fit.hangs }, B = own ? null : base(k, style, MOUNTS[k]), W = own || B, S = STANDS[k];
-  return { style, tall: 1, left: H.left, weapon: GRIP, grip1: W.grip1 ?? fit.grip1, grip2: W.grip2 ?? fit.grip2 ?? H.grip2, straps: fit.straps, chains: fit.chains || SKIRT, extra: FING, ...(W.elbow && { elbow: W.elbow }), plain: !own,
+  return { style, tall: 1, left: H.left, weapon: GRIP, grip1: W.grip1 ?? fit.grip1, grip2: W.grip2 ?? fit.grip2 ?? H.grip2, straps: fit.straps, charm: fit.charm, chains: fit.chains || SKIRT, extra: FING, ...(W.elbow && { elbow: W.elbow }), plain: !own,
     tempo: W.tempo || 1, soft: W.soft, poise: W.poise, stand: S?.armed, stance: W.stance, runPose: W.runPose || {}, gait: { ...GAIT, ...W.gait }, clips: struck({ ...W.clips }, H.left), skills: W.skills, kinds: W.kinds, signs: W.signs,
     peace: { ...hangs, ...W.peace, gait: { ...W.peace?.gait }, stand: S?.peace }, moves: { ...EVERY, ...W.moves, track: { ...EVERY.track, ...W.moves?.track }, gaze: { ...EVERY.gaze, ...W.moves?.gaze } } };
 };

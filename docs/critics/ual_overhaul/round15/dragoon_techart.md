@@ -36,3 +36,38 @@ Works: red wings, red scarf and the black eagle head are read at once, also at a
 2. Ribbons need a limit for how long they stand out after a leap.
 3. The wings are still not counted as his body by any test.
 4. What hangs on the suit (strips, skull) has no visible root.
+
+## Second look, 1 January
+
+### dragoon, the motion: 8.1 APPROVE
+### dragoon, the whole with the body in it: 7.7 REJECT
+
+Works: the dead man lies still. In **die** both forearms keep the brown leather and the palms up from 1.73 to 2.71, in all nine rows; **die2** does not stir from 1.01 on.
+
+**Must of the motion: cured, none left.** Measured again at 60 pictures a second, hands let go as the game does it, every bone and the skin of both arms:
+
+| | 1.4 to 1.6 s | 1.6 to 2.0 s | 2.0 to 2.9 s |
+|---|---|---|---|
+| die, largest turn in one picture | 15 degrees @ 1.43 (skin, right forearm) | 5 @ 1.62 (left hand) | 1.6 @ 2.07 |
+| die, largest way in one picture | 3.8 cm | 1.0 cm | 0.4 cm |
+| die2 | 0.2 degrees | 0.6 | 0.6, 0 cm |
+
+Before it was 43 degrees in one picture @ 2.38 to 2.43. The jump @ 2.57 that `skinspin` showed is gone too: now 29 at most, @ 1.20, in the fall. My explanation of the morning (the recording goes on moving) was at best half of it; the arms being led home was not in it.
+The number given to me was 6 degrees @ 1.52 and nothing after 1.6. I find the same 6 there, but 14 to 15 just before it (1.43 to 1.47) and a last 5 @ 1.62 and 1.75. That is the right arm rolling open, about 80 degrees in all, in the quarter of a second after he strikes the floor. It reads as a body coming to rest: no fault.
+
+**Must of the body: OPEN.** The torn strips at both outer hips, point 2 above, as it stands there. Not worked on, the suits are locked. It alone keeps the whole under 8; I did not judge it anew, the new films show it unchanged (Lance Jab, 04 and 03).
+
+**Shoulds of the motion, worst first** (numbers as above; 1 to 4 not worked on, no new films)
+1. Jump, Storm Dive, Sunfall Lance: the ribbon stands out level after the landing.
+2. pray @ 1.82 to 2.15, Bloodfire Nova @ .42 to .50, and single pictures in Jump, Gungnir, Thousandfold Impalement and fetch: the shaft through the right wing.
+3. raise @ .38 and .59: the shaft across his eyes.
+4. Lance Jab @ .23 to .27 and Sovereign Spearstorm @ .87 to 1.03: the spear grazes the skull, nearest 0.1 cm (`clash` run again, the same two).
+5. NEW, small: 09 | die @ 1.73 to 2.71: one tail of the ribbon on the floor is cut in two, its middle lies under the floor and the tip shows apart. -> The joints of the ribbon 2 to 3 cm higher over the floor. How the spear falls is thrown by dice, so not every death shows it.
+
+**Shoulds of the body:** 7, 8 and 9 above, all open.
+
+**Lance Jab, now in the present size:** all five judged on their own sheet. Three thrusts and two cuts; at the hit the point is before him, both fists are closed, no skin tears, no sleeve flips, the ribbon hangs. Nothing new but the skull in the first of them (4).
+
+**Become worse:** nothing that I can show.
+
+Opened whole, all nine rows: die, die2, Lance Jab (five times nine rows). Crops on top: both deaths from above and from four sides, the five jabs at and round the hit. All other sheets not opened again; for them the first look of today stands. Darkness, roughness and triangles still by eye, no game camera in these films.

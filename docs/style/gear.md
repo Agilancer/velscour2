@@ -51,7 +51,8 @@ Shields have a back, a strap and a grip, and one sees them. Off-hands: *float* o
 6. **Nothing floats.** What is worn on the back touches the back; a rag that touches nothing is taken off.
 7. **One object, one piece.** An organ, a belfry, a fan, a pair of wings belongs to the chest as a whole, never a third of it to the shoulders.
 8. **A boot is a boot, a glove is a glove**: closed all round, the same left and right, no rags of a coat on it. If it cannot be cut clean it is cast from a sister suit's (`tools/forge/recast.py`).
-9. It is looked at in eight mixes, from eight sides and from above (`tools/review/mixes.js`), and tested (`tools/tests/afloat.py`, `pieces.py`).
+9. **Nothing that hangs in front reaches below mid shin**: in the step it stands out before the foot like a board. A boot's shaft is closed all round the calf.
+10. It is looked at in eight mixes, from eight sides and from above (`tools/review/mixes.js`), and tested (`tools/tests/afloat.py`, `pieces.py`).
 
 ## Stowed: where it is when nobody fights
 

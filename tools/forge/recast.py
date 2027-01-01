@@ -16,7 +16,7 @@ CAST = {'carrion_witch': {'boots': {'ossuary': 'ravenmantle', 'gravelace': 'plag
         'ranger': {'round': .05, 'legs': {'roseflight': 'leafcloak'}, 'skirt': {'whitehart': 'leafcloak'}, 'boots': {'jawtrap': 'leafcloak', 'owlhour': 'whitehart', 'roseflight': 'whitehart', 'orchid': 'leafcloak'}, 'gloves': {'orchid': 'poacher', 'roseflight': 'whitehart', 'owlhour': 'jawtrap'}, 'sleeves': ('jawtrap', 'leafcloak', 'rotgarden', 'whitehart', 'owlhour', 'roseflight', 'orchid')},
         'wizard': {'boots': {'foldedsky': 'lightkeeper', 'compassrose': 'lightkeeper', 'lightningrod': 'lightkeeper', 'midnightatlas': 'lightkeeper', 'lostcity': 'lightkeeper'}, 'gloves': {'midnightatlas': 'cartographer', 'foldedsky': 'inkwarden'}, 'sleeves': ('burntatlas', 'inkwarden', 'lightkeeper', 'compassrose', 'lightningrod', 'midnightatlas', 'lostcity', 'foldedsky')},
         'necromancer': {'boots': {'skeletonkeys': 'ledgerlord', 'bonelace': 'ledgerlord', 'waxseal': 'ledgerlord', 'borrowedhands': 'ledgerlord'}, 'gloves': {'vertebral': 'indexer', 'canopic': 'ledgerlord'}, 'sleeves': ('bonelace', 'skeletonkeys', 'canopic', 'indexer', 'waxseal', 'borrowedhands', 'vertebral', 'ledgerlord')},
-        'barbarian': {'boots': {'glacierheart': 'icebreaker', 'prizefighter': 'tusker', 'brokenchains': 'whitebear'}, 'gloves': {}, 'sleeves': ()},
+        'barbarian': {'boots': {'glacierheart': 'pitborn', 'icebreaker': 'tusker', 'prizefighter': 'tusker', 'brokenchains': 'whitebear'}, 'gloves': {}, 'sleeves': ()},
         'dragoon': {'boots': {'fallingstar': 'skyshrine', 'bloodwyrm': 'whitecrane', 'heavenfall': 'stormkite'}, 'gloves': {'heavenfall': 'fallingstar'}, 'sleeves': ('skyshrine', 'stormkite', 'whitecrane', 'steeplejack', 'bellwing', 'fallingstar', 'heavenfall', 'bloodwyrm')},
         'totem_master': {'boots': {}, 'gloves': {},  'sleeves': ('riverbark', 'raindrummer', 'hivefather', 'maskbearer', 'standingstone', 'moonfeather', 'spiritwing')},
         'death_knight': {'skirt': {'hourglass': 'barrowking'}, 'boots': {'hourglass': 'drownedking', 'oldcolours': 'nightvigil', 'ribvault': 'drownedking', 'mortsafe': 'nightvigil', 'coffinlid': 'drownedking'}, 'gloves': {}, 'sleeves': ('coffinlid', 'mortsafe', 'nightvigil', 'hourglass', 'ribvault', 'barrowking')},
@@ -30,7 +30,7 @@ CAST = {'carrion_witch': {'boots': {'ossuary': 'ravenmantle', 'gravelace': 'plag
         'monk': {'skirt': {'cloudstep': 'goldenlotus'}, 'boots': {'shrinegate': 'temple', 'goldenlotus': 'temple', 'pinegarden': 'cloudstep'}, 'gloves': {'jadeshroud': 'rainhat', 'goldenlotus': 'mendicant', 'shrinegate': 'temple', 'sunscroll': 'rainhat', 'cloudstep': 'mendicant', 'pinegarden': 'temple'}, 'sleeves': ('rainhat', 'temple', 'sunscroll', 'pinegarden', 'shrinegate', 'cloudstep', 'jadeshroud', 'goldenlotus')},
         'rogue': {'boots': {'hundredknives': 'tealshade', 'rustfang': 'nightblade', 'ratcatcher': 'violetvenom', 'bladewing': 'tealshade', 'ashcoat': 'nightblade'}, 'gloves': {'ashcoat': 'nightblade', 'violetvenom': 'rustfang', 'magpie': 'hundredknives'}, 'sleeves': ('ratcatcher', 'ashcoat', 'tealshade', 'magpie', 'rustfang', 'violetvenom')},
         'ninja': {'boots': {'stagbeetle': 'crescent', 'ironthread': 'mossghost', 'blackparasol': 'oni', 'hornedmoon': 'crescent'}, 'gloves': {'crescent': 'ironthread', 'blackparasol': 'oni'}, 'sleeves': ('blackparasol', 'crescent', 'mossghost', 'stagbeetle', 'hornedmoon', 'oni')},
-        'vampire': {'skirt': {'batlord': 'roseduke'}, 'boots': {'sacredheart': 'firstcommunion', 'bloodglass': 'nightveil'}, 'gloves': {'nativesoil': 'communicant', 'bloodglass': 'batlord', 'emptymirror': 'sacredheart', 'nightveil': 'communicant'}, 'sleeves': ('nightveil', 'emptymirror', 'bloodglass', 'roseduke', 'sacredheart', 'firstcommunion')}}
+        'vampire': {'skirt': {'batlord': 'roseduke'}, 'boots': {'sacredheart': 'nightveil', 'firstcommunion': 'roseduke', 'bloodglass': 'nightveil'}, 'gloves': {'nativesoil': 'communicant', 'bloodglass': 'batlord', 'emptymirror': 'sacredheart', 'nightveil': 'communicant'}, 'sleeves': ('nightveil', 'emptymirror', 'bloodglass', 'roseduke', 'sacredheart', 'firstcommunion')}}
 # What hangs on the back was cut off with a shoulder or a helmet: an organ, a belfry, the rays of a halo. It goes back to the chest. Whatever else stands behind one shoulder only goes, except what was made for one side.
 BACK = {'shoulders': {'bard_pipeorgan', 'bard_foolscap', 'lancer_siegetower', 'gunner_bellowspack', 'dragon_knight_furnaceheart', 'death_knight_coffinlid', 'monk_cloudstep', 'gunner_redbattery', 'dragoon_stormkite'}, 'helm': {'lancer_siegetower': .115, 'paladin_blacksun': .15, 'dragoon_stormkite': .08, 'bard_grandfan': -.05, 'totem_master_maskbearer': .12}}
 ALLBACK = {'totem_master_maskbearer'}          # shoulders that carry both ends of it
@@ -61,7 +61,7 @@ SHIFT = {'arcane_sorcerer_eleventhhour': [('chest', (-.115, .115, 1.33, 1.56, .1
          'vampire_batlord': [('chest', (-.5, .5, 1.05, 1.47, -.5, -.145), (0, 0, .055))]}          # what sank into its neighbour, or stood off: everything in the box, by so much
 LENT = {'rogue_nightblade': [('boots', (-.24, -.10, .38, .55, -.1, .02))]}          # what a first suit keeps and does not lend: a spike on one shin
 HALF = {'carrion_witch_gravelace': 'R'}          # the back of a helmet: its good half on both sides
-SHELL = set()          # shoulders that are shells, open behind: closed by their own front
+SHELL = {'carrion_witch_ossuary'}          # shoulders that are shells, open behind: closed by a cloth behind the arm
 WHOLE = {'lancer_lasttourney': ('shoulders', (.37, .9, 1.39, 1.76, -.2, .32))}          # a thing that was cut through: all of it in this box belongs to this piece
 CUISSE = {'gunner_redbattery': .118, 'death_knight_oldcolours': .098}          # legs one looked through, or that were painted black like holes: a cloth round each thigh, so wide
 HOOPS = {'death_knight_mortsafe'}          # iron rings round a skirt: they stand on the hips as a cage does
@@ -230,12 +230,18 @@ def halved(s, l, good):
     F = l['helm']; sg = 1 if good == 'L' else -1; c = s.V[F].mean(1); b = c[:, 2] < s.at['head'][2] - .01 * s.s; G = F[b & (c[:, 0] * sg > 0)]; u, inv = np.unique(G, return_inverse=True); l['helm'] = np.concatenate([F[~(b & (c[:, 0] * sg < 0))], mirrored(s, u)[inv.reshape(-1, 3)[:, ::-1]]])
 
 
-def shelled(s, l):
-    """A plate that lies before the arm only: the same plate again behind it, turned over along its own rim, so that it is closed all round."""
-    F = l['shoulders']; c = s.V[F].mean(1); far = np.where(c[:, 0] > 0, *[hale.along(c, s.at['arm' + q], s.at['fore' + q])[0] for q in 'LR']); G = F[far > .075 * s.s]; u, inv = np.unique(G, return_inverse=True); P = s.V[u].copy(); new = P.copy()
-    for m in (P[:, 0] > 0, P[:, 0] <= 0):
-        y, z = P[m, 1], P[m, 2]; g = np.linspace(y.min(), y.max(), 9); rim = np.array([np.percentile(z[np.abs(y - a) < (g[1] - g[0]) * 1.2], 6) for a in g]); rim = np.convolve(np.r_[rim[0], rim, rim[-1]], [.25, .5, .25], 'valid'); w = np.interp(y, g, rim); new[m, 2] = w - .8 * np.maximum(z - w, 0)
-    base = add(s, new, s.A['NORMAL'][u] * (1., 1, -1), s.A['TEXCOORD_0'][u], s.A['JOINTS_0'][u], s.A['WEIGHTS_0'][u], s.A['_AO'][u] if '_AO' in s.A else 210); l['shoulders'] = np.concatenate([F, inv.reshape(-1, 3)[:, ::-1] + base])
+def shelled(s, lists, px):
+    """A plate that lies before the arm only gets a cloth behind the arm, from its outer rim round to its inner one, in its own colour. (The same plate turned over did not do: its back half stood before the arm.)"""
+    F = lists[0]['shoulders']; F = F[(F < s.n0).all(1)]; S = s.s; c = s.V[F].mean(1); far = np.where(c[:, 0] > 0, *[hale.along(c, s.at['arm' + q], s.at['fore' + q])[0] for q in 'LR']); G = F[far > .075 * S]; q = np.median(s.col[G].reshape(-1, 3), 0); ch = zones.alike(s, q * .92, ('shoulders', 'chest')); n, m = 9, 17; T = []
+    for l, sg in (('L', 1), ('R', -1)):
+        g = G[s.V[G].mean(1)[:, 0] * sg > 0]; P = s.V[np.unique(g)]; i = zones.islands(zones.weld(s)[1], g); big = np.argmax(np.bincount(i, zones.area(s.V, g))); P = s.V[np.unique(g[i == big])]; lo, hi = np.percentile(P[:, 1], (4, 97)); Y = np.linspace(hi, lo, n); E = []
+        for y in Y: b = P[np.abs(P[:, 1] - y) < (hi - lo) / n * 1.3]; x = b[:, 0]; w = np.ptp(x); E.append([x.min(), np.percentile(b[x < x.min() + .2 * w, 2], 25), x.max(), np.percentile(b[x > x.max() - .2 * w, 2], 25)])
+        E = np.array(E); E = np.stack([np.convolve(np.r_[e[0], e, e[-1]], [.25, .5, .25], 'valid') for e in E.T], 1); th = np.linspace(0, np.pi, m); a = (1 - np.cos(th)) / 2; X = E[:, :1] * (1 - a) + E[:, 2:3] * a; rim = E[:, 1:2] * (1 - a) + E[:, 3:4] * a; h = np.linspace(0, 1, n)[:, None]
+        arm, e = s.at['arm' + l], s.at['fore' + l]; az = (arm[2] + (e[2] - arm[2]) * np.clip((arm[1] - Y) / (arm[1] - e[1]), 0, 1))[:, None]; back = np.minimum(az - (.062 + .035 * h) * S, rim - .03 * S); Z = rim + (back - rim) * np.sin(th) ** .7 * (1 - .75 * (1 - h) ** 3) - .007 * S * np.cos(th * 9) * h * np.sin(th); Q = np.stack([X, np.broadcast_to(Y[:, None], X.shape) - .012 * S * np.cos(th * 9) * h ** 3, Z], -1)
+        N = np.cross(np.gradient(Q, axis=1), np.gradient(Q, axis=0)); N *= np.where(N[..., 2:].mean() > 0, -1, 1); N /= np.linalg.norm(N, axis=-1, keepdims=True) + 1e-9; V = Q.reshape(-1, 3); u = np.unique(g); k = cKDTree(s.V[u]).query(V)[1];
+        base = add(s, V, N.reshape(-1, 3), cloth(ch[0], ch[1], px, np.tile(th * .09 * S, n), np.repeat(np.linspace(0, .3, n) * S, m)), s.A['JOINTS_0'][u[k]], s.A['WEIGHTS_0'][u[k]], 200); r, o = np.meshgrid(np.arange(n - 1), np.arange(m - 1), indexing='ij'); v = (r * m + o).ravel(); K = np.concatenate([np.stack([v, v + 1, v + m + 1], 1), np.stack([v, v + m + 1, v + m], 1)]); x = V[K]; up = (np.cross(x[:, 1] - x[:, 0], x[:, 2] - x[:, 0]) * N.reshape(-1, 3)[K[:, 0]]).sum(1) > 0; T.append(np.where(up[:, None], K, K[:, ::-1]) + base)
+    for l in lists: l['shoulders'] = np.concatenate([l['shoulders'], *T])
+    return sum(map(len, T))
 
 
 def pair(s, l, good):
@@ -479,6 +485,9 @@ def backed(s, near):
     if (~up).any(): s.W[v[~up]] += chain(s, s.V[v[~up]]) * w[~up, None]
 
 
+HIPPED = {'totem_master_stormantler'}
+
+
 def sound(s, lists):
     """No point of a helmet or a breastplate follows a bone it cannot belong to: a collar a foot, a belt an arm. backed() sees the old points only; those that were moved (moved(), hem, waist) kept what they had, and the stride drew them out to spikes."""
     B = s.bn; S = s.s; N = len(s.V); at = s.at; k_ = lambda *q: [j for j, b in enumerate(B) if b in q or b[:-1] in q]; LEG = k_('thigh', 'shin', 'foot') + [j for j, b in enumerate(B) if b.startswith('sk') and b[2:3].isdigit() and b[3:] in ('b', 'c')]; ARM = k_('arm', 'fore', 'hand', 'fing', 'tip'); SK = [j for j, b in enumerate(B) if b.startswith('sk')]; n = 0
@@ -488,6 +497,7 @@ def sound(s, lists):
     u = pts('helm'); bad = LEG + SK + ARM + k_('hips', 'spine'); w = W[np.ix_(u, bad)].sum(1); W[np.ix_(u, bad)] = 0; up = P[u, 1] > at['neck'][1]; W[u, np.where(up, B.index('head'), B.index('chest'))] += w
     u = pts('chest'); y = P[u, 1]; w = W[np.ix_(u, LEG)].sum(1); W[np.ix_(u, LEG)] = 0; low = (y < at['hips'][1] - .10 * S) & (w > 1e-3); W[u[~low], np.where(y > (at['hips'][1] + at['chest'][1]) / 2, B.index('chest'), B.index('hips'))[~low]] += w[~low]
     if low.any(): W[u[low]] += chain(s, P[u[low]]) * w[low, None]
+    if s.name in HIPPED: v = u[y > at['hips'][1] - .10 * S]; W[v, B.index('hips')] += W[np.ix_(v, SK)].sum(1); W[np.ix_(v, SK)] = 0       # a rear hem above the hips that hung on the skirt's joints stood 8 cm behind everybody else's body
     m = (y < at['armL'][1] - .10 * S) | (P[u, 2] < at['armL'][2] - .13 * S); v = u[m]; W[v, B.index('chest')] += W[np.ix_(v, ARM)].sum(1); W[np.ix_(v, ARM)] = 0; v = u[y < at['neck'][1] - .03 * S]; W[v, B.index('chest')] += W[v, B.index('head')]; W[v, B.index('head')] = 0
     did = np.abs(W - O).sum(1) > .01; old = np.where(did[:N])[0]; s.W[old] = W[old]
     for v in np.where(did[N:])[0]: q = np.argsort(-W[N + v])[:4]; z = W[N + v][q]; s.new['JOINTS_0'][v] = q.astype(float); s.new['WEIGHTS_0'][v] = np.round(z / z.sum() * full[v]) if full[v] > 2 else z / z.sum() * full[v]
@@ -536,7 +546,7 @@ def build(cls):
         if 'recast' in s.X: done.append(x + ' has been here'); continue
         px = density(s); near, far = ({k: v for k, v in l.items()} for l in s.tidy); did = s.did
         if f'{cls}_{x}' in HALF: [halved(s, l, HALF[f'{cls}_{x}']) for l in (near, far)]; did.append('the good half of the helmet on both sides')
-        if f'{cls}_{x}' in SHELL: [shelled(s, l) for l in (near, far)]; did.append('shells closed')
+        if f'{cls}_{x}' in SHELL: did.append(f'shells closed {shelled(s, (near, far), px)}')
         if f'{cls}_{x}' in SHIFT: shifted(s, (near, far), f'{cls}_{x}'); did.append('moved into place')
         if f'{cls}_{x}' in COLLAR: moved(s, (near, far), 'helm', lambda P: pressed(s, P)); did.append('collar pressed to the helmet')
         if f'{cls}_{x}' in BRAIDS: did.append(shorn(s, (near, far)))

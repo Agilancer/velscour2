@@ -367,7 +367,7 @@ Photographs every piece of armour and every weapon for its button: node tools/re
 
 ```text
 What the critics see: a model in the game's own renderer, standing, walking, running, and moment by moment through everything it does.
-  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard] [peace=1: standing with his weapons put away] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds] [ring=1: all the way round in sixteen steps and eight from above] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [wide=1.4: further off, for whoever is longer than high] [face=chest,-.1,.6: what the fourth picture looks at, how far over it and how much of him it shows (parts of his height), for whoever has no face on his head] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
+  node tools/review/judge.js <outdir> <model|class|foe>... [seed=3] [clips=atk,hurt] [suit=dawnguard, or mix0 to mix7: six pieces of six suits] [peace=1: standing with his weapons put away] [hands=1: both hands from near by] [rows=stand,cam,ways,deeds; round: walk and run from eight sides and from above, only when named] [ring=1: all the way round in sixteen steps and eight from above] [front=1: walk and run from the front and from the game camera too] [n=8: moments a deed] [z=1.5: sharper] [wide=1.4: further off, for whoever is longer than high] [face=chest,-.1,.6: what the fourth picture looks at, how far over it and how much of him it shows (parts of his height), for whoever has no face on his head] [skills=0-11 | skills=Bone_Spear,Jump: the gestures of these skills of a hero, small rows, instead of the clips]        -> <outdir>/<name>.jpg, 1760 x z wide
 Rows: four sides and the face; the game camera (the last one at the size of a phone); one stride of the walk, one of the run; then each deed (without clips=: five of its own, how it is hurt and gets up, and every way it dies), eight moments from first to last, the time written on it.
 ```
 
@@ -382,7 +382,7 @@ Every keeper of Herrington Hollow as one sees them while trading: does the head 
 
 ```text
 A hero or an enemy with all his moves as one plain GLB, to be looked at in Kiln Studio: there the owner stops a move, clicks on the body and writes what is wrong. It is the drawn hero, not the file: dressed, armed, with twist bones and cloth, thirty pictures a second as the game's own rig makes them.
-  node tools/review/kiln.mjs barbarian [only=swing1,slam] [lod=0] [out=kiln-studio] [stage=final]        writes <out>/<hero>/<hero>_<stage>.glb (never committed: .gitignore). stage=original for a before: Studio shows both as steps of one model
+  node tools/review/kiln.mjs barbarian [only=swing1,slam] [lod=0] [suit=dawnguard, or mix0 to mix7: pieces of six suits] [out=kiln-studio] [stage=final]        writes <out>/<hero>/<hero>_<stage>.glb (never committed: .gitignore). stage=original for a before: Studio shows both as steps of one model
   then: python <kiln>/studio/studio.py kiln-studio --asset <hero>        how the owner starts it and writes a note: docs/briefs/kiln.md
 ```
 
@@ -415,6 +415,14 @@ The page that is opened by tools/review/lineup.js.
 
 ```text
 node tools/review/lineup.js <out.png> "m=w_nail_mace,../../tools/tests/out/graft/w_king_wand&cols=4"      many models in one picture
+```
+
+### `tools/review/mixes.js`
+
+```text
+Heroes in pieces of six different suits, from eight sides and one from above: a row for each outfit, 0 = front, then turning by 45 degrees (the owner, 1 January 2027).
+  node tools/review/mixes.js <outdir> <class,class...> [mix=0,1,2,3] [cell=200x310] [view=clay]        ten seconds a class; the eight mixes 0 to 7 show every piece of every suit once
+The same mixes moving, in the game's light: node tools/review/judge.js <out> <class> suit=mix2. For Blender and Kiln Studio: node tools/review/kiln.mjs <class> suit=mix2
 ```
 
 ### `tools/review/neighbours.js`
@@ -687,7 +695,7 @@ The sheet of the vermin book (assets/ui/vermin.webp, six in a row) is made with:
 ### `tools/review/viewer.html`
 
 ```text
-The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tools/review/edge.mjs, tools/review/film.js, tools/review/hilts.mjs, tools/review/shot.js, tools/review/sway.mjs, tools/tests/acting.mjs, tools/tests/grips.js, tools/tests/motion.mjs, tools/tests/pets.mjs, tools/tests/webs.mjs.
+The page that is opened by tools/review/bench.mjs, tools/review/contact.js, tools/review/edge.mjs, tools/review/film.js, tools/review/hilts.mjs, tools/review/mixes.js, tools/review/shot.js, tools/review/sway.mjs, tools/tests/acting.mjs, tools/tests/grips.js, tools/tests/motion.mjs, tools/tests/pets.mjs, tools/tests/webs.mjs.
 ```
 
 ### `tools/review/wear.sh`
@@ -701,6 +709,13 @@ Every armour set of a class, dressed, front and back. usage: tools/review/wear.s
 ```text
 The first conversation of the game, as a new player sees it: Homunculus welcomes whoever has just woken up (live/folk.js, bless). Every line, at the moments one asks for, in the game itself.
   node tools/review/welcome.js <outdir> [class=paladin] [size=390x844] [at=.5,1.5,2.6] [q=mid] [n=20: so many lines] [hand=1: Auto is off, and somebody walks up to him by hand]      three quarters of a minute; one picture a line and moment, l03_1.png
+```
+
+### `tools/review/worn.js`
+
+```text
+The real game: a hero puts on six pieces of six suits, one after another, the way a player does it (hero.wear), and is photographed in the land and in his bag.
+  node tools/review/worn.js <outdir> <class,class...> [mix=2] [size=390x844] [area=forsaken_wilds]        -> <class>_mix2_390x844.png (the land beside the bag). Says too how many meshes of which suits are drawn, so that one sees that a piece is swapped and not laid on top
 ```
 
 ## Testing (`tools/tests`)
@@ -749,6 +764,13 @@ each is told .6 s before; whoever has one has the clip for it. Foes: every deed 
 
 ```text
 node tools/tests/afflictions.mjs — exercise the same packed instance buffer as combat.
+```
+
+### `tools/tests/afloat.py`
+
+```text
+afloat.py [classes] [least=20]: what floats beside a hero in mixed gear. Every class is dressed in eight mixes that show every piece of every suit once (the same as tools/review/mixes.js), and whatever touches nothing else within a
+finger's breadth is listed: whose it is, how big, where. Nothing listed: nothing floats. The cure: tools/forge/loose.py.
 ```
 
 ### `tools/tests/again.js`
@@ -1593,6 +1615,17 @@ Use the canvas input handlers and the game clock. Keep unrelated fights out
 of the test and control the rolls so both empty and full jars are exercised.
 ```
 
+### `tools/tests/pieces.py`
+
+```text
+Is everything a whole suit has in one of its pieces? On 31 December 2026 170 of 180 suits had lost skin when they were cut up, whole upper arms of it, and one looked through whoever wore pieces of two suits.
+
+    python tools/tests/pieces.py [suit ...] [part=1/3]          no name: all 180, a minute; numpy and scipy
+
+Also: each class's first suit has a body under it (cuts.under), long hair of its own is a part by itself with a back for the coat under it (cuts.hair, cuts.back), and the far level has the same parts as the near one.
+The cure: tools/forge/zones.py, recast.py and loose.py, with tools/forge/under.py, from the suit as it was before (git).
+```
+
 ### `tools/tests/play.js`
 
 ```text
@@ -1772,6 +1805,15 @@ Does a weapon shiver? Two rules that each undo what the other did send its point
 ```text
 The castle of Thornwick Motte, laid out without a screen: the same twice, every spot within reach, nobody out by anything but the gateway (and, once the wall is down, the hole).
   node tools/tests/siege.mjs            [map: any word prints the yard]  the layout is src/world/siege.js, drawn by world/ramparts.js, played by live/siege.js; the night itself is played through by tools/tests/night.js. Also: no two of the company move or strike alike, nor like the brood
+```
+
+### `tools/tests/silhouette.py`
+
+```text
+What hangs in the air beside a hero in mixed gear, seen from eight sides while he walks and runs (his outline from behind is the one from the front, so four are drawn).
+    python tools/tests/silhouette.py [class ...] [least=12] [far=2.5]      -> piece, how large (cm2), how far off (cm), how often of 32 looks, and where it lies in the suit at rest (x, y, z from and to). Threads under 1.5 cm do not count as a hold
+    rungs=1: the other kind: thin strips of a skirt that run level from leg to leg under the hem, with air above and below (each end touches a leg, so the outline calls them held). Columns as above, far = how thick at most (cm), long=8 how long at least (cm)
+    write=1: puts them on the list tools/forge/offcuts.json, which python tools/forge/loose.py <class ...> --last then takes off
 ```
 
 ### `tools/tests/skins.py`
@@ -2462,6 +2504,17 @@ The title, sculpted: VELSCOUR in splintered bone on a bed of meat, and a flayed 
 The letters start as Cinzel (OFL) capitals (logo_glyphs.png: 900 px to a capital, nine cells of 1500) and are grown, spurred and broken from there.
 ```
 
+### `tools/forge/loose.py`
+
+```text
+loose.py <class ...> [--jobs N]: the last step after recast.py and under.py. Every class is dressed in eight mixes that show every piece of every suit once (the same as tools/review/mixes.js); what then touches nothing within a finger's
+breadth is a rag and goes, if it is smaller than two hands, or is brought up to the body, if it is a thing (wings, keys, moons, rats on a pole). A whole boot, glove or helmet stays: his body under the gear holds it.
+Only looking: python tools/tests/afloat.py
+
+    python tools/forge/loose.py <class ...> --stride          after that: the same while he walks and runs, in the game's own poses (strides.mjs). What is drawn out between two legs or between a leg and the cloth goes, and what then hangs in the air
+    python tools/forge/loose.py <class ...> --last            at the very end: threads, and what the critics named by its place (LAST)
+```
+
 ### `tools/forge/many.sh`
 
 ```text
@@ -2616,6 +2669,23 @@ The old paint is always read from the commit in SRC, never from the file painted
 What it does, by place on the body: dyes above SAT are pulled in (their lightness stays; dark blood and what gives light are left alone) · dark legs get one of eight cloths, by the name, and boots of leather · rough cloth gets long folds, in the colour and in the relief · mud from the hem upwards, dust on what looks up. OWN: numbers of its own for whoever needs them.
 ```
 
+### `tools/forge/recast.py`
+
+```text
+Pieces that cannot be cut clean are cast anew. A suit is one fused skin: what hangs on its boot or its glove was a coat, and cut apart it is rags on a knob (the owner on the Carrion Witch, 1 January 2027: "looks all kind of wrong",
+"so much garbage and overlap"). Such a boot or glove takes the closed shape of a sister suit's, in its own cloth and colour; a pair of shoulders gets a whole sleeve under its plates.
+
+    python tools/forge/recast.py <class ...> [--jobs N]          from the suits as zones.py left them; then under.py <class>
+
+CAST says who takes what from whom; a class that is not in it is left alone. Rate the pieces first: how much of them is loose, how much of the limb they close.
+```
+
+### `tools/forge/recast_all.sh`
+
+```text
+recast_all.sh <scratch folder> [classes]: every suit anew from what it was before it was ever cut up (commit dc4c4e4c). zones.py once (its result is kept in <scratch>/zoned), then recast.py, under.py and loose.py. Three minutes after the first time.
+```
+
 ### `tools/forge/relief.py`
 
 ```text
@@ -2697,6 +2767,13 @@ Marks that a program draws (src/render/fx.js) are caught by tools/tests/style.mj
 Finds skin that tears into webs when a body moves: python tools/forge/stretch.py [--min 0] [names...]
 Every body is bent into strides, reaches and a crouch with its own weights; a triangle counts as a web when one of its sides grows by more than 2.6 times and 6 cm.
 Prints how many square centimetres (at rest) of each body do that, in which pose, and between which bones. Nothing is changed; tools/forge/mend.py mends.
+```
+
+### `tools/forge/strides.mjs`
+
+```text
+Where every triangle of every piece of gear is while the hero walks and runs, as the game's own rig moves him: eight mixes of six suits (the same as tools/review/mixes.js), four moments of the walk and four of the run.
+  node tools/forge/strides.mjs <class> <file>        -> <file>.json (what lies where) and <file>.bin (nine floats a triangle, in the order of extras.cuts). For tools/forge/loose.py --stride, which takes away what then hangs in the air; nobody else needs it
 ```
 
 ### `tools/forge/suitbook.py`
@@ -2808,12 +2885,48 @@ shots: names from the list below (front,side,back,face,bust,game ...) or yaw:tal
 a shot with @clip:share looks at a moment of a deed: bust@cast:.5,bust@hurt:.3,bust@die:.9
 ```
 
+### `tools/forge/under.py`
+
+```text
+The body under the armour. A piece of one suit and a piece of another do not always meet: a breastplate ends at the ribs and the leggings begin at the hip, a shoulder has no arm under it, a
+greave is open behind, and the room showed through the hero (critics of 31 December 2026, docs/critics/gear/round1). So each hero has a body of his own under what he wears.
+
+    python tools/forge/under.py <class ...>         lays it into the class's first suit (cuts.under); no name: all twenty; --jobs N side by side
+    python tools/forge/under.py --dry <class ...>   changes nothing, only says how large it is
+
+It is as wide as the narrowest of the nine suits of the class is at that place, a finger less: so it stands out of none of them and fills what they leave open. Chest, belly, neck, arms and legs; no head,
+hands or feet, which are always whole. Painted with the hero's own suit. src/core/outfit.js draws it always, under his own suit too: that one is hollow at the hips where a leg goes up high. Run it after hale.py and zones.py.
+```
+
 ### `tools/forge/warbanner.py`
 
 ```text
 Paints the Lancer's war banner (src/skills/warbanner.js): the Order's gilt V and its ruby on navy wool, as the first game drew it, but as cloth: smooth outlines out of
 the pixels, thread, weave, grime, old blood, moth holes and a frayed hem. Lit flat; the game does the shading. Nothing is generated or bought: only this drawing is read.
   python tools/forge/warbanner.py <banner_skin_source.webp of the first game: assets/source/classes/lancer/banner/> [out folder, assets/tex] [a big picture to look at]
+```
+
+### `tools/forge/zones.py`
+
+```text
+Every piece of a suit keeps to its own part of the body (the owner, 31 December 2026: "It all layers itself on top of the base player model instead of
+swapping out the gear. It also leaves the players head popping out of the models").
+
+    python tools/forge/zones.py <suit ...>          mends and saves; no name: every suit; --jobs N side by side
+    python tools/forge/zones.py --dry <suit ...>    changes nothing, only says what it would do
+
+It comes after hale.py, which told coat from leg and gave every piece what is its own by the bones. What was left, seen with one piece of a suit on the hero's own body:
+  face       a breastplate or a pair of shoulders kept the lower half of its helmet (a bevor, a muzzle, the chin of a hood): on a bare head it stood before the mouth. Whatever
+             lies round the head above the chin goes with the helm.
+             The first suit of a class is the hero himself, bare-headed: his collar, scarf or cravat is no helmet and stays on his chest.
+  lost       what hale.py took for the remnant of a cape and gave to nobody: in 170 of 180 suits whole patches of upper arm, belly and cape, 1,000 cm2 and more. In a whole suit
+             nobody sees it, in a mixed one the room shows through the man. Everything a whole suit has belongs to one of its pieces.
+  hair       long hair goes when a helmet is put on (the owner: "Make sure the long hair disappears when they put on a helm!!!"). It is one skin with the coat under it, so closed() lays
+             a back where it hung: as the coat beside it stands off the body, its pattern going on. Of the heroes' own suits both are kept, cuts.hair and cuts.back, and
+             src/core/outfit.js draws the one or the other; out of three helmets hair hung as well (HAIR, `gone`): there it is taken off for good and the helmet is closed.
+  adrift     a seal without its ribbon, a petal, a splinter: what hangs in the air more than 2.5 cm from its own piece goes to the piece it touches in the whole suit; what touches nothing
+             there either, and is small, goes altogether.
+A suit that has been here is marked (extras.zones) and left alone; needs numpy and scipy only.
 ```
 
 ## Making: sculpted from numbers (`tools/forge/models`)

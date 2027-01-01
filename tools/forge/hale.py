@@ -366,7 +366,7 @@ def save(s, lists, out):
     j, X = s.j, s.X; I, o = [], 0
     def put(F): nonlocal o; r = [o, int(F.size)]; I.append(F.ravel()); o += F.size; return r
     for key, w in (('cuts', 'whole'), ('cutsLow', 'wholeLow')):
-        if key in lists: X[w] = put(lists[key][0]); X[key] = {k: put(lists[key][1][k]) for k in SLOTS}
+        if key in lists: X[w] = put(lists[key][0]); X[key] = {k: put(F) for k, F in lists[key][1].items()}
     own = X.get('own'); X['own'] = [own, s.n0 - own] if isinstance(own, int) else own
     if own is None: del X['own']
     X['hale'] = 1; X['tris'] = o // 3; top = np.argsort(-s.W, 1)[:, :4]; tw = np.take_along_axis(s.W, top, 1); tw = np.floor(tw / tw.sum(1, keepdims=True) * 255 + .5); tw[:, 0] += 255 - tw.sum(1); k = getattr(s, 'turned', np.zeros(s.n0, bool)); s.A['JOINTS_0'][k] = top[k]; s.A['WEIGHTS_0'][k] = tw[k]
@@ -375,7 +375,7 @@ def save(s, lists, out):
         if n in views:
             i = views[n]; a = j['accessors'][i]; d = np.ascontiguousarray(data[i]); st = v.get('byteStride'); w = d.itemsize * d.shape[1]; raw = d.tobytes() if not st or st == w else np.pad(np.frombuffer(d.tobytes(), 'u1').reshape(-1, w), ((0, 0), (0, st - w))).tobytes(); a['count'] = len(d); a.pop('byteOffset', None)
             if 'min' in a: a['min'], a['max'] = d.min(0).tolist(), d.max(0).tolist()
-        else: raw = bytes(s.b[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']])
+        else: raw = getattr(s, 'swap', {}).get(n) or bytes(s.b[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']])
         v['byteOffset'] = len(B); v['byteLength'] = len(raw); B += raw + b'\0' * (-len(raw) % 4)
     j['buffers'][0]['byteLength'] = len(B); G.save(out, j, B)
 

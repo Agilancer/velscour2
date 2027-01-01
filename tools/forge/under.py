@@ -111,8 +111,43 @@ def lay(own, T, R, new):
                 t3 = [ids[z] for z in q]; p3 = np.array([own.new['POSITION'][z - len(own.V)] for z in t3]); new.append(t3 if np.cross(p3[1] - p3[0], p3[2] - p3[0]) @ D[x] > 0 else t3[::-1])
 
 
+MANTLE = {'wizard'}          # whose own shoulders are a mantle over the back: over a foreign breastplate it must lie further out as well
+
+
+def over(own, suits, key, new_key, lists):
+    """Long hair (and a mantle) was made for the hero's own coat: over a thicker one it ran inside and came out again at the waist. A second shape of it, pushed out until it lies over every breastplate of the class. Drawn with a foreign chest."""
+    X = own.X
+    if key not in X['cuts']: return
+    at, S = own.at, own.s; O = np.array([0, 0, (at['chest'][2] + at['spine'][2]) / 2]); m, dy = 40, .025; lo = at['hips'][1] - .25 * S; n = int((at['head'][1] - lo) / dy) + 1
+    def see(P): d = P - O; return (np.arctan2(d[:, 0], d[:, 2]) / 2 / np.pi * m) % m, (P[:, 1] - lo) / dy, np.hypot(d[:, 0], d[:, 2])
+    R = np.zeros((n, m))
+    for s in suits[1:]:
+        k = s.part == 'chest'; x, y, r = see(s.on[k]); ok = (y > -.5) & (y < n - .5) & (r < .30 * S) & ~s.high[k]; c = np.round(y[ok]).astype(int) * m + np.round(x[ok]).astype(int) % m; o = np.argsort(c); u, st = np.unique(c[o], return_index=True); M = np.zeros(n * m)
+        for j, q in zip(u, np.split(r[ok][o], st[1:])): M[j] = np.percentile(q, 85) if len(q) > 3 else 0
+        R = np.maximum(R, M.reshape(n, m))
+    for _ in range(2): R = np.maximum(R, (np.roll(R, 1, 1) + np.roll(R, -1, 1) + np.vstack([R[:1], R[:-1]]) + np.vstack([R[1:], R[-1:]])) / 4)
+    made = {}
+    for ck in ('cuts', 'cutsLow'):
+        F = own.tri(X[ck][key]); v = np.unique(F); P = own.V[v]; x, y, r = see(P); back = np.clip((O[2] + .02 * S - P[:, 2]) / (.06 * S), 0, 1); i0 = np.clip(np.round(y).astype(int), 0, n - 1); need = R[i0, np.round(x).astype(int) % m]
+        # the whole strand moves as one: how far its inmost hair must go at this place
+        cell = {}
+        for a, b, rr, nd in zip(i0, np.round(x).astype(int) % m, r, need): cell[(a, b)] = max(cell.get((a, b), 0), nd + .012 * S - rr)
+        D = np.zeros((n, m))
+        for (a, b), z in cell.items(): D[a, b] = z
+        D = np.clip(D, 0, .10 * S)
+        for _ in range(3): D = np.maximum(D, (np.roll(D, 1, 1) + np.roll(D, -1, 1) + np.vstack([D[:1], D[:-1]]) + np.vstack([D[1:], D[-1:]])) / 4)
+        push = D[i0, np.round(x).astype(int) % m] * back * np.clip((at['neck'][1] + .02 * S - P[:, 1]) / (.05 * S), 0, 1); d = P - O; d[:, 1] = 0; d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-9; Q = P + d * push[:, None]; to = dict()
+        for a, q in zip(v, Q):
+            if a not in made:
+                made[a] = len(own.V) + len(own.new['POSITION'])
+                for kk in own.new: own.new[kk].append(np.asarray(q if kk == 'POSITION' else own.A[kk][a], float).ravel())
+            to[a] = made[a]
+        lists[ck][1][new_key] = np.vectorize(to.get)(F)
+    return len(made)
+
+
 def load(n):
-    s = hale.Suit(os.path.join(OUT, n + '.glb'), n); F = np.concatenate([s.tri(r) for k, r in s.X['cuts'].items() if k in SLOTS]); P, i, B = strewn(s, F); s.cloud = (F, i, B, P); s.near = (s.W[F[i]] * B[:, :, None]).sum(1); return s
+    s = hale.Suit(os.path.join(OUT, n + '.glb'), n); G = [(k, s.tri(r)) for k, r in s.X['cuts'].items() if k in SLOTS]; F = np.concatenate([f for _, f in G]); P, i, B = strewn(s, F); s.part = np.repeat([k for k, _ in G], [len(f) for _, f in G])[i]; isl = zones.islands(zones.weld(s)[1], F); top = np.full(isl.max() + 1, -9.); np.maximum.at(top, isl, s.V[F][:, :, 1].max(1)); ar = np.bincount(isl, zones.area(s.V, F)); s.high = ((top > s.at['head'][1] + .05) & (ar < .8))[isl][i]; s.cloud = (F, i, B, P); s.near = (s.W[F[i]] * B[:, :, None]).sum(1); return s
 
 
 def build(cls, dry=False):
@@ -120,6 +155,8 @@ def build(cls, dry=False):
     if 'under' in X['cuts'] and not dry: return f'{cls}: has one'
     for T in tubes(own): R, fat, out = width(own, suits, T); lay(own, T, R, new); say.append(f"{T['name']} {fat:.2f} ({out:.0%} out)")
     new = np.array(new, int); lists = {key: (own.tri(X[w]), {**{k: own.tri(r) for k, r in X[key].items()}, 'under': new}) for key, w in (('cuts', 'whole'), ('cutsLow', 'wholeLow')) if key in X}
+    if 'hair' in X['cuts']: say.append(f"hair over a foreign chest {over(own, suits, 'hair', 'hairOver', lists)} points")
+    if cls in MANTLE: say.append(f"mantle {over(own, suits, 'shoulders', 'mantle', lists)} points")
     if len(own.V) + len(own.new['POSITION']) > 65535: raise ValueError('too many points')
     if not dry: hale.save(own, lists, os.path.join(OUT, names[0] + '.glb'))
     return f'{cls}: {len(new)} triangles, {len(own.new["POSITION"])} points, against a plain man: ' + ' '.join(say)

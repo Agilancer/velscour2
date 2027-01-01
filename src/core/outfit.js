@@ -5,11 +5,13 @@ import * as THREE from 'three'; import { twistOn, twisted, skeleton } from './tw
 
 export const WORN = ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots'];
 /** Long hair of a hero's own is a part of its own (tools/forge/zones.py): it is there when his own head is bare, and gone under any helmet. Without it his coat has a back of its own. */
-const mane = (model, slots) => { const X = model.extras.cuts; return !X?.hair || slots.includes('hair') || slots.includes('back') ? slots : slots.includes('helm') ? [...slots, 'hair'] : slots.includes('chest') ? [...slots, 'back'] : slots; };
+const mane = (model, slots) => { const X = model.extras.cuts; return !X?.hair || slots.includes('hair') || slots.includes('back') ? slots : slots.includes('helm') ? [...slots, slots.includes('chest') || !X.hairOver ? 'hair' : 'hairOver'] : slots.includes('chest') ? [...slots, 'back'] : slots; };
+/** His own mantle over somebody else's breastplate (tools/forge/under.py, over): the shape that lies further out. */
+const mantle = (model, slots) => (model.extras.cuts?.mantle && slots.includes('shoulders') && !slots.includes('chest') ? slots.map((s) => (s === 'shoulders' ? 'mantle' : s)) : slots);
 
 /** The triangles of some pieces of a model, sharing its vertices. All six: the figure as it was made, without the overlaps. */
 export function subset(model, slots, low = false) {
-  const all = WORN.every((s) => slots.includes(s)); if (!all) slots = mane(model, slots); const key = (all ? (slots.includes('under') ? 'whole under' : 'whole') : slots.slice().sort().join()) + (low ? '-' : ''); model.cuts ||= {}; if (model.cuts[key]) return model.cuts[key];
+  const all = WORN.every((s) => slots.includes(s)); if (!all) slots = mantle(model, mane(model, slots)); const key = (all ? (slots.includes('under') ? 'whole under' : 'whole') : slots.slice().sort().join()) + (low ? '-' : ''); model.cuts ||= {}; if (model.cuts[key]) return model.cuts[key];
   const I = model.geo.index.array, X = model.extras, pick = (l) => (all ? [(l && X.wholeLow) || X.whole || [0, I.length], ...(slots.includes('under') ? [((l && X.cutsLow) || X.cuts).under] : [])] : slots.map((s) => ((l && X.cutsLow) || X.cuts)[s])), sum = (P) => P.reduce((n, p) => n + p[1], 0), fine = pick(low), coarse = X.cutsLow && !low ? pick(true) : [], a0 = sum(fine), out = new I.constructor(a0 + sum(coarse)); let o = 0; for (const [a, n] of [...fine, ...coarse]) { out.set(I.subarray(a, a + n), o); o += n; }
   const g = new THREE.BufferGeometry(); g.lod = [0, a0]; g.low = coarse.length ? [a0, out.length - a0] : g.lod; g.setDrawRange(0, a0); for (const k in model.geo.attributes) g.setAttribute(k, model.geo.attributes[k]); g.setIndex(new THREE.BufferAttribute(out, 1)); g.boundingBox = model.geo.boundingBox; g.boundingSphere = model.geo.boundingSphere; return (model.cuts[key] = g);
 }

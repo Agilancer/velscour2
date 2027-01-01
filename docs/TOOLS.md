@@ -2583,6 +2583,17 @@ part.sh <names...> : grips, cuts, mends and measures (see part.py). The softenin
 The Forge, part 4: anatomy and dress. Builders that return SDF trees, shared by the hero and the temple's dead.
 ```
 
+### `tools/forge/recast.py`
+
+```text
+Pieces that cannot be cut clean are cast anew. A suit is one fused skin: what hangs on its boot or its glove was a coat, and cut apart it is rags on a knob (the owner on the Carrion Witch, 1 January 2027: "looks all kind of wrong",
+"so much garbage and overlap"). Such a boot or glove takes the closed shape of a sister suit's, in its own cloth and colour; a pair of shoulders gets a whole sleeve under its plates.
+
+    python tools/forge/recast.py <class>          from the suits as zones.py left them; then under.py <class>
+
+CAST says who takes what from whom; a class that is not in it is left alone. Rate the pieces first: how much of them is loose, how much of the limb they close.
+```
+
 ### `tools/forge/relief.py`
 
 ```text
@@ -2785,7 +2796,7 @@ greave is open behind, and the room showed through the hero (critics of 31 Decem
     python tools/forge/under.py --dry <class ...>   changes nothing, only says how large it is
 
 It is as wide as the narrowest of the nine suits of the class is at that place, a finger less: so it stands out of none of them and fills what they leave open. Chest, belly, neck, arms and legs; no head,
-hands or feet, which are always whole. Painted with the hero's own suit. src/core/outfit.js draws it only when pieces of different suits are worn. Run it after hale.py and zones.py.
+hands or feet, which are always whole. Painted with the hero's own suit. src/core/outfit.js draws it always, under his own suit too: that one is hollow at the hips where a leg goes up high. Run it after hale.py and zones.py.
 ```
 
 ### `tools/forge/warbanner.py`

@@ -10,13 +10,13 @@ from concurrent.futures import ProcessPoolExecutor
 from scipy.spatial import cKDTree
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path[:0] = [os.path.join(ROOT, 'tools', 'forge'), os.path.join(ROOT, 'tools', 'rig')]
 import hale, zones
-MOST = 250          # cm2 of the body that may be in no piece. Strips of cape that hung on a sleeve do not count: they stand off the arm and leave no hole (they are told apart by how far)
+MOST = 250          # cm2 of the body that may be in no piece. Strips of cape that hung on a sleeve do not count: they stand off the arm and leave no hole (they are told apart by how far). Below the belt nothing is counted: there hems are torn and rags cut off on purpose (hems, bars, RAGS in zones.py)
 
 
 def one(n):
     try:
         s = hale.Suit(os.path.join(ROOT, 'assets', 'models', n + '.glb'), n); X = s.X; bad = []; C = X['cuts']; F = s.tri(X['whole']); A = np.concatenate([s.tri(r) for k, r in C.items() if k != 'under']); p, i = zones.samples(s.V, F, .012); d = cKDTree(zones.samples(s.V, A, .007)[0]).query(p)[0] > .012
-        a = zones.area(s.V, F) / np.bincount(i, minlength=len(F)); miss = a[i][d].sum() * 1e4; L = p[:, 0] > 0; off = np.min([np.where(L, hale.along(p, s.at[x + 'L'], s.at[y + 'L'])[0], hale.along(p, s.at[x + 'R'], s.at[y + 'R'])[0]) for x, y in (('arm', 'fore'), ('fore', 'hand'), ('hand', 'tip'))], 0); strip = (s.w('arm', 'fore', 'hand', 'fing', 'tip')[F].mean(1)[i] > .5) & (off > .115 * s.s); miss = a[i][d & ~strip].sum() * 1e4
+        a = zones.area(s.V, F) / np.bincount(i, minlength=len(F)); miss = a[i][d].sum() * 1e4; L = p[:, 0] > 0; off = np.min([np.where(L, hale.along(p, s.at[x + 'L'], s.at[y + 'L'])[0], hale.along(p, s.at[x + 'R'], s.at[y + 'R'])[0]) for x, y in (('arm', 'fore'), ('fore', 'hand'), ('hand', 'tip'))], 0); strip = (s.w('arm', 'fore', 'hand', 'fing', 'tip')[F].mean(1)[i] > .5) & (off > .115 * s.s); body = s.w('hips', 'thigh', 'shin', 'foot', 'sk')[F].mean(1)[i] < .5; miss = a[i][d & ~strip & body].sum() * 1e4
         if miss > MOST: bad.append(f'{miss:.0f} cm2 of the body in no piece')
         if X.get('zones') != 2: bad.append('zones.py has not been here')
         if set(C) != set(X['cutsLow']): bad.append('near and far have different parts')

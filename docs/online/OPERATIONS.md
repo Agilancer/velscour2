@@ -7,7 +7,7 @@
 | Location | Purpose | Release process |
 | --- | --- | --- |
 | [GitHub Pages](https://agilancer.github.io/velscour2/) | Game files, assets and title screen | Merge to `main` and verify the Pages deployment. |
-| velscour.com/v2 (prepared, not live) | The same game, on IONOS | [Hosting](HOSTING.md) |
+| [velscour.com/v2](https://velscour.com/v2/) | The same game, on IONOS | [Hosting](HOSTING.md) |
 | [Online play landing page](https://velscour.com/multiplayer/) | Player instructions and game link | Upload [index.html](../../tools/online/index.html) to `/public/multiplayer/`. |
 | [Service health](https://velscour.com/multiplayer/index.php) | PHP sign-in, saves, room directory and HTTPS relay | Upload [index.php](../../tools/online/index.php) alongside the landing page. |
 | Sibling of the IONOS document root | `.velscour-private/parties.sqlite` | Persistent state. Keep outside every public directory and out of Git. |

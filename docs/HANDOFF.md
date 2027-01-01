@@ -296,7 +296,7 @@ Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's
 
 ## 10. Where everything stands
 
-**31 December, the game on velscour.com/v2** (`claude/ionos-v2`). `tools/ship/v2.mjs` and two workflows, waiting for the owner's login. Everything about it, the switch from GitHub Pages included: [`online/HOSTING.md`](online/HOSTING.md). GitHub Pages stays the address people play at until that switch.
+**1 January 2027, the game on velscour.com/v2 is live.** GitHub publishes it with the owner's login, which no session needs. What a merge does to players: "Merging can publish" in [`CLAUDE.md`](../CLAUDE.md). **Next:** a real phone and online play there, the loading time, then the switch from GitHub Pages: [`online/HOSTING.md`](online/HOSTING.md). GitHub Pages stays the address people are given until that switch.
 
 **31 December, the pieces of the suits** (`claude/hopeful-ritchie-icyn59`). `tools/forge/hale.py` has gone over all 180 suits; its head says what it does. It marks a suit (`extras.hale`) and leaves a marked one alone: to do one again, start from the suit as it was before (`--from <rev>`, the commit before this one). A whole suit keeps the bones it had, only the pieces have new ones. Next: look at mixed outfits of all twenty, front and back, run `armoury.js`, hold a critics' round.
 
@@ -570,7 +570,7 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 **`map.html` by itself does not open** (31 December, on GitHub Pages too): it has no import map, and something it loads asks for `three`. The map inside the game is not touched by this.
 
-**velscour.com/v2 has not been tried on the real server** (31 December). Not known: whether IONOS allows every line of `.htaccess`, whether its SFTP replaces a file in one step (the tool finds out first and stops if not), how fast it is beside GitHub Pages, and how long the first upload takes. Heroes kept on a device do not move to the new address by themselves; the notice that says so on the old one is not built.
+**velscour.com/v2 loads more slowly than GitHub Pages** (1 January 2027). From one PC, once, with an empty cache: 12 to 15 seconds to the title and 10 to 12 into a land, against 11 and 4 on GitHub Pages. One measurement each; the cause has not been looked for. Online play and a real phone have not been tried there. Heroes kept on a device do not move to the new address by themselves; the notice that says so on the old one is not built.
 
 **After the suits were gone over** (31 December). `paint.py` counts 34 suits above 26,000 triangles, 32 before (new: Whitewyrm, Rosewindow), because legs were added. `stowed.mjs` stops with an error and `inside.mjs` fails (147 times, 146 before): both did so with the old suits too. `webs.mjs` finds as much torn cloth as before on whole suits; it does not look at mixed ones. Small scraps were seen at the shins or ankles of a few suits (Necromancer, Death Knight, Wizard, Vampire).
 
@@ -820,6 +820,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**1 January 2027, velscour.com/v2.** The owner entered the login, rehearsed and published, and asked for fully automatic publishing ("Show me how to do fully automatic") and that every other account knows of it. They turn it on themselves: the variable `V2_AUTO`, and no required reviewer.
 
 **31 December, velscour.com/v2.** The owner: "The main reason is because the game is getting too big to be hosted on Github. I own velscour.com and have access to the server hosted by ionos", then "Build it", with nothing going live without their login and approval. They have SSH and 358 GB there. Next: they enter the login and start a rehearsal.
 

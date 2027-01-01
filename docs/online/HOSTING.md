@@ -2,7 +2,7 @@
 
 [Operations of the multiplayer service](OPERATIONS.md) · [Accounts and saves](SAVES.md) · [Upload tool](../../tools/ship/v2.mjs) · [Server rules](../../tools/ship/v2.htaccess)
 
-GitHub Pages carries one gigabyte, and the game has reached it. So the code stays on GitHub and the game is played from the owner's IONOS webspace (358 GB, with SSH). **State on 31 December 2026: built and tested on a throwaway folder; nothing has been published, and the live server has not been tried.** The whole game (10,294 files, 990 MB) was published to a local folder and played from `/v2/` at 390x844, 844x390 and 1280x720: no file was missing and none was asked for outside `/v2/`. The server rules wait for their first run in Apache, in the pull request. Until the switch below, the game people play is the one on GitHub Pages.
+GitHub Pages carries one gigabyte, and the game has reached it. So the code stays on GitHub and the game is played from the owner's IONOS webspace (358 GB, with SSH). **Live since 1 January 2027.** The first upload took twelve minutes. IONOS allows every line of `.htaccess`, and its SFTP replaces a file in one step. Played there by Auto at 390x844, 844x390 and 1280x720 with nothing missing. From one PC, once, with an empty cache: 12 to 15 seconds to the title and 10 to 12 into a land, against 11 and 4 on GitHub Pages. Until the switch below, the game people play is the one on GitHub Pages.
 
 ## How it works
 
@@ -28,7 +28,7 @@ Never paste a key or a password into a chat, an issue or a file of the repositor
    ```
 
 2. **Give IONOS the public half.** Sign in with the SSH user from the IONOS control panel, then add the one line of `velscour_v2.pub` to `~/.ssh/authorized_keys` on the server (folder mode 700, file mode 600). If your package takes keys in the control panel, use that.
-3. **Find the folder.** Still signed in, go to the folder that holds `multiplayer` (the file manager calls it `public`) and type `pwd`. The value for `V2_DIR` is that answer with `/v2` behind it. Do not create `v2`: the tool does.
+3. **The folder is `/public/v2`.** That is the path over SFTP, which the tool uses. Over SSH `pwd` names the same folder differently (`/home/www/public`), and with that the upload says "not found". To look for yourself: `sftp`, then `ls /public`; `multiplayer` must be in the list. Do not create `v2`: the tool does.
 4. **Fetch the server's fingerprint** and compare it with the one IONOS publishes or the one you accepted when signing in. This is what stops somebody else posing as the server:
 
    ```powershell
@@ -42,7 +42,7 @@ Never paste a key or a password into a chat, an issue or a file of the repositor
    | --- | --- |
    | `V2_HOST` | The SSH server name |
    | `V2_USER` | The SSH user |
-   | `V2_DIR` | The answer from step 3 with `/v2` behind it |
+   | `V2_DIR` | `/public/v2` |
    | `V2_KEY` | The whole content of the file `velscour_v2` (the private half, without `.pub`) |
    | `V2_KNOWN_HOSTS` | The lines from step 4 that do not begin with `#` |
    | `V2_PORT` | Only if it is not 22 |
@@ -53,9 +53,9 @@ The SSH user can probably reach the whole webspace, the multiplayer database inc
 ## Publishing
 
 1. **Actions → Publish to velscour.com/v2 → Run workflow**, mode **rehearse**. It signs in, says what would be sent, and changes nothing.
-2. The same with mode **publish**. The first time sends about 1 GB in 10,000 files; how long that takes is not known yet. If it breaks off, run it again.
+2. The same with mode **publish**. The first time sends about 1 GB in 10,000 files; on 1 January 2027 that took twelve minutes. If it breaks off, run it again.
 3. The last step asks the server for one file of each kind and fails if type, size, packing or caching is wrong. The game is live by then: go back if it matters.
-4. Later, when it has proved itself: the repository variable `V2_AUTO` with the value `yes` publishes after every merge to `main`. With a required reviewer each one still waits for a click.
+4. **By itself:** the repository variable `V2_AUTO` with the value `yes` (Settings → Secrets and variables → Actions → Variables) publishes after every merge to `main`. With a required reviewer each one still waits for a click; without one it is live with nobody asked. `no` pauses it. Nothing tests the game itself on the way: that is the work of whoever merges.
 
 **Going back:** revert the commit on `main` and publish again. **Taking it down:** delete the folder `v2` in the file manager; nothing else depends on it.
 

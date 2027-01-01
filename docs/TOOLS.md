@@ -2501,6 +2501,9 @@ The letters start as Cinzel (OFL) capitals (logo_glyphs.png: 900 px to a capital
 loose.py <class ...> [--jobs N]: the last step after recast.py and under.py. Every class is dressed in eight mixes that show every piece of every suit once (the same as tools/review/mixes.js); what then touches nothing within a finger's
 breadth is a rag and goes, if it is smaller than two hands, or is brought up to the body, if it is a thing (wings, keys, moons, rats on a pole). A whole boot, glove or helmet stays: his body under the gear holds it.
 Only looking: python tools/tests/afloat.py
+
+    python tools/forge/loose.py <class ...> --stride          after that: the same while he walks and runs, in the game's own poses (strides.mjs). What is drawn out between two legs or between a leg and the cloth goes, and what then hangs in the air
+    only looking: python tools/tests/afloat.py stride=1
 ```
 
 ### `tools/forge/many.sh`
@@ -2755,6 +2758,13 @@ Marks that a program draws (src/render/fx.js) are caught by tools/tests/style.mj
 Finds skin that tears into webs when a body moves: python tools/forge/stretch.py [--min 0] [names...]
 Every body is bent into strides, reaches and a crouch with its own weights; a triangle counts as a web when one of its sides grows by more than 2.6 times and 6 cm.
 Prints how many square centimetres (at rest) of each body do that, in which pose, and between which bones. Nothing is changed; tools/forge/mend.py mends.
+```
+
+### `tools/forge/strides.mjs`
+
+```text
+Where every triangle of every piece of gear is while the hero walks and runs, as the game's own rig moves him: eight mixes of six suits (the same as tools/review/mixes.js), four moments of the walk and four of the run.
+  node tools/forge/strides.mjs <class> <file>        -> <file>.json (what lies where) and <file>.bin (nine floats a triangle, in the order of extras.cuts). For tools/forge/loose.py --stride, which takes away what then hangs in the air; nobody else needs it
 ```
 
 ### `tools/forge/suitbook.py`

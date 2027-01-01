@@ -26,7 +26,7 @@ CAST = {'carrion_witch': {'boots': {'ossuary': 'ravenmantle', 'gravelace': 'plag
         'boomerang_knight': {'skirt': {'dustdevil': 'tealstorm'}, 'boots': {'peregrine': 'whitefeather', 'windmill': 'whitefeather', 'dustdevil': 'whitefeather'}, 'gloves': {'mooncrescent': 'dustdevil', 'swallowtail': 'falconer', 'peregrine': 'whitefeather'}, 'sleeves': ('courier', 'whitefeather', 'peregrine', 'tealstorm', 'swallowtail', 'mooncrescent')},
         'lancer': {'boots': {'lasttourney': 'rosewindow', 'lastbastion': 'rosewindow', 'siegetower': 'cathedralwall'}, 'gloves': {}, 'sleeves': ('fallengate', 'whitegate', 'siegetower', 'portcullis', 'cathedralwall', 'lastbastion', 'rosewindow')},
         'dragon_knight': {'boots': {'caldera': 'wyrmpriest', 'dragonqueen': 'wyrmpriest', 'emberscale': 'wyrmpriest', 'whitewyrm': 'wyrmpriest', 'jadewyrm': 'wyrmpriest', 'furnaceheart': 'wyrmpriest'}, 'gloves': {}, 'sleeves': ()},
-        'gunner': {'skirt': {'bellowspack': 'blackcartridge'}, 'round': .02, 'boots': {'skyrockets': 'whitepowder', 'blackcartridge': 'whitepowder', 'brassboiler': 'redbattery', 'broadside': 'whitepowder', 'bellowspack': 'redbattery'}, 'gloves': {}, 'sleeves': ('bellowspack', 'skyrockets', 'brimstone', 'blackcartridge', 'broadside', 'brassboiler', 'redbattery')},
+        'gunner': {'skirt': {'bellowspack': 'blackcartridge'}, 'round': .02, 'boots': {'skyrockets': 'whitepowder', 'brimstone': 'whitepowder', 'blackcartridge': 'whitepowder', 'brassboiler': 'redbattery', 'broadside': 'whitepowder', 'bellowspack': 'redbattery'}, 'gloves': {}, 'sleeves': ('bellowspack', 'skyrockets', 'brimstone', 'blackcartridge', 'broadside', 'brassboiler', 'redbattery')},
         'monk': {'skirt': {'cloudstep': 'goldenlotus'}, 'boots': {'shrinegate': 'temple', 'goldenlotus': 'temple', 'pinegarden': 'cloudstep'}, 'gloves': {'jadeshroud': 'rainhat', 'goldenlotus': 'mendicant', 'shrinegate': 'temple', 'sunscroll': 'rainhat', 'cloudstep': 'mendicant', 'pinegarden': 'temple'}, 'sleeves': ('rainhat', 'temple', 'sunscroll', 'pinegarden', 'shrinegate', 'cloudstep', 'jadeshroud', 'goldenlotus')},
         'rogue': {'boots': {'hundredknives': 'tealshade', 'rustfang': 'nightblade', 'ratcatcher': 'violetvenom', 'bladewing': 'tealshade', 'ashcoat': 'nightblade'}, 'gloves': {'ashcoat': 'nightblade', 'violetvenom': 'rustfang', 'magpie': 'hundredknives'}, 'sleeves': ('ratcatcher', 'ashcoat', 'tealshade', 'magpie', 'rustfang', 'violetvenom')},
         'ninja': {'boots': {'stagbeetle': 'crescent', 'ironthread': 'mossghost', 'blackparasol': 'oni', 'hornedmoon': 'crescent'}, 'gloves': {'crescent': 'ironthread', 'blackparasol': 'oni'}, 'sleeves': ('blackparasol', 'crescent', 'mossghost', 'stagbeetle', 'hornedmoon', 'oni')},
@@ -38,16 +38,18 @@ ONESIDED = {'dragoon_cliffporter', 'lancer_lasttourney', 'rogue_magpie'}
 KEEP = {'bard_stringwing', 'rogue_ratcatcher', 'necromancer_skeletonkeys', 'dragon_knight_whitewyrm'}          # strings, tails and teeth of keys are small and meant
 CAPE = {'bard_stringwing': 'L', 'bard_scorebearer': 'L', 'carrion_witch_silkwidow': 'R'}          # a cape that was sculpted over a box: its good half on both sides
 LINED = {'paladin_candlemartyr', 'barbarian_whalejaw', 'gunner_brimstone', 'gunner_redbattery', 'vampire_batlord', 'monk_cloudstep', 'monk_shrinegate', 'death_knight_oldcolours', 'death_knight_hourglass', 'boomerang_knight_peregrine', 'necromancer_vertebral', 'arcane_sorcerer_eleventhhour', 'barbarian_tusker', 'barbarian_whitebear'}          # skirts with tears: dark cloth behind them. Before an open skirt it would stand as a black board
-MATT = {'lancer_lasttourney': True, 'barbarian_tusker': False, 'barbarian_whitebear': False, 'dragon_knight_furnaceheart': False}          # shone like lacquer. True: only the red
+MATT = {'ninja_stagbeetle': 'dark', 'lancer_lasttourney': True, 'barbarian_tusker': False, 'barbarian_whitebear': False, 'dragon_knight_furnaceheart': False}          # shone like lacquer. True: only the red
 COLLAR = {'barbarian_glacierheart', 'barbarian_prizefighter'}          # a helmet that kept the collar of the cloak
 TWIN = {'lancer_lastbastion': 'L', 'lancer_rosewindow': 'L', 'lancer_fallengate': 'R'}
 PAIR = {'wizard_compassrose': 'L', 'necromancer_vertebral': 'R', 'barbarian_whitebear': 'L', 'boomerang_knight_mooncrescent': 'R'}          # the same for a pair of shoulders          # one shin is whole, the other in shards: the whole one is worn on both legs
 # what hangs by itself, and what sticks out of a piece: x, y, z from and to. 'i': objects whose middle lies there; 'f': every triangle that lies there
 OFF = {'gunner_blackcartridge': [('legs', 'f', (.27, .6, 0, .50, .06, 9))], 'ranger_orchid': [('shoulders', 'i', (-.6, .6, 1.47, 1.9, -.6, .6)), ('shoulders', 'f', (.33, .9, 1.27, 2, -.9, .4)), ('shoulders', 'f', (-.9, -.33, 1.27, 2, -.9, .4))],
        'dragoon_heavenfall': [('legs', 'i', (.20, .6, 0, .42, -.5, .10)), ('legs', 'i', (-.6, -.20, 0, .42, -.5, .10))], 'lancer_lastbastion': [('legs', 'i', (-.40, -.10, .2, .6, -.3, -.06))], 'slime_lord_overflow': [('chest', 'i', (-.5, -.15, 1.44, 2, -.5, -.12)), ('chest', 'i', (.15, .5, 1.44, 2, -.5, -.12))],
-       'dragoon_whitecrane': [('helm', 'i', (-.3, -.05, 1.5, 1.72, -.3, -.07))], 'necromancer_borrowedhands': [('chest', 'f', (.20, .9, 0, 1.42, -.9, .02)), ('chest', 'f', (-.9, -.20, 0, 1.42, -.9, .02))], 'totem_master_moonfeather': [('legs', 'f', (.31, .9, 0, 1.3, -.9, .9)), ('legs', 'f', (-.9, -.31, 0, 1.3, -.9, .9))], 'totem_master_stormantler': [('legs', 'f', (.29, .9, 0, 1.3, -.9, .9)), ('legs', 'f', (-.9, -.33, 0, 1.3, -.9, .9))],
+       'dragoon_whitecrane': [('helm', 'i', (-.3, -.05, 1.5, 1.72, -.3, -.07))], 'necromancer_borrowedhands': [('chest', 'f', (.20, .9, 0, 1.42, -.9, .02)), ('chest', 'f', (-.9, -.20, 0, 1.42, -.9, .02))], 'totem_master_moonfeather': [('legs', 'f', (.27, .9, 0, 1.3, -.9, .9)), ('legs', 'f', (-.9, -.27, 0, 1.3, -.9, .9))], 'totem_master_stormantler': [('legs', 'f', (.26, .9, 0, 1.3, -.9, .9)), ('legs', 'f', (-.9, -.27, 0, 1.3, -.9, .9))],
        'rogue_ashcoat': [('legs', 'f', (-.10, .10, 0, .60, -.9, -.02))], 'death_knight_mortsafe': [('legs', 'i', (.22, .6, .2, .55, -.2, .03)), ('legs', 'i', (-.6, -.22, .2, .55, -.2, .03)), ('legs', 'i', (-.13, .145, .28, .5, -.02, .12))],
-       'barbarian_whalejaw': [('helm', 'f', (-.3, .3, 1.3, 1.74, -.6, -.06))], 'wizard_lightningrod': [('legs', 'i', (.17, .7, .70, 1.3, -.5, .5))], 'death_knight_nightvigil': [('chest', 'f', (.235, .9, 0, 1.28, -.9, .03)), ('chest', 'f', (-.9, -.235, 0, 1.28, -.9, .03))],
+       'gunner_skyrockets': [('legs', 'f', (-.9, .9, 0, .42, -.9, .9))], 'death_knight_hourglass': [('legs', 'f', (-.9, .9, 0, .40, -.9, .9))], 'arcane_sorcerer_monocle': [('legs', 'i', (-.03, .13, .25, .62, .07, .165))], 'vampire_batlord': [('legs', 'i', (-.33, -.19, .28, .62, -.13, .04))],          # torn tips of a hem that show between the legs at every stride
+       'paladin_blacksun': [('boots', 'i', (-.13, .13, .10, .62, -.5, .5))], 'necromancer_waxseal': [('legs', 'i', (-.10, .10, .08, .50, -.5, .5))], 'carrion_witch_silkwidow': [('chest', 'f', (.03, .9, 0, 1.13, -.9, .9)), ('chest', 'f', (-.9, -.21, 0, 1.18, -.9, .9))], 'carrion_witch_plaguebell': [('chest', 'i', (-.27, -.10, .1, .66, -.5, .5))],
+       'barbarian_whalejaw': [('helm', 'f', (-.3, .3, 1.3, 1.74, -.6, -.06))], 'wizard_lightningrod': [('legs', 'i', (.17, .7, .70, 1.3, -.5, .5))], 'death_knight_nightvigil': [('chest', 'f', (.185, .9, 0, 1.30, -.9, .0)), ('chest', 'f', (-.9, -.185, 0, 1.30, -.9, .0))],
        'arcane_sorcerer_ninemoons': [('chest', 'i', (-.05, .05, .9, 1.17, .165, .5))],
        'dragoon_stormkite': [('shoulders', 'i', (-.26, -.13, 1.56, 1.67, -.3, -.09))]}
 SHIFT = {'arcane_sorcerer_eleventhhour': [('chest', (-.115, .115, 1.33, 1.56, .185, .5), (0, 0, .025))], 'necromancer_canopic': [('shoulders', (.30, .38, 1.69, 1.76, .10, .2), (-.014, 0, -.03)), ('shoulders', (-.38, -.30, 1.69, 1.76, .10, .2), (.014, 0, -.03))],
@@ -57,6 +59,9 @@ HALF = {'carrion_witch_gravelace': 'R'}          # the back of a helmet: its goo
 SHELL = {'carrion_witch_ossuary'}          # shoulders that are shells, open behind: closed by their own front
 WHOLE = {'lancer_lasttourney': ('shoulders', (.37, .9, 1.39, 1.76, -.2, .32))}          # a thing that was cut through: all of it in this box belongs to this piece
 CUISSE = {'gunner_redbattery': .118, 'death_knight_oldcolours': .098}          # legs one looked through, or that were painted black like holes: a cloth round each thigh, so wide
+HOOPS = {'death_knight_mortsafe'}          # iron rings round a skirt: they stand on the hips as a cage does
+TIGHT = {'arcane_sorcerer_eleventhhour': .70}          # a shaft that came through the skirt over it: narrower above
+SHEET = {'vampire_batlord'}          # a torn cape: a whole cloth between it and the back
 TABARD = {'totem_master_moonfeather': (-.35, .35, .3, .95, .04, .4), 'totem_master_stormantler': (-.35, .35, .3, .95, .04, .4)}          # all the large cloths of this suit are smeared; the one before his knees is not
 BOX = {'bard_foolscap': (-.60, -.12, -.15)}          # a box on the back that has no inner wall: its outer half is worn on both sides of its middle (x from and to, z up to)
 AXIS = {'legs': (('thigh', 'shin'),), 'boots': (('shin', 'foot'),), 'gloves': (('fore', 'hand'),)}
@@ -245,7 +250,7 @@ def matt(s, red):
     import io; from PIL import Image; j = s.j; m = j['materials'][0]['pbrMetallicRoughness']; at = lambda t: j['images'][j['textures'][t]['extensions']['EXT_texture_webp']['source']]['bufferView']
     def pic(n): v = j['bufferViews'][n]; o = v.get('byteOffset', 0); return Image.open(io.BytesIO(bytes(s.b[o:o + v['byteLength']]))).convert('RGB')
     n = at(m['metallicRoughnessTexture']['index']); R = np.asarray(pic(n)).copy(); b = np.asarray(pic(at(m['baseColorTexture']['index'])).resize(R.shape[1::-1])).astype(float)
-    k = (b[..., 0] > 45) & (b[..., 0] > 1.8 * b[..., 1]) & (b[..., 0] > 1.8 * b[..., 2]) if red else R[..., 2] < 90; R[k, 1] = np.maximum(R[k, 1], 195); R[k, 2] = np.minimum(R[k, 2], 10); f = io.BytesIO(); Image.fromarray(R).save(f, 'WEBP', quality=90, method=6); s.swap = {n: f.getvalue()}
+    k = (b[..., 0] > 45) & (b[..., 0] > 1.8 * b[..., 1]) & (b[..., 0] > 1.8 * b[..., 2]) if red is True else b.mean(2) < 38 if red else R[..., 2] < 90; R[k, 1] = np.maximum(R[k, 1], 195 if red else 236); R[k, 2] = np.minimum(R[k, 2], 10); f = io.BytesIO(); Image.fromarray(R).save(f, 'WEBP', quality=90, method=6); s.swap = {n: f.getvalue()}
 
 
 def pressed(s, P):
@@ -307,6 +312,7 @@ def hung(s, near):
         if len(w) < 3 or np.max(np.diff(np.r_[w, w[0] + 2 * np.pi])) > 2.4: panel[v] = 1
     c = np.maximum(np.maximum(panel, hang * ((d > .112 * S) | (own > .25))), ((own > .4) | (d > .15 * S)).astype(float)); N = q.max() + 1; C = np.zeros(N); np.maximum.at(C, q, c); e = np.unique(np.sort(np.concatenate([G[:, :2], G[:, 1:], G[:, ::2]]), 1), axis=0)
     for _ in range(4): m = np.bincount(e[:, 0], C[e[:, 1]], N) + np.bincount(e[:, 1], C[e[:, 0]], N); k = np.bincount(e.ravel(), minlength=N); C = np.maximum(C * .5 + .5 * m / np.maximum(k, 1), (C > .999) * .999)
+    hi = P[:, 1] > s.at['hips'][1] - .20 * S; lowly = [j for j, b in enumerate(s.bn) if b[:-1] in ('shin', 'foot')]; g = W[np.ix_(hi, lowly)].sum(1); W[np.ix_(hi, lowly)] = 0; W[hi, s.bn.index('hips')] += g          # so near the belt nothing goes with a shin
     c = C[q]; X = chain(s, P)
     W = W * (1 - c[:, None]) + X * c[:, None]; s.W[u[old]] = W[old] * s.W[u[old]].sum(1, keepdims=True)
     if (~old).any(): top, tw = four(W[~old])
@@ -331,6 +337,20 @@ def cuisse(s, px, wide):
         P = (O[:, None] + D[None] * (r[:, None] * (1 + .045 * np.sin(np.arange(n)[:, None] * 1.9 + th[None] * 4)))[:, :, None]).reshape(-1, 3); N = np.broadcast_to(D[None], (n, m + 1, 3)).reshape(-1, 3); tt = np.repeat(t, m + 1); k = np.clip((tt - .84) / .3, 0, 1); p = np.clip(.45 - tt * 1.6, 0, .4); W = np.round(np.stack([1 - k - p, k, p, 0 * p], 1).clip(0) * 255); W[:, 0] += 255 - W.sum(1); J = np.tile([s.bn.index('thigh' + l), s.bn.index('shin' + l), s.bn.index('hips'), 0], (len(P), 1))
         base = add(s, P, N, cloth(c, h, px, np.tile(th * wide * S, n), np.repeat(np.linspace(0, .5, n), m + 1)), J, W, 190); i, j = np.meshgrid(np.arange(n - 1), np.arange(m), indexing='ij'); v = (i * (m + 1) + j).ravel() + base; Q = np.concatenate([np.stack([v, v + 1, v + m + 2], 1), np.stack([v, v + m + 2, v + m + 1], 1)]); x = P[Q - base]; out = (np.cross(x[:, 1] - x[:, 0], x[:, 2] - x[:, 0]) * np.concatenate([N[v - base], N[v - base]])).sum(1) > 0; T.append(np.where(out[:, None], Q, Q[:, ::-1]))
     return np.concatenate(T)
+
+
+def tight(s, P, k):
+    Q = P.copy()
+    for l in 'LR':
+        m = (P[:, 0] > 0) == (l == 'L'); a, b = s.at['shin' + l], s.at['foot' + l]; h = np.clip((P[m, 1] - b[1]) / (a[1] - b[1]), 0, 1.3); o = b + (a - b) * h[:, None]; f = 1 - (1 - k) * np.clip((h - .25) / .35, 0, 1); Q[m, 0] = o[:, 0] + (P[m, 0] - o[:, 0]) * f; Q[m, 2] = o[:, 2] + (P[m, 2] - o[:, 2]) * f
+    return Q
+
+
+def backcloth(s, px):
+    """A whole cloth over the back, from the nape to under the belt, between the body and a cape full of holes."""
+    S = s.s; F = np.minimum(s.tri(s.X['cuts']['chest']), s.n0 - 1); b = s.V[F].mean(1)[:, 2] < s.at['chest'][2] - .05 * S; q = np.median(s.col[F[b]].reshape(-1, 3), 0); c, h = zones.alike(s, q * .6, ('chest', 'legs', 'shoulders')); n, m = 9, 14; y = np.linspace(s.at['neck'][1] - .04 * S, s.at['hips'][1] - .08 * S, n); a = np.linspace(-1.35, 1.35, m + 1); e = np.linspace(0, 1, n); rx = np.interp(e, [0, .2, .6, 1], [.10, .175, .168, .185]) * S; rz = np.interp(e, [0, .2, .6, 1], [.09, .135, .128, .15]) * S; z0 = np.interp(y, [s.at['hips'][1], s.at['chest'][1]], [s.at['hips'][2], s.at['chest'][2]])
+    fold = 1 + .035 * np.sin(a * 9); P = np.stack([rx[:, None] * np.sin(a) * fold, np.broadcast_to(y[:, None], (n, m + 1)), z0[:, None] - rz[:, None] * np.cos(a) * fold], -1).reshape(-1, 3); N = np.stack([np.broadcast_to(np.sin(a), (n, m + 1)), np.zeros((n, m + 1)), np.broadcast_to(-np.cos(a), (n, m + 1))], -1).reshape(-1, 3); g = np.repeat(np.clip((e - .45) / .4, 0, 1), m + 1); W = np.round(np.stack([1 - g, g, 0 * g, 0 * g], 1) * 255); W[:, 0] += 255 - W.sum(1); J = np.tile([s.bn.index('chest'), s.bn.index('hips'), 0, 0], (len(P), 1))
+    base = add(s, P, N, cloth(c, h, px, np.tile(a * .17 * S, n), np.repeat(y.max() - y, m + 1)), J, W, 170); i, j = np.meshgrid(np.arange(n - 1), np.arange(m), indexing='ij'); v = (i * (m + 1) + j).ravel(); Q = np.concatenate([np.stack([v, v + 1, v + m + 2], 1), np.stack([v, v + m + 2, v + m + 1], 1)]); x = P[Q]; out = (np.cross(x[:, 1] - x[:, 0], x[:, 2] - x[:, 0]) * N[Q[:, 0]]).sum(1) > 0; return np.where(out[:, None], Q, Q[:, ::-1]) + base
 
 
 def booted(s, l):
@@ -362,8 +382,12 @@ def strided(s, l, keys=('legs', 'boots')):
 
 
 def backed(s, near):
-    """A cape hangs on the chest: with a share of the arms it falls into blades when they swing."""
-    u = np.unique(near['chest']); u = u[u < len(s.V)]; A = [j for j, b in enumerate(s.bn) if b[:-1] in ('arm', 'fore', 'hand')]; m = (s.V[u, 1] < s.at['armL'][1] - .10 * s.s) | (s.V[u, 2] < s.at['armL'][2] - .13 * s.s); v = u[m]; s.W[v, s.bn.index('chest')] += s.W[np.ix_(v, A)].sum(1); s.W[np.ix_(v, A)] = 0
+    """A cape hangs on the chest: with a share of the arms it falls into blades when they swing; with a share of a shin, or of the last link of a skirt, its hem flies before the belly (the critics, rounds 3 and 5)."""
+    B = s.bn; S = s.s; u = np.unique(near['chest']); u = u[u < len(s.V)]; A = [j for j, b in enumerate(B) if b[:-1] in ('arm', 'fore', 'hand')]; m = (s.V[u, 1] < s.at['armL'][1] - .10 * S) | (s.V[u, 2] < s.at['armL'][2] - .13 * S); v = u[m]; s.W[v, B.index('chest')] += s.W[np.ix_(v, A)].sum(1); s.W[np.ix_(v, A)] = 0
+    u = np.unique(np.concatenate([near['chest'].ravel(), near['shoulders'].ravel()])); u = u[u < len(s.V)]; L = [j for j, b in enumerate(B) if b[:-1] in ('thigh', 'shin', 'foot') or b.startswith('sk') and b[2:3].isdigit() and b[3:] in ('b', 'c')]; w = s.W[np.ix_(u, L)].sum(1); v = u[w > .01]; w = w[w > .01]
+    if not len(v): return
+    y = s.V[v, 1]; s.W[np.ix_(v, L)] = 0; up = y > s.at['hips'][1] - .10 * S; k = np.array([B.index('chest') if h > (s.at['hips'][1] + s.at['chest'][1]) / 2 else B.index('hips') for h in y]); s.W[v[up], k[up]] += w[up]
+    if (~up).any(): s.W[v[~up]] += chain(s, s.V[v[~up]]) * w[~up, None]
 
 
 def waist(A):
@@ -442,7 +466,14 @@ def build(cls):
         moved(s, (near, far), 'legs', lambda P: cinch(s, P)); did.append('tied at the waist')
         if x != first: booted(s, near); booted(s, far)
         if x != first: did.append(f'{hung(s, near):.0%} of the legs hang on the belt'); backed(s, near)          # his own first suit was looked at and approved as it moves
+        if f'{cls}_{x}' in HOOPS:
+            F = near['legs']; i = zones.islands(zones.weld(s)[1], F) if F.max() < s.n0 else None; F = F if i is not None else F[(F < s.n0).all(1)]; i = zones.islands(zones.weld(s)[1], F)
+            for k in range(i.max() + 1):
+                u = np.unique(F[i == k]); p = s.V[u]
+                if np.ptp(p[:, 1]) < .05 and np.ptp(p[:, 0]) > .3: s.W[u] = 0; s.W[u, s.bn.index('hips')] = 1
         if x != first: did.append(f'{strided(s, near)} + {strided(s, far)} webs between the legs')
+        if f'{cls}_{x}' in TIGHT: moved(s, (near, far), 'boots', lambda P: tight(s, P, TIGHT[f'{cls}_{x}']))
+        if f'{cls}_{x}' in SHEET: t = backcloth(s, px); near['chest'] = np.concatenate([near['chest'], t]); far['chest'] = np.concatenate([far['chest'], t]); did.append('a whole cloth over the back')
         if f'{cls}_{x}' in CUISSE: t = cuisse(s, px, CUISSE[f'{cls}_{x}']); near['legs'] = np.concatenate([near['legs'], t]); far['legs'] = np.concatenate([far['legs'], t]); did.append('cloth round the thighs')
         if f'{cls}_{x}' in LINED: t = lining(s, near['legs'], px); near['legs'] = np.concatenate([near['legs'], t]); far['legs'] = np.concatenate([far['legs'], t]); did.append(f'lining {len(t)}')
         if x in R['sleeves']: t = sleeve(s, px); near['shoulders'] = np.concatenate([near['shoulders'], t]); far['shoulders'] = np.concatenate([far['shoulders'], t]); did.append('sleeves')
@@ -455,7 +486,7 @@ def build(cls):
         s = A[n.split('_')[-1]]
         if n in MATT: matt(s, MATT[n])
         if hasattr(s, 'todo'):
-            f = os.path.join(hale.OUT, n + '.glb'); hale.save(s, s.todo, f); T = hale.Suit(f, n); u = np.unique(s.todo['cuts'][1]['legs']); u = u[u < s.n0]; d, k = cKDTree(T.V).query(s.V[u], k=6); off = np.where(d < 2e-3, np.abs(T.W[k] - four4(s.W[u])[:, None]).sum(2), 9.).min(1) > .25          # the packer sorts the points anew: they are found by their place
+            f = os.path.join(hale.OUT, n + '.glb'); hale.save(s, s.todo, f); T = hale.Suit(f, n); u = np.unique(np.concatenate([s.todo['cuts'][1][q].ravel() for q in ('legs', 'chest')])); u = u[u < s.n0]; d, k = cKDTree(T.V).query(s.V[u], k=6); off = np.where(d < 2e-3, np.abs(T.W[k] - four4(s.W[u])[:, None]).sum(2), 9.).min(1) > .25          # the packer sorts the points anew: they are found by their place
             if len(off) and off.mean() > .02: raise ValueError(f'{n}: {off.mean():.0%} of the weights did not reach the file')          # they once did not, and boards rose before every knee
     return done
 

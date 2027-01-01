@@ -1,8 +1,8 @@
 // The trades of the Abandoned Barracks: two bullies welded back to back into one breastplate, and the surgeon who keeps the garrison up to strength. In the words of data/vale.js and anim/own_foes.js.
 import { T, M, B } from '../../render/fx.js';
 import { qMul, sstep, clamp } from '../../core/math.js';
-import { drill, ax } from './lying.js';
-import { limb, lay } from '../../anim/ground.js';
+import { drill, ax, spin } from './lying.js';
+import { limb, lay, ramp } from '../../anim/ground.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), GRIT = [[.20, .21, .24], [.30, .32, .36], [.12, .12, .14]], WARN = [2.7, .3, .12], IRON = [.30, .31, .34], THREAD = [.62, .58, .50], BLOOD = [.20, .012, .010];
 const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
 const foe = (name, hp, dmg, r, speed, xp, voice, o, list) => ({ name, hp, dmg, r, speed, xp, blood: 1, voice, ...o, do: list });
@@ -28,6 +28,8 @@ const tread = (r) => {
     const w = on, lift = P.u < 1 ? Math.sin(P.u * Math.PI) * .10 * r.sz : 0; limb(r, [t, n, f], [P.x, y + lift, P.z], [B[0], 0, B[1]], w); lay(r, f, [0, 0, -1], [0, 1, 0], [B[0], 0, B[1]], [0, 1, 0], w);
   }
 };
+/** The saw stands on its teeth while it cuts, the bow above it: PLUMB is the way from the blade to the bow, seen from the hand. */
+const PLUMB = [0, 0, 1], upright = (r) => { const L = r.layers.at(-1); if (L?.name !== 'amputate') return; const w = ramp([[.56, 0], [.68, 1], [1.14, 1], [1.30, 0]], L.t) * (L.out !== null ? 0 : 1); if (w > .01) { const h = r.id.handR, u = ax(r, h, r.steel.u), n = ax(r, h, PLUMB), d = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], f = (v) => { const e = d(v, u) / d(u, u); return v.map((q, c) => q - u[c] * e); }, a = f(n), b = f([0, 1, 0]), x = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; spin(r, h, u, Math.atan2(d(x, u) / Math.hypot(...u), d(a, b)) / .017453 * w); } };
 export const TRADES = {
   foes: {
     welded_bullies: foe('Welded Bullies', 210, 22, .82, 1.9, 46, 'barrpair', { heavy: 1.5, blood: 1.7 }, [strike('turn', 0, 3.1, 6.5, 'barrturn', { r: 3.1, far: 3.7, gap: .78 }), blow('atk', 3.0, 120, 2.2, { knock: 5 })]),
@@ -84,7 +86,7 @@ export const TRADES = {
       stance: { aR: [.40, -.90, .02], fR: [.14, -.66, .74], hR: [.24, -.52, .82], aL: [.36, -.86, .34], fL: [-.34, .50, .80], hL: [-.45, .55, .70] }, gaitOf: { carry: { R: [5, 4], L: [3, 3], turn: [5, 4], late: .1 } },
       beat: [['neck', [9, 0, 0], 2, .30, .5], ['head', [-8, 0, 0], 2, .34, .5], ['chest', [0, 0, 3], 1, .1], ['hips', [0, 0, -3], 1, .02]], sway: [['head', [3, 9, 7], .21], ['neck', [4, 5, 0], .21, .7], ['aL', [.03, .05, .02], .5]],
       // the saw goes in teeth down and straight ahead, and comes out the same way
-      pose: (r) => { drill(r, { amputate: [[0, 0, 0, [-.1, -.4, .9]], [.56, 1, 0, [-.02, -.20, .98]], [.72, 1, 0, [.0, -.14, .99]], [1.02, 1, 0, [.0, -.12, .99]], [1.16, 1, 0, [.0, -.10, .99]], [1.34, 0, 0, [.1, -.14, .98]]] }); const wrap = (v) => v - Math.floor(v), k = r.moveW * (1 - .5 * r.run), up = (p) => sstep(.50, .64, p) * (1 - sstep(.82, .97, p)); for (const [q, c] of [[0, 'kL'], [.5, 'kR']]) { const p = wrap(r.ph + .02 + q), i = r.ci[c] * 3, u = up(p) * k; r.plus[i + 1] += u * .38; r.plus[i + 2] += u * .16 + k * .22 * sstep(.52, .62, p) * (1 - sstep(.64, .78, p)); } },
+      pose: (r) => { drill(r, { amputate: [[0, 0, 0, [-.1, -.4, .9]], [.56, 1, 0, [-.02, -.20, .98]], [.72, 1, 0, [.0, -.14, .99]], [1.02, 1, 0, [.0, -.12, .99]], [1.16, 1, 0, [.0, -.10, .99]], [1.34, 0, 0, [.1, -.14, .98]]] }, undefined, upright); const wrap = (v) => v - Math.floor(v), k = r.moveW * (1 - .5 * r.run), up = (p) => sstep(.50, .64, p) * (1 - sstep(.82, .97, p)); for (const [q, c] of [[0, 'kL'], [.5, 'kR']]) { const p = wrap(r.ph + .02 + q), i = r.ci[c] * 3, u = up(p) * k; r.plus[i + 1] += u * .38; r.plus[i + 2] += u * .16 + k * .22 * sstep(.52, .62, p) * (1 - sstep(.64, .78, p)); } },
       clips: {
         // on the way to a patient: the needle is held up into the light, the saw is put behind the back where nobody has to see it
         fetch: deed(1.30, [[.34, 'cast']], [

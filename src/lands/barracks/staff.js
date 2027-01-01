@@ -44,7 +44,7 @@ export const STAFF = {
     colour_sergeant: {
       extra: ['hngmast'], round: .11, weapon: { R: [0, .04, .999] }, pose: mast,
       stance: { aR: [.26, -.95, -.14], fR: [.10, -.22, .97], hR: [.06, .97, .24], aL: [.44, -.88, -.16], fL: [-.34, -.52, .78], hL: [-.60, -.40, .69] },
-      hurts: ['load', { s: 1, k: 1.7, w: 1.5, a: { f: { aL: [.86, .10, .30], fL: [.40, .60, .69] }, b: { aL: [.60, -.30, .74], fL: [.20, .10, .97] }, l: { aL: [.92, .20, .20], fL: [.60, .60, .40] } } }], rise: ['throne', { s: -1, dur: 2.6, roar: false }],
+      hurts: ['load', { s: 1, k: 1.7, w: 1.5, a: { f: { aL: [.86, .10, .30], fL: [.40, .60, .69] }, b: { aL: [.60, -.30, .74], fL: [.20, .10, .97] }, l: { aL: [.92, .20, .20], fL: [.60, .60, .40] } } }], rise: ['throne', { s: -1, dur: 2.6, roar: false, lie: { root: [0, -.98, -.06], hips: [18, 0, 0], kL: [.10, -.66, -.10], kR: [.10, -.66, .14] } }],
       beat: [['hngmast', [0, 0, 6], 1, .16], ['hngmast', [3.5, 0, 0], 2, .10], ['chest', [0, 0, -2.4], 1], ['root', [0, .014, 0], 2]], sway: [['hngmast', [1.6, 0, 2.6], .27], ['chest', [1.4, 0, 0], .27, .8], ['head', [1, 5, 0], .11]],
       clips: {
         // from over his own shoulder, down and across: it was parade drill once, one, two, three

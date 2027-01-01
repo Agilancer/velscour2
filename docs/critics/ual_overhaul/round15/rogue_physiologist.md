@@ -99,3 +99,39 @@ Only the great stroke was filmed anew. Opened whole, all nine rows, front first;
 **Found on the way, older, not counted against this mark.** I measured the roll of the forearm by the thumb in every deed for the first time. 98 of 100 pictures lie inside 97. Beyond 108, each for one to three pictures: swing2 and Sinister Strike b left 132 palm up @ .233 (elbow 31); Shadowstrike right 119 @ .40; Fangs of the Earth left 117 @ .25; Hemorrhage right 114 @ .30; Between the Eyes right 111 @ .417. This measure is good to about 15 degrees and I had not told you of them, so they are shoulds. -> 85 at most.
 
 **Why 7.9 again:** the shoulder is right now, and that was the harder half. But at the picture of the hit the fault has moved from the shoulder into the forearm, and it is as far outside. With the elbow under the blade at the hit, and nothing new: 8.3 and APPROVE.
+
+## Fourth look
+
+### Rogue: 8.2 APPROVE
+
+Only the great stroke was filmed anew. Opened whole, all nine rows, front first; filmed closer for myself (not in the project) .90 to 1.10 from nine sides and .92 to 1.12 with both shoulders and both hands large; measured sixty pictures a second, the forearm with a second throw of chance, the same. Besides I filmed the hands of Shadowstrike and Hemorrhage closer, because of what I had found there at the third look.
+
+**The must of the third look: cured.** At the hit the elbow now lies outside and under the line of arm and blade, and the thumb up fits it (row 02, 08 and the large picture of the left hand @ 1.02 and 1.06). No must is left.
+
+| Left arm | Third look | Now, by my measure | Told to me |
+|---|---|---|---|
+| forearm roll @ 1.033 / 1.05 | 115 / 164 | 80 / 96 palm up | 57 / 69 |
+| fist to forearm at the hit | 119 to 121 | 75, 76 | 75 to 76 |
+| upper arm turned inwards @ .98 / 1.033 / 1.05 | 113 / 73 / 68 | 56 / 34 / 38 | - / 34 / 38 |
+| upper arm raised, most on the way down | 142 | 128 | 128 |
+| elbow @ 1.033 / 1.05 | 50 / 46 | 47 / 41 | 47 / 41 |
+| turn of the real upper arm, most in a picture | 14 | 15 | - |
+
+The forearm is the one number where we differ. Mine is told by the thumb against the bend of the elbow, yours by the bone; mine is good to about 15 degrees. 96 is the edge, in one picture, not past it beyond doubt. The sleeve's bone no longer flips while the elbow is bent.
+
+**The scissors: yes, a body can do that.** The left hand goes out to her left and comes back with 9 to 10 m/s, no more than a good boxer's fist; the tip reaches 56 cm aside @ 1.00, and 17 m/s on its way in. Upper arm 101 high and 44 outwards @ .97, nothing at its end, shoulder level, blade risen 30. And it is the better movement: both arms close before the breast, which is what the big muscle of the chest is for. What is hurried is only the turning point: out at .983, in at full speed at 1.033, while the trunk still turns the other way. See should 2.
+
+**Shoulds in this deed**
+
+1. [should] 02, 08 | great stroke @ 1.05: left forearm 96 palm up. -> 80: the upper arm turned 15 further outwards, or the blade's point 15 nearer to the middle.
+2. [should] 01, 09 | great stroke @ .983 to 1.033: the left hand turns round in .05 s. -> Tip no more than 35 cm aside, and the way back begun .03 s earlier, so that it comes in with the breast.
+3. [should] 01, 03 | @ .55 to .67, going up: left upper arm turned inwards 111 to 115, 86 to 140 high. It lies with the forearm before the brow, possible, but at the edge. -> 95.
+4. [should] as before: right knee 159 and hip spread 66 for an instant @ .70; neck back 56 @ 1.017; the last 50 cm down in .10 s; both boots 4 cm up till 1.12.
+
+**Way home:** as before, clean; the left arm 9 degrees a picture at most.
+
+**Shadowstrike and Hemorrhage, looked at closer:** the fist lies palm up before the shoulder and the wrist is bent a little, which makes my measure by the thumb read high; the bone says 71 in both, and to the eye both are what an arm does. They stay shoulds, and small ones. swing2 and Sinister Strike b @ .233, Fangs of the Earth @ .25 stay as written.
+
+**Tests:** `human` skills=1: 0 of 76. `elbows`: 0 (1 before). `wrists` skills=1: FAILED, 10 (11 before, great is off the list). `ankles`: FAILED, 1, Fangs of the Earth trembles. `landed` skills=1: FAILED, 2, great and Night of Knives. `hops`, `clash`, `inside`, `jerk`, `weight`: clean.
+
+**Why 8.2:** nothing tears any more, in any deed I have seen or measured. I had said 8.3; the tenth goes for the hurried turn of the left arm. What keeps her from 9 is in the first look and stands: shoulds 3 to 13, above all the speed of arms and trunk (swing2, Throwing Knife, Shadowstrike's fall), the boots of whirl and Blood Dance, and the cocked fists of should 6.

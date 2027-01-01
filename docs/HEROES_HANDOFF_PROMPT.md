@@ -89,6 +89,21 @@ So: **one hero after the other**, each rebuilt from my recorded clips, each with
 26. Never push to `main` directly, never force. Never switch on auto-merge unless I say so.
 27. The ten rules in `CLAUDE.md` hold as well.
 
+## 2a. 31 December 2026, afternoon and evening: read this before you spend anything
+
+A session worked on five heroes at once, judged moves from two or three cut-out rows, typed arms over clips and read the binding papers only when the owner protested. The owner: "FOLLOW ALL INSTRUCTIONS PRECISELY", "16 ANGLES", "it means you read all the documents", "work on them as they are". Compute is nearly gone. **Nothing of that day is on `main`; all of it lies on `claude/ual-heroes`.** At most **two** helpers at once, critics included. One hero alone, to the end, then the next. Since 1 January 2027 every merge to `main` goes live at velscour.com/v2.
+
+| Hero | What changed that day | What is known to be wrong now |
+|---|---|---|
+| Lancer | musts of round 12 rebuilt, every thrust on the foe's middle, seven wishes; animator 8.1 APPROVE (`round14`), given BEFORE Knight Captain, swing4, guard and Sunspear were changed again | **guard**: the lance touches the door .03 to .42 s (`clash.mjs wait=60`). **Sunspear**: led by the recorded throw now, but the lance comes from the hip and not over the shoulder, so it may look like swing5 again; touches the door .60 to .65. swing4: the door tips 15 degrees at .57. slam hides his face from straight ahead .24 to .34. Body: right thumb a spike in the closed fist, 184 small holes (`darn.py lancer_gatewarden`). Four critics have not seen him |
+| Dragoon | dives, Spearstep, signs: in the middle, by a helper | not looked at, not measured as a whole |
+| Death Knight, Dragon Knight | red tests, arms nearer to the clips: in the middle, by helpers | not looked at. The Dragon Knight's numbers were clean when her helper was stopped |
+| Rogue | hits of swing2, 3, 4 moved, two blades turned into the blow; `rogue_edge.js` from the new `tools/motion/edges2.mjs` (`edge: 'laid'`, never `true`: that flips her left dagger) | 16 blows pass beside him or go in flat. Mutilate: the left dagger hangs down beside her and strikes nobody. Eviscerate: the hit is told .05 s too early |
+
+Tests changed: `bites.mjs` judges a lance, spear or rapier by its point, a mace without an edge, a dagger as stab or cut; `wrists.mjs` measures a dagger turned back from its own end. The suits (`assets/models`, `tools/forge/zones.py`) belong to another session in the same folder: wait for them before you mend the Lancer's thumb.
+
+**Cheapest next step:** the Lancer's guard and Sunspear, his whole suite, the sheets of what changed, then the other four critics, one or two at a time.
+
 ## 3. Where everybody stands
 
 **Finished** means: five critics at 8.0 or more and APPROVE with no "must" left, sixteen sides looked at, suite run, clay check done, blade check (`bites.mjs`) for whoever swings an axe, hammer or mace, pull request merged, shown to me.

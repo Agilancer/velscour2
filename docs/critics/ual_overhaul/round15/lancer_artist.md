@@ -46,3 +46,25 @@ Works: the dead man is whole from above, the fist is a fist, the inner breeches 
 The gap in row 07 | WarBanner @ 0.46 to 0.82, which was asked about: it does not matter. What shows there is air between the hanging tail, the buttock and the calf, and the seat above it is closed.
 
 Nothing else new that the repairs have broken. With point 1 shut near and far, and nothing else opened by it, this is an 8.
+
+# Third look
+
+Opened whole: clay near and clay far, and the ten deeds filmed after the change (fetch, leap, die, die2, WarBanner, LivingFortress, pray, throw, channel, ShieldDisc), nine rows each; crops on top. great, wake, KnightsoftheRound and the grips are from before the new thighs and were not opened again.
+
+The open must, air between seat and right thigh: cured.
+- Row 05 | fetch @ 0.42 to 0.58: shut, the thigh runs up into the seat. Row 01 | fetch: shut.
+- Clay far at 0, 22.5, 180, 202.5 and 225 degrees: shut; clay near at 180: shut.
+- Row 07 | leap @ 0.44: a light sliver of about 3 x 7 cm is still there, and I have to correct my second look: it is no hole in him. @ 0.33 one sees what it is, the air between the back of the thigh and the hanging tail; from behind (row 05, same moment) he is whole. It does not count.
+
+The new thighs, looked for in WarBanner, LivingFortress and pray, rows 01 and 04 to 08 above all: nothing comes through cloth or plates while he kneels.
+
+### lancer: 8.0 APPROVE
+
+Works: a wall that walks, and now there is a man inside it, standing, kneeling, leaping and dead. Outline, grouping of values, the ochre, the painted face and the portcullis carry him at game distance; no hole, no thorn, no cloth in the air that one would point at.
+
+1. [should] clay far 0 and 22.5 degrees, left thigh just above the knee plate: the new thigh comes through the old one as a pointed facet of about 8 cm; near it is only a soft bulge. Painted, dark on dark, I cannot find it. -> Pull the far thigh in by 1 to 2 cm there.
+2. [should] row 07 | WarBanner @ 0.46: the dark scrap of about 8 cm over the right calf is still there, for one picture. -> Off with it.
+3. [should] bites in the right calf rims, split on the inner right shin, torn flap at the back of the left thigh plate (far): open as before.
+4. [should] bare eyes and mouth, straight crease with its red line across the forehead: open as before. Painted he holds.
+
+No must.

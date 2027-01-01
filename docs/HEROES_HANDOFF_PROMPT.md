@@ -104,6 +104,17 @@ Tests changed: `bites.mjs` judges a lance, spear or rapier by its point, a mace 
 
 **Cheapest next step:** the Lancer's guard and Sunspear, his whole suite, the sheets of what changed, then the other four critics, one or two at a time.
 
+## 2b. 1 January 2027: critics' round 14 on all five, and what was repaired since
+
+Nobody is finished, nothing of it is merged. Marks of round 14 (verdicts: `docs/critics/ual_overhaul/round14/`), artist / animator / technical lead / physiologist / weapon master:
+- Lancer 7.0 / 7.7 / 8.0 ok / 8.1 ok / 7.9. Dragoon 7.0 / 7.8 / 7.5 / 7.4 / 7.4. Rogue (needs 9) 7.5 / 7.2 / 7.5 / 7.4 / 6.2. Death Knight 7.4 / 7.1 / 7.6 / 7.1 / 7.3. Dragon Knight 7.0 / 7.2 / 7.5 / 6.5 / 6.7.
+
+**Repaired after those marks.** Lancer: Sunspear, guard, short cut, Captain, push, wake, fetch, two hurts, and seven deeds whose lance arm was typed; clash free in all 72. Dragoon: jabs a, d, e, great stroke, Thousandfold Impalement, Storm Dive, Dragonfall, pray, fetch, the pennant (`w_cliff_spear`). Rogue: hit moments of eight blows; Backstab, Fangs of the Earth, Open the Vein, Cheap Shot, Mutilate, Eviscerate and the signature led by recordings instead of typed arms.
+
+**Next, in this order.** 1. Lancer back to animator (round 15 was begun, `round15/lancer_animator.md`; it may be unfinished) and weapon master. 2. Dragoon back to the same critics. 3. Rogue: Mutilate's left arm before her face .34 to .49; signature, left blade 5 cm in the right thigh at 1.07; Open the Vein, wound and weapon 34 cm apart (arrives); edges of the signature; then the musts not touched yet: swing6 hop, seven wrists, left dagger along the forearm, Blood Dance, Thousand Cuts, great stroke 2. 4. Death Knight and Dragon Knight: nothing repaired yet.
+
+**Bodies of all five wait**: every suit is changed on `claude/suit-pieces` (another session). Not before it is on `main`: Lancer hips, skirt scraps, thumb; Dragoon left flank, belt skull, skirt strips; Rogue thumb, sheaths, apron; Death Knight skirt in die2, skull; Dragon Knight shield in her shoulder, thumbs, front cloth. Blender and Kiln for the clay were ordered and not used yet.
+
 ## 3. Where everybody stands
 
 **Finished** means: five critics at 8.0 or more and APPROVE with no "must" left, sixteen sides looked at, suite run, clay check done, blade check (`bites.mjs`) for whoever swings an axe, hammer or mace, pull request merged, shown to me.

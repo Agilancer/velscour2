@@ -5,7 +5,7 @@ greave is open behind, and the room showed through the hero (critics of 31 Decem
     python tools/forge/under.py --dry <class ...>   changes nothing, only says how large it is
 
 It is as wide as the narrowest of the nine suits of the class is at that place, a finger less: so it stands out of none of them and fills what they leave open. Chest, belly, neck, arms and legs; no head,
-hands or feet, which are always whole. Painted with the hero's own suit. src/core/outfit.js draws it only when pieces of different suits are worn. Run it after hale.py and zones.py."""
+hands or feet, which are always whole. Painted with the hero's own suit. src/core/outfit.js draws it always, under his own suit too: that one is hollow at the hips where a leg goes up high. Run it after hale.py and zones.py."""
 import os, sys
 import numpy as np
 from scipy.spatial import cKDTree

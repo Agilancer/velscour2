@@ -35,9 +35,9 @@ FIRST = firsts()
 # Whose hair hangs below the neck: how like the scalp its colour must be, how far from the neck's axis it may hang to the side and behind, how far down. In body sizes.
 # cloth: which of the largest unbroken pieces of his paint sheet (of: of which parts of the suit) the new back is made of (patch()); gone: a helmet with hair of its own;
 # kin: the sister suit whose sculpted back is taken for it.
-HAIR = {'ranger_poacher': dict(tol=.20, wide=.14, back=.30, down=.75, cloth=0), 'wizard_cartographer': dict(tol=.16, wide=.20, back=.26, down=.50, cloth=4, of=('shoulders',)), 'totem_master_carver': dict(tol=.20, wide=.24, back=.30, down=.80, cloth=6),
-        'carrion_witch_crowwife': dict(tol=.38, wide=.30, back=.36, down=.95, cloth=1, of=('shoulders',), kin='carrion_witch_ravenmantle'), 'dragon_knight_scalesmith': dict(tol=.16, wide=.20, back=.30, down=.80, cloth=3, of=('chest',)), 'vampire_communicant': dict(tol=.18, wide=.24, back=.26, down=.45, cloth=5),
-        'ranger_whitehart': dict(tol=.22, wide=.34, back=.40, down=.75, cloth=0, gone=1, all=1, kin='ranger_thornqueen'), 'ranger_roseflight': dict(tol=.24, wide=.50, back=.40, down=.75, cloth=0, gone=1, sleeve=.065, kin='ranger_thornqueen'), 'dragon_knight_dragonqueen': dict(tol=.22, wide=.34, back=.40, down=.95, cloth=5, gone=1, all=1, kin='dragon_knight_jadewyrm')}
+HAIR = {'ranger_poacher': dict(tol=.20, wide=.14, back=.30, down=.75, cloth=0), 'wizard_cartographer': dict(tol=.16, wide=.20, back=.26, down=.50, cloth=5, of=('shoulders',), kin='wizard_lightkeeper'), 'totem_master_carver': dict(tol=.20, wide=.24, back=.30, down=.80, cloth=7, of=('shoulders',), kin='totem_master_riverbark'),
+        'carrion_witch_crowwife': dict(tol=.38, wide=.30, back=.36, down=.95, cloth=1, of=('shoulders',), kin='carrion_witch_ravenmantle'), 'dragon_knight_scalesmith': dict(tol=.16, wide=.20, back=.30, down=.80, cloth=3, of=('chest',), kin='dragon_knight_emberscale'), 'vampire_communicant': dict(tol=.18, wide=.24, back=.26, down=.45, cloth=5),
+        'ranger_whitehart': dict(tol=.22, wide=.34, back=.40, down=.75, cloth=0, gone=1, all=1, kin='ranger_thornqueen'), 'ranger_roseflight': dict(tol=.24, wide=.50, back=.40, down=.75, cloth=0, gone=1, sleeve=.065, kin='ranger_thornqueen'), 'dragon_knight_dragonqueen': dict(tol=.22, wide=.34, back=.40, down=.95, cloth=5, of=('legs', 'gloves'), gone=1, all=1, kin='dragon_knight_emberscale')}
 
 
 # The tip of a cage and of a parasol that the chest carries went with the helmet: what is higher over the head's joint than this, in body sizes

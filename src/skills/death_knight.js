@@ -1,5 +1,6 @@
 // The Death Knight's book. He was one of the Honour Guard; he died at his post and saw no reason to leave it. Black ice, grave steel, manacles, torn standards, stone coffins, letters cut in frost;
 // what lives on the dead; and the blood of others, which he needs more than they do. See kit.js for the words.
+import { impact } from './aftershock.js';
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 /** A sign on the floor. One wider than three metres that stays has its bright moment and then cools, so that the fight on top of it can be seen. */
 const seal = (s, x, z, r, o = {}) => { const q = s.sigil(x, z, r, o), m = Math.max(...q.c); if (r > 1.5 && m > .40 && !(q.life && q.life <= 1)) { const c = q.c, p = Math.min(1, 1.2 / m), e = .38 / m; q.c = mul(c, p); s.during(.6, (dt, t) => { q.c = mul(c, lerp(p, e, ease(clamp(t / .55)))); }); } return q; };
@@ -79,7 +80,7 @@ export default {
   },
   'Howling Blast': {
     pal: [rime, deep], snd: { cast: [['wind', .9, 1.35], ['~hiss', .5, 500, 2600, .5, 2.5]], land: [['cold_boom', .9, .75], ['wind', .8, .7, .06], ['~tone', .18, 520, 190, .7, 'sawtooth', .04]], hit: [['cold_hit', .3, .7]] },
-    land(s, x, z, r) {
+    land(s, x, z, r) { impact(s, x, z, r);
       const n = 9; seal(s, x, z, r * 1.12, { p: 1, rings: 0, fill: 'rays', life: 1.5, in: .14, how: 'grow', out: .9, c: mul(deep.c, .34), d: [.10, .17, .21] }); s.ring(n, (a, i) => { const L = r * [1.0, .72, .88][i % 3], b = a + rnd(-.10, .10); s.form('rimeplume', x + Math.sin(b) * .55, .02, z + Math.cos(b) * .55, [L * .44, L * .80, L * .84], { mat: 'ice', c: mul(rime.c, .09), d: [.20, .30, .38], yaw: b, wait: (i % 3) * .03, life: .62 + (i % 4) * .07, in: .10, how: 'grow', out: .32, bye: 'burn', tick: (k, u, dt, t) => { k.yaw = b + Math.sin(t * 46 + i) * .03 * Math.max(0, 1 - t * 2.4); } }); }, rnd(0, 1));
       for (let j = 0; j < 9; j++) { const a = j / 9 * TAU + rnd(-.2, .2), y0 = rnd(.4, 1.5); s.strand('smoke', (u) => .10 + .34 * Math.sin(u * 2.9), (u, t) => { const e = ease(clamp(t / .4)), d = .5 + (u * .55 + e * .75) * r, b = a + u * .35; return [x + Math.sin(b) * d, y0 + Math.sin(u * 7 - t * 9 + j) * .16, z + Math.cos(b) * d]; }, { life: .62, draw: .05, out: .34, c: mul(rime.c, .42), d: [.24, .32, .38] }); }
       snow(s, x, .6, z, 30, { r: .6, flat: true, v: [5, 13], up: .25, s: [.2, .5], s1: [.6, 1.1] }); grit(s, x, .5, z, 26, { flat: true, v: [4, 11], up: .5 }); s.light(x, 1.2, z, 32, r * 2.4, .28); s.wave(x, z, 1.1, .24 * r, .4); s.quake(.35, x, z);

@@ -57,6 +57,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** An online room that ran out is opened again by its host under the same code, never under a new one: the invitation is already in somebody's messages.
 - **O** The game is played at velscour.com/v2, on the owner's own server; GitHub keeps the code and the models (1 January 2027). GitHub Pages was full at one gigabyte. Nobody was playing yet, so heroes from the old address are not carried over and no notice is built.
 - **O** Long hair disappears under any helmet (31 December 2026): "Make sure the long hair disappears when they put on a helm!!!" Three helmets that had hair of their own lost it too.
+- **S** Flight is measured in seconds (1 January 2027). Keep the original 60 Hz length of a tail, interpolate missed intervals, reuse the retired points and keep the front on the missile. A change of refresh rate must neither lengthen a trail nor rub it out. The air about a strike uses the same light grid, forms, strands and particle pool on both renderers. Drop the small pieces before a warning. No new screen pass or shadow map.
 
 ## Interface
 - **O** The hero's outline is royal purple, and every outline may have one of twenty colours. **S** All twenty are bright: a line one pixel wide in a dark shade cannot be seen in this game's dark.

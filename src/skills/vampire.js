@@ -1,5 +1,6 @@
 // The Vampire's book. An old house in the evening: velvet, silver, the bath running, bats in the hangings, mirrors with nobody in them, a court that has not eaten since the last time.
 // He is polite. Everything here is something one would find in a good house, and it is always the wrong thing that is in it. See kit.js for the words.
+import { impact } from './aftershock.js';
 import * as THREE from 'three';
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
 import { voiced } from './noise.js';
@@ -75,7 +76,7 @@ export default voiced({
   // the red curtain he stands behind is torn open on all sides at once. It was never velvet
   'Sanguine Nova': {
     pal: [velvet, silver], snd: { cast: [['silk', 1.0, .55], ['silk', .9, .8, .05], ['iron', .3, 2.6, .06]], land: [['wet', 1.0, .55, .05], ['water', .7, .6, .1], ['~tone', .4, 120, 48, .4, 'triangle']], hit: [['squelch', .4, 1.1]] },
-    land(s, x, z, r) {
+    land(s, x, z, r) { impact(s, x, z, r);
       const n = 11, TT = .44, R = (t) => lerp(1.15, r * .94, ease(clamp(t / TT))), H = 1.9;
       s.ring(n, (a, i) => { const ph = rnd(0, 6), K = rnd(.92, 1.08); s.form('drape', x, 0, z, 1, { mat: 'paper', d: mul(VELVET, rnd(.7, 1.3)), c: NONE, life: .98, in: 0, out: .34, bye: 'burn', tick: (k, u, dt, t) => { const q = R(t), f = clamp((t - TT) / .3), sp = 1 - clamp(t / TT); k.x = x + Math.sin(a) * q; k.z = z + Math.cos(a) * q; k.yaw = a + Math.sin(t * 9 + ph) * .10; k.pitch = -sp * .95 + f * f * 1.35; k.y = .05 + sp * .15 - f * .02; k.s = [q * TAU / n * 1.10, H * K * (1 - f * .25), 1.2 + sp]; } }); });
       s.strand('chain', .050, (u, t) => { const q = R(t), f = clamp((t - TT) / .28), a = u * TAU; return [x + Math.sin(a) * q, lerp(H + .16, .07, f * f) + Math.sin(a * 3 + t * 20) * .05 * f * (1 - clamp((t - .75) / .3)), z + Math.cos(a) * q]; }, { p: 1, life: 1.2, draw: 0, out: .3, c: mul(silver.c, .30), d: [.62, .64, .70] });

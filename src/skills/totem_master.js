@@ -1,4 +1,5 @@
 // The Totem Master's book. He plants old faces in new soil: cedar cut with an adze and painted, river stones, hides on hoops, birch bark, masks that wail, thunderheads with a bird in them,
+import { impact } from './aftershock.js';
 import { discharge } from './discharge.js';
 // the ancestors' smoke. See kit.js for the words.
 import { P, T, TAU, rnd, pick, mul, lerp, ease, clamp } from './kit.js';
@@ -342,9 +343,17 @@ export default {
     pal: [teal, storm], lead: 1.1, snd: { cast: [['wind', .6, .6], ['~tone', .25, 48, 66, 1.1, 'sawtooth'], ['zap', .15, 1.9, .5], ['zap', .15, 2, .75], ['zap', .2, 2.1, .95]], land: [['thunder', 1.3, .7], ['light_boom', .9, .55], ['~tone', .4, 1400, 300, .5, 'sawtooth', .02], ['~hiss', .5, 152, 46, 0.99, .7, .1]], hit: [['light_boom', .3, 1.1]] },
     mark(s, x, z, r, lead) {
       seal(s, x, z, r * 1.05, { rings: 0, fill: 'pit', life: lead + .1, in: lead * .8, how: 'fade', out: .15, c: [0, 0, 0], d: [.008, .012, .014] }); for (const [a, k, w] of [[.4, 1.15, 0], [2.6, 1.0, .12], [4.4, 1.08, .22]]) s.form('anvilcloud', x, 5, z, [2.4 * k, 2.1 * k, 2.4 * k], { mat: 'stone', d: [.085, .11, .125], c: mul(teal.c, .12), life: lead + .9 - w, wait: w, in: .3, how: 'grow', out: .6, bye: 'burn', yaw: a, tick: (k2, u, dt, t) => { const q = 1 - clamp((t + w) / (lead * .7)); k2.x = x + Math.cos(a) * (.55 + q * 3.2) - 1.1; k2.z = z + Math.sin(a) * (.55 + q * 3.2) - 1.1; k2.y = 3.5 + Math.sin(a) * .15; k2.c = mul(teal.c, .10 + (Math.random() < .06 + t * .08 ? .7 : 0)); } });
-      const L = s.lamp(x, 3, z, 0, r * 2.4, lead); let e = 0; s.during(lead, (dt, t) => { L.p = Math.random() < .1 + t * .15 ? 24 : 1 + t * 3; if ((e -= dt) < 0) { e = .05; const [X, Z] = s.spot(x, z, r); s.one(T.spark, X, .05, Z, { vy: rnd(1.5, 4) * (.4 + t), s: .03, st: .06, life: .5 }); if (t > .5 && Math.random() < .5) s.strand('volt', .10, (u) => [X + Math.sin(u * 7) * .08, .05 + u * rnd(.5, .9), Z + Math.cos(u * 6) * .08], { life: .12, draw: .03 }); } }); seal(s, x, z, r, { rings: 1, band: 'teeth', fill: 'none', life: lead + .05, in: lead * .95, how: 'close', spin: .5, c: mul(teal.c, .45) });
+      // The underside picks up the static charge before the bird dives.
+      // The two leaders never close the last gap until the actual strike.
+      for (const side of [-1, 1]) {
+        const X = x + side * .81, Z = z - side * .65;
+        discharge(s, [X, 4.25, Z], [x + side * .29, .74, z], {
+          wait: lead * (side < 0 ? .39 : .66), life: lead * .28,
+          width: .092, color: teal.c, core: elder.c, forks: 1, bow: side * .28 });
+      }
+      const L = s.lamp(x, 2.58, z, 0, r * 2.4, lead); let e = 0; s.during(lead, (dt, t) => { L.p = 3 + 12 * (t / lead) + 7 * Math.sin(t * 13) ** 4; if ((e -= dt) < 0) { e = .05; const [X, Z] = s.spot(x, z, r); s.one(T.spark, X, .05, Z, { vy: rnd(1.5, 4) * (.4 + t), s: .03, st: .06, life: .5 }); if (t > .5 && Math.random() < .5) s.strand('volt', .10, (u) => [X + Math.sin(u * 7) * .08, .05 + u * rnd(.5, .9), Z + Math.cos(u * 6) * .08], { life: .12, draw: .03 }); } }); seal(s, x, z, r, { rings: 1, band: 'teeth', fill: 'none', life: lead + .05, in: lead * .95, how: 'close', spin: .5, c: mul(teal.c, .45) });
     },
-    land(s, x, z, r) {
+    land(s, x, z, r) { impact(s, x, z, r);
       s.form('thunderbird', x, 4, z, [3.1, 3.3, 3.1], { mat: 'plasma', c: mul(teal.c, .42), d: teal.d, pitch: Math.PI, yaw: CAM, life: .34, in: 0, out: .22, tick: (k, u, dt, t) => { k.y = lerp(3.8, 3.0, clamp(t / .07)); k.s = [3.1 * (1 + t * 2.4), 3.3 * (1 - t * .7), 3.1]; } }); s.form('thunderbird', x + .42 * r, .05, z + .42 * r, [r * 1.1, r * 1.2, .22], { mat: 'molten', d: [.018, .018, .02], c: mul(teal.c, .55), pitch: -HALF, yaw: CAM, life: 3.4, in: .04, how: 'fade', out: 1.5, bye: 'burn' });
       for (let j = 0; j < 6; j++) { const a = j / 6 * TAU + .3, R = j < 2 ? .1 : r * rnd(.55, 1); s.strand('volt', j < 2 ? .52 : .26, (u) => [x - 1.0 * (1 - u) + Math.cos(a) * R * u * u, 4.4 * (1 - u) + .05, z - 1.0 * (1 - u) + Math.sin(a) * R * u * u], { p: j % 2, life: j < 2 ? .30 : .42, wait: j < 2 ? 0 : (j - 2) * .03, draw: .02, out: .14 }); } s.ring(7, (a) => s.strand('volt', (u) => .17 * (1 - u * .7), (u) => [x + Math.cos(a + Math.sin(u * 6) * .16) * r * 1.2 * u, .07, z + Math.sin(a + Math.sin(u * 6) * .16) * r * 1.2 * u], { life: .5, draw: .06, out: .3 }));
       s.light(x, 2, z, 62, r * 2.8, .3); s.wave(x, z, 1.4, .24 * r, .5); s.quake(.7, x, z); s.G.hitstop?.(.05); s.chips(x, .1, z, 26, { v: [3, 9] }); s.bits(T.spark, x, .3, z, 34, { v: [3, 11], up: 1.2, g: 11, land: 4, s: [.02, .05], st: .08, life: [.4, 1] }); s.bits(T.feather, x, 2, z, 12, { c: mul(teal.c, .5), v: [.6, 3], g: .8, d: 2, s: [.12, .24], life: [1, 2], spin: 3 }); s.dust(x, .1, z, 12, { flat: true, r: [.3, r], v: [1, 4], c: [.10, .11, .115] });

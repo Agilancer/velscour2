@@ -1717,6 +1717,13 @@ Do the dead lie still? A body that has come down may not lift its breast again (
   node tools/tests/rests.mjs [names] [part=1/4] [v=1]        every fall of every enemy on two legs: how steeply the trunk lies (hips to neck, degrees over the floor) when it has come down and until 1.6 s after the clip; a fault is a trunk that had come down and ends steeper than 20 degrees: he sits
 ```
 
+### `tools/tests/ribbons.mjs`
+
+```text
+Does what hangs on a weapon hang: how long a link of a ribbon, pennant or strap stands up (more than 20 degrees above level) while the weapon itself moves slowly (less than 4 m a second at its point). Two critics saw the Dragoon's pennant stand on its root after every landing (round 15).
+  node tools/tests/ribbons.mjs [heroes] [only=Comet Dive,swing1] [v=1: every deed] [pole=2.5: try another roundness of the haft] [ring=100: how far the ring lets it turn, in degrees] [wait=.2: seconds it may take to come down]
+```
+
 ### `tools/tests/ride.js`
 
 ```text
@@ -2521,6 +2528,15 @@ A body that carries a basket is sculpted with its arms coming out of the wicker.
 along the upper arm, with its paint, a little thicker, on the upper arm's bone, in every level. To be run once for a model: it writes `limbs` in the extras and will not do it twice. Afterwards tools/forge/relief.py --add <name>.
 ```
 
+### `tools/forge/lit.py`
+
+```text
+The far level of a feathered or scaled skirt, lit like the near one: python tools/forge/lit.py <model> [from=.50] [to=1.02] [near=.035] [--fix]
+
+Made coarser, a skirt of scales keeps some of its old points with their old normals, and many of those belonged to the underside of a scale: on phones the Dragon Knight's skirt stood there nearly black where the near one is red (artist and technical lead, rounds 14 and 15).
+Here every point of the far level between from= and to= (metres high) that lies on a triangle looking outwards gets the mean normal of what the near level shows within near= of it. Only the far level gets such points, of its own; the near one and every outline stay as they are. Once only.
+```
+
 ### `tools/forge/logo.py`
 
 ```text
@@ -2692,7 +2708,7 @@ The seat of the body under the armour: python tools/forge/pelvis.py <class>... [
 under.py gives a hero a trunk that ends at the hip joints and two thighs that begin below them. Nothing joined the three: when a leg went up, or he lay dead with his legs apart, one saw the floor through his groin and the sky through his buttock (the artist, round 15, Lancer). Here a closed
 bowl is set between them: its rim a hand above the hip joints, under the belt, its bottom a hand below them; a finger narrower than the narrowest of the nine suits of the class, so it stands out of none. It hangs on the hips, and a little on the thigh towards each side.
 cloth=: everything of the body under the armour from the hips down is then painted from one calm patch of the hero's own sheet, the one nearest to that colour: taken piece by piece it was a barcode where the skirt is torn.
-thighs=1: the thighs of under.py are as thin as the narrowest of nine suits allows (8 cm), and where the breeches are torn there was air between seat and thigh. This lays full thighs into the leggings of his first suit alone, as wide as these let them be, 10 cm up into the seat, capped; once only.
+thighs=1: the thighs of under.py are as thin as the narrowest of nine suits allows (8 cm), and where the breeches are torn there was air between seat and thigh. This lays full thighs into the leggings of his first suit alone, as wide as these let them be, 10 cm up into the seat, capped; once only. net=10x12: rings and points a ring, fewer for a suit near the 26,000 triangles a suit may have.
 The triangles under.py made stay as they are, the bowl comes after them in cuts.under. May be run again: an old bowl is replaced. Needs nothing afterwards but tools/tests/skins.py and a look at die2 from straight above.
 ```
 
@@ -2947,6 +2963,15 @@ The last hand for things that are held or hung (assets/models/w_*.glb): paint by
 How a hero looks in the game itself, as near as one likes: NODE_PATH=$(npm root -g) node tools/forge/touchview.js <out.jpg> <class> [shots]
 shots: names from the list below (front,side,back,face,bust,game ...) or yaw:tall:bone:up:pitch (0:.15:head:.03:.05 is a face, very near); PX=640 size, COLS=4
 a shot with @clip:share looks at a moment of a deed: bust@cast:.5,bust@hurt:.3,bust@die:.9
+```
+
+### `tools/forge/tuck.py`
+
+```text
+Torn strips that begin in the air, hung on the skirt: python tools/forge/tuck.py <model> [out=.195] [behind=-.075] [low=.80] [high=.95] [to=.165,-.135] [--fix]
+
+The Dragoon's outer strips were modelled in one piece with his sleeves. src/anim/cloth.js lets go of the sleeve and cuts them off at the height of the hand, so each began with a ruler-straight edge in mid-air, 10 cm beside the skirt (two critics, rounds 14 and 15). Here what belongs to the skirt further out than out=
+and further back than behind= is drawn in, the more the higher it lies: nothing at low=, at high= altogether, where it lies folded together at to= (out, ahead), under the edge of the coat, and there it goes with the hips. Metres in the model as it was bound, both sides alike, near and far share their points.
 ```
 
 ### `tools/forge/under.py`

@@ -135,7 +135,7 @@ What helped, for whoever comes after: (1) `forearm.mjs` asks only about the arm;
 
 ## 3. Where everybody stands
 
-**1 January 2027: the Lancer is done.** What is written about him further down as open is history. Next: Dragoon, Rogue, Dragon Knight and Death Knight, whose motion all four judges of motion have passed; their bodies are under repair (`pelvis.py`, `snags.py`, a tool for hung strips) and go to the artist after that.
+**1 January 2027: the Lancer and the Dragoon are done.** What is written about them further down as open is history. Next: Dragon Knight, Death Knight and Rogue, whose motion all four judges of motion have passed; their bodies go to the artist. **After them, at the owner's word: Wizard, Gunner, Ninja, Slime Lord, Bard.** Never use `snags.py` on a torn skirt without holding the clay beside the old one: it cut 1,550 cm2 of cloth out of the far Death Knight and a hole into the Dragon Knight's back; both were built again without it.
 
 **Finished** means: five critics at 8.0 or more and APPROVE with no "must" left, eight sides and above looked at, suite run, clay check done, blade check (`bites.mjs`) for whoever swings an axe, hammer or mace, pull request merged, shown to me.
 
@@ -144,13 +144,13 @@ What helped, for whoever comes after: (1) `forearm.mjs` asks only about the arm;
 | **Barbarian** | `main` | **finished** 31 December: my fifteen notes cured, `bites` 0, round 13: animator 8.0, technical lead 8.0, physiologist 8.1, weapon master 8.2, character artist 8.0, all APPROVE, no must | nothing, unless I write new notes; wishes of the critics in section 15 |
 | **Paladin** | `main` | motion approved by five and by me | his mace has **not** been held against the blade law: `bites.mjs` counts 23 (a mace has no edge: see section 8, "Maces"); one weapon hop; Lightwell hides his face .10 s; clay check |
 | **Lancer** | `main` | **finished** 1 January 2027: round 15 and 14 ([verdicts](critics/ual_overhaul/round15)): animator 8.2, physiologist 8.1, weapon master 8.2, technical lead 8.0, character artist 8.0, all APPROVE, no must | wishes only: calf rims, a split on the inner right shin, a flap on the far left thigh plate, bare eyes and mouth; `flesh.mjs` 1 (Valiant Leap, the shield in his left shin for one picture at 1.47), `flinch.mjs` 1 (hurt2: breast back 18 degrees), `landed.mjs` 1 (Lance Charge) |
-| **Dragoon** | branch | built. Round 12: physiologist 8.4, weapon master 8.4 APPROVE, animator 7.5 REJECT | four musts of the animator, `inside` 2, pray: collar bone, clay, artist, technical lead |
+| **Dragoon** | `main` | **finished** 1 January 2027: round 15 ([verdicts](critics/ual_overhaul/round15)): animator 8.0, physiologist 8.1, weapon master 8.1, technical lead 8.2 for the motion and 8.0 for the whole, character artist 8.0, all APPROVE, no must | wishes only: a hook of 4 cm on the right rear strip, smooth hips and pale shards from behind in the far level, a loop for the spear on his back, pale patches under the armpits, creases of the left fist; the shaft goes through the right wing in `pray` (1.80 to 2.15) and Bloodfire Nova (.37 to .48) and lies across his eyes in `raise`; `ribbons.mjs` 1 (Thousandfold Impalement, .30 s), `landed.mjs` 1 (a boot hangs after a blow) |
 | **Rogue** | branch | built, never judged | every sheet looked at, Razor Trance and channel better, wrists of the reversed dagger (28), clay, her own five critics |
 | **Death Knight** | branch | built, never judged | `bites`, human 1, whips 2, twins 1, wrists 1, clay, five critics |
 | **Dragon Knight** | branch | built, never judged | clash 11, human, landed 4, whips 3, arrives 2, flesh 1, ankles 1, weight 1, her right arm nearer to the clips, credits, clay, five critics |
 | Ninja, Monk, Boomerang Knight, Vampire, Ranger, Gunner, Bard, Slime Lord, Totem Master, Wizard, Necromancer, Arcane Sorcerer, Carrion Witch | plain base | **not begun**: they stand, walk and fight on the plain base (`src/anim/ual/base.js`) that everybody without a file of their own shares | everything, in this order, one pull request each |
 
-"Branch" is `claude/ual-heroes`. On `main` only Barbarian, Paladin and Lancer are entered in `src/anim/own/all.js`; on the branch all seven are.
+"Branch" is `claude/ual-heroes`. On `main` only Barbarian, Paladin, Lancer and Dragoon are entered in `src/anim/own/all.js`; on the branch all seven are.
 
 **The suite, measured on 31 December on the branch** (what was red; everything not named was green):
 

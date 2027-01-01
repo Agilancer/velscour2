@@ -2,12 +2,21 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## The Dragoon, made anew (1 January 2027)
+
+Every move of his is cut from the owner's clips, and five critics passed him ([round 15](critics/ual_overhaul/round15)): 8.0, 8.1, 8.1, 8.0, 8.0. He fights with both hands and without a shield. His left flank is closed, the torn strips hang from under the coat instead of beside it, the ribbons of the spear fall when he stands still (`tools/tests/ribbons.mjs`), and the skull hangs on a strap behind his hip, clear of the hand, and stays with him when he falls.
+
+- Tested in a clean copy of `main` with him in it: all motion tests of one hero, `clash` and `jerk` among them, `pieces`, `afloat`, `pack`, `skins`, `style`, `v2ship`, `looks`, the armoury and 20 s of play. Lancer, Paladin and Barbarian read as before.
+- **Red, and left:** `ribbons` 1 (Thousandfold Impalement: one tail stands up for .30 s), `landed` 1 and `folded` 1 (Storm Dive: boots 5 cm up until .77, folded over for .58 s; the critics saw it and let it pass). `unique.mjs --all` fails through the heroes on the plain base: 52,995 pairs, 59,040 before; no two gestures are alike.
+
+Shared code, silent for everybody who does not ask for it: a charm at the belt has a strap (`arms.js`) and is not let go of by the dead (`body.js`); a hand can open when its weapon has flown (`moves.opens`), a flask can stay in the palm (`flask.slide`), a thigh can be told as thick as it is for the cloth of the dead (`moves.lap`). Tools: `tuck.py` (strips under the coat), `lit.py` (light on the far level as on the near one).
+
 ## The Lancer, made anew (1 January 2027)
 
 Every move of his is cut from the owner's clips, and five critics passed him ([round 15](critics/ual_overhaul/round15), physiologist and technical lead in [round 14](critics/ual_overhaul/round14)): 8.2, 8.1, 8.2, 8.0, 8.0. His first suit lost its blue mail and the threads at the hem; under the skirt there are a closed seat and full thighs; the hands are round fists. Shared code: whoever puts a weapon on his back keeps the slant of the haft in his fist (`arms.js`), and a skirt can be let lie towards the feet of the dead (`laid` in `rig.js`).
 
 - Tested in a clean copy of `main` with him in it: `syntax`, `style`, `v2ship`, `whole`, `shiver`, `hafts`, `wrists`, `inside`, `poses`, `feet`, `home`, `human`, `hops`, `door`, `upright`, `covered`, `surge`, `edges`, `bites`, `pieces`, `afloat`, `pack`, `looks`, the armoury, and 20 s of play. For the other nineteen they read as before.
-- **Red, and left:** `flesh` 1 (Valiant Leap, one picture), `flinch` 1 (hurt2), `landed` 1 (Lance Charge). `unique.mjs --all` still fails through the heroes on the plain base: 59,040 pairs, 66,411 before; none of them is his. `stowed.mjs` stops at the poacher's arrow, on `main` too; for the Lancer alone it is well.
+- **Red, and left:** `flesh` 1 (Valiant Leap, one picture), `flinch` 1 (hurt2), `landed` 1 (Lance Charge), and `clash` 1: in `slam` the lance is within 7 mm of the door for two pictures at .42. That last result came in only after he had been merged, and was missing here. `unique.mjs --all` still fails through the heroes on the plain base: 59,040 pairs, 66,411 before; none of them is his. `stowed.mjs` stops at the poacher's arrow, on `main` too; for the Lancer alone it is well.
 
 ## What a blow leaves behind (1 January 2027)
 

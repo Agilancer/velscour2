@@ -41,10 +41,11 @@ So: **one hero after the other**, each rebuilt from my recorded clips, each with
 3. Nothing of the old motion, nothing out of git history. **No KayKit, no Mesh2Motion, no Mixamo or Adobe pack, none of Kiln's ready-made motions, none of its rigging.**
 4. If you want to do anything differently from what I said: **ask first**.
 
-### Sixteen angles, every single time
+### Eight angles and one from above, every single time
+> "you can cut it down to 8 angles, and one from above" (the owner, 1 January 2027). Until then it was sixteen; why it must never be fewer:
 > "I TOLD YOU EVERY FUCKING TIME SIXTEEN FUCKING ANGLES GOD DAMN IT." · "When you only checked from 2 or 4 angles, all of your animations and poses looked [awful]."
 
-5. Every look at a move, a quick one too, a helper's and a critic's too: all sixteen sides, at least 9 moments, 12 for a blow, **front first, and large**. Never two, never four. A move not seen from sixteen sides is not finished. A green test is no proof; the picture is.
+5. Every look at a move, a quick one too, a helper's and a critic's too: all eight sides and from above, the whole sheet, at least 9 moments, 12 for a blow, **front first, and large**. Never two, never four. A move not seen from all nine is not finished. A green test is no proof; the picture is.
 
 ### Tell me what is not done
 > "WHAT OTHER THINGS ARENT YOU DOING?! CAUSE YOU ARENT TELLING ME."
@@ -117,7 +118,7 @@ Nobody is finished, nothing of it is merged. Marks of round 14 (verdicts: `docs/
 
 ## 3. Where everybody stands
 
-**Finished** means: five critics at 8.0 or more and APPROVE with no "must" left, sixteen sides looked at, suite run, clay check done, blade check (`bites.mjs`) for whoever swings an axe, hammer or mace, pull request merged, shown to me.
+**Finished** means: five critics at 8.0 or more and APPROVE with no "must" left, eight sides and above looked at, suite run, clay check done, blade check (`bites.mjs`) for whoever swings an axe, hammer or mace, pull request merged, shown to me.
 
 | Hero | Where | State | What is left |
 |---|---|---|---|
@@ -195,14 +196,14 @@ Read before your first hero, in this order: `CLAUDE.md`; `docs/briefs/hero_rebui
 
 **1. Know who he is.** Section 15 and `docs/style/characters.md`. What leads (chest, knees, sword, staff...)? How is this weapon really used? What has everybody else already taken (`docs/briefs/clips/`)?
 
-**2. See every clip on his body**, whole, from sixteen sides, small pictures are enough:
+**2. See every clip on his body**, whole, from eight sides and above, small pictures are enough:
 ```bash
 python tools/motion/ual_read.py deal .lab/npz <hero> .lab/raw_<hero> name=Clip[,rm][,mirror] ...     # takes M or F by itself; rm: the travelling one
 python -I tools/motion/kine_read.py deal .lab/kine <hero> .lab/raw_<hero> name=clip[,from,to][,mirror] ...
 python tools/motion/fit.py <hero> .lab/raw_<hero> .lab/fit_<hero>          # laid on this body: hands, hips, head
 python tools/motion/pack.py .lab/fit_<hero> assets/motion                  # -> assets/motion/<set>.bin, the name small letters WITHOUT underscore or it is never loaded
 . tools/motion/lab/env.sh
-bash tools/motion/lab/gate.sh node tools/review/bench.mjs .lab/raw_look <hero> rows=deeds raw=<set>/<clip> round=16 n=12
+bash tools/motion/lab/gate.sh node tools/review/bench.mjs .lab/raw_look <hero> rows=deeds raw=<set>/<clip> round=9 n=12
 ```
 Look at the **whole** clip before you cut it: the Paladin's great stroke had once been entered after its own impact.
 
@@ -318,7 +319,7 @@ Known and accepted, do not chase them: `unique --all` counts tens of thousands w
 Everything lands in `.lab/` (never in git). `. tools/motion/lab/env.sh` first.
 
 ```bash
-bash tools/motion/lab/film.sh <hero> m_ "Leap Attack" .10 1.40 14       # one deed: sixteen sides, both hands, both shoulders, 14 moments, on one sheet .lab/sheets/<hero>/m_LeapAttack.jpg. Ten seconds
+bash tools/motion/lab/film.sh <hero> m_ "Leap Attack" .10 1.40 14       # one deed: eight sides and from above, 14 moments, on one sheet .lab/sheets/<hero>/m_LeapAttack.jpg. Ten seconds
 bash tools/motion/lab/filmall.sh <hero> k_                              # every deed; three minutes; run it twice, a timeout leaves gaps
 bash tools/motion/lab/gaits.sh <hero>                                   # stand, walk, run, armed and at peace
 node tools/motion/lab/eye.cjs <hero> .lab/e.jpg "swing5@.49@0,1.5,3" "swing5@.59@0,1.5,3"      # before above, after below, at one very second, large. Needs the player below. Skills: k19@.79 (their number)
@@ -340,7 +341,7 @@ Run it as a background task so that it stays, and tell me the address.
 
 Weapon master, human physiologist, creature animator, technical art lead (and with a new or changed body the character artist): `.claude/agents/`. Same person for several heroes at once saves compute; the Rogue alone. They see pictures, not intentions, and are told to be strict.
 
-A good order to them: the sheets by name; all sixteen sides; "front first, large"; my notes word for word if the hero has any; what is known and accepted; "a must is what I would send back"; every fault as `[must|should] row | deed @ second: what is wrong -> how many degrees, centimetres or seconds`; mark and APPROVE or REJECT; file `docs/critics/ual_overhaul/round<N>/<hero>_<critic>.md`; report in 120 words. **Do not change files while they look.**
+A good order to them: the sheets by name; all eight sides and from above; "front first, large"; my notes word for word if the hero has any; what is known and accepted; "a must is what I would send back"; every fault as `[must|should] row | deed @ second: what is wrong -> how many degrees, centimetres or seconds`; mark and APPROVE or REJECT; file `docs/critics/ual_overhaul/round<N>/<hero>_<critic>.md`; report in 120 words. **Do not change files while they look.**
 
 8.0 or more, APPROVE, no must: from all five. After the cure go back to the **same** critics ("second look, only what is new"): cheaper, and they know what they meant. The next round is number 14. The Barbarian's round 13 is worth reading before you build anything with a blade: it has what tests do not see.
 
@@ -461,4 +462,4 @@ Casters live from hands, breast and head: eleven skills with "weapon held uprigh
 
 ## 17. Never
 
-Never judge from fewer than sixteen sides. Never pose where a clip would do. Never call something finished that a critic has rejected or that you have not seen. Never hide a red test. Never spend a credit without my yes. Never commit my archives, my three files, a key. Never push to `main`. Never touch an approved hero in passing. Never write "II".
+Never judge from fewer than eight sides and one from above. Never pose where a clip would do. Never call something finished that a critic has rejected or that you have not seen. Never hide a red test. Never spend a credit without my yes. Never commit my archives, my three files, a key. Never push to `main`. Never touch an approved hero in passing. Never write "II".

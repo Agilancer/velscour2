@@ -3,7 +3,7 @@ breadth is a rag and goes, if it is smaller than two hands, or is brought up to 
 Only looking: python tools/tests/afloat.py
 
     python tools/forge/loose.py <class ...> --stride          after that: the same while he walks and runs, in the game's own poses (strides.mjs). What is drawn out between two legs or between a leg and the cloth goes, and what then hangs in the air
-    only looking: python tools/tests/afloat.py stride=1"""
+    python tools/forge/loose.py <class ...> --last            at the very end: threads, and what the critics named by its place (LAST)"""
 import os, sys, pathlib
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent), str(pathlib.Path(__file__).resolve().parents[1] / 'rig')]
 import numpy as np, hale, zones
@@ -146,11 +146,59 @@ def walked(c):
     return did
 
 
+# the last leftovers, where the critics measured them on the finished suits (round 6): piece, x, y and z from and to
+LAST = {'necromancer_waxseal': [('legs', (.06, .14, .19, .26, -.43, -.39)), ('legs', (-.14, -.06, .19, .26, -.43, -.39))], 'barbarian_glacierheart': [('legs', (-.14, .03, .15, .69, .04, .12))], 'barbarian_whitebear': [('legs', (-.27, -.20, .33, .48, -.2, .2)), ('legs', (.24, .29, .41, .53, -.2, .2))],
+        'totem_master_spiritwing': [('legs', (.27, .9, 0, 1.3, -.9, .9))], 'totem_master_moonfeather': [('legs', (.23, .9, .5, 1.3, -.9, .0)), ('legs', (-.9, -.23, .5, 1.3, -.9, .0))], 'arcane_sorcerer_monocle': [('legs', (-.10, .14, 0, .56, .05, .175))],
+        'carrion_witch_silkwidow': [('chest', (.10, .30, .2, 1.12, -.33, .03))], 'carrion_witch_mothqueen': [('legs', (.03, .12, .1, .40, -.2, .14)), ('legs', (-.12, -.03, .1, .40, -.2, .14)), ('chest', (.05, .16, 1.0, 1.15, .0, .1))], 'bard_foolscap': [('legs', (.21, .26, .2, .37, .1, .18))],
+        'gunner_redbattery': [('legs', (.09, .15, .33, .47, .0, .07))], 'gunner_blackcartridge': [('legs', (-.31, -.20, .30, .47, .08, .18)), ('legs', (.20, .31, .30, .47, .08, .18))]}
+
+
+def threads(s, k, F):
+    """Triangles as thin as a thread and longer than a hand: they tie a scrap to the suit, so that it passes for joined."""
+    x = s.V[F]; e = edges(x).max(1); return (e > .09) & (2 * zones.area(s.V, F) / np.maximum(e, 1e-9) < .0035)
+
+
+OFFCUTS = 'tools/forge/offcuts.json'          # suit -> piece -> middles of the triangles that hung in the air in some step (tools/tests/silhouette.py write=1 adds to it)
+
+
+def offcut(s, k, F, rough):
+    """Which of these triangles are on the list: in the near level the very ones, in the far level whatever lies among them."""
+    import json; L = json.load(open(OFFCUTS)).get(s.n if hasattr(s, 'n') else '', {}).get(k) if os.path.exists(OFFCUTS) else None
+    if not L or not len(F): return np.zeros(len(F), bool)
+    return cKDTree(np.array(L)).query(s.V[F].mean(1))[0] < (.02 if rough else .0015)
+
+
+def trim(c):
+    """Only what is on the list of offcuts, nothing else is touched."""
+    did = []
+    for n in suits()[c][1:]:
+        p = f'assets/models/{c}_{n}.glb'; s = hale.Suit(p, n); s.n = f'{c}_{n}'; near = {k: s.tri(r) for k, r in s.X['cuts'].items()}; far = {k: s.tri(r) for k, r in s.X['cutsLow'].items()}; cut = {}
+        for l in (near, far):
+            for k in SLOTS: g = offcut(s, k, l[k], l is far); cut[k] = cut.get(k, 0) + int(g.sum()); l[k] = l[k][~g]
+        if any(cut.values()): hale.save(s, {'cuts': (s.tri(s.X['whole']), near), 'cutsLow': (s.tri(s.X['wholeLow']), far)}, p); did.append(f'{n}: ' + ', '.join(f'{v} {k}' for k, v in cut.items() if v))
+    return did
+
+
+def last(c):
+    """After everything else: threads, then what the critics named, then what has lost its hold by that."""
+    did = []
+    for n in suits()[c][1:]:
+        p = f'assets/models/{c}_{n}.glb'; s = hale.Suit(p, n); s.n = f'{c}_{n}'; near = {k: s.tri(r) for k, r in s.X['cuts'].items()}; far = {k: s.tri(r) for k, r in s.X['cutsLow'].items()}; cut = {}
+        for l in (near, far):
+            for k in SLOTS: g = offcut(s, k, l[k], l is far); cut[k + ' offcuts'] = cut.get(k + ' offcuts', 0) + int(g.sum()); l[k] = l[k][~g]
+        for l in (near, far):
+            for k in ('legs', 'boots'):
+                g = threads(s, k, l[k]); cut[k + ' threads'] = cut.get(k + ' threads', 0) + int(g.sum()); l[k] = l[k][~g]
+            for k, (a, b, e, f, g_, h) in LAST.get(f'{c}_{n}', ()): m = s.V[l[k]].mean(1); g = (m[:, 0] > a) & (m[:, 0] < b) & (m[:, 1] > e) & (m[:, 1] < f) & (m[:, 2] > g_) & (m[:, 2] < h); cut[k] = cut.get(k, 0) + int(g.sum()); l[k] = l[k][~g]
+        if any(cut.values()): hale.save(s, {'cuts': (s.tri(s.X['whole']), near), 'cutsLow': (s.tri(s.X['wholeLow']), far)}, p); did.append(f'{n}: ' + ', '.join(f'{v} {k}' for k, v in cut.items() if v))
+    return did + walked(c) + mend(c)
+
+
 def looked(c): return strode(c)[:3]
 
 
 if __name__ == '__main__':
-    a = sys.argv[1:]; J = 1; stride = '--stride' in a; a = [x for x in a if x != '--stride']
+    a = sys.argv[1:]; J = 1; stride = '--stride' in a; end = '--last' in a; only = '--trim' in a; a = [x for x in a if x not in ('--stride', '--last', '--trim')]
     if '--jobs' in a: i = a.index('--jobs'); J = int(a[i + 1]); del a[i:i + 2]
     with ProcessPoolExecutor(J) as p:
-        for c, r in zip(a, p.map(walked if stride else mend, a)): print(c); print('\n'.join('  ' + x for x in r), flush=True)
+        for c, r in zip(a, p.map(trim if only else last if end else walked if stride else mend, a)): print(c); print('\n'.join('  ' + x for x in r), flush=True)

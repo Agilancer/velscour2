@@ -31,7 +31,7 @@ export const STAFF = {
   },
   who: {
     colour_sergeant: [G(1.0, 9, { bob: .8, sway: .5, twist: .3, weave: 0 }), go('plain/idle', 'magic/walk-forward', 'plain/running', { rest: .22, over: { walk: 'plain/walking', w: .45 }, add: { spine: [-2, 0, 0], chest: [-5, 0, 0], neck: [-4, 0, 0], head: [-2, 0, 0] }, keep: { right: [.97, .97, .96], left: [.85, .8, .7] } }), {}],
-    last_grenadier: [G(1.05, 9, { bob: 1.7, sway: 1.9, twist: .2, limp: .05 }), go('plain/idle5', 'great/walk', 'plain/running', { rest: .7, over: { walk: 'dead/walk', w: .3 }, add: { spine: [-3, 0, 0], chest: [-3, 0, 0], neck: [6, 0, 0], head: [2, 0, 0] }, keep: { left: [.9, .85, .8], right: [.9, .85, .8] } }), {}],
+    last_grenadier: [G(1.05, 2.1, { bob: 1.7, sway: 1.9, twist: .2, limp: .05 }), go('plain/idle5', 'great/walk', 'plain/running', { rest: .7, over: { walk: 'dead/walk', w: .3 }, add: { spine: [-3, 0, 0], chest: [-3, 0, 0], neck: [6, 0, 0], head: [2, 0, 0] }, keep: { left: [.9, .85, .8], right: [.9, .85, .8] } }), {}],
   },
   die: {},
   is: {

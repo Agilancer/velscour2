@@ -32,15 +32,15 @@ export const RANK = {
   },
   who: {
     rank_and_file: [G(1.15, 2.2, { bob: 1.5, weave: 0, twist: .5 }), go('plain/idle', 'plain/walking', 'sword/run', { rest: .10, add: { chest: [-5, 0, 0], neck: [-3, 0, 0], head: [4, 0, 0] }, keep: { right: [.96, .97, .96], left: [.9, .82, .7] } }), { atk: 'shoulder+jab@.44' }],
-    quiver_deserter: [G(1.25, 9, { limp: .16, twitch: .7, crouch: .04, sway: 1.1, loll: 6 }), go('bow/unarmed-idle1', 'plain/walkingb', 'dead/run', { rest: .8, limp: .07, over: { walk: 'dead/walk', w: .35 }, add: { spine: [-9, 0, 0], chest: [-13, 6, 3], neck: [3, 0, 5], head: [2, 0, 9] }, keep: { left: [.92, .86, .8], right: [.8, .7, .6] } }), { atk: 'ward+rake@.48' }],
-    pike_mutineer: [G(1.15, 9, { sway: 1.8, bob: .7, loll: 14, weave: .02 }), go('axe/unarmed-idle', 'beast/walking', 'plain/running', { rest: .5, limp: .03, over: { walk: 'plain/walking', w: .55 }, add: { chest: [2, 0, -3], neck: [6, 0, -8], head: [6, 0, -14] }, keep: { right: [.97, .97, .97], left: [.3, 0, .1] } }), { atk: 'war2+scythe@.62', atk2: '~first+boot@.5' }],
+    quiver_deserter: [G(1.25, 2.3, { limp: .16, twitch: .7, crouch: .04, sway: 1.1, loll: 6 }), go('bow/unarmed-idle1', 'plain/walkingb', 'dead/run', { rest: .8, limp: .07, over: { walk: 'dead/walk', w: .35 }, add: { spine: [-9, 0, 0], chest: [-13, 6, 3], neck: [3, 0, 5], head: [2, 0, 9] }, keep: { left: [.92, .86, .8], right: [.8, .7, .6] } }), { atk: 'ward+rake@.48' }],
+    pike_mutineer: [G(1.15, 2.1, { sway: 1.8, bob: .7, loll: 14, weave: .02 }), go('axe/unarmed-idle', 'beast/walking', 'plain/running', { rest: .5, limp: .03, over: { walk: 'plain/walking', w: .55 }, add: { chest: [2, 0, -3], neck: [6, 0, -8], head: [6, 0, -14] }, keep: { right: [.97, .97, .97], left: [.3, 0, .1] } }), { atk: 'war2+scythe@.62', atk2: '~first+boot@.5' }],
     belly_drummer: [G(1.0, 9, { bob: 2.1, sway: 2.0, twist: .3 }), go('plain/idle3', 'axe/unarmed-walk-forward', 'plain/running', { rest: .4, over: { walk: 'beast/walking', w: .3 }, add: { spine: [-5, 0, 0], chest: [-6, 0, 0], neck: [5, 0, 0], head: [2, 0, 0] }, keep: { left: [.95, .95, .9], right: [.95, .95, .9] } }), { atk: 'unsheathe+smash@.56' }],
   },
   die: {},
   is: {
     rank_and_file: { w: 0, feel: 'iron', steel: 1, grip: { at: .44, stand: 0, walk: 0, run: 1 } },
     quiver_deserter: { w: 0, feel: 'lithe', steel: 1 },
-    pike_mutineer: { w: 1, feel: 'lax', steel: 1, grip: { at: .2, stand: 0, walk: 0, run: 0 } },
+    pike_mutineer: { w: 1, feel: 'lax', steel: 1, grip: { at: .2, stand: 0, walk: 0, run: 0 }, hangs: [{ bones: ['hngrp1', 'hngrp2'], wall: 'back', pad: .03, stiff: 1.2, grav: 15, drag: 2.6, tip: [0, -.24, .02], wind: .3 }] },
     belly_drummer: { w: 2, feel: 'fat' },
   },
   falls: { rank_and_file: 'B4 B,F3,S2 S', quiver_deserter: 'B3 B4,F3,S S3', pike_mutineer: 'B3 B4,F2 F,S3', belly_drummer: 'B4,B3,S' },

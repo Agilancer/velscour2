@@ -3586,6 +3586,8 @@ How a foe moves, in numbers and without a browser: what no picture tells. Some s
   node tools/motion/foes.mjs joints <foe>[:die,atk]    could a body do that: every joint beyond its limit (tools/tests/human.mjs) in deeds, hurts and rising, and of the dead as they lie; how fast the head falls
   node tools/motion/foes.mjs turn   <foe>:atk ...      which way chest and hips look through a move, ten times a second, with the moments of its events
   node tools/motion/foes.mjs skid   <foe> ...          feet that are down while it walks and runs: metres a second along the way (+ dragged forward, - pushed back) and across. LEAP=, STEP= try another gait
+  node tools/motion/foes.mjs flutter <foe>[:dieF]   the furthest any point of the skin goes in one picture while it dies, and once it lies: cloth that is thrown to and fro, limbs that jump
+  node tools/motion/foes.mjs under  <foe>[:dieF]    what of the dead lies more than 4 cm under the floor, skin by skin and not bone by bone: how much, and on which bones (banners, capes, blades)
   node tools/motion/foes.mjs fall   <foe> [die] [dead] the dying, five times a second: which way the chest lies, how high chest, head and hips are
 The numbers a foe should keep to: docs/style/animation.md and the table in docs/briefs/foes_motion.md. The same for everybody in the running game: tools/tests/motion.mjs only=<foe>
 ```

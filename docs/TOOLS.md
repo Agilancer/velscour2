@@ -3459,6 +3459,7 @@ How a foe moves, in numbers and without a browser: what no picture tells. Some s
   node tools/motion/foes.mjs wander <foe> ...          how far what it holds wanders in 14 s of standing (degrees; over 60 is MUCH), and how near its line comes to the head
   node tools/motion/foes.mjs tip    <foe>:atk,atk2 ... at the hit and round it: where the weapon points (x left, y up, z ahead), how high its tip is, how far the left hand is from its line. LEN=1.1 metres from fist to tip
   node tools/motion/foes.mjs path   <foe>:atk ...      the same from the first picture to the last, twenty a second: tip, both hands, the head, the soles. What no height tells: how far the point is aside of the foe (deg)
+  node tools/motion/foes.mjs joints <foe>[:die,atk]    could a body do that: every joint beyond its limit (tools/tests/human.mjs) in deeds, hurts and rising, and of the dead as they lie; how fast the head falls
   node tools/motion/foes.mjs turn   <foe>:atk ...      which way chest and hips look through a move, ten times a second, with the moments of its events
   node tools/motion/foes.mjs skid   <foe> ...          feet that are down while it walks and runs: metres a second along the way (+ dragged forward, - pushed back) and across. LEAP=, STEP= try another gait
   node tools/motion/foes.mjs fall   <foe> [die] [dead] the dying, five times a second: which way the chest lies, how high chest, head and hips are

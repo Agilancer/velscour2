@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { T, M, B } from '../../render/fx.js';
 import { lifted } from '../../render/lift.js';
 import { sstep } from '../../core/math.js';
-import { after, point, spin, toes } from './lying.js';
+import { after, point, spin, toes, whole } from './lying.js';
 const TAU = Math.PI * 2, O = [0, 0, 0], rnd = (a, b) => a + Math.random() * (b - a), RIME = [[.62, .70, .80], [.78, .84, .92], [.46, .54, .64]], SMOKE = [[.34, .35, .38], [.26, .27, .30], [.44, .45, .48]], TOLD = [2.8, .55, .12];
 const blow = (clip, r, arc, cd, o = {}) => ({ clip, range: [0, r - .3], cd, hit: { arc, r, ...o } }), strike = (clip, a, b, cd, kind, S = {}, o = {}) => ({ clip, range: [a, b], cd, strike: [kind, S], ...o });
 const foe = (name, hp, dmg, r, speed, xp, voice, o, list) => ({ name, hp, dmg, r, speed, xp, blood: 1, voice, ...o, do: list });
@@ -11,7 +11,7 @@ const go = (idle, walk, run, o = {}) => ({ idle, walk: { f: walk }, run: { f: ru
 const deed = (dur, ev, keys, o = {}) => ({ dur, ev, keys, own: true, ...o }), STAYS = [999, 'fall'], dead = (dur, keys) => deed(dur, [STAYS], keys, { hold: true, full: true, free: false });          // STAYS: nobody lays him down flat; how he lies is written here
 const top = (r, re) => { const L = r.layers[r.layers.length - 1]; return L && re.test(L.name || '') ? L : null; };
 /** The pole is grown fast at its foot and is loose in its socket: it goes the other way first, then too far, and the flag after it. */
-const mast = (r, st, dt, add) => { after(r, boots);
+const mast = (r, st, dt, add) => { after(r, boots); whole(r, { limp: { dieF: [1.74, 2.20], dieS: [1.74, 2.20], dieB: [1.96, 2.50] }, mast: ['hngmast', [0, 2.4, -.16]] });
   const m = r.pole ||= { x: 0, z: 0, vx: 0, vz: 0, of: null, sp: 0 }, L = top(r, /^hurt/), h = Math.min(.034, dt || 0); if (L && L !== m.of) { const k = { hurt: [-210, 40], hurtB: [230, -30], hurtL: [30, -210], hurtR: [40, 210] }[L.name] || [-150, 0]; m.vx += k[0]; m.vz += k[1]; } m.of = L;
   const v = Math.hypot(st.vx || 0, st.vz || 0), a = h ? (v - m.sp) / h : 0; m.sp = v; m.vx -= Math.max(-9, Math.min(9, a)) * 60 * h; for (const [p, q] of [['x', 'vx'], ['z', 'vz']]) { m[q] += (-74 * m[p] - 4.2 * m[q]) * h; m[p] = Math.max(-26, Math.min(26, m[p] + m[q] * h)); } const c = r.id.chest * 4, q = r.wq, w = L && !/^hurt/.test(L.name) && L.out === null ? 0 : 1, up = -Math.asin(Math.max(-1, Math.min(1, -2 * (q[c + 1] * q[c + 2] - q[c + 3] * q[c])))) * 57.3 * .80; m.up = (m.up ?? up) + ((w ? up : 0) - (m.up ?? up)) * Math.min(1, h * 7); add('hngmast', m.x + m.up, 0, m.z);          // whatever he does with his back, the colours stand up
 };
@@ -19,7 +19,7 @@ const mast = (r, st, dt, add) => { after(r, boots);
 const boots = (r) => { const L = r.layers.at(-1); if (L?.name === 'plant') point(r, r.id.handR, [0, .04, .999], [0, -.99, .10], .85 * L.w * sstep(.80, .98, L.t) * (1 - sstep(4.95, 5.20, L.t))); if (L?.name === 'plant') toes(r, 'R', -58 * L.w * sstep(.72, .94, L.t) * (1 - sstep(5.20, 5.50, L.t))); if (!L || L.name !== 'dieB') return; const w = sstep(.62, .98, L.t), v = sstep(1.36, 1.80, L.t); for (const [s, a, b] of [['L', 62, 48], ['R', 70, 74]]) { toes(r, s, a * w); spin(r, r.id['foot' + s], [0, 0, 1], b * v); } };
 const TEAR = .46, THROW = 1.16;          // when it comes out of him, and when it leaves his hand
 /** What he still has under his skin, and what he has in his hand. r.gone: so many have been thrown. */
-const shells = (r, st, dt, add) => { const w = r.moveW || 0; if (w > .02) for (const k of ['kL', 'kR']) add(k, .085 * w, 0, 0); const L = top(r, /^lob$/), out = L && L.t > TEAR ? 1 : 0, n = Math.min(5, (r.gone || 0) + (out && !r.flown ? 1 : 0)); if (!L) r.flown = false; for (let i = 1; i <= 5; i++) { const b = r.id['hngshell' + i]; if (b !== undefined) r.sc[b] = i <= n ? .001 : 1; } const h = r.id.hngbomb; if (h !== undefined) r.sc[h] = out && L.t < THROW ? 1 : .001; };
+const shells = (r, st, dt, add) => { whole(r); const w = r.moveW || 0; if (w > .02) for (const k of ['kL', 'kR']) add(k, .085 * w, 0, 0); const L = top(r, /^lob$/), out = L && L.t > TEAR ? 1 : 0, n = Math.min(5, (r.gone || 0) + (out && !r.flown ? 1 : 0)); if (!L) r.flown = false; for (let i = 1; i <= 5; i++) { const b = r.id['hngshell' + i]; if (b !== undefined) r.sc[b] = i <= n ? .001 : 1; } const h = r.id.hngbomb; if (h !== undefined) r.sc[h] = out && L.t < THROW ? 1 : .001; };
 /** One fire pot in the air: burnt clay with pitch in it, a cord round its belly, a rag in its mouth, and a match that spits. */
 let IRON = null; const firepot = (G, k) => { IRON ||= [new THREE.IcosahedronGeometry(.085, 2), new THREE.TorusGeometry(.086, .010, 5, 14), new THREE.CylinderGeometry(.020, .028, .045, 7).translate(0, .10, 0), lifted(new THREE.MeshStandardMaterial({ color: '#5b4334', roughness: .92, metalness: 0 })), lifted(new THREE.MeshStandardMaterial({ color: '#6d6250', roughness: .95 }))]; const g = new THREE.Group(); IRON.slice(0, 3).forEach((q, i) => { const m = new THREE.Mesh(q, IRON[i < 2 ? 3 : 4]); m.castShadow = i < 1; g.add(m); }); g.scale.setScalar(k); G.stage.S.add(g); return g; };
 /** The same fall for somebody struck from the side: from t0 on he turns about his own pole and sinks to that side. */
@@ -44,7 +44,7 @@ export const STAFF = {
     colour_sergeant: {
       extra: ['hngmast'], round: .11, weapon: { R: [0, .04, .999] }, pose: mast,
       stance: { aR: [.26, -.95, -.14], fR: [.10, -.22, .97], hR: [.06, .97, .24], aL: [.44, -.88, -.16], fL: [-.34, -.52, .78], hL: [-.60, -.40, .69] },
-      hurts: ['load', { s: 1, k: 1.7, w: 1.5, a: { f: { aL: [.86, .10, .30], fL: [.40, .60, .69] }, b: { aL: [.60, -.30, .74], fL: [.20, .10, .97] }, l: { aL: [.92, .20, .20], fL: [.60, .60, .40] } } }], rise: ['throne', { s: -1, dur: 2.6, roar: false }],
+      hurts: ['load', { s: 1, k: 1.7, w: 1.5, a: { f: { aL: [.86, .10, .30], fL: [.40, .60, .69] }, b: { aL: [.60, -.30, .74], fL: [.20, .10, .97] }, l: { aL: [.92, .20, .20], fL: [.60, .60, .40] } } }], rise: ['throne', { s: -1, dur: 2.6, roar: false, lie: { root: [0, -.98, -.06], hips: [18, 0, 0], kL: [.10, -.66, -.10], kR: [.10, -.66, .14] } }],
       beat: [['hngmast', [0, 0, 6], 1, .16], ['hngmast', [3.5, 0, 0], 2, .10], ['chest', [0, 0, -2.4], 1], ['root', [0, .014, 0], 2]], sway: [['hngmast', [1.6, 0, 2.6], .27], ['chest', [1.4, 0, 0], .27, .8], ['head', [1, 5, 0], .11]],
       clips: {
         // from over his own shoulder, down and across: it was parade drill once, one, two, three
@@ -58,10 +58,11 @@ export const STAFF = {
         fell: deed(2.35, [[.76, 'whoosh'], [.90, 'hit']], [
           [.32, { root: [0, .01, -.16], hips: [-9, 0, 0], spine: [-5, 0, 0], chest: [-15, 0, 0], eyes: [-6, 0, 0], hngmast: [-26, 0, 0], aR: [.80, -.44, -.40], fR: [.40, .10, .91], hR: [.24, .60, .76], aL: [.84, -.36, -.40], fL: [.60, -.50, .40], hL: [.6, -.3, .7], kL: [.08, 0, .20], kR: [.10, 0, -.16] }, 'o'],
           [.74, { root: [0, .02, -.24], hips: [-13, 0, 0], spine: [-7, 0, 0], chest: [-21, 0, 0], eyes: [-10, 0, 0], hngmast: [-34, 0, 0], kL: [.08, .12, .30], kR: [.10, 0, -.20] }, 's'],
-          [.90, { root: [0, -.32, .34], hips: [36, 0, 0], spine: [20, 0, 0], chest: [36, 0, 0], eyes: [-26, 0, 0], hngmast: [51, 0, 0], aR: [.90, -.10, -.42], fR: [.70, -.10, -.70], hR: [.74, .10, -.66], aL: [.88, -.24, -.40], fL: [.70, -.60, -.10], kL: [.12, 0, .62], kR: [.12, 0, -.32] }, 'i'],
-          [1.00, { root: [0, -.29, .32], hips: [33, 0, 0], chest: [33, 0, 0], hngmast: [45, 0, 2], kL: [.12, 0, .62], kR: [.12, 0, -.32] }, 'o'], [1.14, { root: [0, -.33, .34], hips: [36, 0, 0], chest: [37, 0, 0], hngmast: [50, 0, 0], kL: [.12, 0, .62], kR: [.12, 0, -.32] }, 'i'],
-          [1.32, { root: [0, -.29, .30], hips: [30, 0, 0], spine: [18, 0, 0], chest: [30, 0, 0], eyes: [-16, 0, 0], hngmast: [49, 0, 0], aL: [.44, -.66, .61], fL: [-.10, -.90, .42], hL: [.1, -.6, .8], kL: [.12, 0, .60], kR: [.12, 0, -.30] }, 's'],
-          [1.62, { root: [0, -.17, .16], hips: [13, 0, 0], spine: [7, 0, 0], chest: [20, 0, 0], eyes: [-4, 0, 0], hngmast: [26, 0, 0], aR: [.50, -.80, -.10], fR: [.20, -.10, .97], hR: [.12, .70, .70], aL: [.40, -.74, .54], fL: [-.06, -.92, .38], hL: [.1, -.6, .8], kL: [.10, 0, .38], kR: [.10, 0, -.20] }, 's'],
+          [.82, { root: [0, -.16, .08], hips: [10, 0, 0], spine: [5, 0, 0], chest: [6, 0, 0], eyes: [-14, 0, 10], hngmast: [8, 0, 14] }, 'i'],
+          [.90, { root: [0, -.34, .34], hips: [42, 0, 0], spine: [18, 0, 0], chest: [30, 0, 0], eyes: [-18, 0, 16], hngmast: [52, 0, 16], aR: [.90, -.10, -.42], fR: [.70, -.10, -.70], hR: [.74, .10, -.66], aL: [.88, -.24, -.40], fL: [.70, -.60, -.10], kL: [.12, 0, .62], kR: [.12, 0, -.32] }, 'i'],
+          [1.00, { root: [0, -.29, .32], hips: [33, 0, 0], chest: [33, 0, 0], hngmast: [46, 0, 16], kL: [.12, 0, .62], kR: [.12, 0, -.32] }, 'o'], [1.14, { root: [0, -.33, .34], hips: [36, 0, 0], chest: [37, 0, 0], hngmast: [51, 0, 16], kL: [.12, 0, .62], kR: [.12, 0, -.32] }, 'i'],
+          [1.32, { root: [0, -.29, .30], hips: [30, 0, 0], spine: [18, 0, 0], chest: [30, 0, 0], eyes: [-14, 0, 12], hngmast: [49, 0, 14], aL: [.44, -.66, .61], fL: [-.10, -.90, .42], hL: [.1, -.6, .8], kL: [.12, 0, .60], kR: [.12, 0, -.30] }, 's'],
+          [1.62, { root: [0, -.17, .16], hips: [13, 0, 0], spine: [7, 0, 0], chest: [20, 0, 0], eyes: [-4, 0, 0], hngmast: [26, 0, 8], aR: [.50, -.80, -.10], fR: [.20, -.10, .97], hR: [.12, .70, .70], aL: [.40, -.74, .54], fL: [-.06, -.92, .38], hL: [.1, -.6, .8], kL: [.10, 0, .38], kR: [.10, 0, -.20] }, 's'],
           [1.88, { root: [0, -.05, .02], hips: [0, 0, 0], spine: [0, 0, 0], chest: [-3, 0, 0], eyes: [4, 0, 0], hngmast: [-9, 0, 3], aR: [.40, -.86, .10], fR: [.10, -.10, .98], hR: [.06, .90, .42], aL: [.50, -.84, .0], fL: [-.20, -.60, .77], kL: [.07, .02, .14], kR: [.08, 0, -.08] }, 'o']], { home: 1.98 }),
         // on his toes, drawn up along his own pole; and down on one knee, straight as he stood, so that they are rammed upright into the ground through him; the falchion goes in before him, both hands on it. There he holds. As long as they stand nobody goes back a step. They do not come out again at the first pull
         plant: deed(6.1, [[.80, 'whoosh'], [1.00, 'cast']], [

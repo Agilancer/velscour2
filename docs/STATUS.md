@@ -6,7 +6,9 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 - Done: all eleven bodies and 44 things without muskets, shakos and knapsacks; every move filmed from sixteen sides and cured; checked in Blender and Kiln. How a weapon is steered in the room: `drill` in `src/lands/barracks/lying.js`; when the left hand holds: `second` in a clip (`src/anim/foes_rig.js`); in numbers: `node tools/motion/foes.mjs path <foe>:<clip>`.
 - Played: one whole walk (457 kills, guardian down, 0 errors), both phone sizes looked at, eleven new portraits.
-- Open: the five critics on the eleven (two at a time, `docs/critics/BRIEF.md`), then the enemies of the other lands.
+- The five critics, rounds 58 to 60 (`docs/critics/round58` to `round60`): at their last look the character artist approves 5 of 11, the animator 7, the technical art lead 6, the physiologist 7, the weapon master 6. All five on one enemy: the bombard only. What they named after that has been worked on and NOT been shown to them again.
+- Shared cures for every two-legged body of the garrison in `whole` (`src/lands/barracks/lying.js`): necks, wrists, speed of limbs and falls, the floor. In numbers: `node tools/motion/foes.mjs joints <foe>:<clip>` (it leaves out the roll of arm and forearm and the second man of the welded pair, and breaks off at the bombard).
+- Known and open: the cord that stands off the fire-pot man's head, the rope up off the pikeman's back when he rises, runs of archer, pikeman and fire-pot man are their walk played faster, soft edges of blood.
 - `unique.mjs --all` fails on the Windows machine with 66,411 pairs of hero moves at distance 0, with and without this branch's change to `rig.js`; cause unknown.
 
 ## Suits cast anew: where it stands (1 January 2027, branch claude/suit-pieces, NOT merged)

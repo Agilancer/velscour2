@@ -133,3 +133,65 @@ Musts 1 and 2 are both hands: cure them together, then run wrists skills=1 and b
 ## What opens the gate
 
 Musts 1 and 4 meet in Obliterate, 1 alone in swing5, 2 in Soul Reaper and Plague Strike, 3 is one roll of the blade. If these five deeds are put right and nothing else gets worse, this is over 8.
+
+# Third look
+
+**7.9 of 10. REJECT.** One must. The four musts of the second look are cured. What keeps the gate shut is Plague Strike: its wrist was put right, and the thrust got worse by it.
+
+## What I opened
+
+- Whole, all nine rows, front first, 14 sheets filmed anew: p_Obliterate, p_GlacialAdvance, p_SoulReaper, p_leap, p_stow, p_DarkTransformation, p_FrostStrike (all five blows), p_great, p_Purgatory, p_PlagueStrike, p_HostoftheDamned, p_DancingRuneWeapon, p_die, p_die2.
+- Enlarged on top, some pictures of three rows each: all of these but Host of the Damned and die2.
+- Obliterate and Frost Strike were changed after filming. What I say of their last state is measured, not seen.
+- **Not opened this time:** the other 53 deed sheets and the 6 of standing and going (last seen in the second look), the bodies without paint, the bare hands. The game was not run.
+
+## Tests
+
+| Test | Result |
+|---|---|
+| hops, flesh, inside, arrives, stowed, hafts (all skills=1), weight | passed |
+| bites v=1 skills=1 | FAILED, 3: Plague Strike (1.59 m high, flight 39 off the foe), which I count; Glacial Advance (0.77 m high) and great, which I do not: the one opens the ice along the floor and still passes 3 cm from the foe's middle with the edge 2 to 5 off, the other goes into the ground point first |
+| wrists skills=1 | FAILED, 1: Glacial Advance, 116 degrees at .02 to .05 |
+| clash skills=1 | FAILED, 15 (it was 12): the hilt on the belt's skull |
+| human skills=1 | 3 of 73: Purgatory @1.38 to 1.45 (shoulder blade and roll, 9 to 10 over), swing5 and the fifth Frost Strike @.33 (left arm across, 8 over). For the physiologist |
+
+## The four musts of the second look
+
+1. Left fist at the hit: **cured.** At 120 pictures a second it is never more than 3 cm off the grip from .00 to 1.34 in swing5 and the fifth Frost Strike, nor from .00 to 1.41 in Obliterate. Wrists 16 to 23 cm apart at the hit.
+2. Right wrist: **cured.** Soul Reaper, Plague Strike and great keep to 40 or more through the hit. What is left are one or two pictures at 38 to 40 (great 2.03, Host of the Damned .97).
+3. Dancing Rune Weapon: **cured.** Edge 0 to 7 off from .18 to .46 at up to 20 m/s, 11 at .48. From .50 on up to 89 off, but at 4 to 7 m/s, with the blade carried round over the shoulder. That is no cut.
+4. Obliterate: **cured.** Edge 0 to 11 off from .46 to .60, peak 26 m/s at two thirds of the blade, spread over .46 to .54. The wrist still goes to 112 at .45 to .48, see 4.
+
+## Musts
+
+1. [must] rows 01, 03, 08 | Plague Strike @ .34 to .39 (hit .37): the thrust does not go where the point looks. The blade looks straight ahead and 22 to 25 degrees up, but the point travels forward, 37 degrees to his left and slightly down: about 50 degrees between blade and way. That is a shove with a raised slab. It arrives at 1.59 m, in the face. In the second look it was a should, at 14 to 16 degrees and 1.50 m; now it is steeper and higher. -> Blade level, at most 5 degrees up, point at 1.15 to 1.30 m. Both fists start at the right hip and go straight ahead along the blade's own line; way and blade within 10 degrees from .31 to .40. Keep the wrist at 45 or more by bringing the right elbow behind the haft, not by lifting the point.
+
+## Shoulds
+
+2. [should] rows 03, 07 | the sword is snatched out of the stand: Glacial Advance @ .03 to .08 at 25 m/s, swing5 and the fifth Frost Strike @ .04 to .08 at 24 m/s, faster than their own blows (17 and 18), and dead by .10. In Glacial Advance the wrist goes to 116 with it. I did not report this before. -> Spread over .03 to .20, at most 10 m/s, wrist under 105.
+3. [should] rows 01, 03 | leap @ .63 to .83, half cured: it now ends near the middle line, but the edge leads only at .67 to .68 (11 to 12 off). It is 37 to 70 off at .63 to .65 and 44 to 63 from .72 on, at 4 to 9 m/s. -> Within 15 from .63 to .80.
+4. [should] Obliterate @ .45 to .48, measured only: right wrist 108 to 112. -> Under 105.
+5. [should] rows 03, 08 | swing5 @ .35 to .41: the sword runs up to 14 m/s with the flat 46 to 62 off, drops to 4 and sets out again. -> One steady pull into the cut, edge within 20 from .36.
+6. [should] row 01 | the hilt on the belt's skull, now 15 deeds: slam .53 to 1.22 (.70 s), Apocalyptic Runeblade .88 to 1.45 (.52 s), Bone Shield .42 to 1.27 (.38 s), Plague Strike .42 to .63, swing3 .77 to .95, leap 1.08 to 1.27, Obliterate .57 to 1.20 (.18 s). -> Hands 4 cm further out, or the skull 5 cm further back.
+7. [should] the left fist leaves the grip on the way home: Obliterate @ 1.42 to 1.50 by up to 16 cm, Purgatory @ 1.45 to 1.58 by up to 10, signature @ 1.60 to 1.66 by 8, Glacial Advance @ .96 to 1.07 by 7, swing5 @ 1.35 to 1.37 by 6; and Host of the Damned @ .43 by 7, just before the point is planted. -> Within 3.
+8. [should] rows 03, 08 | great: the point is in the ground at .95, the hit counts at 1.00. -> Hit at .95, or the point 5 hundredths later.
+9. [should] Still as before, measured again: swing3 @ .45 to .49 from 13 to 2.3 m/s, slam @ .50 to .55 from 25 to 3.6; signature peak 30 m/s, and the hook down @ .67 to .74.
+10. [should] Not looked at again, open until shown: Rune Blade Throw @ .47, wake @ .22 to 1.10, fetch @ .12 to .15, Anti-Magic Shell @ .42 to .66, pray @ 2.35 to 2.60.
+
+## [body]
+
+- great @ 1.23 to 1.71, rows 03, 08: the boot of the kneeling leg still bends like a hose. For the physiologist; not in my mark.
+
+## What is right
+
+- great: one lift, turned over at the side, driven in with the edge 1 to 6 off all the way down and both fists on the hilt, 20 cm deep, and it stands.
+- Purgatory and Host of the Damned plant the sword with both hands and lean on it with weight.
+- Soul Reaper: wound up on the left, one flat cut, edge 0 to 5 off from .43 to .58. Now a clean blow.
+- Glacial Advance: a low sweep with the edge 0 to 5 off from .32 to .45, two hands, and nothing else of his looks like it.
+- Dancing Rune Weapon finally cuts round with the edge.
+- stow: over the right shoulder onto the back, nothing goes through him. Dark Transformation: the slab stands upright and quiet in one fist while the left hand calls.
+- Both falls: the sword leaves the hand and lies flat beside him, and it stays there.
+
+## What opens the gate
+
+Plague Strike alone. A level thrust along its own line, with nothing else worse, is over 8. Number 2 is the next thing I would mend.

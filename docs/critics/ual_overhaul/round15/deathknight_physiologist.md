@@ -127,3 +127,52 @@ Gone from the old shoulds: pray's scribble, Defile, Blood Strike, Rune Strike, I
 [body] Nothing new from my side; the body is unchanged and I did not open the clay again.
 
 Why 7.8 and not 8: every must of the first look was taken up and the great stroke alone is worth half a mark. But one of his main skills breaks a wrist at its fastest moment, and three ways home lift an arm without its shoulder. Mend those four deeds (Obliterate, stow, Glacial Advance, Purgatory) and I look only at them, and at swing5 if it is touched; then this is an 8.2.
+
+## Third look, 1 January
+
+**7.9 of 10. REJECT. One must**: Purgatory. Obliterate is cured, stow and Glacial Advance are down to a should. In Purgatory the fault has gone from the left shoulder to the right and has grown. The gate (8.0, no must) is missed by that one deed.
+
+**Opened whole, all nine rows:** the 14 new sheets: Obliterate, Glacial Advance, Purgatory, stow, great, Soul Reaper, leap, Dark Transformation, Frost Strike, Plague Strike, Host of the Damned, Dancing Rune Weapon, die, die2. Enlarged cuts on top: Purgatory 1.37 and 1.53, Obliterate .47 and .61, great .76 and 1.00, Plague Strike .27, Host of the Damned .37, Glacial Advance 1.03, Soul Reaper .47 and .61, stow .77.
+**Not opened again:** the other sheets; for those the second look stands. swing5 has no new film: I judged it by numbers and by its twin, the fifth Frost Strike.
+**Which state:** his files of 10:21 to 10:34, measured by my own scripts at sixty pictures a second. Obliterate (10:10) and Frost Strike (10:26) were filmed before the last change (10:32): for them the numbers count, the film only shows the shape.
+
+**Tests, run by me, skills=1:** human 3 of 73 (Purgatory, swing5, Frost Strike e), wrists 1 (Glacial Advance), elbows 0, hops 0, landed 0, weight in order, jerk 1 (hurtR, 10 cm). They agree with the list I was given. I did not run flesh, inside, arrives, covered and clash, and did not measure the edge.
+
+### The two old musts
+
+1. **Obliterate: cured.** Right wrist bent 22 at most (79 before), and that @ .47, before the fast part; the point 33 m/s (56); left upper arm 20 degrees a picture at the hit, turned 54 at most there; the left fist on the hilt from the wind-up through the blow. Left over, both shoulds: @ .633, after the hit, 26 degrees and 12 cm in one picture, elbow 105 to 130; and on the way home @ 1.43 to 1.47 the left hand is 11 to 20 cm off the hilt ("at most 1 cm" holds for the blow, not for the whole deed).
+2. **An arm over a level shoulder: two of three.**
+   - stow: nearly. Right arm 113 at most (133), over 105 for two pictures, collar bone 2 to 3 where 5 is due: should.
+   - Glacial Advance: nearly. Left arm 107 at most (129), collar bone 0 where 3 is due: should.
+   - Purgatory: left arm cured (69 at most on the way home), right arm worse: the must below.
+
+### Must
+
+1. `[must] 01, 04, 05 | Purgatory @ 1.35 to 1.52, right shoulder` (measured; the film stands at 1.37 and 1.53 and the worst lies between them). As he draws the sword up, the upper arm rises 107, 115, 123, 129, 134, **141** @ 1.45 and is still at 120 @ 1.483. The collar bone goes the other way: 3, 3, 2, 1, 0, **0**, then -2. 10 is the least at 141. All the while the arm is turned 120 to 130 about itself (9 over its end, the test names it too), with the weight of the sword in that hand. An arm lifted that far and turned under a shoulder that does not rise is how the tendon on top of the shoulder is crushed and torn. Before it, from 1.00 on, the arm is at 93 to 107 with 1 to 3: the same fault in small. -> Simplest: right elbow never over 85 from 1.00 to 1.60, the fist led up before the breastbone, the upper arm turned 80 at most. If the arm must go high: collar bone 10 to 14 from 1.30 to 1.52, and the turn still under 110.
+
+### Shoulds, worst first
+
+2. `[should] 01, 05 | Purgatory @ 1.433 to 1.600, left hand`: 17 cm off the hilt @ 1.467, 6 to 16 cm off after that, 17 and 10 cm a picture, upper arm 28 degrees @ 1.567. The blue line is still a scribble. -> One arc, 6 cm a picture, closed on the hilt by 1.55. Do it together with the must.
+3. `[should] 01, 02 | Host of the Damned @ .317 to .450` (NEW): left hand 21, 14, 7, 5, 22, 19 and 8 cm off the hilt, up to 19 cm a picture, left elbow 86 to 29 in two pictures, left wrist bent 58; right upper arm 31 degrees and the hand 17 cm in one picture @ .45. -> Both fists closed from .30 to .50, 12 degrees and 6 cm a picture.
+4. `[should] 01 | great @ 2.067 to 2.100` (NEW): the left arm 33, 26 and 23 degrees, hand 11 to 15 cm, elbow 57 to 98. -> Begin @ 1.98, 12 a picture.
+5. `[should] 01, 03 | great @ 1.017 to 1.033` (NEW): right wrist bent 49 and 52 just as the blade stands in the floor; 33 at most before. Short, and under the limit, but that is a wrist under load. -> 25.
+6. `[should] 03, 07 | great @ .867 to 1.00`, as before: the hips sink 103 to 63 cm in .13 s, up to 3.6 m/s. -> 2.5 m/s at most, the last 8 cm over .06 s.
+7. `[should] 01, 03 | Plague Strike @ .233 to .333` (NEW): the right elbow thrown up and back and down again, 20, 28, 23 and then 25 degrees a picture, elbow at 139, hand 11 to 15 cm. 16 a picture before. In exchange the haft lies better in the hand. -> Elbow at 75 at most, 15 a picture.
+8. `[should] 01 | Glacial Advance @ .967 to 1.050`: the left hand lets go (19, 30, 24, 20, 11 cm), elbow 93, 50, 90, wrist bent 61. And @ .05 the right forearm and haft stand at 116. -> Hand closed, or one clear letting go of .15 s.
+9. `[should] 01, 09 | swing5 and Frost Strike e @ .267 to .350`: left upper arm 40 to 45 across the breast, just at my limit and 8 over the test's for that height, .15 s. The fist is on the hilt through the whole blow now: cured. Way home @ 1.333 20 degrees a picture (28): better, hand still 6 to 7 cm off. -> 36.
+10. `[should] no picture shows it | collar bone short by a little`: signature @ .15 left 108 with 0; Obliterate @ 1.417 left 91 with -6; stow and Glacial Advance as above. -> 5 to 6 wherever an arm passes 100.
+11. `[should] 01, 08 | Soul Reaper @ .47 to 1.32`: head laid on the left shoulder, as before. -> 10 degrees.
+12. `[should] as before`: slam @ 1.383 (29 degrees, elbow 62 to 11), the first tenth of a second (Glacial Advance 34 m/s, swing5 32, great 27), left wrist in signature and whirl, Chains of Ice, Horn of Winter, Howling Blast, Death Coil, hurtR.
+
+Gone from the old shoulds: leap's way home (3 degrees a picture, clean), great's spinning upper arms in the lift, the haft along the forearm in Soul Reaper (54 at the nearest, 26 before), Plague Strike and Host of the Damned.
+
+### What is right
+
+- Obliterate is a strong man's blow now: on one leg, sword upright over the shoulder, then legs, hips, breast, arms, and a level cut with both fists closed.
+- great: the new lift is good, left arm 160 up with the collar bone at 24, one knee down, the front knee over its boot.
+- leap, Dark Transformation and Dancing Rune Weapon: nothing over a limit, no hollow armpit.
+- die and die2: they fall limp and lie still (the weight test measures 1.15 and 1.27 of a free fall at the fastest, and passes them).
+
+[body] Nothing new; the clay was not opened.
+
+Why 7.9 and not 8: four faults of the second look are gone and the worst of them, Obliterate, is healthy. But in one deed the right collar bone is further short of its arm than any was last time, and three deeds got a new jerk in exchange for an old fault. Mend Purgatory and, if there is an hour, shoulds 2 to 4, and this is an 8.2; I then need only Purgatory's film and numbers.

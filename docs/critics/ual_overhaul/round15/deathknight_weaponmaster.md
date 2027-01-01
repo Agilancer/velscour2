@@ -66,3 +66,70 @@ Where I give centimetres or degrees beyond these tests they come from my own mea
 ## For the next round
 
 Musts 1 and 2 are both hands: cure them together, then run wrists skills=1 and bites v=1. A film of the run at peace is missing.
+
+# Second look
+
+**7.8 of 10. REJECT.** Four musts. Much better than this morning: the great stroke is a great stroke, the signature is held in two hands, and the right wrist folds in five deeds instead of thirteen.
+
+## What I opened
+
+- Whole, all nine rows, front first, 67 deed sheets, films of 06:29 to 06:34: p_Anti-MagicShell, p_ApocalypticRuneblade, p_BladesoftheFallen, p_BloodBoil, p_BloodStrike, p_BoneShield, p_ChainsofIce, p_DancingRuneWeapon, p_DarkRuneweapon, p_DarkTransformation, p_DeathCoil, p_DeathGrip, p_DeathStrike, p_Defile, p_FrostStrike, p_GlacialAdvance, p_GorefiendsGrasp, p_HornofWinter, p_HostoftheDamned, p_HowlingBlast, p_IceboundFortitude, p_Obliterate, p_Pestilence, p_PlagueStrike, p_Purgatory, p_RaiseGhoul, p_RemorselessWinter, p_RuneBladeThrow, p_RuneStrike, p_RuneTap, p_RunicShield, p_SindragosasFury, p_SoulReaper, p_SpectralScythe, p_SummonGargoyle, p_VampiricBlood, p_cast, p_channel, p_dash, p_die, p_die2, p_drink, p_fetch, p_great, p_guard, p_guard2, p_hurt, p_hurt2, p_hurt4, p_hurtL, p_hurtR, p_leap, p_pray, p_push, p_raise, p_roar, p_signature, p_slam, p_stow, p_swing1, p_swing2, p_swing3, p_swing4, p_swing5, p_throw, p_wake, p_whirl.
+- Whole, 6 sheets of standing and going: f_peacerun, f_peacestand, f_peacewalk, f_run, f_stand, f_walk. The run at peace has its own film now.
+- Enlarged on top: great, Obliterate, swing5, Frost Strike (fifth blow), Soul Reaper, Plague Strike, Dancing Rune Weapon.
+- **Not opened:** the bodies without paint and the bare hands. The game was not run.
+
+**A correction to my first look.** The centimetres "beside the grip" there were measured at the wrist, and a left wrist that grips well already lies 11 cm beside the axis. The real gaps were therefore about 11 cm smaller than I wrote. Below I give the gap beyond those 11 cm.
+
+## Tests
+
+| Test | Result |
+|---|---|
+| arrives skills=1, hops, flesh, inside, stowed, hafts | passed |
+| bites v=1 | FAILED, 1 of 21: sign great @1.00, edge 48 off its flight. I do not count it: the blade goes into the ground point first, along its own length, and there the edge has nothing to lead |
+| wrists skills=1 | FAILED, 5: Obliterate, Plague Strike, Host of the Damned, Soul Reaper, sign great |
+| clash | FAILED, 12 (it was 9): the hilt on the belt's skull |
+
+## The five musts of the first look
+
+1. Left fist off the grip: **half.** signature cured through the whole stroke (never more than 2 cm off at 60, 90, 120 and 144 pictures a second; only in the last moment of the way home, see 13). swing5 with the fifth Frost Strike, and Obliterate, are still open.
+2. Right wrist folded: **half.** Cured in swing4, the fourth Frost Strike, pray, Apocalyptic Runeblade, Sindragosa's Fury, Spectral Scythe, Bone Shield, signature and Horn of Winter (or down to a picture or two). Open in Soul Reaper, Plague Strike, great and Host of the Damned; new in Obliterate.
+3. Dancing Rune Weapon, the flat leads: **open.** 72 to 83 degrees off from .25 to .55.
+4. great, edge and sideways drag at the hit: **cured.** The point goes down within 8 cm of the middle line and stands.
+5. great, the buried point flying sideways: **cured.** From 1.05 to 1.65 it moves 3 cm sideways; it comes out forward and up with at most 5 cm of drift until 1.90, at 5.5 m/s.
+
+## Musts
+
+1. [must] rows 01, 02, 05 | Frost Strike, fifth blow, and swing5 @ .49 to .55 (hit .49): at the hit the left fist is not on the sword. In the film of Frost Strike at .51 it is empty, out beside the left shoulder, elbow at shoulder height. Measured at 120 pictures a second: 9 to 11 cm off the grip from .49 to .51, wrists 35 to 37 cm apart. At 60 pictures it hardly shows, so check it at 120. Obliterate @ .52 to .56 does the same by 8 to 10 cm, wrists 35 cm. -> Fist within 3 cm of the grip, wrists 20 to 24 cm apart from .40 to .62; bring the left elbow 15 cm down and 10 cm forward so that the arm can reach.
+2. [must] rows 03, 07 | the right wrist is folded against the haft through the hit (forearm to haft, allowed 40 to 105 degrees): Soul Reaper @ .25 to .48 (hit .47): 26 to 31. Plague Strike @ .32 to .38 (hit .37): 29 to 39. great @ 1.00 to 1.03 (hit 1.00): 30 to 38, and 1.97 to 2.13: 28. Host of the Damned @ .42: 29. -> At least 45. Soul Reaper: right elbow 12 cm out and 5 cm up. Plague Strike: elbow 10 cm higher, behind the haft.
+3. [must] rows 01, 03, 05, 09 | Dancing Rune Weapon @ .25 to .55: the broad side goes first, 72 to 83 degrees off the flight at up to 19 m/s. From the side a board, from above a line. -> Roll the blade 75 to 80 degrees about its length from .22 to .60, at most 15 off.
+4. [must] rows 01, 03, 08 | Obliterate @ .43 to .51: the sword is flicked, not swung. The flat leads (66 to 90 degrees off at 14 to 17 m/s) until .47, the right wrist is thrown back to 148 degrees @ .45 to .48, then the blade whips round by 50 degrees in .02 s at 38 to 44 m/s. No man does that with a slab. -> Edge within 20 from .43; wrist never over 105; spread the turn evenly over .42 to .55, peak 22 to 25 m/s, hip first.
+
+## Shoulds
+
+5. [should] row 01 | the hilt on the skull of the belt, 12 deeds: slam .53 to 1.22 (.70 s), Apocalyptic Runeblade .88 to 1.45 (.52 s), Bone Shield .42 to 1.27 (.38 s), swing3 and the third Frost Strike .77 to .95, Plague Strike .47 to .60, Dancing Rune Weapon .52 to .65; the other five are brushes of .03 to .10 s. They touch, they do not go through. -> Hands 4 cm further out, or hang the skull 5 cm further back on the hip.
+6. [should] rows 03, 07 | Plague Strike @ .37: the thrust climbs at 14 to 16 degrees and arrives at 1.50 m, worse than before; it is at the throat, not the breast. -> Level, 1.20 to 1.30 m.
+7. [should] rows 03, 07 | swing3 @ .45 to .48: from 13 to 2.3 m/s in .03 s; slam @ .52 to .55: from 19 to 3.6. -> Brake over .10 s.
+8. [should] rows 01, 09 | signature: peak 30 m/s (it was 37). -> 25. After the blow the point drops 80 cm between .67 and .74 in a hook. -> Let it run out level.
+9. [should] row 09 | leap @ .63 to .73: the landing stroke has the edge 25 to 48 degrees off and ends 30 to 50 cm to his right. -> Edge within 15, point on the middle line.
+10. [should] row 09 | Rune Blade Throw @ .47: the point still looks 20 to 25 degrees to his right. -> Let go at .51.
+11. [should] row 01 | Still open from the first look: wake @ .22 to 1.10, sword level in one hand; fetch @ .12 to .15, the fist closes before it has the grip; Anti-Magic Shell @ .42 to .66, forearm before the eyes.
+12. [should] row 03 | pray @ 2.35 to 2.60: one hand swings the slab up, now at 8 m/s (it was 11). The left hand comes back in one clean reach, that is cured. -> Under 6 m/s, or the left hand on it at 2.40.
+13. [should] rows 01, 03 | on the way home the left fist leaves the grip by 8 to 13 cm, at every picture rate: swing5 @ 1.34 to 1.40, Obliterate @ 1.43 to 1.50, signature @ 1.60 to 1.66. -> Within 3 cm until the stand has him again.
+
+**What you told me, checked.** Left fist: Obliterate 10 cm is right, swing5 I find 11. Soul Reaper, flat for 67 ms at .48: I do not find it; from .42 to .52 the edge is 1 to 13 degrees off. It turns flat only from .55, on the way home at 4 to 6 m/s, and that is allowed. Its fault is the wrist.
+
+## [body]
+
+- great @ 1.23 to 1.71, rows 03, 08: the right shin and boot of the kneeling leg bend like a hose at the ankle. For the physiologist; it does not count in my mark.
+
+## What is right
+
+- great: raised over the head point down, driven in with the whole weight of the body, 22 cm deep, both fists on the grip all the way, and it stands like a stake. The best deed he has.
+- swing1, swing2, swing3, swing4, Blood Strike, Rune Strike, Spectral Scythe, Glacial Advance: edge 0 to 7 degrees off at the hit; slam and Death Strike within 8 to 13; the blade 0 to 20 cm from the foe's middle. Nothing goes through the man, nothing hops.
+- signature is now a two-handed cut from the hip with the edge 5 off.
+- Host of the Damned plants the point and stands still. Sindragosa's Fury is held with a sound wrist for more than two seconds.
+- Hand under the guard everywhere, straight wrists in standing, walking and running; the slab trails in the run; on the back at peace it is clear of him in the run too.
+
+## What opens the gate
+
+Musts 1 and 4 meet in Obliterate, 1 alone in swing5, 2 in Soul Reaper and Plague Strike, 3 is one roll of the blade. If these five deeds are put right and nothing else gets worse, this is over 8.

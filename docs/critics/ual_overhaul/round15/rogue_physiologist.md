@@ -70,3 +70,32 @@ Opened whole, all nine rows, front first: great, Cloak of Shadows and stow, newl
 **Shoulds of the first look:** 3 stands without Mutilate's 85; 4 to 13 were not worked on as far as I was told, and where I measured again (speeds of arms, neck in the great stroke 56 back, wrists, landings) the numbers are the same.
 
 **Why 7.9:** one must is gone, stow is good, the wrist of the cloak is right. The other must was treated in the right place but bent the wrong way. With that arm turned round and nothing new: 8.3 and APPROVE, as I said before.
+
+## Third look
+
+### Rogue: 7.9 REJECT
+
+Only the great stroke was filmed anew. Opened whole, all nine rows, front first; filmed closer for myself (not in the project) .90 to 1.10 from nine sides and .92 to 1.12 with both shoulders and both hands large. Measured sixty pictures a second, and the version before the change beside it; the must comes out the same with two throws of chance.
+
+**The must of the second look: cured.** The forearm no longer folds outwards anywhere in the deed (eight pictures before, none now; none in any other deed of hers either). Rows 01, 02 and 05 show an arm held high before her with the elbow outside and the hand before the breast, as somebody does who comes down to stab. Shoulder level with its blade risen 23 to 31, armpit closed.
+
+**About the count I was given** (upper arm 119 at most, @ .933): I get 125 @ .933 and 142 @ 1.033, against the breast. The breast bows 56 there; that may be the difference. It is no fault.
+
+**Must, new, out of the same change**
+
+1. [must] 02, 08 and the large picture of the left hand | great stroke @ 1.033 to 1.067, hit 1.045: the left forearm is rolled past its end. The elbow stands high and outside and the forearm hangs down from it, but the thumb points up, to the side of the elbow's point. Nobody can do that: with the elbow up there the thumb looks down or to the breast. Told from a handshake as nought: 78 @ 1.017, 115 @ 1.033, 164 @ 1.05 with the elbow bent 46; 80 to 85 is the end. At 1.067 the elbow is too straight (26) to tell it well, and it is still past the end. Before the change it was 58 and 55 in the same pictures. From .917 to 1.05 the hand rolls 223 degrees on the forearm in .13 s, up to 49 a picture. In the same .05 s the fist is cocked 119 to 121 towards the thumb (105 is the limit). `elbows` and `wrists` both name it now: left 113 @ 1.07 at the hit, wrist to 121. Torn: the small joint between the two bones of the forearm at the wrist, then the ligament on the little finger's side. -> The blade may stay where it points; the elbow has to come down under it. Turn the upper arm outwards from 113 @ .98 to 20 or less @ 1.045, 20 a picture at most (begin @ .95), so that at the hit the point of the elbow looks down and out and the thumb up fits. Upper arm 100 to 110 high at the hit, elbow 35 to 45. Forearm never more than 75 either way from .90 to 1.15, fist 100 at most. At 1.17 she already lies so (upper arm turned 10): bring that forward by .12 s.
+
+**The rest of the deed**
+
+- Take-off: as before. The right knee is folded 159 and the hip spread 66 @ .70 for an instant, 7 and 14 over, not new.
+- In the air @ .50 to .58 the left arm is new: upper arm 145 high, forearm before the brow, turned inwards 111 to 124. With the forearm over the head that is possible, and looks it.
+- [should] 03 | @ .95 to 1.017 the upper arm is turned inwards 112 to 118 while 123 to 139 high. That is the very edge, a pinched shoulder. -> 90; it comes by itself with the must.
+- Landing: both boots still 4 cm up till 1.12, known; neck back 56, 50 cm down in .10 s, both as before (should 10).
+- Way home: clean. The left arm holds still from 1.17 to 1.40 and then goes home by no more than 9 degrees a picture. `jerk` and `weight` have nothing to say.
+- The left upper arm's bone still flips by 92 @ 1.067 under the sleeve, with the elbow at 26; not to be seen.
+
+**Tests:** `human` skills=1: 0 of 76. `elbows`: FAILED, 1 (great; it was 0 at the second look). `wrists` skills=1: FAILED, 11 (10 before, great is the new one). `ankles`: FAILED, 1, and `landed` skills=1: FAILED, 2, as before.
+
+**Found on the way, older, not counted against this mark.** I measured the roll of the forearm by the thumb in every deed for the first time. 98 of 100 pictures lie inside 97. Beyond 108, each for one to three pictures: swing2 and Sinister Strike b left 132 palm up @ .233 (elbow 31); Shadowstrike right 119 @ .40; Fangs of the Earth left 117 @ .25; Hemorrhage right 114 @ .30; Between the Eyes right 111 @ .417. This measure is good to about 15 degrees and I had not told you of them, so they are shoulds. -> 85 at most.
+
+**Why 7.9 again:** the shoulder is right now, and that was the harder half. But at the picture of the hit the fault has moved from the shoulder into the forearm, and it is as far outside. With the elbow under the blade at the hit, and nothing new: 8.3 and APPROVE.

@@ -4,7 +4,7 @@ Kept true by whoever worked last. If it says done, it was tested and looked at. 
 
 ## Playable now
 
-**The way to velscour.com/v2 is built, and nothing is live there** (31 December). GitHub Pages is full, so the game will be played from the owner's IONOS webspace while the code stays on GitHub. A workflow sends only what changed and only when the owner starts it; it needs a login that is not entered yet. Tested on a throwaway folder; the real server has not been tried. [How, and what the owner does](online/HOSTING.md).
+**The game is live at velscour.com/v2** (first published on 1 January 2027, 10,294 files, 990 MB, twelve minutes). GitHub Pages is full, so the game is moving to the owner's IONOS webspace; the code stays on GitHub, which sends only what changed. Played there by Auto at 390x844, 844x390 and 1280x720: nothing missing, no errors. From one PC, once, with an empty cache: 12 to 15 seconds to the title and 10 to 12 into a land, against 11 and 4 on GitHub Pages. Not tried there: a real phone, online play. Players are still sent to the GitHub address. [How it works, and what a merge does](online/HOSTING.md).
 
 **Outlines in twenty colours** (31 December). The hero's outline is royal purple. In Settings, under Outline colours, the player picks one of twenty for the hero, other players, pets, townsfolk, enemies, champions, loot and vermin; it shows at once and is remembered. Tested by reading every colour on every kind back from the picture, on WebGL2 and WebGPU; looked at in 390x844, 844x390 and 1280x720. Not tried on a real phone.
 

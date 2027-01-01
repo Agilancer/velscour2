@@ -71,3 +71,31 @@ The number given to me was 6 degrees @ 1.52 and nothing after 1.6. I find the sa
 **Become worse:** nothing that I can show.
 
 Opened whole, all nine rows: die, die2, Lance Jab (five times nine rows). Crops on top: both deaths from above and from four sides, the five jabs at and round the hit. All other sheets not opened again; for them the first look of today stands. Darkness, roughness and triangles still by eye, no game camera in these films.
+
+## Third look, 1 January: the final suit
+
+### dragoon, the motion: 8.2 APPROVE
+### dragoon, the whole with the body in it: 8.0 APPROVE
+
+Works: the skirt is one garment now. In walk, run and the walk at peace the strips at both hips come out from under the coat and swing with it, and there is a seat and a thigh behind them instead of air.
+
+**The must of the body: cured.** 05, 04, 06, 03 and 07 of walk and run, and the clay near and far: every strip I enlarged has its top at or under the edge of the coat. What is left are crumbs (1 and 2 below), none larger than a hand, and not to be read at 120 pixels. **No must is open.**
+
+**Cured besides:** the spear no longer touches the skull (`clash` free; my own measure finds no contact in swing1 or Sovereign Spearstorm); the dead keep the skull; the ribbon hangs after Sunfall Lance (13 to 27 degrees from 1.60 on, where it stood level) and after Comet Dive. Both dead lie as still as in the second look.
+
+**Shoulds of the body, worst first**
+1. 03, 07, 06 | **walk** and **peace walk** @ 0.30, **run** @ 0.18 and 0.25; clay near 67.5 and 225 degrees, far the same: on the top of the left rear strip a hook of two thin spikes stands up, about 6 cm, and in walk and peace walk @ 0.30 a small square tag stands out level from a strip at half thigh. -> Take off both, near and far.
+2. Far model only | clay 180 to 225 degrees: a splinter about 15 cm long lies slantwise over the right buttock, free at its upper end, and the strips begin lower than in the near model, so the smooth seat shows as two round patches. Seen in clay only, no painted film of the far model was given. -> Splinter off; the coat's edge 4 to 5 cm lower there.
+3. 05, 04 | **Sovereign Spearstorm** @ .49 and .66, both arms up: the loop of the skull ends in the air, some 3 to 5 cm beside the coat. In walk and run from behind the skull still hangs a good hand's breadth beside him. -> In `loop()` (arms.js) the upper end goes inwards by .05; make it about .10, so that it ends inside the belt.
+4. STILL | 05, 06 | **Sovereign Spearstorm** @ .49: the pale patches under both armpits.
+5. STILL | far model, clay: the slit in the scarf on the right shoulder.
+
+**Shoulds of the motion, worst first** (degrees from the plumb line, measured)
+1. 03, 07 | **Thousandfold Impalement** @ .87 to 1.27: one tail of the ribbon level, up to 110 degrees @ 1.02, still 77 @ 1.27. Your `ribbons` names the same one.
+2. STILL, shorter | **Storm Dive**: 70 to 90 degrees from .85 to 1.27, 59 @ 1.35. `ribbons` lets it pass; **Jump** is at 55 to 66 until 1.10, then it falls. Measured only, no new films of these two.
+3. STILL | 05 | the shaft through the right wing: **pray** @ 1.80 to 2.15 (.35 s), **Bloodfire Nova** @ .37 to .48; one or two pictures each in Jump, Gungnir, Thousandfold Impalement, fetch.
+4. Open, no new film: **raise** @ .38 and .59, the shaft across his eyes.
+
+Left alone, as told to me: no loop for the spear on his back at peace, creases of the left fist. Neither is a must from me.
+
+Opened whole, all nine rows: the eleven new films, and both clay sheets. Crops: hips in walk, run, peace walk and swing1, the skull in seven films, the ribbon in Impalement and Comet Dive. Run again: `clash`, `ribbons` (fails on Impalement only), my measures of wings, ribbons and both deaths. The other tests I have from you, not run by me. Comet Dive and Sovereign Spearstorm were filmed five minutes before the last save of the suit, so the hem there may differ a little. **Not checked:** the far model in paint, the game's own camera, `paint.py` (does not run here).

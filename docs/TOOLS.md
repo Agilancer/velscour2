@@ -2528,6 +2528,15 @@ A body that carries a basket is sculpted with its arms coming out of the wicker.
 along the upper arm, with its paint, a little thicker, on the upper arm's bone, in every level. To be run once for a model: it writes `limbs` in the extras and will not do it twice. Afterwards tools/forge/relief.py --add <name>.
 ```
 
+### `tools/forge/lit.py`
+
+```text
+The far level of a feathered or scaled skirt, lit like the near one: python tools/forge/lit.py <model> [from=.50] [to=1.02] [near=.035] [--fix]
+
+Made coarser, a skirt of scales keeps some of its old points with their old normals, and many of those belonged to the underside of a scale: on phones the Dragon Knight's skirt stood there nearly black where the near one is red (artist and technical lead, rounds 14 and 15).
+Here every point of the far level between from= and to= (metres high) that lies on a triangle looking outwards gets the mean normal of what the near level shows within near= of it. Only the far level gets such points, of its own; the near one and every outline stay as they are. Once only.
+```
+
 ### `tools/forge/logo.py`
 
 ```text

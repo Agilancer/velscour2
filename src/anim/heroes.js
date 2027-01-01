@@ -20,7 +20,7 @@ const WHO = {
   paladin: ['shield', { straps: { arm: [.18, .055], at: [-.035, .008], deep: .095, way: 20 }, hangs: { back: { y: -.20, roll: 4 }, hip: { at: [-.02, .13], way: [-.95, -.05] } } }],
   dragon_knight: ['shield', { straps: { way: 20, at: [-.10, .05], deep: .095, arm: [.18, .055] } }], lancer: ['spear', { straps: { way: 48, at: [.06, .16], deep: .095, arm: [.18, .055] } }],
   ninja: ['iai', { chains: [...SKIRT, SCARF], hangs: { slung: { sheath: 'night_scabbard', tails: 'ninja_shadow', at: [-.2242, .2546, -.1902], q: [.956, .2877, .0165, .0548] } } }],
-  dragoon: ['great', { grip1: -.12, grip2: .36, charm: [.17, -.085, .03, 0] }], death_knight: ['great', { charm: [-.16, -.08, -.24, -135] }], barbarian: ['twin'], rogue: ['twin'], boomerang_knight: ['twin'], ranger: ['bow'], gunner: ['guns'], bard: ['lute'], monk: ['fists'], vampire: ['duel'], slime_lord: ['off'],
+  dragoon: ['great', { grip1: -.12, grip2: .36, charm: [.125, -.06, -.205, 150] }], death_knight: ['great', { charm: [-.16, -.08, -.24, -135] }], barbarian: ['twin'], rogue: ['twin'], boomerang_knight: ['twin'], ranger: ['bow'], gunner: ['guns'], bard: ['lute'], monk: ['fists'], vampire: ['duel'], slime_lord: ['off'],
   wizard: ['staff'], totem_master: ['staff'], carrion_witch: ['staff'], necromancer: ['caster'], arcane_sorcerer: ['caster'],
 };
 // breath is a speed, not seconds: 6.28 divided by the seconds one breath lasts (1.8 is 3.5 s, .9 is 7 s); above 2.2 he pants (feet.mjs). A man walks or he runs: half of each at once is a lope with one leg left behind, so between walkTo and runAt it goes over quickly

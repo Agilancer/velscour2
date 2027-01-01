@@ -10,7 +10,7 @@ export default edged({
   // the weight on the front leg; now and then she draws back from it, as a beast does before it springs, and the horns come down
   poise: poise(9.5, { root: [.16, 0, .06], hips: [0, 0, 3], spine: [1, 0, -2], chest: [0, -4, -2], neck: [4, 0, 0], head: [5, 0, 1] }, { root: [.02, 0, -.04], hips: [-1, -3, 0], spine: [1, -1, 0], chest: [2, -5, 0], neck: [6, 0, 0], head: [6, 3, -1] }),
   gait: { walk: 1.6, stride: 1.56, runStride: 6.6, armSwing: 0, step: 1.14, leap: .86, lean: 1, runLean: 4, twist: .15, weave: .0, bob: .25, breath: 1, breathe: 1 },
-  moves: {
+  moves: { laid: 40, lap: .125,
     edge: true, late: 'roll', shrug: 24, human: {}, hips: .137, bound: { rise: .4, tall: .16, give: 2, walk: 14, stay: .3, land: .6 },
     idle: [m('k-idle-with-a-sword')], ...goes('walk-tail', 'run-tail'),
     keep: { arms: [1, 1, .6], fores: [1, 1, .6], hands: [1, 1, .6], left: [1, 1, .8], sh: [1, 1, .8], spine: [0, .2, 0], chest: [0, .2, 0] }, ahead: [0, .1, .1], track: { stand: .07, walk: .09, run: .05, side: .20, toes: 26 }, gaze: { by: .8, most: 52, quick: 34, nape: 11 }, lunge: [.54, .38],

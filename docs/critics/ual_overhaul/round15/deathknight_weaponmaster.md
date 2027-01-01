@@ -195,3 +195,53 @@ Musts 1 and 4 meet in Obliterate, 1 alone in swing5, 2 in Soul Reaper and Plague
 ## What opens the gate
 
 Plague Strike alone. A level thrust along its own line, with nothing else worse, is over 8. Number 2 is the next thing I would mend.
+
+# Fourth look
+
+**7.9 of 10. REJECT.** One must, and it is a new one. Plague Strike is cured and is now a real thrust. But the changed Purgatory jolts the sword in one hand as he draws it out. Without that jolt I would pass him.
+
+## What I opened
+
+- Whole, all nine rows, front first: p_PlagueStrike and p_Purgatory (films of 11:04), p_Obliterate and p_FrostStrike, all five blows (films of 11:10, made after their last change).
+- Enlarged on top, three rows and five pictures each: the same four, of Frost Strike only the fifth blow.
+- **Not opened this time:** every other sheet, the bodies without paint, the bare hands. The game was not run.
+
+## Tests
+
+| Test, skills=1 | Result |
+|---|---|
+| hops, flesh, inside, arrives, hafts, stowed | passed |
+| bites | FAILED, 2: Glacial Advance and great; not counted, for the reasons in the third look |
+| wrists | FAILED, 1: Glacial Advance, 116 @ .02 to .05 |
+| clash | FAILED, 15: the hilt on the belt's skull |
+| human | FAILED, 2 of 73: swing5 and the fifth Frost Strike, left arm across, 8 over @ .33 |
+
+elbows, landed, jerk and covered I did not run.
+
+## The must of the third look
+
+Plague Strike: **cured.** Measured at 120 pictures a second from .31 to .38: blade 2 to 3 degrees up and 1 to 4 to the side, point at 1.18 to 1.21 m, moving 45 cm forward and only 4 to 5 sideways, at 7 to 8 m/s. The right fist goes from behind the hip straight ahead. The right wrist is never outside 40 to 105, the left fist never more than 3 cm off the grip. At .40 he is stopping; that the way turns there does not matter.
+
+The way in, which you asked me to judge: the blade falls from 63 degrees to level @ .20 to .28, at most 16 m/s at two thirds of the blade, with the edge 1 to 16 off. It is quick for such a slab, but it falls, it goes one way, and it ends in the line of the thrust. Not a must; see 2.
+
+## Musts
+
+1. [must] rows 01, 05 | Purgatory @ 1.26 to 1.35: the sword is jolted and flicked up in one hand. Measured at 60 pictures a second, the right wrist goes from 1.39 m to 1.53 and back to 1.35 in two pictures (1.26, 1.28, 1.30), 14 cm up and 18 down; the point jumps 22 cm to his left and 12 back. At 120 pictures the fist falls 21 cm in a single one. In the film it is the zigzag of the yellow line at the height of the belt. Right after it the blade goes from 19 degrees down to 42 up in .07 s at 13 to 15 m/s, in one hand, the wrist folded to 34 to 38 @ 1.28 to 1.32. Nobody does that with this slab, and the hops test does not see it. -> One even path of the right fist from 1.20 to 1.50, at most 3 cm a picture and never back; the blade from 35 down to 60 up spread over 1.20 to 1.55, at most 7 m/s; wrist at 45 or more. Or leave the left hand on the hilt until the blade is level and let go then.
+
+## Shoulds
+
+2. [should] row 03 | Plague Strike @ .20 to .28: -> begin to lower the blade at .14, so that it stays under 11 m/s.
+3. [should] row 01 | Plague Strike touches the belt's skull longer than before: .43 s from .23 to .90 (it was .23). -> Hilt 4 cm further out.
+4. [should] rows 01, 03 | Obliterate, now seen: @ 1.46 the left hand hangs beside the grip below the hilt, up to 16 cm off @ 1.42 to 1.50; right wrist 108 to 112 @ .45 to .48. -> Within 3 cm; under 105.
+5. [should] Open as in the third look, those deeds did not change: numbers 2 (Glacial Advance and swing5 snatched out of the stand at 24 to 25 m/s), 3 (leap's edge), 5 (swing5 sets out twice), 6 (hilt on the skull), 8, 9 and 10; of number 7 all but Purgatory, whose left hand now lets go on purpose.
+
+## What is right
+
+- Plague Strike: wound up at the hip, body behind the point, a level stab at the breast, two fists on the hilt. No other deed of his looks like it.
+- Obliterate in its last state: wound up over the right shoulder with the foot lifted, stepped into, and through to the left with the edge in front. Head up, eyes on the foe at the hit.
+- Frost Strike, fifth blow: both fists on the hilt at .51. In the second look the left one was empty.
+- Purgatory until 1.20: planted and leaned on with both hands, still good. Letting the left hand go is a fair idea; it is only the jolt that spoils it.
+
+## What opens the gate
+
+Purgatory @ 1.26 to 1.35 alone.

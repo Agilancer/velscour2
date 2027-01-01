@@ -176,3 +176,35 @@ Gone from the old shoulds: leap's way home (3 degrees a picture, clean), great's
 [body] Nothing new; the clay was not opened.
 
 Why 7.9 and not 8: four faults of the second look are gone and the worst of them, Obliterate, is healthy. But in one deed the right collar bone is further short of its arm than any was last time, and three deeds got a new jerk in exchange for an old fault. Mend Purgatory and, if there is an hour, shoulds 2 to 4, and this is an 8.2; I then need only Purgatory's film and numbers.
+
+## Fourth look, 1 January
+
+**7.9 of 10. REJECT. One must**, a new and small one: the left wrist in Purgatory as the hand lets go. The must of the third look, the right shoulder, is cured. Mend this one place and it is an 8.2 and an APPROVE.
+
+**Opened whole, all nine rows:** Purgatory, Plague Strike, Obliterate, Frost Strike (all five). Enlarged cuts on top: Purgatory 1.20, 1.37, 1.53, Plague Strike .27 and .38. For everything else the earlier looks stand.
+**Which state:** his files of 11:05 and older. I measured every deed again at sixty pictures a second: in arms, elbows and trunk only Purgatory and Plague Strike differ from the third look.
+**Tests, run by me, skills=1:** human 2 of 73 (swing5, Frost Strike e), wrists 1 (Glacial Advance), elbows, hops, landed 0, weight in order, jerk 1 (hurtR). The wrist test speaks only of the right hand, so it cannot see the must below. Flesh, inside and arrives I did not run.
+
+### The old must
+
+**Purgatory, right shoulder: cured.** From 1.00 to 1.60 the right arm is 86 at most (141 before), turned 40 at most, collar bone -1 to -2, and under 90 nothing more is due. The left arm hangs at 19 to 26 while it is free. On the film @ 1.20, 1.37 and 1.53 both shoulders sit well, no hollow, and the scribble of the left hand has become one arc down to the hip.
+
+### Must
+
+1. `[must] no picture stands on it (1.20 and 1.37 lie round it) | Purgatory @ 1.233 to 1.267, left wrist` (measured two ways, they agree within 13 degrees): as the hand leaves the hilt it is bent **134, 122, 76** degrees on the forearm; 70 to 80 is the end. It turns 98, 82 and 62 degrees a picture, and the hand flies 19 cm in the first. In the third look this wrist was bent 60 at most. The arm goes down to the hip while the hand still keeps the direction of the hilt. It carries no load, so it is short and small work; but a hand folded that far tears the ligaments over the wrist. -> Let the hand take the line of the forearm from the moment the fist opens: bent 35 at most from 1.18 to 1.32, 20 degrees and 8 cm a picture. Open it @ 1.14, while it is still at the hilt, not @ 1.22.
+
+### Shoulds, worst first
+
+2. `[should] 01, 05 | Plague Strike @ .233`: the left upper arm 30 degrees and the hand 16 cm in one picture, elbow 85 to 115, as the sword is drawn back. The right arm, which was the old should, is better: 16 degrees a picture, lift 5 to 71, never thrown up. -> Begin the drawing back .04 s sooner, 15 a picture.
+3. `[should] 01 | Purgatory @ 1.200 to 1.233`: the right elbow snaps from 52 to 16 in two pictures with the whole sword in one hand, arm stretched out before him. The elbow does not lock, but that is a heavy lever. -> Elbow at 35 or more, over .08 s.
+4. `[should] as in the third look, unchanged`: Host of the Damned @ .32 to .45; great @ 2.07 (33 degrees a picture), @ 1.02 to 1.03 (right wrist 52), @ .87 to 1.00 (hips 3.6 m/s); Glacial Advance @ .97 to 1.05 and its wrist @ .05; swing5 and Frost Strike e @ .33 (left arm 45 across); Obliterate @ .633 and its way home; the small collar bone debts; Soul Reaper's head; number 12 of that list.
+
+### What is right
+
+- Plague Strike is a healthy thrust: rear leg, hips, breast, then both arms; both fists on the hilt all the way, wrists straight (right 13 at most, left 34), right arm at 70 with the elbow at 14, not locked; the front knee over its boot. One word on the description: on the film the hilt is drawn back to his left hip (rows 01, 05, 09 @ .27), not the right. For the body that is sound.
+- Purgatory: he rises from the legs and draws the sword out in front of him; the free arm hangs like a man's.
+- Obliterate on the fresh film: as the numbers said, both fists closed through the blow. The five Frost Strikes: no hollow, no pinched armpit.
+
+[body] Nothing new.
+
+Why 7.9: the shoulder is mended and the thrust is better than what it replaced. A wrist at 134 is outside what a wrist can do, and that is a must by the rule, however short. For the next look I need only the numbers and the film of Purgatory.

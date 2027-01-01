@@ -101,6 +101,43 @@ const bib = (u, v) => { const a = u * TAU, knee = Math.max(0, Math.cos(a)) ** 1.
 /** Half a cedar, split down the grain: the bark is a half round behind, the flat of the cut looks to +Z. It stands on the origin, a metre high, w thick. */
 const logr = (w, v, a) => w * (1.10 - v * .42 + .20 * Math.exp(-v * 14)) * (1 + .07 * Math.sin(a * 7 + v * 5)), splitbark = (w, n = 9, m = 10) => sheet(m, n, (v, u) => { const a = HP + u * Math.PI, r = logr(w, v, a); return [Math.sin(a) * r, v + (v > .95 ? .03 * Math.sin(u * 23) : 0), Math.cos(a) * r]; }), splitheart = (w, m = 14) => sheet(m, 8, (v, u) => { const x = 1 - u * 2, r = logr(w, v, HP) * (.97 + .05 * Math.sin(v * 37 + (x > 0 ? 0 : 2)) * Math.abs(x)); return [-x * r, v, .010 * Math.sin(v * 31 + u * 19) + .006 * Math.sin(u * 40) - .008]; });
 export const SHAPES = {
+  // Four articulated plates, open gaps at the leading edge and a folded thumb.
+  // The bell of the cuff is at the origin and the fist strikes along +Y.
+  votiveFist: () => join(
+    lathe([[.19, -.08], [.23, -.06], [.22, -.025], [.15, .21], [.145, .28],
+      [.18, .295], [.17, .35], [.14, .39]], 10),
+    torus(.215, .022, [0, -.026, 0], [HP, 0, 0], 12, 5),
+    torus(.178, .018, [0, .30, 0], [HP, 0, 0], 12, 5),
+    ring(8, a => box(.021, .25, .023, [.187 * Math.sin(a), .088, .187 * Math.cos(a)], [-.23, a, 0])),
+    ball(.2, [0, .49, .014], [1.12, .92, .65], 1),
+    [-.206, -.072, .072, .206].map((x, i) => {
+      const y = [.68, .753, .78, .718][i], w = i === 0 ? .048 : .053;
+      return [
+        cyl(w * 1.13, w * .87, y - .47, 7, [x * .91, (y + .47) * .5, .045], [0, 0, -x * .93]),
+        ball(w, [x, y, .05], [1, 1.46, 1.44], 1),
+        cyl(w, w * 1.06, .176, 7, [x, y - .018, -.042], [1.38, 0, 0]),
+        ball(w, [x, y - .04, -.131], [1, 1.24, 1.04], 0),
+        cyl(.043, w, .144, 6, [x, y - .112, -.133], [.13, 0, 0]),
+      ];
+    }),
+    // Thumb bends over the index finger. The web is open to the light.
+    tube([[.135, .409, .024], [.259, .491, -.014], [.309, .592, -.135],
+      [.245, .621, -.211], [.139, .62, -.225]], .063, 9, 7),
+    ball(.068, [.301, .581, -.116], [1, 1.24, 1], 1),
+    ball(.063, [.137, .619, -.221], [1.22, .94, 1], 1)),
+  // One of the seven pointed bays of the hanging crown, centred on +Z.
+  // Separate bays let the iron part around someone standing under the rim.
+  chapelBay: () => join(
+    [.01, .113].map(y => tube(Array.from({ length: 7 }, (_, i) => {
+      const a = (i - 3) * TAU / 42;
+      return [Math.sin(a), y, Math.cos(a) - 1];
+    }), y < .1 ? .033 : .017, 8, 5)),
+    box(.044, .039, .71, [0, .02, -.354]),
+    cyl(.071, .049, .15, 7, [0, .15, 0]),
+    cyl(.034, .042, .28, 7, [0, .34, 0]),
+    [-1, 1].map(side => tube([[0, .145, 0], [.14 * side, .20, -.012],
+      [.203 * side, .31, -.021], [.224 * side, .38, -.025]], .018, 5, 5)),
+    ball(.044, [0, .489, 0], [1, 1.42, 1], 0)),
   // light and stone, plain bodies
   orb: () => ball(.5, [0, 0, 0], 1, 3), gem: () => join(cone(.32, .62, 6, [0, .31, 0]), cone(.32, .38, 6, [0, -.19, 0], [Math.PI, 0, 0])), dome: () => part(new THREE.SphereGeometry(1, 28, 10, 0, TAU, 0, Math.PI / 2)), column: () => cyl(.5, .5, 1, 28, [0, .5, 0], undefined, 1, true), disc: () => cyl(.5, .5, .04, 32), ring: () => torus(.5, .03, [0, 0, 0], [Math.PI / 2, 0, 0], 44), hoop: () => torus(.5, .07, [0, 0, 0], [Math.PI / 2, 0, 0], 36, 4), funnel: () => cyl(.14, .55, 1, 20, [0, .5, 0], undefined, 1, true), slab: () => join(box(1, .22, .7, [0, .11, 0], [.05, .1, .04])), cube: () => box(1, 1, 1), boulder: () => { const g = flat(new THREE.IcosahedronGeometry(.5, 1)), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + .22 * Math.sin(x * 9 + z * 5) * Math.cos(y * 7 + x * 4); p.setXYZ(i, x * k, y * k * .85, z * k); } g.computeVertexNormals(); return part(g); }, splinters: () => { const r = rnd(5); return join(ring(9, (a) => cone(.05 + r() * .05, .5 + r() * .5, 4, [Math.cos(a) * .28, .25, Math.sin(a) * .28], [Math.sin(a) * .7, 0, -Math.cos(a) * .7]))); },
   // ice, crystal, spikes

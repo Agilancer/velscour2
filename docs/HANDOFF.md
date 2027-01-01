@@ -296,6 +296,8 @@ Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's
 
 ## 10. Where everything stands
 
+**The weight of a strike** (1 January 2027). Twenty books, one ordinary stroke from each and all forty signs. Start with [the pictures](look/great_strokes.jpg), [what to run](research/strike.md) and [the critics](critics/round61/). Trails now keep their length in seconds. Marks, beams, sigils and arcs retire in place. The preview can show real hits. A quiet target in that tool no longer means an invulnerable one.
+
 **1 January 2027, the enemies of the Abandoned Barracks** (`claude/foes-critics`). Eleven bodies and 44 things are no longer soldiers of a real-world era; every move was filmed and cured. New tools of the trade: `drill` (`src/lands/barracks/lying.js`) steers a weapon in the room so that it is at the foe when the hit counts, `second` in a clip says when the left hand holds, `node tools/motion/foes.mjs path <foe>:<clip>` gives it in numbers. The five critics have seen them three times (`docs/critics/round58` to `round60`); how each stands is in `STATUS.md`. Next: show the repaired ones again, then the other lands by `docs/FOES_COURT.md`.
 
 **1 January 2027, the game on velscour.com/v2 is live.** GitHub publishes it with the owner's login, which no session needs. What a merge does to players: "Merging can publish" in [`CLAUDE.md`](../CLAUDE.md). Every link points there. **Next:** a real phone and online play there, the loading time, and then the owner turns GitHub Pages off: [`online/HOSTING.md`](online/HOSTING.md). Nobody was playing yet, so heroes from the old address need not come along and no notice is to be built.
@@ -573,6 +575,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**The motion comparison on 70038a0** (1 January 2027). `unique.mjs --all` still fails on 66,411 pairs. The test does see movement. [Only two books](../src/anim/own/all.js) have their own new motion. The other eighteen use [the base](../src/anim/ual/base.js), where, for example, every area blow of a class uses its slam. The same take can therefore match at zero distance. That corrects the 31 December diagnosis below. The test indexes reported pairs in both orders to save time. Its distance, threshold and failing exit are unchanged. No animation was replaced to make an effects check pass.
+
 **The Barracks are hard on Auto** (1 January 2027). One whole walk, Barbarian from level 8, seed 3: 457 kills, guardian down, 18 deaths. The numbers of its enemies are those from before the rebuild. `unique.mjs --all` fails on the owner's Windows machine with 66,411 pairs of hero moves at distance 0, with and without that branch's change to `rig.js`; `rigid.mjs` names eight heroes. Cause of neither known.
 
 **velscour.com/v2 loads more slowly than GitHub Pages** (1 January 2027). From one PC, once, with an empty cache: 12 to 15 seconds to the title and 10 to 12 into a land, against 11 and 4 on GitHub Pages. One measurement each; the cause has not been looked for. Online play and a real phone have not been tried there.
@@ -825,6 +829,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 - **Judge the raw file first.** `meshy.py fetch <name>` is free: what we bought is often better than what we show.
 
 ## 14. What was on the table
+
+**Next check on glass** (1 January 2027). Hold a real iPad Air in both directions. In the Ruined Temple use Meteor, then cast through a full pack. Check the leading edge, return to the hero, red warnings and the first three minutes of sustained play. Compare the same seed on WebGL and WebGPU. A software renderer is good for catching disappearing geometry and bad shaders. It cannot certify frame pacing or heat on that device. The next motion work belongs to the eighteen books still on the shared set.
 
 **1 January 2027, enemies.** The owner: five critics on every enemy, Blender and Kiln in use, and "You can make it 8 angles" (sixteen before). "Make sure to push PR and merge soon."
 

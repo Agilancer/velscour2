@@ -971,6 +971,13 @@ Does what he holds in one hand go through what he holds in the other: axe throug
 Written when the Barbarian's axes stood inside each other in twelve deeds and no test had a word for it (December 2026). Not judged: what hangs on the back or lies on the floor.
 ```
 
+### `tools/tests/clean.js`
+
+```text
+Is a hero's armour seen? However much is struck out of them, never more blood than STAIN.most; half a minute later a light spatter; none in the bag, none in the town; and it is theirs again when the bag is shut.
+  node tools/tests/clean.js [class=paladin] [size=956x440] [pics=<dir>: the bag, at once after the blows, half a minute later]        half a minute
+```
+
 ### `tools/tests/clock.mjs`
 
 ```text

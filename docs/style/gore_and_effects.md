@@ -35,7 +35,7 @@ The owner's word: grimdark, "gore/blood filled and gibs flying everywhere". It i
 | Freeze and shake | hitstop see [`animation.md`](animation.md); shake .12 for a burst, .5 a great blow, 1.0 only guardian and ultimate |
 | Effects on screen in a full fight | the hero is always seen: nothing opaque larger than 1 m before him for more than .3 s |
 
-Blood goes through one map (`stage.gore.splat`): it wets stone, props, cloth and people alike, runs down walls, drips off edges, prints under boots. Heroes get bloody and stay bloody until they rest.
+Blood goes through one map (`stage.gore.splat`): it wets stone, props, cloth and people alike, runs down walls, drips off edges, prints under boots. Heroes get bloody with every blow, but never so that their armour is lost under it (`STAIN` in `src/game/body.js`: .42 at most), and it dries to a light spatter within half a minute; in the bag, in the hall and in a town they are clean (the owner, 1 January 2027: a hero who never washed was mud after one land).
 
 ## Limits (these are firm)
 

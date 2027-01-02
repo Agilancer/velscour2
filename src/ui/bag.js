@@ -1,7 +1,7 @@
 // The bag. The hero stands in the round (world/chamber.js) between what they wear, each thing beside the part of the body it is for; below or beside them lies what they carry.
 // Whatever is touched in the bag is put on them at once, to look at, with what it would change written down; only "Wear it" keeps it. docs/style/interface.md says why it is built like this.
 import { capacity, used } from '../data/containers.js';
-import { Workshop } from './workshop.js';
+import { Workshop, crafterOf } from './workshop.js';
 import { engraving, enchantments } from '../game/forge.js';
 import { pouch } from '../data/goods.js';
 import { SLOTS, SUITS, RARITY, AFFIX, score, suitName } from '../data/items.js';
@@ -47,12 +47,12 @@ export class Bag {
   draw() {
     const P = this.P, s = this.s, h = this.h; this.weigh(); $('.gold', P).textContent = `${s.gold.toLocaleString('en')} gold`;
     for (const b of $$('.doll .cell', P)) { const k = b.dataset.s, it = s.gear[k], up = this.best(k), i = $('.ic', b); b.className = `cell${k === 'weapon' || k === 'offhand' ? ' two' : ''}`; i.style.cssText = ''; b.style.removeProperty('--q'); b.innerHTML = ''; b.append(i); if (it) { this.face(b, it, true); b.dataset.id = it.id; } else { b.classList.add('none'); delete b.dataset.id; itemIcon(i, SLOTS.indexOf(k) < 6 ? { suit: SUITS[s.cls][Math.min(1, SUITS[s.cls].length - 1)], cls: s.cls, slot: k } : { model: k }); b.append(el('small', '', NAME[k])); } if (up) b.append(el('em', 'pc', '<b></b>')); if (it?.held) b.append(el('em', 'kept', LOCK)); b.setAttribute('aria-label', `${NAME[k]}: ${it ? it.name : 'nothing'}${up ? ', there is better in the bag' : ''}`); b.onclick = () => { const W = s.gear[k]; this.click(); if (W) this.pick(this.sel === W && !this.hud.desk ? null : W); else { const u = up || this.list.find((q) => q.slot === k); if (u) this.pick(u); } }; }
-    const segs = [['gear', 'Bag', used(s) + '/' + capacity(s)], ['gems', 'Gems'], ['forge', 'Forge'], ['chests', 'Chests']];
+    const segs = [['gear', 'Bag', used(s) + '/' + capacity(s)], ['gems', 'Gems'], ['chests', 'Chests']];
     $('.segs', P).innerHTML = segs.map(([k, t, m]) => `<button data-p="${k}">${t}${m ? ' <small>' + m + '</small>' : ''}</button>`).join('');
     for (const b of $$('.segs button', P)) b.onclick = () => {
       this.click();
       const part = b.dataset.p;
-      if (part === 'forge' || part === 'chests') return this.work.open(part);
+      if (part === 'chests') return this.work.open(part);
       if (!this.hud.desk) this.pick(null);
       this.show(part);
     };
@@ -73,7 +73,7 @@ export class Bag {
         g.append(b);
       }
       H.append(g); const cols = getComputedStyle(g).gridTemplateColumns.split(' ').length, w = parseFloat(getComputedStyle(g).gridTemplateColumns) || 50, gap = parseFloat(getComputedStyle(g).rowGap) || 6, rows = Math.max(Math.ceil(used(s) / cols), Math.floor((H.clientHeight + gap) / (w + gap))); for (let i = used(s); i < Math.min(capacity(s), rows * cols); i++) g.append(el('i', 'cell void')); if (!used(s)) H.prepend(el('p', 'nil', 'Nothing in it yet. Marked enemies and chests fill it fastest.')); }
-    if (part === 'gems') { const L = (s.shards || []).slice().sort((a, b) => b.r - a.r), K = pouch(s); H.innerHTML = (K.length ? `<h4 class="for">Crafting materials · one slot per stack</h4>${K.map((g) => `<div class="gem good" data-id="${g.id}" style="--q:${g.css}"><svg viewBox="0 0 24 24">${g.icon}</svg><p><b>${esc(g.name)}</b><small>${esc(g.use)}</small></p><em>${g.n}</em></div>`).join('')}<h4 class="for">Gems</h4>` : '') + (L.length ? L.map((q) => `<div class="gem" style="--q:${['', '#d8d4cc', '#4f8dff', '#b45cff', '#ff9a2a'][q.r || 1]}"><i></i><p><b>${esc(q.name)}</b><small>${rankName(q)}: ${words(q.text).map(esc).join(', ')}</small></p></div>`).join('') + '<p class="nil">Jamie, in Herrington Hollow, sets them. Zafir makes one better gem out of three alike.</p>' : '<p class="nil">No gems yet. They come out of urns, bones and reliquaries, and Zafir in Herrington Hollow sells them.</p>'); }
+    if (part === 'gems') { const L = (s.shards || []).slice().sort((a, b) => b.r - a.r), K = pouch(s); H.innerHTML = (K.length ? `<h4 class="for">Crafting materials · one slot per stack</h4><p class="nil">In Herrington Hollow, Homunculus makes and enchants weapons, off-hands and jewellery with them, and Stevie the Stronger armour.</p>${K.map((g) => `<div class="gem good" data-id="${g.id}" style="--q:${g.css}"><svg viewBox="0 0 24 24">${g.icon}</svg><p><b>${esc(g.name)}</b><small>${esc(g.use)}</small></p><em>${g.n}</em></div>`).join('')}<h4 class="for">Gems</h4>` : '') + (L.length ? L.map((q) => `<div class="gem" style="--q:${['', '#d8d4cc', '#4f8dff', '#b45cff', '#ff9a2a'][q.r || 1]}"><i></i><p><b>${esc(q.name)}</b><small>${rankName(q)}: ${words(q.text).map(esc).join(', ')}</small></p></div>`).join('') + '<p class="nil">Jamie, in Herrington Hollow, sets them. Zafir makes one better gem out of three alike.</p>' : '<p class="nil">No gems yet. They come out of urns, bones and reliquaries, and Zafir in Herrington Hollow sells them.</p>'); }
     if (part === 'numbers') H.append(this.numbers()); H.scrollTop = keep; this.hud.flow();
   }
   cell(it) {
@@ -100,12 +100,11 @@ export class Bag {
     const W = s.gear[it.slot], worn = W === it, d = worn ? 0 : this.gain.get(it) ?? h.better(it), R = RARITY[it.q], rest = this.list.filter((q) => q.slot === it.slot); c.style.setProperty('--q', R.css);
     c.innerHTML = `<header><i class="pic cell"><i class="ic"></i></i><div><h3>${esc(it.name)}</h3><p class="kind">${R.name} ${NAME[it.slot].toLowerCase()}, level ${it.lvl}</p></div><button class="x less" aria-label="Back to the bag">${svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button></header>
       <p class="verdict ${worn ? '' : d > .004 ? 'up' : d < -.004 ? 'down' : ''}">${worn ? (it.held ? 'You wear this, and Auto leaves it on' : 'You wear this') : !W ? 'You wear nothing here yet' : Math.abs(d) < .005 ? 'As good as what you wear' : `${Math.max(1, Math.abs(Math.round(d * 100)))}% ${d > 0 ? 'stronger' : 'weaker'} than what you wear`}</p>
-      <div class="in">${it.id > 9 ? `<div class="pieceTools"><button class="act dim etch">Enchant</button>${worn ? '<button class="act dim hold" aria-pressed="' + !!it.held + '">Keep this on</button>' : '<button class="act dim breakOne"' + (it.kept ? ' disabled' : '') + '>Break down</button>'}</div>` : ''}${this.lines(it, worn ? null : W)}${this.gifts(it)}${it.suit && it.cls !== s.cls ? `<p class="kind">Made for a ${CLASSES[it.cls].name}. It fits.</p>` : ''}</div>
-      ${rest.length && (worn || rest.length > 1) ? '<div class="others"><small>For the same place</small><div></div></div>' : ''}${worn ? '' : `<div class="row"><button class="act wear">Wear it</button><button class="act dim sale">Sell for ${this.hud.G.worth(it).toLocaleString('en')}</button><button class="act dim keep" aria-pressed="${!!it.kept}" aria-label="Protect from sale and salvage">${LOCK}</button></div>`}`;
+      <div class="in">${this.lines(it, worn ? null : W)}${this.gifts(it)}${it.suit && it.cls !== s.cls ? `<p class="kind">Made for a ${CLASSES[it.cls].name}. It fits.</p>` : ''}${it.id > 9 ? `<p class="kind smiths">${crafterOf(it.slot).who} enchants it, in Herrington Hollow.</p>` : ''}</div>
+      ${rest.length && (worn || rest.length > 1) ? '<div class="others"><small>For the same place</small><div></div></div>' : ''}${worn ? it.id > 9 ? `<div class="row"><button class="act dim hold" aria-pressed="${!!it.held}">Keep this on</button></div>` : '' : `<div class="row"><button class="act wear">Wear it</button><button class="act dim sale">Sell ${this.hud.G.worth(it).toLocaleString('en')}</button>${it.id > 9 ? `<button class="act dim breakOne"${it.kept ? ' disabled' : ''}>Break down</button>` : ''}<button class="act dim keep" aria-pressed="${!!it.kept}" aria-label="Protect from sale and salvage">${LOCK}</button></div>`}`;
     this.face($('.pic', c), it); if (this.hud.desk) photo(it).then((u) => { const i = $('.pic .ic', c); if (u && i && this.sel === it) { i.style.backgroundImage = `url(${u})`; i.style.backgroundSize = 'contain'; i.style.backgroundPosition = 'center'; } });
     const O = $('.others > div', c); if (O) { if (W) { const b = this.cell(W); b.classList.add('mine'); b.append(el('em', 'pc few', 'worn')); O.append(b); } for (const q of rest) O.append(this.cell(q)); $('.on', O)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
-    const etch = $('.etch', c), one = $('.breakOne', c), hold = $('.hold', c);
-    if (etch) etch.onclick = () => this.work.open('forge', it);
+    const one = $('.breakOne', c), hold = $('.hold', c);
     if (one) one.onclick = () => this.work.open('salvage', [it]);
     if (hold) hold.onclick = () => { if (it.held) delete it.held; else it.held = true; this.click(); this.draw(); this.pick(it); }; // Auto changes what is better by itself (hero.js, take), but not this
     if (!worn) $('.sale', c).disabled = !!it.kept;

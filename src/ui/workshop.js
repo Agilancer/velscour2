@@ -1,6 +1,6 @@
-// Full-height views inside the Bag panel. The game stays paused and the
-// existing seven-way navigation, controller focus and safe areas still apply.
-import { SLOTS, RARITY } from '../data/items.js';
+// Full-height views inside a panel: chests and breaking down in the Bag, the craft itself only in Herrington Hollow,
+// at the counters of the two who do it (CRAFTERS). The game stays paused; controller focus and safe areas still apply.
+import { RARITY } from '../data/items.js';
 import { GOODS, has, pouch } from '../data/goods.js';
 import { capacity, used, chest, move, expansion, expand, fits } from '../data/containers.js';
 import { say } from '../data/power.js';
@@ -21,15 +21,24 @@ const costs = (s, list, yieldOnly = false) => Object.entries(list).map(([id, nee
     <strong class="${yieldOnly || n >= need ? 'up' : 'down'}">${yieldOnly ? '+' : num(n) + ' / '}${num(need)}</strong></div>`;
 }).join('');
 
+/** Who makes what, by shop: no other counter, and no bag, forges or enchants anything. */
+export const CRAFTERS = {
+  upgrade: { at: 'The Smithy', who: 'Homunculus', slots: ['weapon', 'offhand', 'ring', 'amulet'], what: 'weapons, off-hands, rings and amulets' },
+  armor: { at: 'The Armoury', who: 'Stevie the Stronger', slots: ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots'], what: 'armour' },
+};
+export const crafterOf = slot => Object.values(CRAFTERS).find(c => c.slots.includes(slot));
+
 export class Workshop {
-  constructor(pack) {
+  /** pack: whose panel it lies in (the Bag, or a counter: ui/shop.js, craftP). crafter: one of CRAFTERS, and only then is there a forge. */
+  constructor(pack, crafter = null) {
     this.pack = pack;
+    this.crafter = crafter;
     this.el = document.createElement('section');
     this.el.className = 'workshop';
     this.el.hidden = true;
     pack.P.append(this.el);
     this.kind = 'personal';
-    this.slot = 'weapon';
+    this.slot = crafter?.slots[0];
     this.quality = 1;
     this.pattern = 'pyre';
   }
@@ -39,6 +48,7 @@ export class Workshop {
   get root() { return this.app.roster.data; }
   q(sel) { return this.el.querySelector(sel); }
   open(mode, item) {
+    if (mode === 'forge' && !this.crafter) return;
     this.pack.pick(null);
     this.el.hidden = false;
     this.pack.P.classList.add('working');
@@ -59,9 +69,9 @@ export class Workshop {
     this.pack.pick(this.pack.hud.desk ? this.s.gear.weapon : null);
   }
   draw() {
-    const heading = { forge: 'The Forge', chests: 'Storage', salvage: 'Break down' }[this.mode];
-    this.el.innerHTML = `<div class="workTop"><button class="act dim return" aria-label="Back to bag">Bag</button>
-      <h3>${heading}</h3><b>${num(this.s.gold)} gold</b></div>
+    const heading = { forge: this.crafter?.at, chests: 'Storage', salvage: 'Break down' }[this.mode];
+    this.el.innerHTML = `<div class="workTop"><button class="act dim return" aria-label="${this.crafter ? 'Back to the counter' : 'Back to bag'}">${this.crafter ? 'Back' : 'Bag'}</button>
+      <h3>${heading}</h3><b>${num(this.s.gold)} gold</b><nav class="workTabs"></nav></div>
       <div class="workBody"></div><div role="status" class="workNote" ${this.notice ? '' : 'hidden'}>${esc(this.notice)}</div>`;
     this.q('.return').onclick = () => this.back();
     if (this.guest) {
@@ -89,7 +99,7 @@ export class Workshop {
       Object.assign(s, hero);
       root.shared = shared;
       this.pack.h.refresh();
-      this.mode = 'chests';
+      if (!this.crafter) this.mode = 'chests';
       this.notice = this.app.roster.error;
       this.draw();
       return false;
@@ -113,9 +123,8 @@ export class Workshop {
         <div class="in contents"></div></section>`;
     };
     const gift = s.awaiting?.[0], room = fits(s, 'bag');
-    this.q('.workBody').innerHTML = `<nav class="workTabs"></nav>
-      ${gift ? `<button class="act claim" ${room ? '' : 'disabled'}>${room ? 'Claim' : 'Free a bag slot for'} ${esc(gift.name)} · ${s.awaiting.length} waiting</button>` : ''}
-      <p class="workHint">${kind === 'personal' ? 'Only this hero can use this chest.' : 'All your characters on this device share this chest.'} Tap a piece or stack to move it.</p>
+    this.q('.workBody').innerHTML = `${gift ? `<button class="act claim" ${room ? '' : 'disabled'}>${room ? 'Claim' : 'Free a bag slot for'} ${esc(gift.name)} · ${s.awaiting.length} waiting</button>` : ''}
+      <p class="workHint">${kind === 'personal' ? 'For this hero only.' : 'For all your heroes.'} Tap a thing to move it.</p>
       <div class="workCols">${column(s, 'bag')}${column(box, kind)}</div>`;
     this.tabs([['personal', 'Personal'], ['shared', 'Shared']], kind, key => { this.kind = key; });
     if (gift) this.q('.claim').onclick = () => {
@@ -150,10 +159,13 @@ export class Workshop {
           this.el.querySelectorAll('.contents').forEach((e, i) => { e.scrollTop = scroll[i]; });
         }
       };
+      const gear = document.createElement('div');
+      gear.className = 'stored';
+      if (from.bag.length) list.append(gear);
       for (const g of pouch(from)) {
         const row = document.createElement('div');
         row.className = 'stackRow';
-        row.innerHTML = `<button class="cargo">${glyph(g.id)}<span>${esc(g.name)}<small>Move all · ${num(g.n)}</small></span></button>` +
+        row.innerHTML = `<button class="cargo" aria-label="Move all ${esc(g.name)}, ${num(g.n)}">${glyph(g.id)}<span>${esc(g.name)}<small>${num(g.n)}</small></span></button>` +
           (g.n > 1 ? '<button class="single" aria-label="Move one ' + esc(g.name) + '">1</button>' : '');
         row.firstChild.onclick = () => transfer(g.id, g.name);
         if (g.n > 1) row.lastChild.onclick = () => transfer(g.id, g.name, 1);
@@ -161,22 +173,24 @@ export class Workshop {
       }
       for (const it of from.bag) {
         const b = document.createElement('button');
-        b.className = 'cargo';
+        b.className = 'cell';
         b.style.setProperty('--q', RARITY[it.q].css);
-        b.innerHTML = `<i class="cell"><i class="ic"></i></i><span>${esc(it.name)}<small>${title(it.slot)} · Lv ${it.lvl}${it.kept ? ' · Locked' : ''}${it.forge ? ' · ' + esc(engraving(it)?.name) + ' ' + it.forge.rank : ''}</small></span>`;
+        b.innerHTML = '<i class="ic"></i><b>' + it.lvl + '</b>';
+        b.title = gearLabel(it);
+        b.setAttribute('aria-label', gearLabel(it) + (it.kept ? ' · Locked' : ''));
         itemIcon(b.querySelector('.ic'), it);
         b.onclick = () => transfer(it, it.name);
-        list.append(b);
+        gear.append(b);
       }
       if (!used(from)) list.innerHTML = '<p class="workHint">Empty</p>';
     }
   }
   salvage() {
     const s = this.s, L = this.target, valid = breakDown(s, L, true);
-    this.q('.workBody').innerHTML = `<div class="workCols">
+    this.q('.workBody').innerHTML = `<div class="workCols scrap">
       <section class="bench"><div class="in"><h4>${L.length === 1 ? 'One piece' : L.length + ' pieces'}</h4>
         ${L.map(it => `<div class="scrapLine" style="color:${RARITY[it.q].css}">${esc(gearLabel(it))}</div>`).join('')}</div></section>
-      <section class="bench"><div class="in"><h4>Materials recovered</h4>${costs(s, reclaim(L), true)}
+      <section class="bench bill"><div class="in"><h4>Materials recovered</h4><div class="needs">${costs(s, reclaim(L), true)}</div>
       </div></section></div>
       <p class="workHint">${valid ? 'This destroys the listed gear permanently.' : 'Make room for the new stacks in your bag.'}</p>
       <button class="act melt" ${valid ? '' : 'disabled'}>Break down ${L.length}</button>`;
@@ -187,7 +201,7 @@ export class Workshop {
     };
   }
   forge() {
-    const s = this.s, all = [...Object.values(s.gear).filter(Boolean), ...s.bag].filter(it => it.id > 9);
+    const s = this.s, all = [...Object.values(s.gear).filter(Boolean), ...s.bag].filter(it => it.id > 9 && this.crafter.slots.includes(it.slot));
     const make = this.which === 'make';
     if (!make && !all.includes(this.target)) {
       this.target = all[0];
@@ -197,13 +211,20 @@ export class Workshop {
     const plan = recipe(s, target, this.pattern, this.quality);
     const pair = paired(this.pattern);
     const peek = engraving({ forge: { pattern: this.pattern, rank: 10 } });
-    this.q('.workBody').innerHTML = `<nav class="workTabs"></nav><div class="workCols">
+    this.q('.workBody').innerHTML = `<div class="workCols making">
       <section class="bench"><div class="in">
-        ${make ? `<div class="forgePick"><select aria-label="Gear slot" data-field="slot">${choices(SLOTS.map(k => [k, title(k)]), this.slot)}</select>
+        ${make ? `<div class="forgePick"><select aria-label="Gear slot" data-field="slot">${choices(this.crafter.slots.map(k => [k, title(k)]), this.slot)}</select>
           <select aria-label="Rarity" data-field="quality">${choices(RARITY.map((q, i) => [i, q.name]).slice(1), this.quality)}</select></div>`
-        : all.length ? `<select aria-label="Piece to enchant" data-field="target">${choices(all.map((it, i) => [i, (it === s.gear[it.slot] ? 'Worn · ' : '') + gearLabel(it)]), all.indexOf(target))}</select>` : '<p>Find or forge a piece first. Starting gear cannot take an enchantment.</p>'}
+        : all.length ? `<select aria-label="Piece to enchant" data-field="target">${choices(all.map((it, i) => [i, (it === s.gear[it.slot] ? 'Worn · ' : '') + gearLabel(it)]), all.indexOf(target))}</select>` : '<p>Nothing for ' + this.crafter.who + ' yet: bring ' + this.crafter.what + '. Starting gear cannot take an enchantment.</p>'}
         <div class="patterns">${Object.entries(designs).map(([key, [name, mark]]) =>
           `<button data-pattern="${key}" aria-pressed="${this.pattern === key}">${glyph(mark)}<span>${name}</span></button>`).join('')}</div>
+      </div></section>
+      <section class="bench bill"><div class="in">${plan ? `<h4>${plan.power.name} · ${plan.forge.rank} / ${tiers.length}</h4>
+        <ul>${words(plan.power)}</ul>
+        ${plan.change ? '<p>Replaces ' + old.name + ' at the same rank. The old enchantment is lost.</p>' : ''}
+        <h5>In bag / required</h5><div class="needs">${costs(s, plan.cost)}</div>
+        <p class="workHint">${make ? 'Level ' + s.lvl + ' · Random properties · Goes in bag' : 'Keeps all other properties. Enchanted pieces are locked against sale and salvage.'}</p>` :
+          target ? '<h4>Maximum rank</h4><ul>' + words(old) + '</ul>' : ''}
         ${old ? `<p>Current enchantment · ${old.name} ${old.rank}</p>` : ''}
         <details><summary>${pair.name} · Pair with ${pair.partner}</summary>
         <p>Wear both patterns on different pieces to unlock these powers.</p>
@@ -212,13 +233,7 @@ export class Workshop {
         <details><summary>Rank 10 · ${peek.name}</summary><ul>${words(peek)}</ul>
         <p>New powers at ranks 3, 6 and 10. Raise a piece one rank at a time, or forge higher rarity gear to start with a stronger enchantment.</p>
         <p>Matching patterns add their stats. Only the strongest copy triggers special effects.</p></details>
-      </div></section>
-      <section class="bench bill"><div class="in">${plan ? `<h4>${plan.power.name} · ${plan.forge.rank} / ${tiers.length}</h4>
-        <ul>${words(plan.power)}</ul>
-        ${plan.change ? '<p>Replaces ' + old.name + ' at the same rank. The old enchantment is lost.</p>' : ''}
-        <h5>In bag / required</h5>${costs(s, plan.cost)}
-        <p class="workHint">${make ? 'Level ' + s.lvl + ' · Random properties · Goes in bag' : 'Keeps all other properties. Enchanted pieces are locked against sale and salvage.'}</p>` :
-          target ? '<h4>Maximum rank</h4><ul>' + words(old) + '</ul>' : ''}</div></section></div>
+      </div></section></div>
       <button class="act strike" ${!plan || plan.reason ? 'disabled' : ''}>${!plan ? 'Choose another piece or pattern' : plan.reason ||
         (make ? 'Forge ' + RARITY[this.quality].name + ' ' + title(this.slot) : plan.change ? 'Replace enchantment' : 'Enchant to rank ' + plan.forge.rank)}</button>`;
     this.tabs([['make','Forge gear'], ['enchant','Enchant']], this.which, key => {

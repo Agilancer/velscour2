@@ -32,8 +32,8 @@ const fund = s => { s.goods = Object.fromEntries(GOOD_IDS.map(id => [id, 99999])
   assert.equal(capacity(s), 48);
   assert.equal(used(s), 46);
   assert(!s.autoGear);
-  const old = s.gear.weapon, h = new Hero({ worth }, s, {});
-  s.autoGear = true;
+  const old = s.gear.weapon, h = new Hero({ worth, wardrobe: { dress() {} }, sound() {} }, s, {});
+  s.auto = false;          // by hand what is found goes into the bag; on Auto it would be worn at once
   const best = gear(6, 100);
   assert.equal(h.take(best), false);
   assert.equal(s.gear.weapon, old);

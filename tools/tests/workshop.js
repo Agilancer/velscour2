@@ -7,13 +7,14 @@ const { open, modules } = require('./lib');
   try {
     await modules(o);
     await p.evaluate(async () => {
-      const [{ Hud }, { Hero, newSave, furnish }, { rng }, { Roster }, { makeItem, worth }, { GOOD_IDS }] =
-        await Promise.all(['ui/hud', 'game/hero', 'core/math', 'ui/roster', 'data/items', 'data/goods'].map(n => import('/src/' + n + '.js')));
+      const [{ Hud }, { Hero, newSave, furnish }, { rng }, { Roster }, { makeItem, worth }, { GOOD_IDS }, { arrived }] =
+        await Promise.all(['ui/hud', 'game/hero', 'core/math', 'ui/roster', 'data/items', 'data/goods', 'game/trade'].map(n => import('/src/' + n + '.js')));
       const s = newSave('paladin'), rnd = rng(21);
       furnish(s, rnd, 60);
       s.name = 'Barnard Bloodworth';
       s.goods = Object.fromEntries(GOOD_IDS.map(id => [id, 999]));
       s.gold = 570000;
+      arrived(s);
       s.bag = [makeItem(rnd, { cls: s.cls, lvl: 1, rarity: 0, slot: 'weapon' }),
         makeItem(rnd, { cls: s.cls, lvl: 90, rarity: 6, slot: 'weapon' })];
       const G = { rnd, lvl: 60, worth, vigil: {}, wardrobe: { async fetch() {}, async dress() {} }, stage: {} };
@@ -44,7 +45,20 @@ const { open, modules } = require('./lib');
     assert.equal(await p.evaluate(() => APP.roster.data.shared.goods.nails), 999);
     await tap('[data-box="shared"] .cargo');
     await tap('.workshop .return');
-    await tap('[data-p="forge"]');
+    // the craft is at two counters of Herrington Hollow and nowhere else
+    assert.equal(await p.locator('[data-p="forge"]').count(), 0);
+    await p.evaluate(() => APP.hud.pack.work.open('forge'));
+    assert.equal(await p.locator('.strike').count(), 0);
+    const counter = async id => { await p.evaluate(id => APP.hud.open('shop', id), id); await p.locator('.tabs button', { hasText: 'Craft' }).tap(); };
+    const slots = () => p.locator('[data-field="slot"] option').evaluateAll(L => L.map(o => o.value));
+    await counter('armor');
+    assert.deepEqual(await slots(), ['helm', 'shoulders', 'chest', 'gloves', 'legs', 'boots']);
+    await p.evaluate(() => { APP.G.town = { own: true }; APP.hud.open('shop', 'upgrade'); });
+    assert.equal(await p.locator('.tabs button', { hasText: 'Craft' }).count(), 0);
+    assert.equal(await p.evaluate(() => { APP.hud.craftP('upgrade'); return document.querySelectorAll('.strike').length; }), 0);
+    await p.evaluate(() => { APP.G.town = null; });
+    await counter('upgrade');
+    assert.deepEqual(await slots(), ['weapon', 'offhand', 'ring', 'amulet']);
     await tap('[data-pattern="clock"]');
     await tap('.strike');
     await tap('.strike');
@@ -54,6 +68,8 @@ const { open, modules } = require('./lib');
     assert.deepEqual([hero.expansions, hero.personal.expansions, saved.shared.expansions], [1, 1, 1]);
     assert.deepEqual(hero.bag.at(-1).forge, { pattern: 'clock', rank: 2 });
     await tap('.workshop .return');
+    assert.equal(await p.locator('.shop .srow').count() > 0, true);
+    await p.evaluate(() => APP.hud.open('bag'));
     await p.evaluate(() => {
       const s = APP.G.hero.save;
       s.awaiting = [s.bag.pop()];
@@ -65,6 +81,6 @@ const { open, modules } = require('./lib');
     await tap('[data-box="bag"] .single');
     assert(await p.evaluate(() => APP.roster.error && APP.G.hero.save.goods.nails === 999 && !APP.G.hero.save.personal.goods.nails));
     assert.deepEqual(o.errors, []);
-    console.log('ok: Equip Best, salvage, upgrades, transfers, forging, enchantment, reward claims, save conflict rollback');
+    console.log('ok: Equip Best, salvage, upgrades, transfers, no forge in the bag nor in another town, forging at two counters, enchantment, reward claims, save conflict rollback');
   } finally { await o.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

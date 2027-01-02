@@ -213,7 +213,9 @@ export class Rig {
   kick(dx, dz, s) { const c = Math.cos(this.st.yaw), n = Math.sin(this.st.yaw); this.k[3] += (dx * n + dz * c) * s * 14; this.k[4] += (dx * c - dz * n) * s * 14; }
 
   /** st: {x, y, z, yaw, scale, vx, vz, look (world yaw of the target or null), still} */
+  /** Which boot steps first, and when, is told by looking at the recording again and again: at 30 pictures a second it was looked at too rarely, the other boot went first and the hips fell 30 cm into the split (the Barbarian's great stroke, round 16). So while a deed runs a long step is gone in parts of a sixtieth. */
   update(dt, st) {
+    if (dt > .0205 && this.layers.length && this.def.moves && !this.part) { const n = Math.min(4, Math.ceil(dt / .0175)), said = this.said ||= []; said.length = 0; this.part = true; for (let i = 0; i < n; i++) { this.update(dt / n, st); said.push(...this.events); } this.part = false; this.events.length = 0; this.events.push(...said); return; }
     if (this.def.peace) this.settle(dt); const D = this.def, G = D.gait, cur = this.cur, ci = this.ci, LL = this.legLen, sc = st.scale || 1; this.t += dt * (D.tempo || 1); const t = this.t; this.events.length = 0;
     // ---- how it moves, in its own frame
     const cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), vx = ((st.vx || 0) * cy - (st.vz || 0) * sy) / sc, vz = ((st.vx || 0) * sy + (st.vz || 0) * cy) / sc; let sp = Math.hypot(vx, vz); const yawv = this.st.yaw0 === undefined || dt <= 0 ? 0 : Math.atan2(Math.sin(st.yaw - this.st.yaw0), Math.cos(st.yaw - this.st.yaw0)) / dt, turn = Math.abs(yawv); this.st.yaw0 = st.yaw; const eff = Math.max(sp, Math.min(1.2, turn * .10));

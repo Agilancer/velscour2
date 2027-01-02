@@ -2343,6 +2343,18 @@ patch that holds all three of its corners, does not turn over, and shows there w
 Needs numpy, scipy and Pillow only. Foes, props and weapons (`lods`) are only looked at: their cure is tools/forge/relod.py.
 ```
 
+### `tools/forge/cuff.py`
+
+```text
+A glove that ends in a torn rim short of the bracer gets a cuff: python tools/forge/cuff.py <suit> [up=.045] [--fix]        without --fix it only says what it would do
+
+The Ninja's Shadow suit, 1 January 2027: each glove is a shell of its own; its upper rim was jagged and one looked between glove and bracer at the bare wrist.
+  the rim   its teeth are laid level, across the forearm
+  the cuff  one ring more, `up` metres towards the elbow, as wide as the bracer is inside, held by hand and forearm alike: it slips into the bracer and stays there when the wrist bends
+  far       the glove, and a strap round the upper arm that had lost triangles, are taken from the near level: whole fingers on a phone. So are the feathers on the brow (one was sawn off) and the scarf's ends (split and splintered): 2,000 triangles in all
+Only for suits whose gloves are shells of their own. Afterwards: skins.py, pack.py --check, relief.py --add.
+```
+
 ### `tools/forge/darn.py`
 
 ```text
@@ -2359,6 +2371,15 @@ Each piece and the whole, near and far, by itself. Afterwards: python tools/forg
 ```text
 Where every point of a hero's own first suit is while he falls, leaps and strikes, as the game's own rig moves him. For tools/forge/snags.py, which finds what is drawn out into threads then.
   node tools/forge/falls.mjs <class> <file> [deeds=die,die2,leap,great,throw,dash] [every=.12] [bones=1: the matrices of the bones as well]        -> <file>.bin (three floats a point, one body after the other) and <file>.json (which deed, which second)
+```
+
+### `tools/forge/farhands.py`
+
+```text
+Whole fingers on a phone: python tools/forge/farhands.py <suit ...> [--fix]        the far level's hands are taken from the near level; without --fix it only counts
+
+Thinned to 150 triangles each a hand was a wedge with torn fingers (Slime Lord, Wizard, Bard: round 16). The near hand has some 400. Far triangles that hang on hand and fingers go, the near ones come, with one row more at the wrist, so that no gap opens under the sleeve.
+Costs some 500 triangles a figure. Gloves that are shells of their own: cuff.py. Afterwards: pack.py --check, relief.py --add, and look (bench.mjs rows=grips lod=1).
 ```
 
 ### `tools/forge/fist.py`
@@ -2897,6 +2918,16 @@ Prints how many square centimetres (at rest) of each body do that, in which pose
 ```text
 Where every triangle of every piece of gear is while the hero walks and runs, as the game's own rig moves him: eight mixes of six suits (the same as tools/review/mixes.js), four moments of the walk and four of the run.
   node tools/forge/strides.mjs <class> <file>        -> <file>.json (what lies where) and <file>.bin (nine floats a triangle, in the order of extras.cuts). For tools/forge/loose.py --stride, which takes away what then hangs in the air; nobody else needs it
+```
+
+### `tools/forge/stripes.py`
+
+```text
+Cloth painted like a bar code: python tools/forge/stripes.py <suit ...> [over=5] [thin=12] [--fix]        without --fix it only counts
+
+Where a gap between two folds was filled, or cloth was lined, a triangle here and there reaches from one patch of the paint sheet to another and shows everything that lies between: a row of coloured stripes (the Slime Lord's and the Wizard's skirts, 1 January 2027).
+Such a triangle runs over more than `over` times as much of the sheet as is usual for its size, or lies on it `thin` times as long as it is wide. It gets three corners of its own and the paint of the nearest sound triangle that hangs on the same bone: one calm colour. Shape, weights and normals stay.
+Afterwards: pack.py --check, relief.py --add.
 ```
 
 ### `tools/forge/suitbook.py`

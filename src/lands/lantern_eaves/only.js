@@ -10,7 +10,7 @@ export class Gutter {
   lamps() { return this.L ||= this.G.A.props.filter((p) => p.m === 'v_rest_lamp' && p.parts).map((p) => ({ x: p.x + .6, z: p.z + .5, lit: p.parts.find((q) => q.m === 'v_rest_lit'), out: p.parts.find((q) => q.m === 'v_rest_out') })).filter((p) => p.lit && p.out); }
   hush(k, s = .2) { const A = this.G.audio, g = A?.master?.gain; if (g && A.ac) g.setTargetAtTime(A.vol.master * k, A.ac.currentTime, s); }
   lights() { return [...this.G.stage.lights.all].filter((l) => l.prop && !l.life); }
-  tapped(e) { const k = this.k, st = this.G.stage; if (!k || k.by || k.t < .2) return; const q = st.screen(k.p.x, 2 + (k.y || 0), k.p.z, {}), s = innerWidth / st.w; if (hyp(q.x * s - e.clientX, q.y * s - e.clientY) < 70 && hyp(this.G.hero.x - k.p.x, this.G.hero.z - k.p.z) < 8) k.by = this.G.hero; }
+  tapped(e) { const k = this.k, st = this.G.stage; if (!k || k.by || k.t < .2) return; const q = st.screen(k.p.x, 2 + (k.y || 0), k.p.z, {}), s = innerWidth / st.w; if (hyp(q.x * s - e.clientX, q.y * s - e.clientY) < 84 && hyp(this.G.hero.x - k.p.x, this.G.hero.z - k.p.z) < 8) k.by = this.G.hero; }
   begin(p) {
     const G = this.G, W = G.town, k = this.k = { p, t: 0, by: null, y: G.A.heights.at(p.x, p.z), held: [], L: this.lights().map((l) => ({ l, p: l.p, own: l.prop === p.lit })) }; G.sound('restout', p.x, p.z, 1); p.lit.gone = true; p.out.gone = false; this.hush(.22);
     for (const q of W.all) if (q.body?.rig && !q.sits && hyp(q.x - p.x, q.z - p.z) < 22) { q.busy = true; q.vx = q.vz = 0; q.held = 9; k.held.push(q); if (q.k !== 'beast') q.yaw = Math.atan2(p.x - q.x, p.z - q.z); }

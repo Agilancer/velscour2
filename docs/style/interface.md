@@ -154,6 +154,14 @@ Four hands play the same game, and the page always shows the one in use (`html[d
 - **A controller:** no sticks on the glass, and on every thing the button that presses it, drawn as it looks on the one that is held (letters for Xbox and Nintendo, signs for PlayStation). Of the cross only the arm that works is lit. In a panel X stands on the one red button and presses it from anywhere; on Nintendo's the right button says yes there and the lower one goes back. Keys and buttons never stand on a thing together. A hint never says "tap" to somebody who has nothing to tap on (`SAID`).
 - **In a panel a golden ring** goes from thing to thing, the nearest in that direction first. Every thing that can be pressed must be reachable (`hands.js part=reach`).
 
+## The veil
+
+- **While Auto plays and nobody touches the glass, the picture is all there is.** Out in .8 s, back in .14 s. The touch that brings it back never walks, steers or presses what was hidden; only what one catches in the world answers it.
+- **Never veiled:** a question with a clock, what somebody says, the dead, an open panel, the rings of a blow that can be turned.
+- **The lock is the one loud thing:** 32 px of iron on the shoulder of Auto (never over another button: `place` looks for the free side), 40 px of blood in the lower right corner when shut. Shut, it does not stir; a tap that nothing answers makes it flare.
+- **What breaks has a gold line**, in every land and in town, and a thumb may miss: 42 px from the edge of a thing, 62 from a critter. A mouse gets 24.
+- **The lower edge belongs to the picture.** Nothing paints the safe edge. The controls keep `--foot` (.4 of it) from the glass, panels all of it; what lies on the very edge ends before the round corners.
+
 ## Icons
 
 Things and faces are photographs of the real models (`tools/review/icons.js`, `tools/ui/faces.js`), lit from the upper left on the dark ground. **A thing shown larger than 96 px is photographed for it** (`src/ui/photo.js`, 320 px, one at a time, kept; look with `tools/review/photos.js`): a small picture blown up is mush beside sharp iron. Skills are the first game's painted icons; where one is missing, paint it in the same manner, never a letter, never an emoji. Line icons (menu) 1.7 px round strokes from `src/ui/icons.js`.

@@ -6,7 +6,7 @@ const rnd = (a, b) => a + Math.random() * (b - a), hyp = Math.hypot, BEAT = .52;
 export class Knocking {
   constructor(G) { this.G = G; this.wait = rnd(9, 14); this.k = null; this.no = (e) => this.tapped(e); addEventListener('pointerdown', this.no); }
   clear() { removeEventListener('pointerdown', this.no); this.k = null; }
-  tapped(e) { const k = this.k, st = this.G.stage; if (!k || k.by || !k.done) return; const q = st.screen(k.x, 0, k.z, {}), s = innerWidth / st.w; if (hyp(q.x * s - e.clientX, q.y * s - e.clientY) < 58 && hyp(this.G.hero.x - k.x, this.G.hero.z - k.z) < 6) this.answer(this.G.hero); }
+  tapped(e) { const k = this.k, st = this.G.stage; if (!k || k.by || !k.done) return; const q = st.screen(k.x, 0, k.z, {}), s = innerWidth / st.w; if (hyp(q.x * s - e.clientX, q.y * s - e.clientY) < 74 && hyp(this.G.hero.x - k.x, this.G.hero.z - k.z) < 6) this.answer(this.G.hero); }
   /** One blow from below: the boards jump, dust falls out of them, every lamp shivers. */
   hit(x, z, up = false) { const G = this.G; G.sound('stiltknock', x, z, up ? .8 : 1, up ? 1.5 : 1); G.fx.m.add({ type: M.ring, x, z, r: up ? .8 : 1.5, c: up ? [1.6, .9, .4] : [.5, .8, .75], a: up ? .5 : .7, life: .55, fin: .02, fout: .4 }); for (let i = 0; i < (up ? 5 : 11); i++) G.fx.p.one({ x: x + rnd(-1, 1), y: .06, z: z + rnd(-1, 1), vy: rnd(.6, 1.9), vx: rnd(-.3, .3), vz: rnd(-.3, .3), s: rnd(.02, .06), c: [.34, .30, .24], a: .8, life: rnd(.4, .8), t: T.soft ?? 0, add: 0, g: 5 }); if (!up) G.shake?.(.10); }
   answer(who) { const k = this.k, G = this.G; k.by = who; k.i = 0; k.t = -.25; if (who === G.hero) { k.mine = true; } }

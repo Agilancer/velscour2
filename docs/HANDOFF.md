@@ -580,7 +580,11 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 **Equipment and crafting, 28 December.** Equip Best is manual in the lands; in a town a hero on Auto does the same by themselves (30 December). Bag → Forge and Bag → Chests share the inventory panel. The full sheet opens from the three statistics beneath the hero. The container limits and boss sources are in SYSTEMS.md.
 
+**The veil, the lock and the whole glass** (2 January 2027): `src/ui/veil.js`, `src/core/glass.js`, `src/live/rims.js`, `css/veil.css`; rules in [`style/interface.md`](style/interface.md), "The veil". A new piece of the interface gets its class in `css/veil.css` and, if it is a kind of its own, a name in `PIECES`; what is drawn on the canvas asks `hud.veil.k`. `innerHeight` is the true height everywhere: never measure the page another way. In the play layer `--sb` is the small distance (`--foot`), in panels the full one.
+
 ## 11. The list of known faults
+
+**The whole glass has not been seen on a phone** (2 January 2027). The missing 62 px of an iPhone are rebuilt in `veil.js part=glass`; whether iOS draws and feels a finger in the strip that lies outside the page it reports can only be seen on the device. If a strip is still there: `missing` and `html.tall`. Android's whole screen at the first touch is not tried on a device either.
 
 **The body under the armour is painted like a bar code** (1 January 2027). In all seven heroes that were measured 400 to 1,100 of its 1,736 triangles run over half the paint sheet; it can show through torn skirts, though the artist found it in no deed of the Barbarian. The cure, `tools/forge/stripes.py`, comes with the next hero. A finished hero who gets it goes back to the character artist.
 
@@ -848,6 +852,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 **A neck may stop short of its skull, and nobody sees it** (1 January 2027): half a finger of air while he stands straight, a hand's breadth as soon as he bends. Look at every new enemy from both sides in `hurt`, large. A check that measures the gap in the model was tried and dropped: it took hats, hoods and cages for heads (82 names, on small pictures of 40 of them no clear case) and missed one of the two that did.
 
 ## 14. What was on the table
+
+**2 January 2027, the screen.** The owner: "Make sure the game runs full screen on mobile. Remove the black bars from the bottom using up space for no reason", the fading, the lock, "significantly larger area to tap", "a way to outline or make it easier to distinguish which things you can tap in the world to destroy them", "Use critics. Push PR and merge when done", and then: the red lock "down into the corner of the screen so it isn't right in the middle". Done (STATUS). **Open:** a look on their iPhone.
 
 **Next check on glass** (1 January 2027). Hold a real iPad Air in both directions. In the Ruined Temple use Meteor, then cast through a full pack. Check the leading edge, return to the hero, red warnings and the first three minutes of sustained play. Compare the same seed on WebGL and WebGPU. A software renderer is good for catching disappearing geometry and bad shaders. It cannot certify frame pacing or heat on that device. The next motion work belongs to the eighteen books still on the shared set.
 

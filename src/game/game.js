@@ -109,6 +109,7 @@ export class Game {
       }
     }
     if (W.vermin && this.vigil.ready) this.vigil.outlines(o);
+    if (W.breaks) this.wreck?.rims.outlines(o);
     if (W.loot) for (const l of this.loot.all) if (l.g && Math.abs(l.x - h.x) < 17 && Math.abs(l.z - h.z) < 17) { const q = RARITY[l.it.q || 0]; o.add('loot', l.g, l.it.gold ? GOLDLINE : (q.line ||= q.c.map((v) => v / Math.max(...q.c)))); }
   }
   after(sec, fn) { if (sec <= 0) fn(); else this.jobs.push({ t: 0, dur: sec, done: fn }); }

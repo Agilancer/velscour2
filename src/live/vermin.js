@@ -14,6 +14,8 @@ import { makeItem } from '../data/items.js';
 import { xpFor, TOP } from '../data/scale.js';
 import { T, M, B } from '../render/fx.js';
 
+/** How near a finger has to come to one, in pixels: a thumb hides 44 of them, and they run. */
+const TOUCH = 62;
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), pick = (l) => l[(Math.random() * l.length) | 0], clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 const LICK = () => T.flame + (Math.random() * 4 | 0);
@@ -180,7 +182,7 @@ export class Vermin {
     this.burn();
   }
   outlines(o) { for (const c of this.all) for (const b of c.bodies) o.add('vermin', b.root); }
-  tap(px, py) { const G = this.G, P = {}; let best = null, m = 1; for (const c of this.all) { const H = c.b.height * c.size; G.stage.screen(c.x, c.y + H * .5, c.z, P); if (P.off) continue; G.stage.screen(c.x, c.y + H, c.z, this.top ||= {}); const r = Math.max(36, Math.abs(P.y - this.top.y) * 2.6), d = Math.hypot(P.x - px, P.y - py) / r; if (d < m) { m = d; best = c; } } for (const s of this.spots) { G.stage.screen(s.x, .1, s.z, P); if (!P.off && Math.hypot(P.x - px, P.y - py) < 40 && s.c && this.all.includes(s.c)) best ||= s.c; } if (!best) return false; this.hit(best, false); return true; }
+  tap(px, py, any) { const G = this.G, P = {}; let best = null, m = 1; for (const c of this.all) { const H = c.b.height * c.size; G.stage.screen(c.x, c.y + H * .5, c.z, P); if (P.off) continue; G.stage.screen(c.x, c.y + H, c.z, this.top ||= {}); const r = Math.max(TOUCH, Math.abs(P.y - this.top.y) * 3.2), d = Math.hypot(P.x - px, P.y - py) / r; if (d < m) { m = d; best = c; } } for (const s of this.spots) { G.stage.screen(s.x, .1, s.z, P); if (!P.off && Math.hypot(P.x - px, P.y - py) < TOUCH && s.c && this.all.includes(s.c)) best ||= s.c; } if (!best) return false; /* an enemy nearer to the finger than the critter is who was meant */ if (!any) { const c = best, H = c.b.height * c.size; G.stage.screen(c.x, c.y + H * .5, c.z, P); const d = Math.min(40, Math.hypot(P.x - px, P.y - py)); for (const f of G.foes) { if (f.asleep || f.dead) continue; G.stage.screen(f.x, .9 * (f.scale || 1), f.z, P); if (!P.off && Math.hypot(P.x - px, P.y - py) < d) return false; } } this.hit(best, false); return true; }
   /** A finger has it, or a boot (trod: the hero got there first, and it is worth a little less). */
   hit(c, trod) {
     // Delayed gifts keep the original tap, even if the player has since

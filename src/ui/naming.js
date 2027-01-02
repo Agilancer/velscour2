@@ -36,5 +36,5 @@ export class Naming {
     this.lift();
   }
   /** The letters of a phone take the lower half of the glass: then the plate stands on them. */
-  lift() { const V = globalThis.visualViewport, k = V && this.on ? Math.max(0, Math.round(innerHeight - V.height - V.offsetTop)) : 0; this.hall.style.setProperty('--kb', (k > 60 ? k : 0) + 'px'); const was = this.hall.classList.contains('lifted'); this.hall.classList.toggle('lifted', k > 60); if (this.on && was !== k > 60) this.say(); if (scrollY) scrollTo(0, 0); }
+  lift() { const V = globalThis.visualViewport, k = V && this.on ? Math.max(0, Math.round(innerHeight - V.height - V.offsetTop)) : 0; this.hall.style.setProperty('--kb', (k > 60 + (globalThis.glass?.gap || 0) ? k : 0) + 'px'); const was = this.hall.classList.contains('lifted'); this.hall.classList.toggle('lifted', k > 60); if (this.on && was !== k > 60) this.say(); if (scrollY) scrollTo(0, 0); }
 }

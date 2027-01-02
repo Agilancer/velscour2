@@ -2,6 +2,17 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## The whole glass, an interface that goes, and a lock (2 January 2027)
+
+The owner sent two pictures from an iPhone with a black strip at the foot, and asked for the whole screen, an interface that fades while Auto plays, a lock beside Auto, larger tap areas and a sign of what breaks.
+
+- **No black strip.** Two causes: an iPhone that opens the game from its home screen tells the page a height that lacks the strip behind the clock (62 px on theirs), and the rail of experience painted the safe edge black. `src/core/glass.js` gives the page its true height; the rail is 6 px on the very edge; the controls stand lower (`--foot`). An Android phone in a tab takes the whole screen at the first touch (Settings, "Full screen"). Safari's own tab cannot: the settings say how (Share, Add to Home Screen).
+- **The veil** (`src/ui/veil.js`, `css/veil.css`): with Auto on and no touch for five seconds everything fades; any touch brings it back and does nothing else, except to what one catches in the world. Settings, "While Auto plays": 3, 5, 10 s or Never, and eleven pieces to choose from. Velscour's own words stay unless chosen.
+- **The lock** on the shoulder of the Auto button: shut, it lies red in the lower right corner and all else is gone. A finger then only answers questions with a clock, takes critters, breaks things and meets rings, kneeling foes, heartbeats, souls and candles. L on a keyboard; the menu button of a controller opens it. It is never kept over a reload, and goes with Auto.
+- **Larger to tap, in every mode:** critters 62 px and more round their middle (was 36), things that break 42 px from their edge (was 34 from the middle), candles 60, kneeling foes 80, people and quest things 60 to 62.
+- **A gold line round what breaks** (`src/live/rims.js`; Settings, Outlines, "Things that break").
+- Test: `node tools/tests/veil.js`. Critics: [veil](critics/veil). **Not seen: a real iPhone or Android phone.** The iPhone's fault is rebuilt in the test from the numbers of the owner's pictures.
+
 ## Heroes are no longer lost under blood (1 January 2027)
 
 The owner sent a picture of his Paladin in the bag: "Is that blood on the model or just muddy textures?" It was blood. Every blow added some, up to .62, and nothing but death ever took any away: after one land every hero was one dark red. By his yes ("Yes please!"):

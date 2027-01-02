@@ -87,6 +87,8 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **O** Continue goes on where one last played, online too. **S** To the online heroes, not straight into a land: the party of last time may be gone.
 - **O** Breaking things has to be explained. **S** Shown on the first real jar with a hand that taps it, not told in a box; it waits for the tap and never comes back once done.
 
+- **S** The interface fades while Auto plays, after five seconds without a touch, and a lock shuts out stray touches (the owner, 2 January 2027). Shut, the lock lies in the lower right corner, by their wish. What fades is theirs to choose.
+
 ## How the Paladin moves
 - **O** All of him afresh, out of one pack of sword and shield, fitted to his body; his skeleton may be changed for it. **S** So he has a set of his own (`assets/motion/paladin.bin`): what is bent to his shoulders and his shield would be wrong on anybody else.
 - **O** (27 December 2026) Free recordings may join that one pack where it has nothing to give: Mesh2Motion, CC0, brought on to his bones with Rokoko in Blender. **S** Eight moves and no more: four plain blows, a guard, a hurt, a second death, the ram of the charge. They lie in a set of their own (`assets/motion/rokoko.bin`), any hero may take from it, and being CC0 they may stand in a public repository.

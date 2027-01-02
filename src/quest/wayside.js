@@ -277,7 +277,7 @@ export class Waysides {
   /** A finger on something of it: the hero goes there. */
   tap(px, py) { return !!this.safe(this.cur, () => this.touched(px, py)); }
   touched(px, py) {
-    if (!this.ready || !this.G.live) return false; const G = this.G, st = G.stage, k = innerWidth / st.w, h = G.hero; let b = null, m = 46; for (const w of this.all) if (w.state === 'set' && (w.on || !w.hush)) for (const t of w.touch) for (const y of [t.y, .1]) { st.screen(t.at.x, y, t.at.z, SP); const d = hyp(SP.x * k - px, SP.y * k - py); if (!SP.off && d < m) { m = d; b = { w, t }; } } if (!b) return false;
+    if (!this.ready || !this.G.live) return false; const G = this.G, st = G.stage, k = innerWidth / st.w, h = G.hero; let b = null, m = 62; for (const w of this.all) if (w.state === 'set' && (w.on || !w.hush)) for (const t of w.touch) for (const y of [t.y, .1]) { st.screen(t.at.x, y, t.at.z, SP); const d = hyp(SP.x * k - px, SP.y * k - py); if (!SP.off && d < m) { m = d; b = { w, t }; } } if (!b) return false;
     const { t, w } = b; G.sound('ui', t.at.x, t.at.z, .4); h.manual = Math.max(h.manual || 0, .6); if (t.far || w.held || hyp(t.at.x - h.x, t.at.z - h.z) < t.r + .3) { t.what(true); return true; } G.input.to = { x: t.at.x, z: t.at.z, t: 0 }; return true;
   }
 }

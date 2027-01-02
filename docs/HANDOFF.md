@@ -338,8 +338,8 @@ Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's
 | Dragon Knight | **finished**, 1 January 2027: round 15 ([verdicts](critics/ual_overhaul/round15)): animator 8.0, physiologist 8.1, weapon master 8.1, technical lead 8.1 for the motion and 8.0 for the whole, character artist 8.0, all APPROVE, no must. Never `recast.py` after her repairs; `spare.py` keeps her within 26,000 triangles | wishes only: the sword brushes the shield in four deeds (`clash`), Dragon Fear's left arm, both Wyrmfire Thrusts flat, the dead cloth is a stiff board 3 to 6 cm off the thighs, blade before her eyes in Molten Fissure, leaf scales, jaw |
 | Gunner | **finished**, 1 January 2027: round 16 ([verdicts](critics/ual_overhaul/round16)): animator 8.1, physiologist 8.3, weapon master 8.3, technical lead 8.1, character artist 8.1, all APPROVE, no must | wishes only, and the red tests named in `STATUS.md`. `k-` recordings by ACCAD stand in `CREDITS.md` |
 | Wizard | **finished**, 1 January 2027: round 16 ([verdicts](critics/ual_overhaul/round16)): body 8.0, weapon master 8.2, physiologist 8.2, animator 8.1, technical lead 8.2, character artist 8.0, all APPROVE, no must | wishes only, and the three red tests named in `STATUS.md` |
-| Ninja, Slime Lord, Bard | in work on `claude/ual-heroes`; on `main` still the plain base | their bodies passed the artist (8.0 each); their motion is being built and has seen no critic |
-| the other nine | not begun; they share the plain base | next the Bard; then, when the owner says so: Monk, Boomerang Knight, Vampire, Ranger, Totem Master (thumbs: `fingers.py --grow`), Necromancer, Arcane Sorcerer, Carrion Witch |
+| Ninja, Slime Lord, Bard | **paused on 2 January 2027 for want of compute**, all pushed to `claude/ual-heroes`; on `main` still the plain base | bodies passed the artist (8.0 each). Slime Lord: two critics of motion sent him back (7.8, 7.4), cures not filmed; Ninja and Bard: no critic yet. Next: the Ninja. Everything: [`HEROES_HANDOFF_PROMPT.md`](HEROES_HANDOFF_PROMPT.md), section 15 |
+| the other eight | not begun; they share the plain base | only when the owner says so: Monk, Boomerang Knight, Vampire, Ranger, Totem Master (thumbs: `fingers.py --grow`), Necromancer, Arcane Sorcerer, Carrion Witch |
 
 The verdicts of round 12 with every cure in numbers: [`critics/ual_overhaul/round12`](critics/ual_overhaul/round12).
 
@@ -570,6 +570,9 @@ Earlier measurements follow. Down from 1,139 to about 270 thousand triangles and
 Hold from level 1 to 100 on paper and in `fight.js`. **The Infernal Forge used to kill whoever fights from afar** (a level 11 Ranger died 56 times and never finished). After taking turns, true shapes for dodging, breath between fights and the Grudge: Ranger 0, Wizard 1, Necromancer 0, Gunner 1, Totem Master 1, Arcane Sorcerer 4 at level 11 in about 230 seconds, all of these below the Forge's own level. **At its true level (45) the Arcane Sorcerer went through the whole area and its guardian with 2 deaths.** Whole areas to the end for all twenty classes (`bal.sh`) are due again. Goal for guardians: 60 to 110 seconds for every class, any Night; Nights 3 to 20 have not been watched. The 80 builds have had one critique; another round is due, by somebody who plays them.
 
 ### 10.8 Sound
+
+**Field recordings (1 January 2027).** The owner's Velscour 2 audio handoff, packs 01–09. The voices of 571 characters, eight animals, 469 enemies and 100 boss identities are in `assets/audio/field`. Named encounters have 81 sets of calls. Keep the MP3 banks with their three indexes. The packer, event rules and tests are in [Sound](style/sound.md). Hero skill recordings and the score stay in their own libraries.
+
 **The soundtrack** (27 December): `src/data/songs.js`, `src/audio/tune.js`, `assets/audio/ost`. Source: the owner's `velscour2_ost.zip` (34 songs, Blastorama Gaming); the game holds one MP3 of each (about 190 kbit/s, made from the 320 kbit/s ones, so that every phone can play them), the zip stays with the owner. **Open:** ears on loudness and fades; places of the Vale without a song of their own share one (table in `songs.js`).
 **Hero abilities, 28 December.** All 720 skills and 40 signatures and ultimates have recordings. The player uses the opening of a delayed effect at release and the rest on contact. Repeats, inline cues and cache misses use recorded accents. Run `node tools/tests/ability-audio.js` after changes to the books or the mixer. The Wizard’s Meteor (`wizard.0.5.mp3`) is a new Sound recording mixed with the game's fire, stone and slam clips. Preserve its .82 s cut, gain and versioned URL when importing another pack.
 
@@ -588,6 +591,11 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 ## 11. The list of known faults
 
 **The whole glass has not been seen on a phone** (2 January 2027). The missing 62 px of an iPhone are rebuilt in `veil.js part=glass`; whether iOS draws and feels a finger in the strip that lies outside the page it reports can only be seen on the device. If a strip is still there: `missing` and `html.tall`. Android's whole screen at the first touch is not tried on a device either.
+
+**Field recordings.** Four of the voices are marked temporary in the listening panel. Replace them from pack 09 when final readings exist. Only recorded lines are spoken. A slow first request can miss its playback window. Scripted boss moves without a floor warning use a short default lead. The 149 future areas have no live entrance yet. The browser test verifies decoding and routing, and cannot judge pronunciation or a phone speaker's balance. The unrelated skill comparison still flags 24,733 similar movements on the original tree and this one, with zero duplicate sounds.
+
+
+**Shields and gear** (1 January 2027). Three shields are over 8,000 triangles (8,733, 8,866, 9,456); the Portcullis loses uprights in the far level. `edgeOf()` in `src/anim/edge.js` takes the katana's spine for its edge, and `clash`, `wrists`, `hops` and `arrives` measure the Ninja's nunchaku while it is hidden: mend these tests before his reds are believed.
 
 **The god's tree at 1280x720** (2 January 2027). `ui.js` finds two names of ways ("Long Division", "Groundwork") on the bar of ways at the left.
 
@@ -859,6 +867,11 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 ## 14. What was on the table
 
 **2 January 2027, the screen.** The owner: "Make sure the game runs full screen on mobile. Remove the black bars from the bottom using up space for no reason", the fading, the lock, "significantly larger area to tap", "a way to outline or make it easier to distinguish which things you can tap in the world to destroy them", "Use critics. Push PR and merge when done", and then: the red lock "down into the corner of the screen so it isn't right in the middle". Done (STATUS). **Open:** a look on their iPhone. About the outlines: "Make them thicker and what not, just don't turn them back on by default is all." Three rounds of critics: everything stands at 8 or more with all three.
+
+**Field audio on a device.** Enter Herrington Hollow, hear Homunculus and skip a sentence. Visit the same counter in Bellmourn and listen for Ketil. Turn the phone while previewing an NPC, close Settings and change areas. Check for stale speech, a held note after a stun, double attacks and whether a low-life warning cuts through a crowded fight.
+
+
+**1 and 2 January 2027, heroes handed over.** The owner: "wrap up everything you've got, push PR and merge, then write that .md handoff file. We're far too low on compute to continue." Done: shields without holes, all gear measured and drawn from both sides, and the message for the next account, [`HEROES_HANDOFF_PROMPT.md`](HEROES_HANDOFF_PROMPT.md), written anew. Ninja, Slime Lord and Bard wait unfinished on `claude/ual-heroes`; the other eight wait for the owner's word.
 
 **2 January 2027.** The owner: "Make sure that crafting weapons/armor is something you do in town with Homonculus and Stevie the Stronger. Also fix the UI on phones so everything is visible on the menu you've selected." Done. Chosen here, and the owner may decide otherwise: rings and amulets are Homunculus's; breaking down stays in the bag; Auto does not craft.
 

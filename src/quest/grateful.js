@@ -68,7 +68,9 @@ export class Grateful {
   // ------------------------------------------------------------------------------------------- he goes by
   /** A knee comes down: one feels it before one sees it. */
   kneel(P, x, z) {
-    const G = this.G, h = G.hero, d = hyp(x - h.x, z - h.z), k = clamp(1.35 - d / 62); if (this.L && !this.L.over) { this.L.onKnee?.(P, x, z); return; } if (k <= 0) return; G.stage.quake(.75 * k, h.x, h.z); G.sound('slam', x, z, .35 + .5 * k, .5); if (d < 40) { G.fx.p.burst(x, .2, z, { n: 26, flat: true, r: [1, 3], v: [.5, 2], vy: [.5, 1.6], s: [.6, 1.4], s1: 2.2, c: [.15, .12, .09], a: .5, life: [.8, 1.8], t: [1, 2, 3], add: 0, d: 2, lit: 1 }); }
+    const field = this.G.audio?.field, r = field?.foe({ soundKind: 'great:' + this.id });
+    if (r) field.step({ x, z }, r, this.foot ||= { i: 0 });
+    const G = this.G, h = G.hero, d = hyp(x - h.x, z - h.z), k = clamp(1.35 - d / 62); if (this.L && !this.L.over) { this.L.onKnee?.(P, x, z); return; } if (k <= 0) return; G.stage.quake(.75 * k, h.x, h.z); if (!r) G.sound('slam', x, z, .35 + .5 * k, .5); if (d < 40) { G.fx.p.burst(x, .2, z, { n: 26, flat: true, r: [1, 3], v: [.5, 2], vy: [.5, 1.6], s: [.6, 1.4], s1: 2.2, c: [.15, .12, .09], a: .5, life: [.8, 1.8], t: [1, 2, 3], add: 0, d: 2, lit: 1 }); }
     G.fx.p.burst(x + rnd(-3, 3), 6, z + rnd(-3, 3), { n: 9, flat: true, r: [1, 5], vx: rnd(-3, 3), v: [2, 5], vy: [2.5, 5], s: [.22, .34], c: [.03, .03, .035], a: 1, life: [2.2, 3.6], t: T.crow, add: 0, rot: 0 });
     // glasses ring, dust falls: whatever stands near the hero feels it
     if (d < 58) G.fx.p.burst(h.x, 5, h.z, { n: 14, flat: true, r: [1, 7], v: .2, vy: [-1.4, -.5], s: [.03, .08], c: [.4, .34, .26], a: .6, life: [1.4, 2.4], t: T.mote, add: 0, lit: 1 }); if (!this.said && d < 52) { this.said = true; this.note.met++; G.after(.9, () => { if (!this.gone && this.mode === 'walk') G.banner(this.note.met > 1 ? `${this.D.short} again` : 'Something kneels its way across the land', '#ffd9a8', .9); }); }
@@ -98,17 +100,17 @@ export class Grateful {
     L.run(this.opening(L));
   }
   /** He looks down at whoever has come, and says what all of them say. Three seconds; nobody can be hurt in them. */
-  *opening(L) { const G = this.G, a = L.aside(); this.bodies.forEach((P) => P.to({ bend: 52, twist: clamp(a.deg, -70, 70) * .7, nod: 2, rise: -.05, turn: clamp(a.deg, -70, 70) * .3 }, 1.5)); G.stage.quake(.6, L.P.x, L.P.z); yield 1; G.hud?.above?.(L.mouth, SO); G.voice({ F: L.F, x: G.hero.x, z: G.hero.z, scale: 2.6 }, 'wake'); yield 1.5; if (this.S.start) yield* this.S.start(L, this); if (this.D.hint && this.note.fell < 1) G.banner(this.D.hint, '#ffe2b8', 1); L.closed = false; yield* this.fighting(L); }
+  *opening(L) { const G = this.G, a = L.aside(); this.bodies.forEach((P) => P.to({ bend: 52, twist: clamp(a.deg, -70, 70) * .7, nod: 2, rise: -.05, turn: clamp(a.deg, -70, 70) * .3 }, 1.5)); G.stage.quake(.6, L.P.x, L.P.z); yield 1; G.hud?.above?.(L.mouth, SO); G.voice({ soundKind: L.soundKind, F: L.F, x: G.hero.x, z: G.hero.z, scale: 2.6 }, 'wake'); yield 1.5; if (this.S.start) yield* this.S.start(L, this); if (this.D.hint && this.note.fell < 1) G.banner(this.D.hint, '#ffe2b8', 1); L.closed = false; yield* this.fighting(L); }
   *fighting(L) { for (;;) { if (L.wants && L.phase < 2) yield* this.turned(L); yield* this.S.round(L, this); } }
   /** At seven tenths, and at a third: a breath of quiet, and then the place is another one. */
-  *turned(L) { const G = this.G; L.wants = false; L.phase++; L.closed = true; for (const k in L.parts) L.parts[k].got = 0; L.P.to({ ...REST, ...this.S.rest }, .9); yield 1.1; L.say(L.phase === 1 ? 'two' : 'three'); G.voice({ F: L.F, x: G.hero.x, z: G.hero.z, scale: 2.8 }, 'roar'); G.stage.quake(1, G.hero.x, G.hero.z); yield* this.S.change(L, L.phase, this); L.closed = false; }
+  *turned(L) { const G = this.G; L.wants = false; L.phase++; L.closed = true; for (const k in L.parts) L.parts[k].got = 0; L.P.to({ ...REST, ...this.S.rest }, .9); yield 1.1; L.say(L.phase === 1 ? 'two' : 'three'); G.voice({ soundKind: L.soundKind, F: L.F, x: G.hero.x, z: G.hero.z, scale: 2.8 }, 'phase' + (L.phase + 1)); G.stage.quake(1, G.hero.x, G.hero.z); yield* this.S.change(L, L.phase, this); L.closed = false; }
   /** The hero has gone away: the lord goes on, with what he has had. */
   part() { const G = this.G, L = this.L; G.grand = false; this.hush(false); this.keep(); this.mode = 'walk'; this.tries++; this.pace = 4; G.boss = null; this.bar(null); G.audio?.music?.('land'); L.clear(); this.L = null; for (const P of this.bodies) P.to({ ...REST, ...this.S.rest }, 1.5); }
   /** He has done what he came for, and is gone. */
   *leaves(L) { const G = this.G; G.grand = false; this.hush(false); this.keep(); this.note.hp = Math.min(1, this.note.hp + .1); L.over = 1; L.drop(); yield 1.2; G.boss = null; this.bar(null); G.audio?.music?.('land'); this.tries = 9; this.mode = 'left'; for (const w of L.press.slice()) L.retract(w); }
   // ------------------------------------------------------------------------------------------- the end
   *falling(L) {
-    const G = this.G, D = this.D; G.slowmo(.35, .9); G.stage.quake(1.2, L.P.x, L.P.z); G.voice({ F: L.F, x: G.hero.x, z: G.hero.z, scale: 3 }, 'die'); this.mode = 'fallen'; for (const P of this.bodies) { P.tw = {}; P.going = null; P.fix = {}; P.alive = .2; } yield .3; yield* this.S.fall(L, this); this.bar(null); this.G.boss = null; G.grand = false; this.hush(false); G.audio?.music?.('land'); this.pay(L); yield 6; L.clear(); this.L = null; this.mode = 'dead'; void D;
+    const G = this.G, D = this.D; G.slowmo(.35, .9); G.stage.quake(1.2, L.P.x, L.P.z); G.voice({ soundKind: L.soundKind, F: L.F, x: G.hero.x, z: G.hero.z, scale: 3 }, 'die'); this.mode = 'fallen'; for (const P of this.bodies) { P.tw = {}; P.going = null; P.fix = {}; P.alive = .2; } yield .3; yield* this.S.fall(L, this); this.bar(null); this.G.boss = null; G.grand = false; this.hush(false); G.audio?.music?.('land'); this.pay(L); yield 6; L.clear(); this.L = null; this.mode = 'dead'; void D;
   }
   /** The first time: a thing with a name, and the envelope. After that a good chest, and no more. */
   pay(L) {

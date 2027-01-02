@@ -79,20 +79,20 @@ export class QuietRoom extends Seated {
 
   // ---- the bell. There is a sock in it, and it hears it all the same
   bells() { const p = this.bell; if (p.press) return; p.press = this.press({ x: p.x, z: p.z, r: 1.7, y: 1.2, id: 'the bell with a sock in it', rest: 40, c: [2, 1.4, .5], want: () => !this.haven && this.mode === 'fight' && !this.sore, on: () => { this.stop(); this.G.dangers.length = 0; this.play('rings', .8); } }); p.press.cool = 9; }
-  *rings(f) {
+  *rings(f) { this.G.audio?.field?.script(this.f, 'rings');
     const { G } = this, p = this.bell; this.sore = true; this.clip('hears', { fade: .06 }); f.hexes.amp = { a: 45, t: 4.4 }; this.gapes(this.every(1), .75, .35); let t = 0, n = 0; const s = L9(this);
     for (const [q, k] of [['L', 1], ['R', -1]]) this.want[q] = { ...s(k), w: 1, k: 14, palm: 'in', bend: [k * .9, .2, -.2] };
     yield (dt) => { t += dt; p.rz = .34 * S(t * 11) * Math.max(0, 1 - t / 3.6); p.set(); const k = Math.floor(t / .30); if (k !== n && k < 11) { n = k; G.fx.m.add({ type: M.ring, x: p.x, z: p.z, r: 1, grow: 13, y: .08, c: [2.0, 1.45, .55], a: .8 * (1 - k / 14), life: .9, fin: .02 }); } for (const [q, w] of [['L', 1], ['R', -1]]) Object.assign(this.want[q], s(w)); return t > 3.6; }; p.rz = 0; p.set(); this.want = { L: null, R: null }; this.sore = false; yield .5;
   }
 
   // ---- you had better sit down: the flat of the hand
-  *sit(f, h) { const n = [2, 3, 4][this.k], t0 = 1.10, hold = .66 - .04 * this.k; this.clip('leans', { speed: 2.1 / (t0 + n * hold) }); this.gapes([6, 7, 8], .5, .8); for (let i = 0; i < n; i++) { const p = this.inside(h.x + (h.vx || 0) * .35, h.z + (h.vz || 0) * .35, 1.2), u = this.L.uv(p.x, p.z)[0], q = i ? (this.side = this.side === 'L' ? 'R' : 'L') : (this.side = u > 0 ? 'L' : 'R'); this.also(this.palm(q, p, 2.5, t0)); yield hold; } yield t0 - hold + .35; }
-  *palm(q, p, r, t) { yield* this.slam(q, p.x, p.z, r, t, 1.0, { stun: .3 }); this.ripple(p.x, p.z, r); yield .16; if (this.want[q] && this.deed) this.want[q] = null; }
+  *sit(f, h) { this.G.audio?.field?.script(this.f, 'sit'); const n = [2, 3, 4][this.k], t0 = 1.10, hold = .66 - .04 * this.k; this.clip('leans', { speed: 2.1 / (t0 + n * hold) }); this.gapes([6, 7, 8], .5, .8); for (let i = 0; i < n; i++) { const p = this.inside(h.x + (h.vx || 0) * .35, h.z + (h.vz || 0) * .35, 1.2), u = this.L.uv(p.x, p.z)[0], q = i ? (this.side = this.side === 'L' ? 'R' : 'L') : (this.side = u > 0 ? 'L' : 'R'); this.also(this.palm(q, p, 2.5, t0)); yield hold; } yield t0 - hold + .35; }
+  *palm(q, p, r, t) { this.G.audio?.field?.script(this.f, 'palm'); yield* this.slam(q, p.x, p.z, r, t, 1.0, { stun: .3 }); this.ripple(p.x, p.z, r); yield .16; if (this.want[q] && this.deed) this.want[q] = null; }
   /** A blow without a sound: one sees how it goes through the floor. */
   ripple(x, z, r, k = 1) { for (let i = 0; i < 3; i++) this.G.after(i * .07, () => this.G.fx.m.add({ type: M.ring, x, z, r: r * .7, grow: 3.2 * k, y: .075, c: [.75, .70, .95], a: .55 - i * .14, life: .6, fin: .02 })); }
 
   // ---- I always wanted to tell you that ...: two hands, from both sides
-  *tell(f, h) {
+  *tell(f, h) { this.G.audio?.field?.script(this.f, 'tell');
     const { G, L } = this, n = this.k ? 2 : 1; this.gapes([1, 2, 9, 10], .6, 1.0); for (let i = 0; i < n; i++) {
       const lim = this.half - 1.5, [hu, hv] = L.uv(h.x, h.z), u = clamp(hu, -lim + 3, lim - 3), v = clamp(hv, -10, SIT[1] - 3.6), W = i ? 1.0 : 1.2, w = 1.55, a = L.place(Math.max(-lim, u - 7), v), b = L.place(Math.min(lim, u + 7), v), m = L.place(u, v); this.clip('leans', { speed: 1.4 / W }); this.lane(a.x, a.z, b.x, b.z, w, W); const go = { L: b, R: a };
       for (const q of 'LR') this.also((function* () { yield* this.goes(q, { x: go[q].x, y: 1.5, z: go[q].z }, W - .2, { how: 'o', palm: 'in', arch: 1.2 }); yield* this.goes(q, { x: m.x + (q === 'L' ? .3 : -.3) * Math.SQRT1_2, y: 1.2, z: m.z - (q === 'L' ? .3 : -.3) * Math.SQRT1_2 }, .2, { how: 'i', palm: 'in' }); }).call(this)); yield W;
@@ -102,7 +102,7 @@ export class QuietRoom extends Seated {
 
   // ---- it is on the tip of my tongue
   tongue9(to, u) { const R = this.rig, a = R.there('head', [0, .02, .38]), P = []; for (let i = 0; i <= 5; i++) { const t = i / 5 * u; P.push([a[0] + (to.x - a[0]) * t, a[1] + (.45 - a[1]) * Math.min(1, t * 1.5) ** .8 + .5 * S(t * Math.PI * 2) * (1 - u), a[2] + (to.z - a[2]) * t]); } R.strings.tongue = { B: TONGUE.map((b) => R.id[b]), P, w: 1 }; }
-  *tongue(f, h) {
+  *tongue(f, h) { this.G.audio?.field?.script(this.f, 'tongue');
     const n = [2, 3, 4][this.k], W = [.95, .88, .82][this.k]; for (let i = 0; i < n; i++) {
       const o = this.at0, a = Math.atan2(h.x + (h.vx || 0) * .2 - o.x, h.z + (h.vz || 0) * .2 - o.z), len = 19, w = 1.0, x0 = o.x + S(a) * 2.4, z0 = o.z + C(a) * 2.4; let far = 4; while (far < len && this.L.inside(o.x + S(a) * far, o.z + C(a) * far) > .5) far += .5; const e = { x: o.x + S(a) * far, z: o.z + C(a) * far }; this.clip('licks', { speed: .9 / W }); this.wider[0] = 1; this.lane(x0, z0, e.x, e.z, w, W); yield W - .1; let t = 0; yield (dt) => { t += dt; this.tongue9(e, clamp(t / .1)); return t >= .1; };
       this.hitLane(x0, z0, e.x, e.z, w, 1.15, { knock: 8 }); this.G.stage.quake(.35, e.x, e.z); this.dust(e.x, e.z, 1.2, 8, QuietRoom.DUST, 1.4); for (let d = 3; d < far; d += 1.5) if (Math.random() < .7) this.G.fx.m.add({ type: M.blob, x: o.x + S(a) * d, z: o.z + C(a) * d, r: rnd(.5, 1), y: .035, c: [.05, .03, .035], a: .7, add: 0, life: 5, fout: .4, fin: .02 }); t = 0; yield (dt) => { t += dt; this.tongue9(e, clamp(1 - (t - .16) / .2)); return t >= .36; }; this.rig.strings.tongue = null; this.wider[0] = 0; yield .12;
@@ -110,7 +110,7 @@ export class QuietRoom extends Seated {
   }
 
   // ---- somebody is at the door. Seven of them, and out of some comes what was meant to be shouted
-  *doors(f, h) {
+  *doors(f, h) { this.G.audio?.field?.script(this.f, 'doors');
     const { G, L } = this, D = this.k ? [1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6], n = [3, 2, 3][this.k], rounds = this.k === 2 ? 2 : 1; for (let r = 0; r < rounds; r++) {
       const u = L.uv(h.x, h.z)[0], near = D.slice().sort((a, b) => Math.abs((a - 3) * STEP - u) - Math.abs((b - 3) * STEP - u)), set = [near[0]]; for (const i of near.slice(1).sort(() => Math.random() - .5)) if (set.length < n && !(set.includes(i - 1) && set.includes(i + 1)) && !(set.includes(i - 1) && set.includes(i - 2)) && !(set.includes(i + 1) && set.includes(i + 2))) set.push(i);
       const W = r ? 1.25 : 1.6, w = 1.5, once = new Set(), go = set.map((i) => { this.hung[i].to = 1; const q = this.hung[i].u, a = L.place(q, DEEP / 2 - .5), b = L.place(q, -DEEP / 2 + .5); this.lane(a.x, a.z, b.x, b.z, w, W); return { q, a, b, p: this.prop(MOUTH, a.x, a.z, { y: -6, s: 2.5, yaw: FACE }) }; }); this.clip('stares', { speed: 1.7 / W }); yield W; let t = 0; const T9 = .52;
@@ -120,14 +120,14 @@ export class QuietRoom extends Seated {
   }
 
   // ---- shh. Nobody moves
-  *hold(f, h) {
+  *hold(f, h) { this.G.audio?.field?.script(this.f, 'hold');
     const { G } = this, q = this.side === 'L' ? 'R' : 'L', s = q === 'L' ? 1 : -1, W = 1.15, on = 1.35; this.clip('stares', { speed: 1.0 }); let t = 0; const ring = this.mark({ type: M.select, x: h.x, z: h.z, r: 1.5, c: [1.6, 1.7, 2.6], a: .9 }), pool = this.mark({ type: M.blob, x: h.x, z: h.z, r: 1.8, c: [.20, .20, .34], a: .9, add: .8, y: .06 }), at = () => { const p = this.rig.there('head', [s * .10, -.25, .95]); return { x: p[0], y: p[1], z: p[2] }; }; this.want[q] = { ...at(), w: 1, k: 9, palm: 'in', bend: [s * .9, -.4, 0] };
     yield (dt) => { t += dt; Object.assign(this.want[q], at()); ring.x = pool.x = h.x; ring.z = pool.z = h.z; ring.r = 2.6 - 1.4 * clamp(t / W); if (t > W - .55 && !this.haven) this.haven = { x: h.x, z: h.z, r: 1.6, stay: true }; return t >= W; }; const o = { x: h.x, z: h.z }; ring.c = [2.4, 2.5, 3.6]; this.gapes(this.every(2), .12, on); t = 0; let heard = false; yield (dt) => { t += dt; Object.assign(this.want[q], at()); if (hyp(h.x - o.x, h.z - o.z) > .55 && !h.dead) heard = true; return heard || t > on; }; this.drop(ring); this.drop(pool); this.haven = null; this.want[q] = null;
     if (heard) { this.wider[0] = 1; const e = { x: h.x, z: h.z }; t = 0; yield (dt) => { t += dt; this.tongue9(e, clamp(t / .12)); return t >= .12; }; this.hit(e.x, e.z, 1.5, 1.0, { knock: 9, stun: .5 }); this.ripple(e.x, e.z, 1.5); G.stage.quake(.3, e.x, e.z); t = 0; yield (dt) => { t += dt; this.tongue9(e, clamp(1 - (t - .12) / .2)); return t > .32; }; this.rig.strings.tongue = null; this.wider[0] = 0; } yield .15;
   }
 
   // ---- all right. It will say it now. Whoever sits in the chair has paid, and is not meant
-  *now(f, h) {
+  *now(f, h) { this.G.audio?.field?.script(this.f, 'now');
     const { G, L } = this, W = 2.55, p = this.chair, r = 1.9, a0 = rnd(0, TAU), c = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => this.inside(h.x + S(a0 + i * .8) * 4.4, h.z + C(a0 + i * .8) * 4.4, 2.4)).sort((A, B) => (hyp(B.x - f.x, B.z - f.z) > 5) - (hyp(A.x - f.x, A.z - f.z) > 5))[0], b = { x: p.x, z: p.z }; this.clip('swells', { speed: 2.62 / (W + .05) }); let t = 0; this.also((function* () { yield (dt) => { t += dt; const q = ease(Math.min(1, t / .5)); p.x = b.x + (c.x - b.x) * q; p.z = b.z + (c.z - b.z) * q; p.rz = .12 * S(t * 40) * (1 - q); p.y = .1 * Math.abs(S(t * 20)) * (1 - q); p.set(); return t >= .5; }; p.rz = p.y = 0; p.set(); }).call(this));
     this.round(L.x, L.z, WIDE * .62, W, { a: .26, c: [.9, .55, 1.3] }); this.shade(c.x, c.z, r, W + .9); this.haven = { x: c.x, z: c.z, r: r * .75, stay: true }; const lamp = this.lamp({ x: c.x, z: c.z, y: 1.5, c: [1, .7, .34], p: 24, r: 5.5, flick: .05, halo: .1 }); if (this.bell.press) this.bell.press.cool = Math.max(this.bell.press.cool, W + 2);
     for (const q of 'LR') { const s = q === 'L' ? 1 : -1, e = L.place(s * 4.6, SIT[1] - 1); this.want[q] = { x: e.x, y: 3.6, z: e.z, w: 1, k: 3, palm: 'up', bend: [s, .2, 0] }; } for (let i = 1; i < MOUTHS; i++) this.also((function* () { yield W * .3 + i / MOUTHS * W * .55; this.wider[i] = .30; }).call(this)); yield W - .05; this.wider.fill(1); yield .05;
@@ -138,18 +138,18 @@ export class QuietRoom extends Seated {
   // ------------------------------------------------------------------------------------------------ what becomes of the place
   get half() { return WIDE / 2 - this.squeeze; }
   /** The walls come nearer. They are padded, so they do it without a sound. */
-  *turn1(f) {
+  *turn1(f) { this.G.audio?.field?.script(this.f, 'turn1');
     const { G, L } = this; this.clip('stares', { speed: .9 }); let t = 0; const last = this.pads; this.own.p = 0; yield .5; yield (dt) => { t += dt; const u = ease(clamp(t / 1.9)); this.squeeze = 3.5 * u; for (const o of last) { const q = L.place(o.s * (WIDE / 2 + .35 - this.squeeze), o.v); o.p.x = q.x; o.p.z = q.z; o.p.y = .02 * S(t * 40 + o.v); o.p.set(); if (Math.random() < dt * 6) this.dust(q.x, q.z, 1.4, 4, QuietRoom.DUST, 1); } if (Math.random() < dt * 9) G.stage.quake(.10, L.x, L.z); for (const c of this.candles) { const [cu, cv] = L.uv(c.p.x, c.p.z); if (Math.abs(cu) > this.half - .9) { const q = L.place(Math.sign(cu) * (this.half - .9), cv); c.p.x = c.l.x = q.x; c.p.z = c.l.z = q.z; c.p.set(); } } return t > 2.1; };
     this.close((x, z) => Math.abs(L.uv(x, z)[0]) > this.half - .7); for (const p of [this.chair, this.bell]) { const [u, v] = L.uv(p.x, p.z), q = L.place(clamp(u, -this.half + 2, this.half - 2), v); p.x = q.x; p.z = q.z; p.set(); if (p.press) { p.press.x = q.x; p.press.z = q.z; } } this.bells(); void f; yield .3;
   }
   /** It licks its fingers and puts the candles out, one after the other. */
-  *turn2(f) {
+  *turn2(f) { this.G.audio?.field?.script(this.f, 'turn2');
     const { G } = this; this.light(.30, .42, 2.2); this.clip('stares', { speed: .9 }); for (const c of this.candles) { const w = this.L.uv(c.p.x, c.p.z)[0] > 0 ? 'L' : 'R'; this.also((function* () { yield* this.goes(w, { x: c.p.x, y: 2.1, z: c.p.z }, .34, { how: 'i', palm: 'in' }); }).call(this)); yield .36; c.l.p = 0; for (let i = 0; i < 6; i++) G.fx.p.one({ x: c.p.x, y: 1.9, z: c.p.z, vx: rnd(-.2, .2), vz: rnd(-.2, .2), vy: rnd(.5, 1.2), s: .12, s1: .5, c: [.4, .38, .42], a: .5, life: 1.6, t: 1, add: 0, d: .3 }); yield .06; }
     this.want = { L: null, R: null }; this.dark = true; this.own.p = 40; this.bells(); void f; yield .5;
   }
 
   // ------------------------------------------------------------------------------------------------ everything is said at once
-  *ending(f) {
+  *ending(f) { this.G.audio?.field?.script(this.f, 'ending');
     const { G, L } = this, R = this.rig, h = G.hero, k0 = f.body.st.scale; R.look = 0; this.clip('spills', { fade: .1, hold: true }); this.wider.fill(0); yield .55; this.dark = false; this.light(1.25, 1.2, .5); for (const c of this.candles) c.l.p = 30; for (const d of this.hung) d.to = 1;
     // here one hears again
     this.hushed(false); this.wider.fill(1.15); G.sound('slam', f.x, f.z, 1.3, .7); G.sound('roar', f.x, f.z, 1); G.stage.quake(1, h.x, h.z); const SAID = ['I buried him. He knocked.', 'I blamed the dog.', 'You\'re standing on her.', 'That wasn\'t mutton!', 'I ate the other one first.', 'Grandad didn\'t fall.', 'I\'ve still got his finger.', 'He was alive when we started.', 'I never liked your mother.', 'I loved you. Pass the salt.']; let t = 0, n = 0, e = 0, w = 0; const D = 4.3;

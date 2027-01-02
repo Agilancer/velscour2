@@ -79,9 +79,9 @@ const assert = require('node:assert/strict');
       }
       // These signatures used to announce the landing without ever playing the release.
       // Give the cast a hand position and real effect buffers so audio and visuals run together.
-      const { Arcs, Strands } = await import('/src/render/forms.js');
+      const { Arcs, Strands, Forms } = await import('/src/render/forms.js');
       const { Particles } = await import('/src/render/fx.js');
-      const fx = { a: new Arcs(), r: new Strands(), p: new Particles(null, 256) };
+      const fx = { f: new Forms(), a: new Arcs(), r: new Strands(), p: new Particles(null, 256) };
       const body = { at: (_, point) => point.set(.35, 1.2, .7) };
       for (const cls of ['vampire', 'rogue', 'boomerang_knight']) {
         const id = cls + '.signature';

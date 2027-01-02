@@ -13,6 +13,16 @@ The owner sent two pictures from an iPhone with a black strip at the foot, and a
 - **Outlines are off until somebody switches them on** (the owner: "don't turn them back on by default"), the new one too: a gold line round what breaks, kegs included (`src/live/rims.js`; Settings, Outlines, "Things that break"). Lines are two page pixels wide on every glass (never under two drawn), with a dark hair outside; what hides a thing is decided by the most of thirteen points, so nothing crumbles behind a candle stand. Under WebGPU the gold line shows through walls, under WebGL2 only what is in sight has it. `lineSettings` is the one of the branch `claude/magical-brahmagupta-qsx82x`, word for word, with `breaks: 0`.
 - Test: `node tools/tests/veil.js`. Critics: [veil](critics/veil). **Not seen: a real iPhone or Android phone.** The iPhone's fault is rebuilt in the test from the numbers of the owner's pictures.
 
+## Voices, creatures and places (1 January 2027)
+
+Settings → Sound → Listen to voices opens the 571 speakers and their 30 lines each. Switch Townsfolk and travellers to Murmurs for the old conversation sounds. Malakor, Pip, Effie Tranmer and Lotte Quill have temporary readings. A recording plays over matching words. Longer unrecorded story lines still use the speaker's murmur.
+
+The nine audio packs account for 31,046 files, including animals, creatures, boss phases, attacks, effects and places. Chromium decoded all 30,744 distinct recordings. The phone-sized combat test stayed below full scale. Checked the actual shop counters, both changes of phase in Button's fight and eight players on one machine. See [the sound notes](style/sound.md) for the tests. Real speakers, a physical phone and the pronunciation of every name still need listening review.
+
+## The heroes are handed over (2 January 2027)
+
+Nine of twenty are finished and live. **Ninja, Slime Lord and Bard are not finished and not approved**; they stop where they stand for want of compute, all pushed to `claude/ual-heroes`. The whole way of working, the state of each, the open faults and the first day of whoever goes on: [`HEROES_HANDOFF_PROMPT.md`](HEROES_HANDOFF_PROMPT.md). The brief for the five critics lies beside the others now ([`briefs/critics_heroes.md`](briefs/critics_heroes.md)), and so do the scripts of the lab that were on one PC only (`tools/motion/lab`: `full.sh`, `ship.sh`, `film9.sh`, `hero.sh`, `blow.mjs`, `deeds.mjs`; `tools/review`: `gear_out.py`, `gear_scan.py`, `gear_draw.py`, `shieldsheet.cjs`).
+
 ## No holes in shields, and gear seen from behind (1 January 2027)
 
 The owner: "Why does the Paladin's shield have holes in it?", then "Go check all the other gear/weapons/shields". All 332 pieces (152 weapons and things held, 180 suits) were measured in Blender from ten sides for places where one looks in through a hole; the worst 40 weapons and 24 suits were drawn and looked at, twelve of them in Kiln Studio, twelve filmed in the game.

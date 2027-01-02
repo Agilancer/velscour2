@@ -168,13 +168,14 @@ export class Town {
   /** Somebody has something to say that matters: everybody else shuts up. */
   quiet() { for (const w of this.words) w.t = Math.min(w.t, .1); if (this.chat) { this.chat.a.busy = this.chat.b.busy = false; this.chat = null; } this.hush = Math.max(this.hush, 2.5); }
   say(p, text, secs = 1.6 + text.length * .055, own = false) { if (!p || !text) return; if (own) for (const w of this.words) w.t = Math.min(w.t, .1); else if (this.words.some((w) => w.own && w.t > .3)) return; /* while the hero has the word nobody else has it: there is not room for two over one head */ if (!own) said.set(text, performance.now()); for (const w of this.words) if (w.p === p) w.t = Math.min(w.t, .1); const e = document.createElement('div'); e.className = 'say' + (own && p === this.G.hero ? ' own' : ''); e.innerHTML = `<b></b><span></span>`; e.children[0].textContent = p === this.G.hero ? '' : (p.name || '').replace(/ the .*| of .*/, ''); e.children[1].textContent = text; this.box.append(e); this.words.push({ p, e, own, t: secs, T: secs });
+    if (!own && !this.stop) this.G.audio?.field?.passing(this.G, p.k === 'beast' ? p.model : p.id, p, text);
     if (own && !this.stop?.blessing && !this.G.quests?.talk) this.G.audio?.speak?.(this.stop || p, p === this.G.hero ? 'hero' : p.id, p, text, this.G.hero.save.cls);
     while (this.words.length > 3) this.words.shift().e.remove(); if (p.body?.rig && p !== this.G.hero) this.mouth(p, text); }
   mouth(p, text) { if (p.talks || p.shopping || this.chat?.a === p || this.chat?.b === p || p.supper || p.line || hyp(p.vx || 0, p.vz || 0) > .1) return; const s = this.gest(p, moodOf(text, true)); if (s) p.wait = s + 1; else p.wait = Math.max(p.wait || 0, 3); }
   /** Somebody near has something to say. */
   gossip() {
     const h = this.G.hero, near = this.all.filter((p) => p.body && !p.busy && p.seen && hyp(p.x - h.x, p.z - h.z) < 9.5), one = near.filter((p) => p.greet <= 0 && hyp(p.x - h.x, p.z - h.z) < 4.6 && !(this.stop?.p === p)).sort((a, b) => hyp(a.x - h.x, a.z - h.z) - hyp(b.x - h.x, b.z - h.z))[0];
-    if (one) { one.greet = 45; const W = this.known(), K = one.k === 'beast' ? [] : this.lore.filter((l) => (!l.k || l.k === one.k) && (l.when ? l.when(W) : true)).map((l) => ({ text: l.text(W), hot: l.when ? 3 : 1, l })).filter((l) => fresh(l.text)), O = (one.say || []).filter(fresh); let text = null; if (K.length && (Math.random() < .55 || !O.length) && !(this.last?.k === one.k && Math.random() < .3)) { let r = Math.random() * K.reduce((s, l) => s + l.hot, 0); for (const l of K) if ((r -= l.hot) <= 0) { text = l.text; break; } text ||= K[0].text; } else if (O.length) text = pick(O); if (one.k === 'beast' && !text && one.say) text = pick(one.say); if (text) { this.say(one, text); this.last = one; return rnd(2.6, 4.5); } }
+    if (one) { one.greet = 45; const W = this.known(), K = one.k === 'beast' ? [] : this.lore.filter((l) => (!l.k || l.k === one.k) && (l.when ? l.when(W) : true)).map((l) => ({ text: l.text(W), hot: l.when ? 3 : 1, l })).filter((l) => fresh(l.text)), O = (one.say || []).filter(fresh); let text = null; if (K.length && (Math.random() < .55 || !O.length) && !(this.last?.k === one.k && Math.random() < .3)) { let r = Math.random() * K.reduce((s, l) => s + l.hot, 0); for (const l of K) if ((r -= l.hot) <= 0) { text = l.text; break; } text ||= K[0].text; } else text = this.G.audio?.field?.remark(one.id) || (O.length && pick(O)); if (one.k === 'beast' && !text && one.say) text = pick(one.say); if (text) { this.say(one, text); this.last = one; return rnd(2.6, 4.5); } }
     const pairs = []; for (const c of this.chats) { if (!fresh(c[1])) continue; if (Array.isArray(c[0])) { const [a, b] = c[0].map((i) => this.by[i] || this.by['folk_' + i]); if (near.includes(a) && near.includes(b) && !a.shopping && !b.shopping) pairs.push([c, a, b, 4]); } else for (const a of near) for (const b of near) if (a !== b && a.k !== 'beast' && b.k !== 'beast' && (c[0] === 'any' ? a.k !== 'keeper' && b.k !== 'keeper' && a.k !== 'kids' && b.k !== 'kids' : a.k === c[0] && (b.k === c[0] || c[0] === 'church')) && hyp(a.x - b.x, a.z - b.z) < 4.2) pairs.push([c, a, b, 1]); }
     if (pairs.length && Math.random() < .75) { let r = Math.random() * pairs.reduce((s, q) => s + q[3], 0), q = pairs[0]; for (const o of pairs) if ((r -= o[3]) <= 0) { q = o; break; } const [c, a, b] = q; a.busy = b.busy = true; this.chat = { a, b, L: c.slice(1), i: 0, t: 0 }; return 1; }
     const lone = near.filter((p) => p.k !== 'beast' && (p.say || []).some(fresh)); if (lone.length) { const p = pick(lone); this.say(p, pick(p.say.filter(fresh))); return rnd(4, 8); } return 2;
@@ -364,6 +365,7 @@ export class Town {
     };
     if (!Q?.ready || !Q.say || !p.body) done();
     else Q.say([
+      { say: 'There you are!', act: 'wave' },
       { say: "You walked in! On your own two feet! Oh, that's marvellous!", act: 'cheer' },
       ['hero', "Have we met?"],          // they have. He cannot lie, so he says who he is instead
       { say: "Homunculus the Proud, blacksmith and paladin! The Light hasn't said no.", act: 'talk' },
@@ -400,7 +402,12 @@ export class Town {
       if (p.body && p.smith && !p.smith.ready) { p.smith.drop(); return null; }
       return this.bless(h, p, s);
     }
-    s.t += dt; if (s.t > .5 && !s.done) { s.done = true; const [line, gold] = [s.go()].flat(); if (line) { this.say(h, line, 3.4, true); this.G.sound(s.snd || 'coin', h.x, h.z, .5); if (gold) this.G.float(h.x, .9, h.z, gold, '#ffd76a', 17); this.G.hud?.dirty(); if (s.after) s.after(this.G); } } if (s.t > (s.secs || 6.4)) this.stop = null; return null;
+    s.t += dt; if (s.t > .5 && !s.done) { s.done = true; const [line, gold] = [s.go()].flat(); if (line) { this.say(h, line, 3.4, true); this.G.sound(s.snd || 'coin', h.x, h.z, .5); if (gold) this.G.float(h.x, .9, h.z, gold, '#ffd76a', 17); this.G.hud?.dirty(); if (s.after) s.after(this.G); } } if (s.done && !s.farewell && s.t > (s.secs || 6.4) - 2) {
+      s.farewell = true;
+      const bye = this.G.audio?.field?.remark(p.id, null, /^farewell$/);
+      if (bye && !this.G.audio.spoken && !this.G.quests?.talk && !this.G.speaker?.now) this.say(p, bye, 2, true);
+    }
+    if (s.t > (s.secs || 6.4)) this.stop = null; return null;
   }
   /** By hand the portal asks where to; alone the hero knows. True: it has been seen to. */
   leave() { const G = this.G, h = G.hero, s = h.save; if (s.auto && !(h.manual > 0)) { G.chosen = { id: bound(s, G.place.id).to.id }; return false; } G.portal.used = false; G.portal.t = -4; G.hud?.open('map'); return true; }

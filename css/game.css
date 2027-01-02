@@ -189,3 +189,9 @@ input[type=range] { appearance: none; -webkit-appearance: none; width: 100%; hei
 @media (orientation: portrait) and (min-height: 621px) and (max-height: 720px) { .panel.skills .cols { grid-template-rows: minmax(0, 1fr) 238px; } }
 /* so low that one thing has to leave the card: what is pressed goes into the head, in the place of the class's name */
 @media (orientation: landscape) and (max-height: 360px) { .panel.skills h2 { visibility: hidden; } .panel.skills .card .row { position: absolute; z-index: 3; top: calc(4px + var(--st)); right: calc(70px + var(--sr)); width: 270px; margin: 0; } .panel.skills .card .not { border: 0; } }
+
+.opts .noise, .voicebook { min-width: 0; }
+.voicebook summary { cursor: pointer; color: #e0c088; line-height: 44px; }
+.voicebook > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.voicebook select, .voicebook button { width: 100%; min-height: 44px; padding: 6px; font: inherit; font-size: 16px; color: #e0c088; background: #1c110c; border: 1px solid #674829; }
+.voicebook .nil { overflow-wrap: anywhere; }

@@ -140,30 +140,30 @@ export class Kaldurra extends Seated {
   bar() { const { G } = this; G.sound('rattle', G.hero.x, G.hero.z, .8, .6); }
 
   // ---- one mouthful
-  *bite(f, h) {
+  *bite(f, h) { this.G.audio?.field?.script(this.f, 'bite');
     const { G, L } = this, t = this.onBeat(1.0), p = this.aimed(h, .3), dx = p.x - f.x, dz = p.z - f.z, l = hyp(dx, dz) || 1, a = dx / l, b = dz / l, yaw = Math.atan2(a, b), x0 = f.x, z0 = f.z; this.own9 = true; let e = clamp(l + 1.8, 5, 15); for (let d = 1; d < e; d += .25) { const x = x0 + a * d, z = z0 + b * d; if (hyp(x - L.x, z - L.z) < KEEP - .1 || (d > 5 && L.inside(x, z) < .4)) { e = d; break; } } const x1 = x0 + a * e, z1 = z0 + b * e, go = Math.max(0, e - 3.1), W = 1.65;
     this.lane(x0 + a * .6, z0 + b * .6, x1, z1, W, t); this.clip('bites', { speed: .98 / t }); G.sound('gust', f.x, f.z, .5, 1.2); let q = 0; yield (dt) => { q += dt; f.yaw = f.want = f.yaw + between(yaw, f.yaw) * (1 - Math.exp(-7 * dt)); return q >= t - .15; }; q = 0; yield (dt) => { q += dt; const u = Math.min(1, q / .15); f.x = x0 + a * go * u * u; f.z = z0 + b * go * u * u; f.yaw = f.want = yaw; return u >= 1; };
     this.thump(x1 - a, z1 - b, 2.1, 1.1); G.sound('brk_bone', x1, z1, .9, .6); this.hitLane(x0, z0, x1, z1, W - .1, 1.45, { knock: 9 }); yield .7; const x2 = f.x, z2 = f.z, o = this.at(this.bear, this.hr); q = 0; yield (dt) => { q += dt; const u = ease(Math.min(1, q / .7)); f.x = x2 + (o.x - x2) * u; f.z = z2 + (o.z - z2) * u; return u >= 1; }; this.own9 = false;
   }
   // ---- hands off
   /** Her hand comes down there, out of the dark over the wall, in t seconds. Gives { p, a }: the hand, and where it has come from. */
-  *hand(x, z, t, k = 1.4, r = 2.75) {
+  *hand(x, z, t, k = 1.4, r = 2.75) { this.G.audio?.field?.script(this.f, 'hand');
     const { G } = this, h = this.ang(x, z), a = clamp(Math.abs(h) > 2.5 ? Math.sign(h) * 105 * D : h, -88 * D, 105 * D), p = this.prop(CLAW, x, z, { yaw: this.yawOf(a) + Math.PI, y: 16, s: 1.12 }); this.round(x, z, r, t); G.fx.m.add({ type: M.blob, x, z, r: r * 1.5, y: .06, c: [.01, .008, .008], a: .75, life: t, fin: t * .8, add: 0 }); let q = 0, off = 9; yield (dt) => { q += dt; const u = Math.min(1, q / t), e = u < .82 ? 1 - .42 * ease(u / .82) : .58 * (1 - ((u - .82) / .18) ** 2); p.y = 15 * e; off = 7 * Math.max(0, 1 - u * 1.15); const o = this.at(a, off), c = this.L; p.x = x + o.x - c.x; p.z = z + o.z - c.z; p.rx = -.30 * e; p.set(); return u >= 1; };
     p.x = x; p.z = z; p.y = .02; p.rx = 0; p.set(); this.thump(x, z, r, k); G.sound('crate', x, z, .8, .5); this.hit(x, z, r, k, { knock: 7, stun: .25 }); return { p, a };
   }
-  *lifts(p, sec = .8) { let q = 0; const y0 = p.y; yield (dt) => { q += dt; const u = q / sec; p.y = y0 + 17 * u * u; p.rx = -.3 * u; p.set(); return u >= 1; }; this.drop(p); }
-  *claw(f, h) {
+  *lifts(p, sec = .8) { this.G.audio?.field?.script(this.f, 'lifts'); let q = 0; const y0 = p.y; yield (dt) => { q += dt; const u = q / sec; p.y = y0 + 17 * u * u; p.rx = -.3 * u; p.set(); return u >= 1; }; this.drop(p); }
+  *claw(f, h) { this.G.audio?.field?.script(this.f, 'claw');
     const { G, L } = this; this.clip('calls'); const s = this.aimed(h, .35), o = this.off(s.x, s.z), { p, a } = yield* this.hand(o.x, o.z, this.onBeat(1.05)); yield .25;
     // and then it is drawn in, towards the nest, with everything under it
     let dx = L.x - o.x, dz = L.z - o.z, l = hyp(dx, dz), side = 0; const y = this.yawOf(a) + Math.PI; dx = S(y); dz = C(y); let e = 7.5; for (let d = .5; d < e; d += .25) if (hyp(o.x + dx * d - L.x, o.z + dz * d - L.z) < KEEP + .6 || L.inside(o.x + dx * d, o.z + dz * d) < .8) e = d; void l; void side; if (e > 1.4) { const t = this.onBeat(.75), x1 = o.x + dx * e, z1 = o.z + dz * e, once = new Set(); this.lane(o.x, o.z, x1 + dx, z1 + dz, 2.1, t); yield t - .1; G.sound('rattle', o.x, o.z, 1, .5); let q = 0; yield (dt) => { q += dt; const u = Math.min(1, q / .32); p.x = o.x + dx * e * ease(u); p.z = o.z + dz * e * ease(u); p.set(); if (Math.random() < .7) this.dust(p.x + rnd(-1.5, 1.5), p.z + rnd(-1.5, 1.5), 1.4, 5, ASH, 1.4); this.hitLane(o.x, o.z, p.x + dx, p.z + dz, 2.0, 1.1, { once, knock: 5 }); return u >= 1; }; for (const w of [-1.1, -.4, .4, 1.1]) G.fx.m.add({ type: M.slash, x: o.x + dx * e * .5 + dz * w, z: o.z + dz * e * .5 - dx * w, yaw: y, w: .3, l: e * .6, c: [.05, .03, .02], a: .9, life: 6, fout: .3, add: 0 }); G.stage.quake(.35); yield .3; } yield* this.lifts(p);
   }
-  *claws(f, h) { this.clip('calls', { speed: 1.3 }); for (let i = 0; i < 3; i++) { const s = this.aimed(h, .25), o = this.off(s.x, s.z), me = this; this.also((function* () { const { p } = yield* me.hand(o.x, o.z, me.onBeat(.95), 1.25, 2.6); yield .3; yield* me.lifts(p, .6); })()); yield this.onBeat(.45); } yield 1.4; }
+  *claws(f, h) { this.G.audio?.field?.script(this.f, 'claws'); this.clip('calls', { speed: 1.3 }); for (let i = 0; i < 3; i++) { const s = this.aimed(h, .25), o = this.off(s.x, s.z), me = this; this.also((function* () { const { p } = yield* me.hand(o.x, o.z, me.onBeat(.95), 1.25, 2.6); yield .3; yield* me.lifts(p, .6); })()); yield this.onBeat(.45); } yield 1.4; }
 
   // ---- fire. All of it, everywhere, and not there
   lee(m, x, z) { const L = this.L, dx = L.x - m.x, dz = L.z - m.z, l = hyp(dx, dz) || 1, a = dx / l, b = dz / l, X = x - L.x, Z = z - L.z, on = X * a + Z * b; return on > .2 && Math.abs(X * b - Z * a) < 1.95 + on * .20; }
   haven9(o = {}) { const p = this.at(this.bear + Math.PI, KEEP + 1.45); return Object.assign(o, { x: p.x, z: p.z, r: 1.5, stay: true }); }
   /** She takes a breath, one hears it; the egg lights up from within before anything else does, and points out where one ought to be. */
-  *inhale(t) {
+  *inhale(t) { this.G.audio?.field?.script(this.f, 'inhale');
     const { G, L, f } = this, R = this.rig; this.busy9 = true; this.haven = this.haven9(); this.clip('draws', { speed: 2.7 / t }); this.round(L.x, L.z, this.floor, t, { a: .32 }); this.lees = [this.shade(this.haven.x, this.haven.z, 1.75, 30)]; for (const m of this.lees) { this.mine.add(m); m.kind = 'mark'; } let q = 0, n = 0; yield (dt) => { q += dt; const u = q / t; this.warm = .75 * u; this.mouth(30 + 60 * u); if ((n -= dt) < 0) { n = .07; const a = this.bear + Math.PI + rnd(-1, 1), p = this.at(a, rnd(4, this.floor)); const m = R.there('head', [0, -.4, 3]), l = hyp(m[0] - p.x, m[2] - p.z) || 1; G.fx.p.burst(p.x, .4, p.z, { n: 2, dir: [(m[0] - p.x) / l, .18, (m[2] - p.z) / l], cone: .08, v: [l * 1.2, l * 1.6], s: [.05, .12], c: EMBER, life: [.55, .75], t: T.ember }); } return u >= 1; }; G.sound('fire_boom', f.x, f.z, 1, .6); G.sound('gust', f.x, f.z, 1, .5); G.stage.quake(.7);
   }
   /** One frame of it, wherever her head is. */
@@ -173,37 +173,37 @@ export class Kaldurra extends Seated {
     if (this.dose <= 0) { this.dose = .3; G.sound('fire_cast', L.x, L.z, .7, .6); G.stage.quake(.22); G.circle(this.f, L.x, L.z, this.floor + 1.5, (u) => { if (!this.lee(m, u.x, u.z)) G.hurt(u, this.H(this.first9 ? 1.0 : .42, { el: 'fire', knock: 2 }), dx, dz); }); this.first9 = false; }
   }
   cools() { this.haven = null; this.busy9 = false; this.warm = 0; this.mouth(0); for (const m of this.lees || []) this.drop(m); this.lees = null; this.clip('shuts'); }
-  *fire(f, h) { yield* this.inhale(this.onBeat(2.8)); this.clip('breathes', { fade: .1 }); let q = 0; this.dose = 0; this.first9 = true; yield (dt) => { q += dt; this.burns(dt); return q > 1.5; }; this.cools(); yield .5; }
+  *fire(f, h) { this.G.audio?.field?.script(this.f, 'fire'); yield* this.inhale(this.onBeat(2.8)); this.clip('breathes', { fade: .1 }); let q = 0; this.dose = 0; this.first9 = true; yield (dt) => { q += dt; this.burns(dt); return q > 1.5; }; this.cools(); yield .5; }
   // ---- and round, with the shadow of the egg going the other way: one walks with it
-  *sweep(f, h) {
+  *sweep(f, h) { this.G.audio?.field?.script(this.f, 'sweep');
     yield* this.inhale(this.onBeat(2.8)); this.clip('breathes', { fade: .1 }); const a0 = this.bear, a1 = (a0 > 0 ? -1 : 1) * 84 * D, sec = Math.abs(a1 - a0) / .46; let q = 0; this.dose = 0; this.first9 = true; const hv = this.haven; yield (dt) => { q += dt; const u = clamp((q - .5) / sec); this.bear = a0 + (a1 - a0) * u; this.haven9(hv); for (const m of this.lees || []) { m.x = hv.x; m.z = hv.z; } this.burns(dt); return u >= 1; }; this.cools(); yield .6;
   }
   // ---- it must be turned
-  *rolls(turns = 1.4, sec = 1.6) { const e = this.egg; if (!e) return; const y = e.yaw; let q = 0; yield (dt) => { q += dt; const u = Math.min(1, q / sec); e.yaw = y + turns * ease(u); e.rz = .16 * S(u * Math.PI * 2) * (1 - u * .4); e.rx = .10 * S(u * Math.PI); e.set(); if (u >= 1) { e.rz = e.rx = 0; e.set(); } return u >= 1; }; }
-  *turns(f, h) {
+  *rolls(turns = 1.4, sec = 1.6) { this.G.audio?.field?.script(this.f, 'rolls'); const e = this.egg; if (!e) return; const y = e.yaw; let q = 0; yield (dt) => { q += dt; const u = Math.min(1, q / sec); e.yaw = y + turns * ease(u); e.rz = .16 * S(u * Math.PI * 2) * (1 - u * .4); e.rx = .10 * S(u * Math.PI); e.set(); if (u >= 1) { e.rz = e.rx = 0; e.set(); } return u >= 1; }; }
+  *turns(f, h) { this.G.audio?.field?.script(this.f, 'turns');
     const { G, L } = this; if (this.k > 1 || G.t - this.lastTurn < 14) { yield .3; return; } this.lastTurn = G.t; const t = this.onBeat(1.2), r = 5.6; this.busy9 = true; this.round(L.x, L.z, r, t, { hole: 0 }); this.clip('nudges', { speed: 1.1 / t }); const r0 = this.hr; let q = 0; yield (dt) => { q += dt; this.hr = r0 + (6.4 - r0) * ease(clamp(q / t)); return q >= t; }; this.also(this.rolls(1.8, 1.5)); this.thump(L.x, L.z, r * .6, .8); G.sound('rattle', L.x, L.z, 1, .5); this.hit(L.x, L.z, r, 1.15, { knock: 8 }); for (let i = 0; i < 10; i++) { const p = this.at(i / 10 * TAU, KEEP + .8); this.dust(p.x, p.z, 1.2, 5, ASH, 1.3); } yield 1.6; q = 0; yield (dt) => { q += dt; this.hr = 6.4 + (r0 - 6.4) * ease(clamp(q / .8)); return q > .8; }; this.hr = this.floor - 6.8; this.busy9 = false;
   }
   /** Somebody else does it, for once. */
-  *turned(f, h) { const { G, L } = this; this.clip('rests'); G.sound('rattle', L.x, L.z, .7, .6); G.sound('chime', L.x, L.z, .5, .6); this.also(this.rolls(2.2, 2.2)); const h9 = this.slow9; this.slow9 = 1.7; yield 4.4; this.slow9 = h9 || 0; }
-  *lidded(f, h) { const { G, L } = this; this.clip('nudges', { speed: .7 }); G.sound('brk_stone', L.x, L.z, .5, 1.6); G.sound('squelch', L.x, L.z, .8, .8); this.also(this.rolls(.5, 1.4)); yield 4.0; }
+  *turned(f, h) { this.G.audio?.field?.script(this.f, 'turned'); const { G, L } = this; this.clip('rests'); G.sound('rattle', L.x, L.z, .7, .6); G.sound('chime', L.x, L.z, .5, .6); this.also(this.rolls(2.2, 2.2)); const h9 = this.slow9; this.slow9 = 1.7; yield 4.4; this.slow9 = h9 || 0; }
+  *lidded(f, h) { this.G.audio?.field?.script(this.f, 'lidded'); const { G, L } = this; this.clip('nudges', { speed: .7 }); G.sound('brk_stone', L.x, L.z, .5, 1.6); G.sound('squelch', L.x, L.z, .8, .8); this.also(this.rolls(.5, 1.4)); yield 4.0; }
   // ---- mind my tail
-  *tail(f, h) {
+  *tail(f, h) { this.G.audio?.field?.script(this.f, 'tail');
     const { G, L } = this, t = this.onBeat(1.3), s = this.aimed(h, .3), len = 21.5, a0 = LASH * D, th = this.thick(a0), o = this.at(a0, this.floor - .2); let dx = s.x - o.x, dz = s.z - o.z, l = hyp(dx, dz) || 1, y = Math.atan2(dx, dz); const c = Math.atan2(L.x - o.x, L.z - o.z), dc = hyp(L.x - o.x, L.z - o.z), min = Math.asin((KEEP + 1.9) / dc), d = between(y, c), sg = Math.abs(d) < .02 ? -1 : Math.sign(d); void th; if (Math.abs(d) < min) y = c + sg * min; dx = S(y); dz = C(y); let e = len; for (let q = 4; q < len; q += .5) if (L.inside(o.x + dx * q, o.z + dz * q) < .1) { e = q; break; } const w = 1.55; this.lashed = { x: o.x, z: o.z, a: dx, b: dz, len, y: 0 }; const x1 = o.x + dx * e, z1 = o.z + dz * e;
     this.lane(o.x, o.z, x1, z1, w, t); this.clip('calls', { speed: 1.4 }); G.sound('rattle', o.x, o.z, .9, .7); let q = 0; yield (dt) => { q += dt; const u = clamp(q / (t - .16)); this.lash = u; this.lashed.y = 7 * S(Math.min(1, u * 1.1) * Math.PI / 2); return u >= 1; }; q = 0; G.sound('whoosh', x1, z1, 1, .5); yield (dt) => { q += dt; const u = Math.min(1, q / .16); this.lashed.y = 7 * (1 - u * u); return u >= 1; }; G.sound('slam', s.x, s.z, 1, .8); G.stage.quake(.6); for (let i = 1; i < 9; i++) this.dust(o.x + dx * e * i / 9, o.z + dz * e * i / 9, 1.6, 7, ASH, 1.6); this.hitLane(o.x, o.z, x1, z1, w, 1.35, { knock: 8, out: true }); yield .55; q = 0; yield (dt) => { q += dt; const u = clamp(q / .8); this.lash = 1 - u; this.lashed.y = 2.2 * S(u * Math.PI); return u >= 1; }; this.lash = 0; this.lashed = null;
   }
   // ---- can you hear it: from her to the egg, on three beats
-  *pulse(f, h) {
+  *pulse(f, h) { this.G.audio?.field?.script(this.f, 'pulse');
     const { G, L } = this, R = this.floor, r1 = KEEP + (R - KEEP) * .62, r2 = KEEP + (R - KEEP) * .30; this.clip('calls', { speed: .7 }); const beat = function* (me, t, r, hole, k) { me.round(L.x, L.z, r, t, hole ? { hole, a: .5 } : { a: .5 }); yield t; G.sound('heart', L.x, L.z, 1.2, .6); G.sound('slam', L.x, L.z, .6, .5); G.stage.quake(.45); me.hit(L.x, L.z, r, 1.2, { hole, knock: 3, el: 'fire' }); const m = ((hole || KEEP) + r) / 2; for (let i = 0; i < 18; i++) { const p = me.at(i / 18 * TAU + k, m + rnd(-1, 1)); G.fx.m.add({ type: M.fire, x: p.x, z: p.z, r: 1.7, y: .07, c: FIRE, a: .9, life: .7, fin: .02, fout: .4 }); G.fx.p.burst(p.x, .1, p.z, { n: 4, up: 5, v: [2, 7], s: [.12, .34], c: FIRE, life: [.3, .7], t: T.flame, add: 1 }); } };
     yield* beat(this, this.onBeat(1.25), R + .5, r1, 0); yield* beat(this, this.onBeat(1.0), r1, r2, .1); yield* beat(this, this.onBeat(1.0), r2, 0, .2); yield .4;
   }
 
   // ------------------------------------------------------------------------------------------------ what becomes of the place
   /** Both of them. It is meant kindly; it is very dark. */
-  *turn1(f) {
+  *turn1(f) { this.G.audio?.field?.script(this.f, 'turn1');
     const { G } = this; this.clip('calls', { speed: .55 }); this.fans = [[-34, 1], [30, -1]].map(([a, s]) => { const p = this.at(a * D, this.floor + 6.4); return { s, a: a * D, t: 0, p: this.prop(WING, p.x, p.z, { yaw: this.yawOf(a * D) + Math.PI, y: -9, s: 1.12, stays: 1 }) }; }); this.cover = true; let q = 0; G.sound('gust', G.hero.x, G.hero.z, 1, .4); yield (dt) => { q += dt; this.wings = clamp(q / 1.7); return q >= 1.5; }; G.sound('gust', G.hero.x, G.hero.z, 1, .5); this.light(.34, .46, .9); q = 0; yield (dt) => { q += dt; this.night9 = clamp(q / .9); return q >= 1.4; }; this.cover = false; yield .3;
   }
   /** She has never been careless before. */
-  *turn2(f) {
+  *turn2(f) { this.G.audio?.field?.script(this.f, 'turn2');
     const { G, L } = this; this.busy9 = true; const h = G.hero; { const a = this.ang(h.x, h.z), d = hyp(h.x - L.x, h.z - L.z); if (d < 6.2) { const p = this.at(a, 6.4), n = G.nav.free(p.x, p.z, 4); if (n) { h.x = n.x; h.z = n.z; } } } const a = 74 * D, o = this.at(a, 1.3), p = this.prop(CLAW, o.x, o.z, { yaw: this.yawOf(a) + Math.PI, y: 15, s: 1.12 }); let q = 0; yield (dt) => { q += dt; const u = Math.min(1, q / .8), c = this.at(a, 1.4 + 7 * (1 - u)); p.x = c.x; p.z = c.z; p.y = 15 - 12.2 * u * u; p.rx = -.3 * (1 - u); p.set(); return u >= 1; };
     G.slowmo(.25, .6); G.sound('brk_stone', L.x, L.z, 1, .7); G.sound('brk_bone', L.x, L.z, 1, .5); G.sound('squelch', L.x, L.z, 1, .5); G.stage.quake(1, L.x, L.z); this.drop(this.egg); this.egg = this.prop(SHELL, L.x, L.z, { yaw: Math.PI / 4, y: .30, s: EGGS, stays: 1 }); G.fx.p.burst(L.x, 3.8, L.z, { n: 40, up: 4, v: [3, 9], s: [.10, .40], c: [.62, .54, .42], life: [.8, 1.6], t: T.splinter, add: 0, lit: 1, g: 13, land: 3, spin: 9 }); G.fx.p.burst(L.x, 3.4, L.z, { n: 34, up: 4, v: [2, 7], s: [.12, .34], c: [2.2, 1.1, .12], life: [.7, 1.3], t: T.gob, g: 13 }); for (let i = 0; i < 6; i++) { const m = this.at(rnd(2.2, 4.4), rnd(3.4, 5.2)); this.mark({ type: M.pool, x: m.x, z: m.z, r: rnd(.7, 1.5), y: .06, c: [1.5, .72, .06], a: .9, stays: 1, fin: .4 }); } yield .5; this.also(this.lifts(p, 1.4));
     // and one hears it a long way off
@@ -212,7 +212,7 @@ export class Kaldurra extends Seated {
   legs9() { const p = this.at(-99 * D, this.floor - .1); this.leg.x = p.x; this.leg.z = p.z; this.leg.set(); }
 
   // ------------------------------------------------------------------------------------------------ a thousand years
-  *ending(f) {
+  *ending(f) { this.G.audio?.field?.script(this.f, 'ending');
     const { G, L } = this, h = G.hero, say = (t, p) => { this.spoken.push([0, t]); if (p) G.hud?.above?.(p, t); else this.say(t); }; this.slow9 = 1.4; this.own9 = false; this.near9 = true; this.nape = undefined; this.light(.8, .85, 2); const b0 = this.bear, h0 = this.ang(h.x, h.z), b2 = [-36, 36].map((d) => d * D).sort((p, q) => Math.abs(between(q, h0)) - Math.abs(between(p, h0)) + (Math.abs(p - b0) - Math.abs(q - b0)) * .2)[0], r0 = this.hr; this.clip('peers', { hold: true, fade: .3 }); let q = 0; yield (dt) => { q += dt; const u = ease(clamp(q / 1.6)); this.bear = b0 + (b2 - b0) * u; this.hr = r0 + (5.9 - r0) * u; return u >= 1; };
     // she looks in. She has not dared to until now
     yield .5; say('There was nobody in.'); yield 1.9; say('No.', h); yield 1.3; say('I could have got up.'); yield 1.5;

@@ -109,6 +109,10 @@ node tools/tests/lesson.js size=390x844           # is it explained that things 
 node tools/tests/again.js                         # Continue after a game online opens the online characters; after one at home the hero at home
 node tools/tests/wreck.mjs; node tools/tests/smash.js                                  # things that break: every model cuts, every land has them; a finger breaks them, loot reaches the bag
 node tools/tests/first.js out paladin             # somebody new: title, hall, Herrington Hollow, and out into the first land by themselves
+node tools/tests/pop.js                           # do the living stand out from the floor: the same frozen fight without and with their light; areas=..., pics=<dir>
+node tools/tests/turns.js                         # the 57 ways a plain blow can be turned: each hurts, none sets itself off, none looks like another; of=rogue, pics=<dir>, gpu=webgpu
+node tools/tests/dodge.js part=keys               # the dodge: how far, how long safe, two in hand, from key, button and stick; part=all: every hero
+node tools/tests/ahead.mjs                        # what is fetched ahead for the next land is really what it needs
 node tools/tests/hands.js                         # two thumbs, a tapping finger and a controller play, and the cross reaches every button; part=glass|feel|tap|pad|menus|reach; node tools/tests/push.js part=1/2: the first blow of all twenty goes where the thumb points, however slow the thumb
 node tools/tests/phone-host.js part=hall          # an iPhone or iPad hosts four, against a local copy of the service (needs php); part=fight|room, device=ipad|land; node tools/tests/badge.js: the party badge lies on nothing
 node tools/tests/panels.js size=390x844           # from every panel to every other one: nothing is left behind

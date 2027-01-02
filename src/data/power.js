@@ -54,6 +54,16 @@ export function parse(text) {
 export const sayStat = (k, v) => {
   const M = k.startsWith('more.'), q = M ? k.slice(5) : k, L = STAT[q], sign = v < 0 ? '−' : '+', a = n1(Math.abs(v)); if (M) return `${a}% ${v < 0 ? 'less' : 'more'}${L.slice(1)}`; if (q === 'reduce') return `${a}% ${v < 0 ? 'more' : 'less'} damage taken`; if (q === 'exec') return `enemies below ${a}% of their life die`; if (Array.isArray(L)) return sign + a + L[Math.abs(v) === 1 ? 0 : 1]; return sign + a + L;
 };
+/** A piece that has been raised ten times (HONED): what its power gives is a quarter more, what it takes stays as it was. How often, how likely and how many at once do not change; a power that is only a rule brings some damage with it instead. */
+export const HONED = 10;
+const WHOLE = new Set(['proj', 'jump', 'calls', 'flasks', 'skills']), LESS = new Set(['cost']), sharp = new Map(), q25 = (v) => Math.round(v * 12.5) / 10;
+export function honed(text) {
+  let T = sharp.get(text); if (T) return T; let any = false; const amt = (w) => w.replace(/^([a-zA-Z.]+?)([+-]?\d*\.?\d+)$/, (all, k, v) => { const n = k.replace(/^more\./, ''); if (WHOLE.has(n) || (LESS.has(n) ? +v >= 0 : +v <= 0)) return all; any = true; return k + q25(+v); });
+  T = text.split(';').map((part) => {
+    const P = part.trim(); if (!P || P[0] === '!') return P; const m = /^((?:\[[^\]]+\]\s*|<[^>]+>\s*)*)(.*)$/.exec(P), i = m[2].indexOf(':'); if (i < 0) return m[1] + m[2].split(/\s+/).map(amt).join(' ');
+    return m[1] + m[2].slice(0, i + 1) + m[2].slice(i + 1).split(',').map((d) => { const w = d.trim().split(/\s+/); if (w.length > 1 && +w[1] > 0) { any = true; w[1] = q25(+w[1]); } return ' ' + w.join(' '); }).join(',');
+  }).join(';'); if (!any) T += ';dmg10'; sharp.set(text, T); return T;
+}
 const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1)), up = (s) => s[0].toUpperCase() + s.slice(1);
 const cond = (c) => { const me = c.filter((k) => COND[k][0] !== '*').map((k) => COND[k]), it = c.filter((k) => COND[k][0] === '*').map((k) => COND[k].slice(1)); return [it.length ? 'against ' + list(it) : '', me.length ? (/^(your|a) /.test(me[0]) ? 'while ' : 'while ') + list(me) : ''].filter(Boolean).join(' '); };
 /** What it says to the player: a list of sentences. FLAG texts come from data/tree.js and are passed in. */

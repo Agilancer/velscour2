@@ -7,14 +7,15 @@ import { pouch } from '../data/goods.js';
 import { SLOTS, SUITS, RARITY, AFFIX, score, suitName } from '../data/items.js';
 import { RELICS } from '../data/relics.js';
 import { SUIT_GIFTS } from '../data/suits.js';
-import { say } from '../data/power.js';
+import { say, HONED } from '../data/power.js';
 import { FLAG } from '../data/god.js';
 import { CLASSES } from '../data/classes.js';
 import { EL } from '../data/elements.js';
 import { short, guardOf, forged } from '../data/scale.js';
-import { worn as wearing, SUIT_STEPS, sheet, compile, sources, blow, rankOf } from '../game/sheet.js';
+import { worn as wearing, powerOf, SUIT_STEPS, sheet, compile, sources, blow, rankOf } from '../game/sheet.js';
 import { junk, sell, words, rankName } from '../game/trade.js';
-import { itemIcon } from './icons.js';
+import { itemIcon, skillIcon } from './icons.js';
+import { SKILLS } from '../data/skills.js';
 import { photo } from './photo.js';
 import { called, clean } from '../data/names.js';
 
@@ -24,6 +25,9 @@ const NAME = { helm: 'Helm', shoulders: 'Shoulders', chest: 'Chest', gloves: 'Gl
 const LEFT = ['helm', 'shoulders', 'gloves', 'weapon', 'legs'], RIGHT = ['amulet', 'chest', 'ring', 'offhand', 'boots'];
 const SQUAT = /shield|tome|rang$|orb$|skull$|chalice|buckler|jar$|bomb|drum|idol|lantern/, svg = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const NEAR = svg('<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5.500 5.500M10.500 8v5M8 10.500h5"/>'), LOCK = svg('<path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>');
+import { NUMERAL, remember, pieces, take, worn as asIs } from '../game/loadouts.js';
+/** What of the bag is shown. */
+const SIFT = [['all', 'All', () => true], ['up', 'Better', (it, v) => v > .01], ['arms', 'Arms', (it) => /weapon|offhand/.test(it.slot)], ['armour', 'Armour', (it) => SLOTS.indexOf(it.slot) < 6], ['jewels', 'Jewels', (it) => /ring|amulet/.test(it.slot)]];
 const pc = (v) => `${v > 0 ? '+' : '−'}${Math.max(1, Math.abs(Math.round(v * 100)))}%`;
 
 export class Bag {
@@ -32,8 +36,8 @@ export class Bag {
   /** The whole screen, new. */
   open(P) {
     this.P = P; this.sel = null; this.app.near = 1; this.news = this.hud.news ||= new Set(); const s = this.s, col = (L, c) => `<div class="doll ${c}">${L.map((k) => `<button class="cell${k === 'weapon' || k === 'offhand' ? ' two' : ''}" data-s="${k}"><i class="ic"></i></button>`).join('')}</div>`;
-    P.innerHTML = this.hud.head(`${clean(called(s))}, level ${s.lvl}`, '<span class="gold"></span>') + `<div class="stand">${col(LEFT, 'l')}<div class="mid2"><div class="window"><button class="near" aria-label="Look closer">${NEAR}</button></div><button class="trio" aria-label="All numbers"></button></div>${col(RIGHT, 'r')}</div><div class="bagin"><nav class="segs"></nav><div class="in haul"></div><footer></footer></div><section class="card"></section>`; $('h2', P).classList.toggle('long', called(s).length > 12);
-    this.work = new Workshop(this); this.hud.wire(P); this.turn(); $('.trio', P).onclick = () => { this.pick(null); this.show(this.part === 'numbers' ? 'gear' : 'numbers'); }; this.draw(); if (this.hud.desk) this.pick(s.gear.weapon);
+    P.innerHTML = this.hud.head(`${clean(called(s))}, level ${s.lvl}`, '<span class="gold"></span>') + `<div class="stand">${col(LEFT, 'l')}<div class="mid2"><div class="window"><button class="near" aria-label="Look closer">${NEAR}</button><div class="ways3" role="group" aria-label="Loadouts">${NUMERAL.map((n, i) => `<button data-l="${i}" aria-label="Loadout ${n}">${n}</button>`).join('')}</div></div><button class="trio" aria-label="All numbers"></button></div>${col(RIGHT, 'r')}</div><div class="bagin"><nav class="segs"></nav><div class="in haul"></div><footer></footer></div><section class="card"></section>`; $('h2', P).classList.toggle('long', called(s).length > 12);
+    this.work = new Workshop(this); this.hud.wire(P); this.turn(); for (const b of $$('.ways3 button', P)) b.onclick = () => { this.click(); this.loadout(+b.dataset.l); }; $('.trio', P).onclick = () => { this.pick(null); this.show(this.part === 'numbers' ? 'gear' : 'numbers'); }; this.draw(); if (this.hud.desk) this.pick(s.gear.weapon);
   }
   /** A finger on the hero turns them; two fingers, the wheel or the glass bring them nearer. */
   turn() {
@@ -56,6 +60,7 @@ export class Bag {
       if (!this.hud.desk) this.pick(null);
       this.show(part);
     };
+    for (const b of $$('.ways3 button', P)) { const L = s.loadouts?.[+b.dataset.l]; b.classList.toggle('full', !!L); b.classList.toggle('now', !!L && asIs(s, L)); }
     this.show(this.part); this.trio(); this.foot();
   }
   click() { this.app.audio.play('ui', .6); }
@@ -64,21 +69,33 @@ export class Bag {
   /** The lower half: what is carried, the gems, or everything there is to count. */
   show(part) {
     const P = this.P, H = $('.haul', P), s = this.s, keep = part === this.part ? H.scrollTop : 0; this.part = part; for (const b of $$('.segs button', P)) b.toggleAttribute('aria-current', b.dataset.p === part); H.innerHTML = ''; H.className = 'in haul ' + part;
-    if (part === 'gear') { const g = el('div', 'grid'); for (const it of this.list) g.append(this.cell(it));
-      for (const q of pouch(s)) {
+    if (part === 'gear') { const sift = SIFT.find((f) => f[0] === this.sift) || SIFT[0], all = sift[0] === 'all', bar = el('nav', 'sift', SIFT.map(([k, n, f]) => { const c = this.list.filter((it) => f(it, this.gain.get(it))).length; return `<button data-f="${k}"${k === sift[0] ? ' aria-current="true"' : ''}${c ? '' : ' class="nought"'}>${n}</button>`; }).join('')); for (const b of bar.children) b.onclick = () => { this.sift = b.dataset.f; this.click(); this.show('gear'); }; H.append(bar); const g = el('div', 'grid'), shown = this.list.filter((it) => sift[2](it, this.gain.get(it))); for (const it of shown) g.append(this.cell(it));
+      for (const q of all ? pouch(s) : []) {
         const b = el('button', 'cell reagent', `<svg viewBox="0 0 24 24" aria-hidden="true">${q.icon}</svg><b>${short(q.n)}</b>`);
         b.style.setProperty('--q', q.css);
         b.setAttribute('aria-label', q.name + ' × ' + q.n);
         b.onclick = () => { this.pick(null); this.show('gems'); $('.good[data-id="' + q.id + '"]', H)?.scrollIntoView({ block: 'center' }); };
         g.append(b);
       }
-      H.append(g); const cols = getComputedStyle(g).gridTemplateColumns.split(' ').length, w = parseFloat(getComputedStyle(g).gridTemplateColumns) || 50, gap = parseFloat(getComputedStyle(g).rowGap) || 6, rows = Math.max(Math.ceil(used(s) / cols), Math.floor((H.clientHeight + gap) / (w + gap))); for (let i = used(s); i < Math.min(capacity(s), rows * cols); i++) g.append(el('i', 'cell void')); if (!used(s)) H.prepend(el('p', 'nil', 'Nothing in it yet. Marked enemies and chests fill it fastest.')); }
+      H.append(g); const cols = getComputedStyle(g).gridTemplateColumns.split(' ').length, w = parseFloat(getComputedStyle(g).gridTemplateColumns) || 50, gap = parseFloat(getComputedStyle(g).rowGap) || 6, rows = Math.max(Math.ceil(used(s) / cols), Math.floor((H.clientHeight + gap) / (w + gap))); if (all) for (let i = used(s); i < Math.min(capacity(s), rows * cols); i++) g.append(el('i', 'cell void')); if (!all && !shown.length) H.append(el('p', 'nil', sift[0] === 'up' ? 'Nothing in here is better than what you wear.' : 'None of those in the bag.')); if (!used(s)) H.prepend(el('p', 'nil', 'Nothing in it yet. Marked enemies and chests fill it fastest.')); }
     if (part === 'gems') { const L = (s.shards || []).slice().sort((a, b) => b.r - a.r), K = pouch(s); H.innerHTML = (K.length ? `<h4 class="for">Crafting materials · one slot per stack</h4>${K.map((g) => `<div class="gem good" data-id="${g.id}" style="--q:${g.css}"><svg viewBox="0 0 24 24">${g.icon}</svg><p><b>${esc(g.name)}</b><small>${esc(g.use)}</small></p><em>${g.n}</em></div>`).join('')}<h4 class="for">Gems</h4>` : '') + (L.length ? L.map((q) => `<div class="gem" style="--q:${['', '#d8d4cc', '#4f8dff', '#b45cff', '#ff9a2a'][q.r || 1]}"><i></i><p><b>${esc(q.name)}</b><small>${rankName(q)}: ${words(q.text).map(esc).join(', ')}</small></p></div>`).join('') + '<p class="nil">Jamie, in Herrington Hollow, sets them. Zafir makes one better gem out of three alike.</p>' : '<p class="nil">No gems yet. They come out of urns, bones and reliquaries, and Zafir in Herrington Hollow sells them.</p>'); }
     if (part === 'numbers') H.append(this.numbers()); H.scrollTop = keep; this.hud.flow();
   }
   cell(it) {
     const v = this.gain.get(it), b = el('button', 'cell', `<i class="ic"></i>${this.news.has(it.id) ? '<em class="new"></em>' : ''}${it.kept ? `<em class="kept">${LOCK}</em>` : ''}${v > .01 ? `<em class="pc${v < .03 ? ' few' : ''}">${pc(v)}</em>` : ''}`); b.dataset.id = it.id; b.setAttribute('aria-label', it.name + (v > .01 ? `, ${pc(v)}` : '')); this.face(b, it); if (it === this.sel) b.classList.add('on');
     b.onclick = () => { this.news.delete(it.id); $('.new', b)?.remove(); this.click(); this.pick(this.sel === it && !this.hud.desk ? null : it); }; b.ondblclick = () => { if (this.hud.desk) this.wear(it); }; return b;
+  }
+  /** One of the three: what it holds, to put on or to write over. */
+  loadout(i) {
+    const P = this.P, c = $('.card', P), s = this.s, h = this.h, L = s.loadouts?.[i], n = NUMERAL[i], home = !!this.hud.G.town; this.pick(null); P.classList.add('open'); c.style.setProperty('--q', '#d9a441'); for (const b of $$('.ways3 button', P)) b.classList.toggle('on', +b.dataset.l === i);
+    const got = L ? pieces(s, L) : [], lost = got.filter(([, it]) => !it), mine = L && asIs(s, L), pts = L ? Object.values(L.ranks).reduce((a, b) => a + b, 0) : 0;
+    c.innerHTML = `<header><div><h3>Loadout ${n}</h3><p class="kind">${!L ? 'Empty' : mine ? 'This is what you have on' : `${pts} skill points, ${L.nails.length} nails`}</p></div><button class="x less" aria-label="Back to the bag">${svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button></header><div class="in">${!L ? '<p>Keeps what you wear, your six skills, your points and your nails. Save a second one and change between them in any town.</p>' : `<div class="lo"></div><div class="lo sk"></div>${lost.length ? `<p class="kind">No longer with you: ${lost.map(([k]) => NAME[k].toLowerCase()).join(', ')}. What you wear there stays on.</p>` : ''}${home || mine ? '' : '<p class="kind">You can change in a town.</p>'}`}</div>
+      <div class="row">${L ? `<button class="act on3" ${home && !mine ? '' : 'disabled'}>Put it on</button>` : ''}<button class="act ${L ? 'dim' : ''} keep3">${L ? 'Save over it' : 'Save what I have on'}</button></div>`;
+    if (L) { const [a, b] = $$('.lo', c); for (const [, it] of got) if (it) { const e = el('i', 'cell', '<i class="ic"></i>'); this.face(e, it); a.append(e); } for (const id of L.slots) if (SKILLS[id]) { const e = el('i', 'cell', '<i class="ic"></i>'); skillIcon($('.ic', e), SKILLS[id]); b.append(e); } }
+    const done = () => { this.app.keep(); this.draw(); this.loadout(i); }; $('.less', c).onclick = () => { this.click(); this.pick(null); };
+    $('.keep3', c).onclick = (e) => { const b = e.currentTarget; if (L && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Really?'; return; } remember(s, i); this.app.audio.play('confirm', .7); done(); };
+    const on = $('.on3', c); if (on) on.onclick = async () => { on.disabled = true; this.tryOn(null); take(h, i); this.app.big = null; await this.hud.G.wardrobe.fetch(SLOTS.map((k) => s.gear[k]).filter(Boolean).map((it) => (it.suit ? `${it.cls}_${it.suit}` : /weapon|offhand/.test(it.slot) ? 'w_' + it.model : '')).filter(Boolean)).catch(() => {}); await this.hud.G.wardrobe.dress(h.skin || h.body, s.gear); this.app.audio.play('equip_armour', .9); done(); };
+    this.hud.flow();
   }
   numbers() {
     const h = this.h, s = this.s, D = h.hit(h.basicK()), T = (t, L) => `<h4>${t}</h4>${L.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}`, d = el('dl', 'sheet');
@@ -96,7 +113,7 @@ export class Bag {
   async tryOn(it) { const h = this.h, s = this.s, want = it && s.gear[it.slot] !== it && (it.suit || it.slot === 'weapon' || it.slot === 'offhand') ? it : null; if ((this.on || null) === want) return; this.on = want; const n = this.turnN = (this.turnN || 0) + 1, W = this.hud.G.wardrobe, L = want ? { ...s.gear, [want.slot]: want } : s.gear; if (want) await W.fetch([want.suit ? `${want.cls}_${want.suit}` : 'w_' + want.model]).catch(() => {}); if (n === this.turnN) await W.dress(h.skin || h.body, L); this.app.big = null; }
   /** One thing, looked at: what it is, and line by line what it would change. Null: nothing. */
   pick(it) {
-    const P = this.P, c = $('.card', P), s = this.s, h = this.h; this.sel = it; for (const b of $$('.cell', P)) b.classList.toggle('on', !!it && +b.dataset.id === it.id); if (it) $(`.doll [data-s="${it.slot}"]`, P).classList.add('on'); P.classList.toggle('open', !!it); this.tryOn(it); this.trio(); if (!it) { c.innerHTML = ''; c.style.removeProperty('--q'); return; }
+    const P = this.P, c = $('.card', P), s = this.s, h = this.h; this.sel = it; for (const b of $$('.ways3 .on', P)) b.classList.remove('on'); for (const b of $$('.cell', P)) b.classList.toggle('on', !!it && +b.dataset.id === it.id); if (it) $(`.doll [data-s="${it.slot}"]`, P).classList.add('on'); P.classList.toggle('open', !!it); this.tryOn(it); this.trio(); if (!it) { c.innerHTML = ''; c.style.removeProperty('--q'); return; }
     const W = s.gear[it.slot], worn = W === it, d = worn ? 0 : this.gain.get(it) ?? h.better(it), R = RARITY[it.q], rest = this.list.filter((q) => q.slot === it.slot); c.style.setProperty('--q', R.css);
     c.innerHTML = `<header><i class="pic cell"><i class="ic"></i></i><div><h3>${esc(it.name)}</h3><p class="kind">${R.name} ${NAME[it.slot].toLowerCase()}, level ${it.lvl}</p></div><button class="x less" aria-label="Back to the bag">${svg('<path d="M6 6l12 12M18 6L6 18"/>')}</button></header>
       <p class="verdict ${worn ? '' : d > .004 ? 'up' : d < -.004 ? 'down' : ''}">${worn ? (it.held ? 'You wear this, and Auto leaves it on' : 'You wear this') : !W ? 'You wear nothing here yet' : Math.abs(d) < .005 ? 'As good as what you wear' : `${Math.max(1, Math.abs(Math.round(d * 100)))}% ${d > 0 ? 'stronger' : 'weaker'} than what you wear`}</p>
@@ -121,7 +138,7 @@ export class Bag {
   gifts(it) {
     const L = [], rune = engraving(it);
     if (rune) L.push(`<div class="relic"><b>${rune.name} · Rank ${rune.rank}</b>${say(rune.text).map(t => '<span>' + esc(t) + '</span>').join('')}</div>`);
-    if (it.power && RELICS[it.power]) { const R = RELICS[it.power]; L.push(`<div class="relic"><b>${esc(R.name)}</b>${say(R.text, FLAG).map((t) => `<span>${esc(t)}</span>`).join('')}<q>${esc(R.lore)}</q></div>`); }
+    if (it.power && RELICS[it.power]) { const R = RELICS[it.power]; L.push(`<div class="relic"><b>${esc(R.name)}${(it.up || 0) >= HONED ? ' <em class="plus">+25%</em>' : ''}</b>${say(powerOf(it), FLAG).map((t) => `<span>${esc(t)}</span>`).join('')}<q>${esc(R.lore)}</q></div>`); }
     if (it.suit) { const id = `${it.cls}_${it.suit}`, g = SUIT_GIFTS[id], s = this.s, now = wearing(s)[id] || 0, n = wearing({ ...s, gear: { ...s.gear, [it.slot]: it } })[id] || 0; if (g) L.push(`<div class="suit"><b>${esc(suitName(it.suit))}</b> <small>${n > now ? `${n} of 6 with this` : `${n} of 6 worn`}</small>${g.gifts.map((t, i) => `<span class="${n >= SUIT_STEPS[i] ? 'on' : ''}"><em>${SUIT_STEPS[i]}</em>${say(t, FLAG).map(esc).join('. ')}</span>`).join('')}</div>`); } return L.join('');
   }
   wear(it) { if (!this.s.bag.includes(it)) return; const s = this.s, h = this.h, old = s.gear[it.slot]; this.on = null; this.turnN = (this.turnN || 0) + 1; h.wear(it); this.app.big = null; if (old && old.id > 9) s.bag.push(old); this.app.audio.play(/weapon|offhand/.test(it.slot) ? 'equip_weapon' : /ring|amulet/.test(it.slot) ? 'equip_ring' : 'equip_armour', .7); this.news.delete(it.id); this.draw(); this.pick(this.hud.desk ? it : null); $(`.doll [data-s="${it.slot}"]`, this.P)?.animate([{ filter: 'brightness(2.4)' }, { filter: 'none' }], 380); }

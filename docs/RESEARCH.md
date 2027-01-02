@@ -3,6 +3,8 @@
 Studied: Diablo III, Diablo IV, Diablo Immortal, Path of Exile, Path of Exile 2, and the scholarly work on game feel, suspense, idle games and watching.
 **How weapons are swung, thrust, drawn and cast with, and how the makers of Diablo and Path of Exile make a figure read from above** (29 December 2026, forty-six sources asked for, thirty-seven read, with rules for every weapon in the game): [`research/weapons_in_motion.md`](research/weapons_in_motion.md).
 
+**Who stands out from the floor** (2 January 2027, action RPGs first, pages read in full): [`research/readability.md`](research/readability.md).
+
 The full notes with every source: [`research/combat.md`](research/combat.md) · [`research/builds.md`](research/builds.md) · [`research/engagement.md`](research/engagement.md).
 
 **How far to trust it.** The notes rest on the summaries a web search returns. No page was read in full and no video was watched: this environment does not reach those

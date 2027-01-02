@@ -193,7 +193,7 @@ export class Party {
       I.to={...point(...m.to),t:0}; p.nextWalk=p.last+70;
     }
     if (m.target) I.foe=this.G.foes.find(f=>f.net===m.target && h.dist(f)<18);
-    if (m.cast>=0 && !I.cast) I.cast=m.cast===8?'mad':m.cast===7?'ult':m.cast===6?'flask':SKILLS[h.save.slots[m.cast]];
+    if (m.cast>=0 && !I.cast) I.cast=m.cast===9?'dodge':m.cast===8?'mad':m.cast===7?'ult':m.cast===6?'flask':SKILLS[h.save.slots[m.cast]];
   }
   step(dt) {
     const {G}=this, now=performance.now();

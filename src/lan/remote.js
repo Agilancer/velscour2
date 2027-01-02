@@ -21,7 +21,7 @@ export class Mirror {
   }
   controls(stop=false) {
     const {input:I,hero:h}=this.G, {party}=this;
-    const cast=I.cast==='mad'?8:I.cast==='ult'?7:I.cast==='flask'?6:I.cast?h.save.slots.indexOf(I.cast.id):-1;
+    const cast=I.cast==='dodge'?9:I.cast==='mad'?8:I.cast==='ult'?7:I.cast==='flask'?6:I.cast?h.save.slots.indexOf(I.cast.id):-1;
     const to=I.to && I.to!==this.walk ? [I.to.x,I.to.z] : null;
     const target=I.foe && I.foe!==this.aim ? I.foe.net : 0;
     const ok=this.link.send({type:'input',seq:++party.seq,epoch:party.epoch,
@@ -117,6 +117,8 @@ export class Mirror {
       if (k && k.cls===h.cls) {
         h.busy=G.caster.start(h,h.way(k),Math.max(1,h.rank(k)),x,z,this.foes.get(target));
         if (h===G.hero) G.speaker?.cast(k);
+      } else if (key==='dodge') {
+        if (h!==G.hero) h.body.rig.play('dodge',{fade:.035}); G.sound('dodge',x,z,.5);
       } else if (!key) {
         h.body.rig.play('raise',{fade:.08}); G.vfx.nova(x,z,4,h.C.el,1.5);
       }

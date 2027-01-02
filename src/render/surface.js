@@ -16,12 +16,14 @@ export const WORLD = {
   tGore: { value: null }, uGore: { value: new THREE.Vector4(64, 1 / 2048, 1, 0) },                         // metres across, texel, on, -
   tNoise: { value: null }, uTime: { value: 0 }, uHero: { value: new THREE.Vector3() }, uEye: { value: new THREE.Vector3() }, uFade: { value: 1 }, uTops: { value: new THREE.Vector2(0, 0) },
   tArea: { value: null }, uArea: { value: new THREE.Vector4(0, 0, 1, 1) }, uWet: { value: .35 }, uBloodCol: { value: new THREE.Color(.225, .007, .005) }, uBloodK: { value: 1 }, uLift: { value: new THREE.Color(0, 0, 0) }, uFill: { value: 1 },
+  uPop: { value: new THREE.Vector4(1, 1, 1, 0) },                                                          // how whoever lives is told from what stands about (POP in render/post.js): light and colour of the place, light of the figures, the moon along their edge
+  uPopC: { value: new THREE.Color(.6, .7, 1) }, uPopD: { value: new THREE.Vector3(-.4, .8, -.3) }, uPopL: { value: new THREE.Color(0, 0, 0) },                                                          // the colour of that edge, where it comes from, and the lamp that only the living have
   uRim: { value: new THREE.Color(.13, .15, .20) }, uWarp: { value: 0 }, uSeen: { value: new THREE.Vector4(0, 0, 1, 0) },                                  // where the hero stands on the screen: x y radius in pixels, how far from the eye
   uBreath: { value: new THREE.Vector4() },                                                                 // a place that breathes: where in the breath it is, how hard its heart has just struck, and where that heart lies (world/build.js, `alive`)
 };
 
 const COMMON = /* glsl */`
-uniform highp sampler2D tGrid, tLights; uniform sampler2D tGore, tNoise; uniform vec4 uGrid, uGore; uniform float uTime, uFade, uWet, uBloodK; uniform vec3 uHero, uEye, uBloodCol, uRim, uLift; uniform vec2 uTops;
+uniform highp sampler2D tGrid, tLights; uniform sampler2D tGore, tNoise; uniform vec4 uGrid, uGore; uniform float uTime, uFade, uWet, uBloodK; uniform vec3 uHero, uEye, uBloodCol, uRim, uLift, uPopC, uPopD, uPopL; uniform vec4 uPop; uniform vec2 uTops;
 varying vec3 vW; varying vec3 vWN; varying float vUp; uniform vec4 uUp;
 float n1(vec2 p) { return texture2D(tNoise, p).r; }
 float bayer(vec2 p) { ivec2 q = ivec2(p) & 3; int i = q.x + q.y * 4; const float b[16] = float[16](0., 8., 2., 10., 12., 4., 14., 6., 3., 11., 1., 9., 15., 7., 13., 5.); return (b[i] + .5) / 16.; }
@@ -166,6 +168,19 @@ const FRAG_OUT = /* glsl */`
     outgoingLight += uLift * min(1., uRimK) * (.62 + .38 * vWN.y) * (1. - gWet * .5);      // a black coat is never quite black where there is a sky (a mood says so: lift)
     outgoingLight += uRim * uRimK * fr * (1. - gWet * .75) * (.28 + 1.18 * smoothstep(-.24, .72, vWN.y));
     outgoingLight += uTint * (fr * 1.6 + .12); outgoingLight += uEdge * gGlow * 6.; outgoingLight = mix(outgoingLight, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }
+#endif
+#ifdef USE_WOUNDS
+  { float alive = clamp(uRimK, 0., 1.); vec3 pv = normalize(vViewPosition), pn = normalize(vNormal); float to = dot(normalize(vWN), uPopD), e = 1. - clamp(abs(dot(pn, pv)), 0., 1.), band = smoothstep(.30, .88, e) * smoothstep(-.10, .55, to);
+    #ifdef OPEN
+      if (!gl_FrontFacing) band = 0.;
+    #endif
+float hl = dot(outgoingLight, vec3(.25, .6, .15)), tall = smoothstep(0., 1.5, vW.y), key = smoothstep(-.15, .85, dot(normal, vec3(-.41, .62, .67))), brake = 1. - smoothstep(.20, .44, hl), more = (uPop.z - 1.) * (key * (.55 + .90 * tall) * brake - .16 * (1. - key));
+    vec3 li = outgoingLight / (diffuseColor.rgb + .06); float hi = max(li.r, max(li.g, li.b)), hot = smoothstep(.55, .88, 1. - min(li.r, min(li.g, li.b)) / max(hi, .001)) * alive * (1. - smoothstep(.45, 1., hl));      // brake: whoever is pale already gets nothing (chalk). hot: one strongly coloured lamp (a guardian's red) makes one lump of a body
+    outgoingLight = mix(outgoingLight, diffuseColor.rgb * dot(li, vec3(.25, .6, .15)) * 1.25, .38 * hot);      // there a part of the light turns plain, and his own lamp comes in whatever else falls on him
+    outgoingLight = max(vec3(0.), mix(vec3(hl), outgoingLight, mix(uPop.y, 1. + (uPop.z - 1.) * (.12 + .30 * tall), alive))) * mix(uPop.x, 1. + more, alive) + uPopL * diffuseColor.rgb * key * (.25 + .75 * tall) * max(1. - smoothstep(.06, .34, hl), .8 * hot * brake) * alive * (1. - .6 * gWet);      // a lamp of their own, from the left above the eye: whoever lives takes more of the light that is there, most at head and shoulders, nothing at the boots, and the side turned away stays dark. A multiple, never a veil, so black stays black; what is pale already gets next to nothing
+    outgoingLight += uPopC * (diffuseColor.rgb * 1.6 + .10) * band * uPop.w * alive * (.15 + .85 * brake) * (1. - gWet * .5); }      // and the moon lies along his shoulders, in the colour of his own cloth
+#else
+  { float pl = max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b)), own = smoothstep(.45, 1.6, pl), gl = dot(outgoingLight, vec3(.25, .6, .15)); outgoingLight = mix(vec3(gl), outgoingLight, mix(uPop.y, 1., own)) * mix(mix(sqrt(uPop.x), uPop.x, smoothstep(.004, .028, gl)) / (1. + (1. - uPop.x) * 10. * max(0., gl - .08)), 1., own); }      // the place steps back: a little darker, a little greyer, its bright patches most of all, so that it is softer than who stands on it; what is nearly black already is spared half of it, and what burns in it burns as before
 #endif
 `;
 

@@ -71,15 +71,15 @@ const KINDS = { ...CHARACTERS, ...EXTRAS };
 /** The colour of a kind as it stands in the settings (want.hues holds only what was chosen); null: loot by its rarity. */
 export const hueOf = (want, kind) => HUES[want.hues?.[kind]] || HUES[KINDS[kind][1]] || null;
 
-/** The old menu saved a snapshot of every row, even when only loot changed. Upgrade the two stock presets, keeping custom choices. */
+/** Lines are off until somebody wants them (the owner, 2 January 2027: "Just turn it off by default, leave the outlines in the game"): figures stand out by light (POP in post.js, pools.js).
+ *  The menu has always saved every row, also those nobody touched. So what was saved before that day (no `since`) counts as a wish only where it differs from what everybody had then. */
 export function lineSettings(saved) {
   const hues = Object.fromEntries(Object.entries(saved?.hues || {}).filter(([k, v]) => KINDS[k] && HUES[v]));
-  const usual = { characters: 1, me: 2, mates: saved?.me ?? 2 /* they had the hero's switch once */, pets: 2, folk: 2, foes: 2, elites: 2, loot: 0, vermin: 2 };
-  if (saved && saved.characters == null && saved.me === 1 && saved.foes === 0 &&
-      ((saved.pets === 1 && saved.elites === 1) || (saved.pets === 0 && saved.elites === 0))) {
-    return { ...usual, mates: 2, loot: saved.loot ?? usual.loot, vermin: saved.vermin ?? usual.vermin, hues };
-  }
-  return { ...usual, ...saved, hues };
+  const usual = { characters: 0, me: 2, mates: saved?.me ?? 2 /* they had the hero's switch once */, pets: 2, folk: 2, foes: 2, elites: 2, loot: 0, vermin: 0 }, kinds = Object.keys(CHARACTERS);
+  if (!saved || saved.since) return { ...usual, ...saved, hues, since: 2 };
+  const older = saved.characters == null && saved.me === 1 && saved.foes === 0 && ((saved.pets === 1 && saved.elites === 1) || (saved.pets === 0 && saved.elites === 0));
+  const wished = !older && saved.characters !== 0 && kinds.some((k) => saved[k] != null && saved[k] !== 2);
+  return { ...usual, ...(older ? {} : saved), characters: wished ? 1 : 0, loot: saved.loot ?? 0, vermin: saved.vermin === 1 ? 1 : 0, hues, since: 2 };
 }
 
 const NOBODY = { value: new THREE.Vector3() }; let feet = 0;          // what is held goes up with its bearer (HELD in surface.js)

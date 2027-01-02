@@ -90,7 +90,7 @@ Inside a land the places differ by contrast, direction and one second colour; th
 
 1. The moon comes from behind-left (`dir` x and z negative) and casts the long shadows towards us; the town alone is lit from the other side.
 2. Warm things small and near, cold things big and far. Reverse it only where the place is hell.
-3. The hero is lit from behind by the place (`rim`) and never by a lamp of his own, except magic.
+3. The hero is lit from behind by the place (`rim`). Since 2 January 2027 whoever lives has besides that a key light from the eye's side (`POP`, [`research/readability.md`](../research/readability.md)): it multiplies the light that is there, strongest at head and shoulders, nothing on what is pale already. No lamp stands in the scene for it, and nothing lifeless gets it.
 4. Flash with restraint: walls for a tenth of a second; never the whole picture white; never more than three flashes a second.
 5. The way out and the gift are lit; a trap may be lit too.
 6. Change the light once in an area: before the guardian it gets darker and redder.

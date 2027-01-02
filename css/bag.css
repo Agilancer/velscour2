@@ -111,3 +111,11 @@
   .workshop .workTabs { align-self:center; width:65%; }
   .workshop .lockerHead b,.workshop .expand { font-size:14px; }
 }
+
+/* sifting what is carried */
+.sift { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin: 0 3px 8px; } .sift button { min-width: 0; min-height: 44px; padding: 0; font: 700 13.5px/1 'Alegreya Sans', sans-serif; letter-spacing: .01em; color: #cdb893; background: #17100c; border: 1px solid #4a3424; border-radius: 22px; } .sift .nought { color: #7d6a54; } .sift [aria-current] { color: #1a0e06; background: linear-gradient(#f0c976, #c98a33); border-color: #ffe2a0; }
+/* how much better: a slim label at the upper right, inside the frame of its kind */
+.grid .cell .pc, .others .cell .pc { right: 3px; top: 3px; bottom: auto; padding: 0 5px; font-size: 12.5px; line-height: 15px; border-radius: 8px; box-shadow: 0 1px 3px #000; } .others .mine .pc { top: auto; }
+/* three loadouts beside the hero's feet */
+.ways3 { position: absolute; left: 0; bottom: 20px; display: grid; gap: 8px; } .ways3 button { width: 44px; height: 44px; font: 700 16px/1 Cinzel, serif; color: #8f7a60; background: url(../assets/ui/frame/seal.webp) center/100% 100% no-repeat; } .ways3 .full { color: #ffe2a0; } .ways3 .now { filter: drop-shadow(0 0 5px #ffb43a); } .ways3 .on { filter: brightness(1.6); }
+.card .lo { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; } .card .lo .cell { width: 40px; height: 40px; }

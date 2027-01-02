@@ -418,6 +418,19 @@ The page that is opened by tools/review/lineup.js.
 node tools/review/lineup.js <out.png> "m=w_nail_mace,../../tools/tests/out/graft/w_king_wand&cols=4"      many models in one picture
 ```
 
+### `tools/review/measure.js`
+
+```text
+What lies wrong on a screen of the interface, measured in the page itself. For tools/review/ui.js (the whole game) and tools/review/menus.js (every menu, without a game behind it).
+```
+
+### `tools/review/menus.js`
+
+```text
+Every menu on the phones people really hold, in a minute and without a game behind it: is each one wholly in sight, and how much of it has to be scrolled?   node tools/review/menus.js <outdir> [size=390x664] [only=craft,chests] [v=1]
+No size: five of them, a phone upright in full, two inside a browser's bars, and two lying down. What the whole game shows (the hero, the town, the map, the god, the tales, the settings) is not in these pictures: tools/review/ui.js. v=1: how high each box that scrolls is, and what it holds
+```
+
 ### `tools/review/mixes.js`
 
 ```text

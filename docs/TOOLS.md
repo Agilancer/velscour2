@@ -2351,6 +2351,18 @@ patch that holds all three of its corners, does not turn over, and shows there w
 Needs numpy, scipy and Pillow only. Foes, props and weapons (`lods`) are only looked at: their cure is tools/forge/relod.py.
 ```
 
+### `tools/forge/cuff.py`
+
+```text
+A glove that ends in a torn rim short of the bracer gets a cuff: python tools/forge/cuff.py <suit> [up=.045] [--fix]        without --fix it only says what it would do
+
+The Ninja's Shadow suit, 1 January 2027: each glove is a shell of its own; its upper rim was jagged and one looked between glove and bracer at the bare wrist.
+  the rim   its teeth are laid level, across the forearm
+  the cuff  one ring more, `up` metres towards the elbow, as wide as the bracer is inside, held by hand and forearm alike: it slips into the bracer and stays there when the wrist bends
+  far       the glove, and a strap round the upper arm that had lost triangles, are taken from the near level: whole fingers on a phone. So are the feathers on the brow (one was sawn off) and the scarf's ends (split and splintered): 2,000 triangles in all
+Only for suits whose gloves are shells of their own. Afterwards: skins.py, pack.py --check, relief.py --add.
+```
+
 ### `tools/forge/darn.py`
 
 ```text
@@ -2362,11 +2374,30 @@ Tried and dropped: turning round the triangles that look inwards (148 in the Bar
 Each piece and the whole, near and far, by itself. Afterwards: python tools/forge/pack.py --check.
 ```
 
+### `tools/forge/facing.py`
+
+```text
+A thin, two-sided thing that is lit inside out on a phone: python tools/forge/facing.py <suit> at=x,y,z [r=.10] [--fix]        without --fix it only counts
+
+When the far level was thinned, front and back of a tag or strap were left with the same corners: one normal for both, so the front is lit as the back (the Slime Lord's tag, round 16). Within `r` metres of `at` (rest pose, his right is -x)
+every far triangle in the plane of the largest one there, whose normals lie more than 50 degrees off its own face gets three corners of its own, with the normals of the near level on the same side of the same thing, or its own face's where there are none.
+Afterwards: pack.py --check, relief.py --add, and look (bench.mjs rows=clay lod=1).
+```
+
 ### `tools/forge/falls.mjs`
 
 ```text
 Where every point of a hero's own first suit is while he falls, leaps and strikes, as the game's own rig moves him. For tools/forge/snags.py, which finds what is drawn out into threads then.
   node tools/forge/falls.mjs <class> <file> [deeds=die,die2,leap,great,throw,dash] [every=.12] [bones=1: the matrices of the bones as well]        -> <file>.bin (three floats a point, one body after the other) and <file>.json (which deed, which second)
+```
+
+### `tools/forge/farhands.py`
+
+```text
+Whole fingers on a phone: python tools/forge/farhands.py <suit ...> [--fix]        the far level's hands are taken from the near level; without --fix it only counts
+
+Thinned to 150 triangles each a hand was a wedge with torn fingers (Slime Lord, Wizard, Bard: round 16). The near hand has some 400. Far triangles that hang on hand and fingers go, the near ones come, with one row more at the wrist, so that no gap opens under the sleeve.
+Costs some 500 triangles a figure. Gloves that are shells of their own: cuff.py. Afterwards: pack.py --check, relief.py --add, and look (bench.mjs rows=grips lod=1).
 ```
 
 ### `tools/forge/fist.py`
@@ -2557,10 +2588,10 @@ along the upper arm, with its paint, a little thicker, on the upper arm's bone, 
 ### `tools/forge/lit.py`
 
 ```text
-The far level of a feathered or scaled skirt, lit like the near one: python tools/forge/lit.py <model> [from=.50] [to=1.02] [near=.035] [--fix]
+The far level of a feathered or scaled skirt, lit like the near one: python tools/forge/lit.py <model> [from=.50] [to=1.02] [near=.035] [wide=1] [--fix]
 
 Made coarser, a skirt of scales keeps some of its old points with their old normals, and many of those belonged to the underside of a scale: on phones the Dragon Knight's skirt stood there nearly black where the near one is red (artist and technical lead, rounds 14 and 15).
-Here every point of the far level between from= and to= (metres high) that lies on a triangle looking outwards gets the mean normal of what the near level shows within near= of it. Only the far level gets such points, of its own; the near one and every outline stay as they are. Once only.
+Here every point of the far level between from= and to= (metres high) that lies on a triangle looking outwards gets the mean normal of what the near level shows within near= of it. Only the far level gets such points, of its own; the near one and every outline stay as they are. Once only. wide=1: not only what hangs on skirt bones and thighs but cape, sleeves and waist as well (the Wizard's coat, round 16; then give to=1.6); head, hands and boots never.
 ```
 
 ### `tools/forge/logo.py`
@@ -2907,6 +2938,16 @@ Where every triangle of every piece of gear is while the hero walks and runs, as
   node tools/forge/strides.mjs <class> <file>        -> <file>.json (what lies where) and <file>.bin (nine floats a triangle, in the order of extras.cuts). For tools/forge/loose.py --stride, which takes away what then hangs in the air; nobody else needs it
 ```
 
+### `tools/forge/stripes.py`
+
+```text
+Cloth painted like a bar code: python tools/forge/stripes.py <suit ...> [over=5] [thin=12] [--fix]        without --fix it only counts
+
+Where a gap between two folds was filled, or cloth was lined, a triangle here and there reaches from one patch of the paint sheet to another and shows everything that lies between: a row of coloured stripes (the Slime Lord's and the Wizard's skirts, 1 January 2027).
+Such a triangle runs over more than `over` times as much of the sheet as is usual for its size, or lies on it `thin` times as long as it is wide. It gets three corners of its own and the paint of the nearest sound triangle that hangs on the same bone: one calm colour. Shape, weights and normals stay.
+Afterwards: pack.py --check, relief.py --add.
+```
+
 ### `tools/forge/suitbook.py`
 
 ```text
@@ -2931,6 +2972,16 @@ Half a minute to two minutes a suit; a short name is enough (bard for bard_trage
 ```text
 Fewer triangles in the near level only, taken where they are wasted: python tools/forge/thin.py <name> <most> [bones=handL,handR]
 For a body that is a little over what its kind may have (tools/tests/paint.py says so). Seams of the paint and open edges stay where they are; the far levels are not touched. Afterwards tools/forge/relief.py --add <name>.
+```
+
+### `tools/forge/throat.py`
+
+```text
+The body under the armour comes through the skin of the throat: python tools/forge/throat.py <suit> [from=1.47] [in=.010] [--fix]        without --fix it only says what it would do
+
+Under a hero's open collar lies his own throat, and a finger's breadth behind it the body that every suit has beneath it (`cuts.under`). Where that body is thicker it stands through the skin as a dark slash (the Bard, round 16).
+Its triangles on neck and head, and those of the breast that reach above `from`, are drawn in towards the axis of the neck by `in` metres, the more the higher, and take the colour of the throat before them: what still touches is skin on skin.
+Afterwards: pack.py --check, skins.py, relief.py --add, and look (bench.mjs rows=clay, near and lod=1).
 ```
 
 ### `tools/forge/title_arms.py`

@@ -2242,6 +2242,14 @@ slot.sh <command...>: at most $N heavy jobs at once on this machine, whoever sta
 
 ## Making: bodies, suits, things, paint (`tools/forge`)
 
+### `tools/forge/apron.py`
+
+```text
+A short apron that lies on the lap. Cut from one skin with trousers and belly it folds into the groin in every squat, whatever it shares between hips and thighs.
+    python tools/forge/apron.py <suit> [belt=1.035] [side=.135] [look=out.png] [--fix]
+Its front (sk7a, sk0a, sk1a) gets its hinge at the belt instead of a hand's breadth below, and the outer face of the panel hangs on it; the inner face goes over from hem to trousers. The other half: moves.apron in the hero's file (src/anim/rig.js, dangle): in front it may rise as far as the thigh under it.
+```
+
 ### `tools/forge/armourer.py`
 
 ```text
@@ -2784,6 +2792,14 @@ Paint, roughness and creases are carried over by place, so nothing is painted an
     afterwards, always: /opt/bl/venv/bin/python tools/forge/relief.py --add name ...
 
 Nothing is written when the far levels are not better than before.
+```
+
+### `tools/forge/rogue_sheath.py`
+
+```text
+The Rogue's sheath, out of numbers like the Ninja's (ninja_arms.py does the building): dark leather, iron mouth and tip, a seam, two straps.
+    py tools/forge/rogue_sheath.py [out=...]       -> assets/models/w_rogue_sheath.glb
+One for all her daggers, in their own frame: grip at 0,0,0, blade along +Y. The mouth is at y = .098, under every guard; 6.4 cm wide inside, for the widest of them.
 ```
 
 ### `tools/forge/scraps.py`

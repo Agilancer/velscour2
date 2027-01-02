@@ -90,7 +90,7 @@ def main(kind, out):
     def add(a, ct, ty, norm=False, st=None, mm=False, tg=34962):
         while len(b) % 4: b.append(0)
         r = a.tobytes(); v = dict(buffer=0, byteOffset=len(b), byteLength=len(r), target=tg); st and v.update(byteStride=st); b.extend(r); views.append(v); A_ = dict(bufferView=len(views) - 1, componentType=ct, count=len(a), type=ty); norm and A_.update(normalized=True); mm and A_.update(min=[float(x) for x in a.min(0)], max=[float(x) for x in a.max(0)]); acc.append(A_); return len(acc) - 1
-    i8 = lambda x: (lambda z: (z.__setitem__((slice(None), slice(0, x.shape[1])), np.clip(np.round(x * 127), -127, 127)), z)[1])(np.zeros((len(x), 4), np.int8)); name = 'w_night_' + kind
+    i8 = lambda x: (lambda z: (z.__setitem__((slice(None), slice(0, x.shape[1])), np.clip(np.round(x * 127), -127, 127)), z)[1])(np.zeros((len(x), 4), np.int8)); name = 'w_rogue_sheath' if kind == 'sheath' else 'w_night_' + kind
     at = dict(POSITION=add(V.astype(np.float32), 5126, 'VEC3', mm=True), NORMAL=add(i8(Nn), 5120, 'VEC3', True, 4), TANGENT=add(i8(Tg), 5120, 'VEC4', True), TEXCOORD_0=add(np.clip(np.round(UV * 65535), 0, 65535).astype(np.uint16), 5123, 'VEC2', True)); idx = add(I.ravel().astype(np.uint16), 5123, 'SCALAR', tg=34963); im_, tx, ti = [], [], {}
     for k, (p, q) in tex.items():
         f = io.BytesIO(); p.save(f, 'WEBP', quality=q, method=6, exact=True)

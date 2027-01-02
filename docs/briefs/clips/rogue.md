@@ -156,4 +156,4 @@ idle-ready is UAL's idle-spell and idle-loose is k-idle-lookaround-loop, both se
 | roll | dash stays on her feet |
 | shove | k-pushing has more weight |
 
-No clip of ACCAD, 100STYLE, KayKit, Mesh2Motion or Mixamo is in her file.
+Two clips in her file need a name in `docs/CREDITS.md`, and have it: `k-victory-2` (ACCAD) and `k-idle-arms-folded` (100STYLE); this line said "none" until 1 January 2027. Nothing of KayKit, Mesh2Motion or Mixamo.

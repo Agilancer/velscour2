@@ -1,6 +1,32 @@
 # Round 16, the Wizard: the physiologist
 
-### wizard: 7.7 REJECT
+### wizard: 8.2 APPROVE
+
+## Second look: 8.2 APPROVE, no must
+
+Opened whole, all nine rows, front first: the new `k_` sheets of the twelve deeds, of swing2, swing3, swing4 and Fireball (reduced), and `b_swing2`, `b_swing3`, `b_swing4`. The left hand from near by, six sides, in all twelve deeds at sixteen moments. Every living deed measured anew at 30, 60 and 120 steps a second by my own measure. Left and right are his own.
+
+**The must, the hand that turned over under the book: cured, in all twelve.** From near by the book lies on an upturned palm with the fingers under it and the forearm behind it, every time. By numbers the palm is never more than 26 degrees from level (Ice Armor 39), the wrist never more than 27 from rest (Ice Armor 34, signature was 91), the hand turns 5 to 14 degrees a picture (it was 50 to 54). My measure and `hand.mjs` agree. Confluence @ .20, the worst before, is now as quiet as his stand.
+
+**What the cure cost: nothing that hurts.** The arm led anew in Meteor, Prismatic Cataclysm and Static Field goes up with its shoulder; no armpit is hollow. The left upper arm in Tempest Cyclone @ .58 is turned 77 by my measure, inside 80 to 90, and from near by it is an easy arm with the elbow under the book. Great @ .83 reads 84 (it was 87 to 93): inside.
+
+**Should 2, the staff hand: better, half met.** swing3 26 metres a second (it was 42 to 44), as good as the 25 I asked. swing4 33 (38 to 42): still too fast.
+**Should 3, swing4's hips: cured.** 12 cm in .05 s (it was 21), down to 80.
+The new cuts are driven well: in swing3 the back unwinds from 43 to 3 before the arm comes through, the arm never goes more than 32 behind the shoulder line, swing4 36.
+
+**Tests (wizard):** pass: human (0 of 76), rates, inside, flesh, hops, jerk, wrists, hafts, elbows, landed, ankles, weight, shiver, folded, struck.
+
+### Still open, none a must
+
+1. [should] 01, 03 | swing4 @ .22: staff hand 33 metres a second; right upper arm turned 95 for one picture. -> 25 and 85: begin the cut .02 to .03 s sooner.
+2. [should] 02, 03 | Ice Armor @ .08 to .10: the left hand turns 28 degrees in one picture and the forearm 32, and for a moment the palm lies a few centimetres under the book instead of against it. -> Spread the drop of the arm over .05 s more, 12 degrees a picture, and do not let the hand go so low.
+3. [should] 01 | swing3 @ .32 to .35, new: the right thigh swings 38 to 40 inwards, 32 is the end. The boot is in the air and carries nothing, it lasts .05 s, and the sheet shows a natural step across. -> 30: that knee 6 cm further out.
+4. [should] swing2 @ .58: the book hand turns 27 degrees in one picture on the way home. -> 12.
+5. Shoulds 4 (forearm roll in cast and push; in signature the flick is gone), 5 (slam's thigh, 59), 6 (Chain Lightning, `fetch`), 7 (Glacial Spike) and 8 (leap's neck) stand as written below. The great stroke's half of 6 is met.
+
+**Not judged:** single fingers; how he looks at 30 steps (numbers only); die, die2 and wake by numbers; skills while he walks; `arrives` and `glide_s`, not run this time. The sheets of the deeds that were not changed I did not open again; I checked them by numbers.
+
+## First look: 7.7 REJECT
 
 One must, with one cause: in twelve deeds the hand under the book turns over. Everything else holds.
 

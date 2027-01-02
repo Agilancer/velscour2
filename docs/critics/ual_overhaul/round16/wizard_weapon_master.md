@@ -1,5 +1,46 @@
 # Round 16, weapon master: the Wizard, all his motion
 
+## Second look
+
+### wizard: 8.2 APPROVE
+
+No must. The blow of swing3 and Fireball 3 now lands with a moving head.
+
+Seen whole, all nine rows: swing2, swing3, swing4 (both films of each), Fireball 1 to 5, and the twelve deeds with the new book hand. The instants round the three hits enlarged from the front, his right and above. Measured at 120 pictures a second. Run again: bites, hops, flesh, inside, human, shiver, wrists, hafts, weight, jerk, rates, clash, landed pass; `arrives` names great only, which strikes nothing.
+
+**The must, before and now** (swing3 at the hit)
+
+| | first look | now | asked |
+|---|---|---|---|
+| fastest | 65 m/s | 30 m/s | 25 to 30 |
+| at the hit | 1 m/s | 23 m/s, 13 one picture later | 12 or more |
+| height | 157 cm | 137 cm, 126 one picture later | 115 to 135 |
+| beside him | 22 cm | 4 cm | 15 at most |
+| from the breast | 49 cm | 24 cm, 18 at the nearest | |
+| front boot | in the air | still in the air | down |
+
+The head runs on through him and settles at 115 cm. One thing I asked for is not done: see 1.
+
+### Shoulds
+
+1. [should] 01, 07 | swing3 and Fireball 3 @ .32-.42: he strikes standing on the left boot; the right is off the floor at the hit and comes down about .1 s after it. Hip and shoulder do turn into the blow, so it is no must, but the step adds nothing to it. -> Set the right boot down at .32, or .03 s before.
+2. [should] 01, 09 | swing2 and Fireball 2 @ .205: better (35 m/s at most, was 59; about 20 at the hit, was 14), but the ring is still 177 cm high and never nearer than 66 cm to the breast. It passes at the height of the face and sinks to 150 only when it is 50 cm past him. -> Another 25 cm lower at .205, the fall beginning .03 s sooner.
+3. [should] 01, 09 | swing4 and Fireball 4 @ .217: the height is right now (115 cm, was 164), and the fist slows before the head. The head still makes 45 to 47 m/s for an instant. -> Begin the way round .02 s sooner, 35 m/s at most.
+4. [should] Not touched since the first look, and still standing: Chain Lightning @ .36-.60, slam @ .52-.68, fetch @ .18 and stow @ .40, Frozen Orb @ .33 (ring 209 cm high at the cast), Disintegrate Beam @ .28 (ring 62 cm to the right). Faults and cures as below, 4 to 8.
+
+### What is right
+
+- **swing3** is a blow now: from behind, over the shoulder, down through the ribs, and on.
+- **swing4** is the best cured: flat through the breast at 115 cm, over a long lunge with the rear leg driving.
+- **The book** lies on an open palm in all twelve deeds and comes nowhere near the staff or his face. The fist stays closed round the shaft in all of them.
+- Meteor and Prismatic Cataclysm: both arms go up in front of the shoulders, the staff points at the sky.
+
+### What I did not see
+
+The game itself with a foe and effects, his other suits and staves. fetch, stow, slam, Chain Lightning, Frozen Orb and Disintegrate Beam I did not open again: I was told they are as they were; for the last two my measurements say so too.
+
+## First look
+
 ### wizard: 7.8 REJECT
 
 One must, in swing3 (the same blow as Fireball 3). Without it he stands at about 8.2.

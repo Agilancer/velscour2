@@ -308,6 +308,24 @@ node tools/review/forms.js <outdir> "what=shapes&page=0" "what=mats" …      sh
 Every element's blast, ring, slash, pillar and bolt on the temple floor, twice in its life: node tools/review/fx.js [els] [what] → tools/tests/out/fx.png
 ```
 
+### `tools/review/gear_draw.py`
+
+```text
+blender -b --factory-startup -P tools/review/gear_draw.py -- <list.txt> <out>: draws what gear_scan.py found; a line of the list: name|x,y,z (from where). Grey: outsides; pink: what one sees from inside.
+```
+
+### `tools/review/gear_out.py`
+
+```text
+python tools/review/gear_out.py: the shape of every weapon, shield and suit, unpacked, into $LAB/out/gear/*.npz, for gear_scan.py and gear_draw.py (Blender cannot open our packed models). Half a minute.
+```
+
+### `tools/review/gear_scan.py`
+
+```text
+blender -b --factory-startup -P tools/review/gear_scan.py -- <part> <of>: can one look in through a hole? The share of the outline where the nearest surface turns its back, from nine sides, near and far level: $LAB/out/gear/up_<part>.txt. First gear_out.py. Open skirts, cups and quivers count too: look (gear_draw.py) before mending. Eight parts side by side: two minutes.
+```
+
 ### `tools/review/ground.js`
 
 ```text
@@ -4312,15 +4330,21 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/lan/browser.test.mjs`
 - `tools/lan/party.test.mjs`
 - `tools/lan/server.mjs`
+- `tools/motion/lab/blow.mjs`
+- `tools/motion/lab/deeds.mjs`
 - `tools/motion/lab/durs.mjs`
 - `tools/motion/lab/env.sh`
 - `tools/motion/lab/film.sh`
+- `tools/motion/lab/film9.sh`
 - `tools/motion/lab/filmall.sh`
+- `tools/motion/lab/full.sh`
 - `tools/motion/lab/gaits.sh`
 - `tools/motion/lab/gate.sh`
+- `tools/motion/lab/hero.sh`
 - `tools/motion/lab/path.sh`
 - `tools/motion/lab/round.sh`
 - `tools/motion/lab/sheet.py`
+- `tools/motion/lab/ship.sh`
 - `tools/motion/lab/suite.sh`
 - `tools/online/account.test.mjs`
 - `tools/online/browser.mjs`

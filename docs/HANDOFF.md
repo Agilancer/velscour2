@@ -338,8 +338,8 @@ Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's
 | Dragon Knight | **finished**, 1 January 2027: round 15 ([verdicts](critics/ual_overhaul/round15)): animator 8.0, physiologist 8.1, weapon master 8.1, technical lead 8.1 for the motion and 8.0 for the whole, character artist 8.0, all APPROVE, no must. Never `recast.py` after her repairs; `spare.py` keeps her within 26,000 triangles | wishes only: the sword brushes the shield in four deeds (`clash`), Dragon Fear's left arm, both Wyrmfire Thrusts flat, the dead cloth is a stiff board 3 to 6 cm off the thighs, blade before her eyes in Molten Fissure, leaf scales, jaw |
 | Gunner | **finished**, 1 January 2027: round 16 ([verdicts](critics/ual_overhaul/round16)): animator 8.1, physiologist 8.3, weapon master 8.3, technical lead 8.1, character artist 8.1, all APPROVE, no must | wishes only, and the red tests named in `STATUS.md`. `k-` recordings by ACCAD stand in `CREDITS.md` |
 | Wizard | **finished**, 1 January 2027: round 16 ([verdicts](critics/ual_overhaul/round16)): body 8.0, weapon master 8.2, physiologist 8.2, animator 8.1, technical lead 8.2, character artist 8.0, all APPROVE, no must | wishes only, and the three red tests named in `STATUS.md` |
-| Ninja, Slime Lord, Bard | in work on `claude/ual-heroes`; on `main` still the plain base | their bodies passed the artist (8.0 each); their motion is being built and has seen no critic |
-| the other nine | not begun; they share the plain base | next the Bard; then, when the owner says so: Monk, Boomerang Knight, Vampire, Ranger, Totem Master (thumbs: `fingers.py --grow`), Necromancer, Arcane Sorcerer, Carrion Witch |
+| Ninja, Slime Lord, Bard | **paused on 2 January 2027 for want of compute**, all pushed to `claude/ual-heroes`; on `main` still the plain base | bodies passed the artist (8.0 each). Slime Lord: two critics of motion sent him back (7.8, 7.4), cures not filmed; Ninja and Bard: no critic yet. Next: the Ninja. Everything: [`HEROES_HANDOFF_PROMPT.md`](HEROES_HANDOFF_PROMPT.md), section 15 |
+| the other eight | not begun; they share the plain base | only when the owner says so: Monk, Boomerang Knight, Vampire, Ranger, Totem Master (thumbs: `fingers.py --grow`), Necromancer, Arcane Sorcerer, Carrion Witch |
 
 The verdicts of round 12 with every cure in numbers: [`critics/ual_overhaul/round12`](critics/ual_overhaul/round12).
 
@@ -584,6 +584,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 **Equipment and crafting, 28 December.** Equip Best is manual in the lands; in a town a hero on Auto does the same by themselves (30 December). Bag → Forge and Bag → Chests share the inventory panel. The full sheet opens from the three statistics beneath the hero. The container limits and boss sources are in SYSTEMS.md.
 
 ## 11. The list of known faults
+
+**Shields and gear** (1 January 2027). Three shields are over 8,000 triangles (8,733, 8,866, 9,456); the Portcullis loses uprights in the far level. `edgeOf()` in `src/anim/edge.js` takes the katana's spine for its edge, and `clash`, `wrists`, `hops` and `arrives` measure the Ninja's nunchaku while it is hidden: mend these tests before his reds are believed.
 
 **The god's tree at 1280x720** (2 January 2027). `ui.js` finds two names of ways ("Long Division", "Groundwork") on the bar of ways at the left.
 
@@ -853,6 +855,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 **A neck may stop short of its skull, and nobody sees it** (1 January 2027): half a finger of air while he stands straight, a hand's breadth as soon as he bends. Look at every new enemy from both sides in `hurt`, large. A check that measures the gap in the model was tried and dropped: it took hats, hoods and cages for heads (82 names, on small pictures of 40 of them no clear case) and missed one of the two that did.
 
 ## 14. What was on the table
+
+**1 and 2 January 2027, heroes handed over.** The owner: "wrap up everything you've got, push PR and merge, then write that .md handoff file. We're far too low on compute to continue." Done: shields without holes, all gear measured and drawn from both sides, and the message for the next account, [`HEROES_HANDOFF_PROMPT.md`](HEROES_HANDOFF_PROMPT.md), written anew. Ninja, Slime Lord and Bard wait unfinished on `claude/ual-heroes`; the other eight wait for the owner's word.
 
 **2 January 2027.** The owner: "Make sure that crafting weapons/armor is something you do in town with Homonculus and Stevie the Stronger. Also fix the UI on phones so everything is visible on the menu you've selected." Done. Chosen here, and the owner may decide otherwise: rings and amulets are Homunculus's; breaking down stays in the bag; Auto does not craft.
 

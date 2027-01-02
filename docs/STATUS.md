@@ -2,6 +2,10 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## The heroes are handed over (2 January 2027)
+
+Nine of twenty are finished and live. **Ninja, Slime Lord and Bard are not finished and not approved**; they stop where they stand for want of compute, all pushed to `claude/ual-heroes`. The whole way of working, the state of each, the open faults and the first day of whoever goes on: [`HEROES_HANDOFF_PROMPT.md`](HEROES_HANDOFF_PROMPT.md). The brief for the five critics lies beside the others now ([`briefs/critics_heroes.md`](briefs/critics_heroes.md)), and so do the scripts of the lab that were on one PC only (`tools/motion/lab`: `full.sh`, `ship.sh`, `film9.sh`, `hero.sh`, `blow.mjs`, `deeds.mjs`; `tools/review`: `gear_out.py`, `gear_scan.py`, `gear_draw.py`, `shieldsheet.cjs`).
+
 ## No holes in shields, and gear seen from behind (1 January 2027)
 
 The owner: "Why does the Paladin's shield have holes in it?", then "Go check all the other gear/weapons/shields". All 332 pieces (152 weapons and things held, 180 suits) were measured in Blender from ten sides for places where one looks in through a hole; the worst 40 weapons and 24 suits were drawn and looked at, twelve of them in Kiln Studio, twelve filmed in the game.

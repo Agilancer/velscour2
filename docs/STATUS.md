@@ -2,6 +2,15 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## The Barbarian's Furious Charge, and slow phones (1 January 2027)
+
+Both axes cut once in passing (.32 to .36), the edge first, and the arms come home without a flick. All five critics judged him again ([round 16](critics/ual_overhaul/round16)): weapon master 8.2, physiologist 8.2, animator 8.1, technical lead 8.2, character artist 8.1, all APPROVE, no must. On the way the weapon master had sent him back once (the right axe struck with its back), the physiologist once, the technical lead twice.
+
+- **Every hero, below 48 pictures a second** (`update()` in `src/anim/rig.js`): while a deed runs, a long step is gone in parts of a sixtieth, each with its share of the way and of the turn. Before, at 30 pictures, the wrong boot stepped first in the great stroke and in Bloodletting Nova and his hips dropped 30 cm. Heroes only: foes have springs of their own behind it, and a crowd must not cost double.
+- New test: `tools/tests/carried.mjs` (is a running, turning hero drawn where he is, at 12 to 120 pictures a second). `rates.mjs` has him standing and could not see it.
+- **Red, and left (Barbarian):** `rates` 3 (stow: the right axe up to 51 degrees beside its way for a tenth of a second, behind his head), `glide` with skills 2 (Whirlwind, Leap Attack), `poses` 1 (Worldsplitter: the crown .42 s), `upright` 1, `weight` 1 and `whips` 1 (signature, great).
+- **Wishes of the critics, next:** the arms stand in one wide cross from .38 to .60 of the charge; holes in the fur at the backs of the knees; the far collar's nick; the two axe heads on his back read as one lump; the body under the armour is painted in stripes.
+
 ## The Gunner, made anew, and twelve helmets as they were sculpted (1 January 2027)
 
 Every move of his is cut from the owner's clips, and five critics passed him ([round 16](critics/ual_overhaul/round16)): animator 8.1, physiologist 8.3, weapon master 8.3, technical lead 8.1, character artist 8.1, all APPROVE, no must. All five looked again at the two moves changed last (Gun Turret, Shield Generator).

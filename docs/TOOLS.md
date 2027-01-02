@@ -418,6 +418,19 @@ The page that is opened by tools/review/lineup.js.
 node tools/review/lineup.js <out.png> "m=w_nail_mace,../../tools/tests/out/graft/w_king_wand&cols=4"      many models in one picture
 ```
 
+### `tools/review/measure.js`
+
+```text
+What lies wrong on a screen of the interface, measured in the page itself. For tools/review/ui.js (the whole game) and tools/review/menus.js (every menu, without a game behind it).
+```
+
+### `tools/review/menus.js`
+
+```text
+Every menu on the phones people really hold, in a minute and without a game behind it: is each one wholly in sight, and how much of it has to be scrolled?   node tools/review/menus.js <outdir> [size=390x664] [only=craft,chests] [v=1]
+No size: five of them, a phone upright in full, two inside a browser's bars, and two lying down. What the whole game shows (the hero, the town, the map, the god, the tales, the settings) is not in these pictures: tools/review/ui.js. v=1: how high each box that scrolls is, and what it holds
+```
+
 ### `tools/review/mixes.js`
 
 ```text
@@ -906,6 +919,13 @@ A lance, a spear and a rapier (mainKind in src/data/hands.js) meet him with the 
 ```text
 Compare all levels to Three on a real WebGPU device. Odd sizes, bright
 asymmetric input and device replacement catch stale views, flips and clamping.
+```
+
+### `tools/tests/boards.py`
+
+```text
+Can one look through a shield at the man behind it? Every shield and buckler seen straight from the front, near, middle and far: the share of it where nothing looks at the foe, or only the strap of its back.
+   . tools/meshy/env.sh; $PY tools/tests/boards.py [name...] [most=2.5]      half a minute. The cure: tools/forge/board.py
 ```
 
 ### `tools/tests/bones.mjs`
@@ -2310,6 +2330,17 @@ What a shield looks like to the one who carries it. The modeller drew the crest 
     . tools/meshy/env.sh; $PY tools/forge/backs.py [w_name...]        all shields without a name; once each: the old crest is cut away for good
 
 The sheet grows by a quarter at its foot for the new stuff, everything that was on it stays where it was.
+```
+
+### `tools/forge/board.py`
+
+```text
+Closes the front of a shield. The modeller left flat pieces of the board out behind a crest (the owner, 1 January 2027: "Why does the Paladin's shield have holes in it?"), and the back of tools/forge/backs.py is seen from behind only: one looked through the shield at its man.
+
+    . tools/meshy/env.sh; $PY tools/forge/board.py [name...]        without a name: all of CURE; run again, it finds nothing left to do
+    $PY tools/tests/boards.py                                       the test: how much of each front is open
+
+A hole is filled with the shield's own board: pieces that are there, turned about the middle or mirrored, or the old crest that was taken off the back (its paint is still on the sheet), laid a hair behind what is there. Only what covers a hole is added, to every level.
 ```
 
 ### `tools/forge/bolts.py`

@@ -6,5 +6,6 @@ C=${2:-$(python -c "import sys; sys.path[:0]=['tools/forge']; import recast; pri
 HELD=$(for f in lancer_gatewarden dragoon_cliffporter rogue_nightblade dragon_knight_scalesmith death_knight_honourguard; do for c in $C; do [ "${f%_*}" = "$c" ] && echo $f; done; done); rm -rf "$1/held"; mkdir "$1/held"; for f in $HELD; do git show "HEAD:assets/models/$f.glb" > "$1/held/$f.glb"; done          # only those of the classes built here, so that several builds can run side by side
 for c in $C; do cp "$1"/zoned/${c}_*.glb assets/models/; done
 python tools/forge/recast.py --jobs 7 $C > "$1/recast.txt" 2>&1; python tools/forge/under.py --jobs 8 $C > "$1/under.txt" 2>&1; python tools/forge/loose.py --jobs 7 $C > "$1/loose.txt" 2>&1; python tools/forge/loose.py --stride --jobs 6 $C > "$1/stride.txt" 2>&1; python tools/forge/loose.py --last --jobs 6 $C > "$1/last.txt" 2>&1
+O=$(python -c "import sys; sys.path[:0]=['tools/forge']; import original; print(' '.join(n for n in original.NAMES if n.rsplit('_', 1)[0] in sys.argv[1].split()))" "$C"); [ -z "$O" ] || python tools/forge/original.py $O > "$1/original.txt" 2>&1          # the helmets as they were sculpted
 [ -z "$HELD" ] || cp "$1"/held/*.glb assets/models/
-grep -i -A4 "fail\|Traceback" "$1/recast.txt" "$1/under.txt" "$1/loose.txt" "$1/stride.txt" "$1/last.txt" | head -40; echo built $(grep -c triangles "$1/under.txt")
+grep -i -A4 "fail\|Traceback" "$1/recast.txt" "$1/under.txt" "$1/loose.txt" "$1/stride.txt" "$1/last.txt" "$1/original.txt" 2>/dev/null | head -40; echo built $(grep -c triangles "$1/under.txt")

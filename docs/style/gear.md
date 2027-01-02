@@ -44,7 +44,7 @@ Shields have a back, a strap and a grip, and one sees them. Off-hands: *float* o
 ## Worn: one piece for another
 
 1. A new piece **takes the place** of the old one. Nothing of the old one is seen under it, beside it or through it.
-2. **A helmet hides the hair, all of it** (the owner, 31 December 2026). None falls out behind, and no helmet has hair of its own. A plume or a horse's tail on a helmet is no hair.
+2. **A helmet hides the hero's own hair, all of it** (the owner, 31 December 2026 and 1 January 2027). None falls out behind. Hair, locks or a plume that are sculpted into a helmet belong to that helmet and stay ("If it's sculpted into it, it's fine"), and never turn up with another one. A helmet is worn as it was sculpted, in mixed gear too: `tools/forge/original.py`; no backs or domes are made up for it.
 3. A bare head stands free: no chin guard, no muzzle, no collar before the mouth on a breastplate.
 4. Any six pieces of six suits close: nobody is looked through at the neck, the arm, the waist or the calf.
 5. **The breastplate lies over the skirt**, the skirt is tied at the waist under it. No wasp waist, no ruled edge.

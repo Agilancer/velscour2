@@ -2,6 +2,16 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## The Gunner, made anew, and twelve helmets as they were sculpted (1 January 2027)
+
+Every move of his is cut from the owner's clips, and five critics passed him ([round 16](critics/ual_overhaul/round16)): animator 8.1, physiologist 8.3, weapon master 8.3, technical lead 8.1, character artist 8.1, all APPROVE, no must. All five looked again at the two moves changed last (Gun Turret, Shield Generator).
+
+- **Shots of every hero** (`src/game/cast.js`): a missile now tests the whole stretch it has flown since the last picture, from the man on. Before, fast shots skipped whoever stood close and, on slow phones, many a foe further off: piercing shots hit 214 times out of 376 at 30 pictures a second, now 375, so they do more damage there. Shots no longer jump through walls (Snipe: 26 of 60 places at 30 pictures, now 0).
+- **Helmets:** twelve that had been flattened, domed or mirrored for mixed gear wear their own sculpture again (`tools/forge/original.py`): Indexer, Vertebral; Maskbearer, Spiritwing, Riverbark, Hivefather, Standing Stone; Wyrm Priest, Furnaceheart; Broken Chains, Icebreaker; Gravelace. Hair sculpted into a helmet stays with it, the hero's own never shows under one (`style/gear.md`). `recast_all.sh` calls the tool at its end; that whole build has not been run since.
+- **Red, and left (Gunner):** `wrists` 28 and `hafts` 12 of 12 (both ask that a haft lies across the fist; a pistol's barrel belongs in line with the forearm, the physiologist counts none), `covered` 1.
+- **Wishes of the critics, next:** the leap lands at 8 to 9 m/s on bent knees; Gun Turret's `cast` at .31 instead of .27; Shield Generator hops without a push; the recoil of Full Auto stays in the wrists; shells and rockets fire from the right fist only; the coat's tail and hem.
+- New: `tools/tests/rates.mjs` (does a deed look the same at 30, 60 and 120 pictures a second).
+
 ## The Rogue, made anew (1 January 2027)
 
 Every move of hers is cut from the owner's clips, and five critics passed her ([round 15](critics/ual_overhaul/round15)): animator 8.2, physiologist 8.2, weapon master 8.8, technical lead 8.2 for the motion and 8.1 for the whole, character artist 8.0, all APPROVE, no must. The owner wishes her at 9: she is not there yet. Her blades sleep in two leather sheaths on the belt (`w_rogue_sheath.glb`, made by `tools/forge/rogue_sheath.py`), which hang there empty while she fights; the front apron has bones of its own and lies on her lap when she squats (`tools/forge/apron.py`, `apron` in `rig.js`); her hands open after a throw; the flask lies in the palm. Weapon master and animator looked again at everything changed after their first yes: in the great stroke the right fist went through her own left forearm, which `clash.mjs` forgives (shorter than .02 s). **`clash.mjs <hero> at=0` forgives nothing: run it too.** Two of her recordings must name their makers and do so in [`CREDITS.md`](CREDITS.md).

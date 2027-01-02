@@ -21,7 +21,7 @@ function hands(r, dt) {
   put(r, 'hngh', [0, 0, 0], null, 0); r.lay = null;
   const s = r.now, k = r.foldk; if (!s) return; if (k < .01) { r.stoodAs = null; } else {
     const H = r.stoodAs ||= { L: null, R: null }, sc = s.scale || 1, m = r.moveW, P = H.at || (H.at = [s.x, s.z]), go = Math.hypot(s.x - P[0], s.z - P[1]) / sc; P[0] = s.x; P[1] = s.z; const dp = ((r.ph - (H.ph ?? r.ph)) % 1 + 1) % 1; H.ph = r.ph; if (dt > 0 && dp > 1e-4 && dp < .5) H.long = (H.long ?? 1.5) + (Math.min(2.6, go / dp) - (H.long ?? 1.5)) * Math.min(1, dt * 6);
-    const half = Math.min(.42, (H.long ?? 1.5) * .3), L = r.layers.at(-1), n = L && /^(atk|ink\w+)$/.exec(L.name)?.[1], D = LOWDEEDS[n], own = D ? share(L) : 0; let free = 0; for (const l of r.layers) if (/^(rise|die|call|throne|inkread)/.test(l.name)) free = Math.max(free, share(l));
+    const half = Math.min(.42, (H.long ?? 1.5) * .3), L = r.layers.at(-1), n = L && /^(atk|ink\w+)$/.exec(L.name)?.[1], D = LOWDEEDS[n], own = D ? share(L) : 0; const free = { L: 0, R: 0 }; for (const l of r.layers) if (/^(rise|die|call|throne|inkread)/.test(l.name)) for (const q of 'LR') free[q] = Math.max(free[q], share(l) * (l.name === 'inkread' ? track([[q === 'L' ? .22 : 0, 0], [q === 'L' ? .62 : .36, 1], [3.86, 1], [4.46, 0]], l.t) : 1));          // from the floor to the strip and back again as hands go, not in one picture
     for (const [q, off] of [['R', 0], ['L', .5]]) {
       const h = H[q] ||= { X: 0, Z: 0, v: 1, from: null }, R = REST[q], u = ((r.ph + off) % 1 + 1) % 1, first = h.v === 1 && !h.on; if (first) { [h.X, h.Z] = outside(s, R[0], R[2]); h.on = true; h.v = 0; }
       let [x, z] = inside(s, h.X, h.Z), y = R[1]; const walks = m > .35 && dp < .5;
@@ -30,7 +30,7 @@ function hands(r, dt) {
       // no further than it reaches
       const a = r.id['arm' + q] * 3, dx = x - r.wp[a], dz = z - r.wp[a + 2], d = Math.hypot(dx, dz), most = .98; if (d > most) { x = r.wp[a] + dx / d * most; z = r.wp[a + 2] + dz / d * most; }
       let p = [x, y, z], f = [OUT[q][0], y > .1 ? -1.6 * Math.sin(Math.PI * h.v) : 0, 1], F = FLOOR; const o = D?.[q]; if (o) { const w = own * track(o.w, L.t); if (w > .002) { p = mid(p, track(o.p, L.t), w); f = mid(f, track(o.f, L.t), w); if (o.n) F = mid(F, o.n, w); } }
-      lay(r, q, p, k * (1 - free), f, F, [.9, .30, .1]);
+      lay(r, q, p, k * (1 - free[q]), f, F, [.9, .30, .1]);
     }
   }
   writ(r);

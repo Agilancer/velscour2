@@ -107,3 +107,70 @@ Opened whole, all nine rows, front first: Shadowstrike (filmed 06:12), Ricochet 
 **What keeps her from 9**, in this order: roar's left wrist at 117 degrees (11); the run's left blade standing out level (10); Hemorrhage slow and high (6); Mutilate's left dead at the hit (5); swing5's face off the foe; the long rests of Fangs, Death from Above and Shadowstep (12); the small touches of her own body (14). Shadowstep's short reach (13) is open too. The numbers are those of the second look.
 
 Tests: clash, arrives, hops, flesh, shiver pass. wrists: **FAILED, 1** (roar, unchanged). bites: **FAILED, 5**, the same five, which the film clears.
+
+## After the changes
+
+**Score 8.6 of 10. REJECT.** The mark of 8.9 does not stand. One must, in the great stroke; the rest of what was changed passes.
+
+Opened whole, all nine rows, front first: Mutilate, Kidney Shot, Choke Powder, Hemorrhage, Death from Above, great, stow, stand at peace (8 sheets). Crops on top for all but Kidney Shot. All other deeds stand as judged before and were not opened again. Traces at 120, 240 and 480 pictures a second.
+
+### Must
+
+1. [must] 01, 07, 08, 09 | great stroke @ 1.010 to 1.060, hit 1.045: **the blades still go through each other, and before that the right fist goes through her own left forearm.** At 1.012 to 1.025 the pommel end of the right dagger, with the fist round it, passes .9 to 2.4 cm from the axis of the left forearm, two thirds of the way from elbow to wrist. From 1.029 to 1.046 the blades are .1 to 1.4 cm apart (.1 at 1.033 and 1.037), and again 1.0 at 1.058. The film has pictures only at .94 and 1.07: on the first the right is high and the left low, on the second both hands lie in one heap before the knee; the passage itself is from my trace. `clash` says "free" because it forgives .02 s at 60 pictures a second; `at=0` shows it at 1.03, nearest .1 cm, and `flesh v=1` shows 4 cm in the left forearm at 1.02. Turning the right fist out helped only at the hit, where it is 6 to 9 to her right; on the way down (1.00 to 1.025) it is still 4 to 10 to her LEFT, straight over the left fist (5 to 13). -> From .99 to 1.07 the right fist at least 5 to her right, that is 10 to 15 further out on the way down, the left fist 10 to her left; at least 4 cm between the blades and 8 cm between right fist and left forearm in every picture. Whether it was so at my second look I cannot say; the left arm was changed after my last one.
+
+### What was changed, one by one
+
+- Hemorrhage: **cured**, the blades keep 1.9 cm or more (nearest at .183). Narrow; 4 would be safe.
+- Death from Above: **cured**, 4.5 cm or more between the blades, 14 from the right blade to the left forearm. Arms open wide at .38 and .47; both blades come down on two lines, 32 and 20 m/s just before the hit.
+- Mutilate: clean, no blade near throat or arm. The left is as it was, see 3.
+- Kidney Shot: **cured**, the pommel is out of her jacket. 12 m/s, point 22 to 24 degrees off its way, 92 out, 6 beside: a good turned-back stab.
+- Choke Powder: the empty hand opens and throws before her, 140 high, the right dagger guards low; no blade in the belly any more.
+- Stow and peace: both fists carry the blades behind the hip and into the leather, hands free after it, eyes forward. Two sheaths side by side, grips up and outward where her hands find them. Right.
+
+### Shoulds
+
+2. [should] 01, 07 | Hemorrhage @ .30: still 8 m/s and 139 to 141 high, and the edge is 34 degrees off its way (0 in my first look). It had 13 m/s at .26. -> 12 m/s or more at the hit, 20 lower, edge within 15.
+3. [should] 01, 09 | Mutilate @ .265: the left landed at .225 to .233 (20 to 24 m/s) and is spent at the hit, 21 beside; then the arm stays stretched out to her left from .32 to .48, blade away from the foe. -> Second hit told at .23; the left back before the ribs by .36.
+4. [should] 09 | Mutilate @ .242 to .25: the right point does 36 to 43 m/s, twice her other blows, the fist covers 60 cm in .017 s. -> Start the right .03 s sooner, 25 m/s at most.
+5. [should] 03 | Death from Above @ .74 to .92: she still squats with both blades out, .2 s without moving. -> .12 s.
+6. [should] 06, 07 | stow @ .14 to .23: the right dagger swings round in a closed fist, down to 16 degrees off the forearm. -> Open the last three fingers for these pictures.
+7. [should] `clash at=0`, one picture each, not filmed for this look: Vendetta @ .12 (.2 cm), second Throwing Knife @ .20 (.2 cm), guard @ .47 (.8 cm). -> 4 cm apart.
+
+Open from before: roar's left wrist at 117, the run's left blade, swing5's face, Shadowstep's short reach, the other long rests.
+
+### Tests
+
+clash: pass, but see 1. inside, flesh, hops, jerk, weight, human, elbows, stowed: pass. bites: **FAILED, 5**, the same blows as before, cleared by the film then. wrists: **FAILED, 1** (roar); with `skills=1` **FAILED, 9**; of the deeds filmed here Hemorrhage (right 35 to 45) and Death from Above (right 37 for a moment) are on it, a few degrees under the limit of 40, no must. arrives: with `skills=1` **FAILED, 1**, Open the Vein. It asks at .30, and the hit is told at .315: there the blade is 93 out, 9 beside, 13 m/s, edge 7 off its way. I do not count it.
+
+### The way to APPROVE
+
+Only must 1. With the right fist out of the left arm's way and nothing new broken, 8.9 stands again.
+
+## Third look (after the changes)
+
+**Score 8.8 of 10. APPROVE** by the gate of the round (8.0 and no [must]). Two tenths short of the 9 the owner wishes.
+
+Opened whole, all nine rows, front first: great close in time (.92 to 1.20), great whole, guard, Vendetta, Throwing Knife with both throws. Crops on top for great close, guard, Vendetta and the second throw. All other deeds stand as judged before and were not opened again. Traces at 60, 240 and 480 pictures a second.
+
+### The must
+
+Great stroke, blades and arm: **cured.** Between 1.00 and 1.08 the blades keep 7.4 cm or more (least at 1.025), the right dagger 18 or more from the axis of the left forearm. That is less than the 10 announced, but enough. The close film shows it: at .97, 1.00 and 1.02 the right is high on her right, the left low on her left, two arms and two lines; at 1.05 the fists are well apart. Front boot down for the blow, back leg long behind it, right blade 24 m/s as it arrives.
+
+### Guard, Vendetta and the second throw: a must or not?
+
+**No must.** My measure: blades in each other for .03 s or more, as in Backstab and the old great stroke, is a must; one picture is a should. At finer steps than `clash` takes, though, there is more than it names, so these are real shoulds and the throw is not altogether free:
+
+1. [should] 01, 09 | guard @ .09 to .11: the last 5 cm of the right blade cross her own left forearm, .4 cm from its axis, for .02 s, as the left arm comes over. The first to cure: she guards often. The film shows the arms before (.07) and after (.14), not the crossing. -> Right point 10 lower until .13, or the left arm .04 s later. And @ .465 to .48 the blades, .5 to 1.2 cm -> 4 cm.
+2. [should] 01, 09 | Vendetta @ .11 and .37: the blades brush, .1 to .2 cm, about .01 s each, going into the crossing and out of it. From .175 to .355 the wrists are only 4 to 5 cm apart and the right grip lies in the left sleeve. Crossed arms are the sense of it, so I let it pass. -> Wrists 9 cm apart, one before the other.
+3. [should] 07, 09 | second Throwing Knife @ .19: blades 4.2 cm or more apart, **cured**; but the right blade crosses the left forearm for .01 s, .5 cm from its axis. The right grip is 4 in the belly @ .12 to .15. -> Right fist 8 further forward and 8 lower until .21. The throw itself is right: the hand 63 out at .225, empty and open at .28.
+
+### New in the great stroke
+
+4. [should] 01, 09 | great @ 1.045: because she comes down earlier, the blades are lower and wider when the hit is told: right 36 beside and 74 high (20 and 97 before), left 16 beside and 43 high. `bites` still passes it. -> Tell the hit at 1.03: right 27 beside, 100 high, 25 m/s, edge leading.
+5. [should] 03 | great @ 1.07 to 1.45: after the blow she stays down in the lunge, blades out. -> Up by 1.30.
+
+Shoulds 2 to 6 of "After the changes" and the older ones named there stand.
+
+### Tests
+
+clash, inside, flesh, hops, jerk, weight, human, elbows: pass. clash `at=0`: **FAILED, 2** (guard, Vendetta). bites: **FAILED, 5**, wrists `skills=1`: **FAILED, 9**, arrives `skills=1`: **FAILED, 1**, all as before and judged above.

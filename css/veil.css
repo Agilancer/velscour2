@@ -2,7 +2,6 @@
 /* ---- the whole glass (src/core/glass.js). --foot: how far the controls of the fight keep from the lower edge: under the bar of an iPhone one can see and tap, only its swipe begins there. Panels keep the full distance */
 :root { --full: var(--sb); --foot: calc(var(--sb) * .4); }
 #ui { --sb: var(--foot); } #ui :is(.panel, .ways, .scroll, .thr9) { --sb: var(--full); }
-html.tall, html.tall body { height: var(--tall); bottom: auto; } html.tall :is(#c, #ui, #hall, #boot, #reconnect, .says) { bottom: auto; height: var(--tall); }
 /* ---- what goes: slowly out, quickly back */
 #ui :is(.orb, .slot, .ult, .madb, .flask, .dart, .tdock, .auto, .tl, .mini, .btns > *, .xp, .bossbar, .feed, .call, .vhint, .streak, .decree, .dare, .paid, .says, .lord, .dusk), .partyBadge { transition: opacity .14s; } /* not the sticks: they are there in the same picture (hands.js) */
 #ui.veil-life .orb, #ui.veil-deeds :is(.slot, .ult, .madb, .flask, .dart, .tdock, .stick), #ui.veil-who .tl, #ui.veil-map .mini, #ui.veil-menu .btns > *, #ui.veil-xp .xp, #ui.veil-boss .bossbar, #ui.veil-words .says, #ui.veil-auto .auto, #ui.veil-auto:not(.locked) .lock,

@@ -2,6 +2,15 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## Heroes are no longer lost under blood (1 January 2027)
+
+The owner sent a picture of his Paladin in the bag: "Is that blood on the model or just muddy textures?" It was blood. Every blow added some, up to .62, and nothing but death ever took any away: after one land every hero was one dark red. By his yes ("Yes please!"):
+
+- A blow still bloodies a hero, at most .42, so that gold, steel and cloth can be told apart; it dries to a light spatter (.16) and the cuts close within half a minute (`STAIN`, `stain`, `dry` in `src/game/body.js`).
+- In the bag and in the hall they are clean; what was on them is theirs again when the bag is shut. In a town they are washed.
+- Blood on the floor, on foes and out of every kill is what it was.
+- Test: `node tools/tests/clean.js`. Not seen: heroes of other players online, a real phone.
+
 ## The Wizard, made anew (1 January 2027)
 
 Every move of his is cut from the owner's clips, and five critics passed him ([round 16](critics/ual_overhaul/round16)): body in clay 8.0, weapon master 8.2, physiologist 8.2, animator 8.1, technical lead 8.2, character artist 8.0, all APPROVE, no must. The weapon master and the physiologist had sent him back once.

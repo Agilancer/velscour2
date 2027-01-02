@@ -1,5 +1,22 @@
 # Round 16, the Bard, static body: the character artist
 
+## Third look: the throat
+
+**bard: 8.0 APPROVE. Musts: none.**
+Opened whole: both new sheets; crops, near over far, of the throat in all six painted cells, and in clay from the front and both three-quarters. The must is cured: no slash, no notch and no dark patch on the throat, near or far; skin runs unbroken from the beard into the collar, and the collar lies as before. Patch in the middle of the throat, near / far: mean 100 / 101, darkest point 56 / 60. In the two sides and from behind nothing new shows.
+[should] near, right calf (225 to 270 degrees): in this moment of the swing a tatter of the cloak lies half inside the boot and leaves a black, bent line of about 6 cm on it. It is cloth in motion, not the cure -> let the hem keep 2 to 3 cm off the calf; look at it again in the walk, together with should 1 below. The other shoulds stand as below; should 2 is done.
+Not seen: the hands since this cure, as told.
+
+---
+
+## Re-check after the change to the body under the armour
+
+**bard: 7.5 REJECT. The 8.0 no longer holds; one thing got worse.**
+[must] throat, near and far, front and both three-quarters ("painted" and "with its relief" cells 1 to 3): the body under the suit comes through the skin below the Adam's apple, and since it has its calm dark colour it shows as hard, near-black slashes of 1 to 3 cm, two near and three far. The notch was there before, in the colour of skin, and did not show; now it reads as holes in the throat, right under the face -> sink the under-body 5 to 10 mm at throat and collar, or delete its faces inside the collar, or give it the skin's colour there. Done when no dark patch lies on the throat in those six cells.
+Better: the torn far index (should 2 below) is cured with the near hand. New, small, no must: in clay the far left cuff has sharp-edged dark patches where old and new cuff cross; the paint hides them. All else as below. With the throat cured he stands at 8.0 again.
+
+---
+
 ### bard: 8.0 APPROVE
 
 Works: the half-painted face is the best idea on him and it is well made: one tired brown eye, one pale eye in a black socket with a black tear, one red stroke for a smile. Curls, oxblood cloak over one shoulder, wheel brooch, puffed sleeves, striped breeches and the mask on the belt name him at once.

@@ -1,5 +1,12 @@
 # Round 16, the Ninja, static body: the character artist
 
+## Re-check after the change to the body under the armour
+
+**ninja: 8.0 APPROVE holds. Musts: none. Nothing got worse that I can find.**
+Throat, collar, wrists, waist and hips looked at for the darker under-body: it shows nowhere as a patch or a hole. The place of the 44 triangles leaves no gap. The shoulds stand as below: saw teeth at both wrists, the nick on the far left ankle, the small hole in the far scarf band, the square thumb.
+
+---
+
 ## Second look
 
 ### ninja: 8.0 APPROVE

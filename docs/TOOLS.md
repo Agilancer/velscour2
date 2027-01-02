@@ -2366,6 +2366,16 @@ Tried and dropped: turning round the triangles that look inwards (148 in the Bar
 Each piece and the whole, near and far, by itself. Afterwards: python tools/forge/pack.py --check.
 ```
 
+### `tools/forge/facing.py`
+
+```text
+A thin, two-sided thing that is lit inside out on a phone: python tools/forge/facing.py <suit> at=x,y,z [r=.10] [--fix]        without --fix it only counts
+
+When the far level was thinned, front and back of a tag or strap were left with the same corners: one normal for both, so the front is lit as the back (the Slime Lord's tag, round 16). Within `r` metres of `at` (rest pose, his right is -x)
+every far triangle in the plane of the largest one there, whose normals lie more than 50 degrees off its own face gets three corners of its own, with the normals of the near level on the same side of the same thing, or its own face's where there are none.
+Afterwards: pack.py --check, relief.py --add, and look (bench.mjs rows=clay lod=1).
+```
+
 ### `tools/forge/falls.mjs`
 
 ```text
@@ -2954,6 +2964,16 @@ Half a minute to two minutes a suit; a short name is enough (bard for bard_trage
 ```text
 Fewer triangles in the near level only, taken where they are wasted: python tools/forge/thin.py <name> <most> [bones=handL,handR]
 For a body that is a little over what its kind may have (tools/tests/paint.py says so). Seams of the paint and open edges stay where they are; the far levels are not touched. Afterwards tools/forge/relief.py --add <name>.
+```
+
+### `tools/forge/throat.py`
+
+```text
+The body under the armour comes through the skin of the throat: python tools/forge/throat.py <suit> [from=1.47] [in=.010] [--fix]        without --fix it only says what it would do
+
+Under a hero's open collar lies his own throat, and a finger's breadth behind it the body that every suit has beneath it (`cuts.under`). Where that body is thicker it stands through the skin as a dark slash (the Bard, round 16).
+Its triangles on neck and head, and those of the breast that reach above `from`, are drawn in towards the axis of the neck by `in` metres, the more the higher, and take the colour of the throat before them: what still touches is skin on skin.
+Afterwards: pack.py --check, skins.py, relief.py --add, and look (bench.mjs rows=clay, near and lod=1).
 ```
 
 ### `tools/forge/title_arms.py`

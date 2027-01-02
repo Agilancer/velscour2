@@ -1,5 +1,13 @@
 # Round 16, the Wizard, static body: the character artist
 
+## Re-check after the change to the body under the armour
+
+**wizard: 8.0 APPROVE holds. Musts: none. Nothing got worse that counts.**
+Better: the bar code and the window frames between the front panels are gone, plain dark cloth shows there now; the far fingers are the near ones. My patches near / far: coat back 128 / 128, cape back 115 / 129, coat at 157 degrees 98 / 86, at 270 76 / 67.
+[should] in the opening between the front panels (0, 22 and 337 degrees) one now looks at a square-cut, box-like upper end of cloth on the right thigh, in clay, near and far; whether it was hidden before I cannot say -> sink its rim into the leg or let it run up under the belt. The other shoulds stand as below.
+
+---
+
 ## Second look
 
 ### wizard: 8.0 APPROVE

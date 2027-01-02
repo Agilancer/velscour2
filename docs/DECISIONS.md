@@ -87,6 +87,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **O** Continue goes on where one last played, online too. **S** To the online heroes, not straight into a land: the party of last time may be gone.
 - **O** Breaking things has to be explained. **S** Shown on the first real jar with a hand that taps it, not told in a box; it waits for the tap and never comes back once done.
 
+- **O** Outlines stay in the game and are off until the player switches them on, the line round breakable things too (2 January 2027).
 - **S** The interface fades while Auto plays, after five seconds without a touch, and a lock shuts out stray touches (the owner, 2 January 2027). Shut, the lock lies in the lower right corner, by their wish. What fades is theirs to choose.
 
 ## How the Paladin moves
@@ -112,6 +113,7 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** The pieces are cut out of the model itself by a program (`src/live/cut.js`), once a land needs them: 98 models sculpted broken by hand would have cost weeks and forty megabytes, and a new thing now breaks with one line in a table.
 - **S** Six goods, each for a trader who had nothing to ask for but gold. They pay instead of gold and are never needed: nobody has to grind for a nail.
 - **O** Homunculus is a Black man with a pink scarf, taken from the sister game with all his animations and his smithing station. **S** He keeps his own skeleton and whole clips (`src/anim/smithrig.js`): our rig bends an arm to a direction, his hammer has to meet the iron within millimetres.
+- **O** Weapons and armour are crafted in town, with Homunculus and Stevie the Stronger (2 January 2027). **S** Not from the bag and not in other towns; rings and amulets go to Homunculus; breaking down stays in the bag, for it makes room on the road.
 - **S** The old smith stays behind `?smith=0` until the critics have seen the new one.
 - **S** Who touches sees: the line between two middles may be cut by a corner while they stand breast to breast, and both would wait for ever.
 

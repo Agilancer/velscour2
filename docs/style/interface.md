@@ -130,7 +130,8 @@ The pages themselves could not be opened from the machine this was written on; w
 - The hero: turned with a finger; the glass, two fingers or the wheel bring the face near.
 - A green arrow on a place: the bag holds better for it. A number on a thing: by how much. A red dot: not looked at yet. A lock: never sold with the rest.
 - **Equip Best** acts once on the bag. The button stays visible but dims when there is no upgrade. The two bulk actions skip upgrades, locked pieces and Mythic or better gear. A sale can be reversed for five seconds. Breaking down a list requires a second press beneath the exact yield and cannot be reversed.
-- Each distinct material takes one gear slot. Tap a stack for its source, the three figures beneath the hero for the full sheet, **Forge** for recipes or **Chests** for storage and slot purchases. A chest row moves a whole stack. Its separate round button moves one.
+- Each distinct material takes one gear slot. Tap a stack for its source, the three figures beneath the hero for the full sheet, **Chests** for storage and slot purchases. In a chest things lie as pictures with their level, materials as rows: a row moves a whole stack, its round button one. The craft is not here: it is at the counters of Homunculus and Stevie the Stronger.
+- **On a short phone what one came to read has the room.** Up to 720 px high the held things take one place like the rest; up to 620 the doll stands in two columns on each side, and a shop takes the whole screen. Every choice of a menu is in sight without scrolling (eight patterns in two rows); only long lists scroll.
 - On a desk the thing looked at has its own column between hero and bag, and a double click wears it.
 
 ## Touch, keys, eyes
@@ -159,7 +160,7 @@ Four hands play the same game, and the page always shows the one in use (`html[d
 - **While Auto plays and nobody touches the glass, the picture is all there is.** Out in .8 s, back in .14 s. The touch that brings it back never walks, steers or presses what was hidden; only what one catches in the world answers it.
 - **Never veiled:** a question with a clock, what somebody says, the dead, an open panel, the rings of a blow that can be turned.
 - **The lock is the one loud thing:** 32 px of iron on the shoulder of Auto (never over another button: `place` looks for the free side), 40 px of blood in the lower right corner when shut. Shut, it does not stir; a tap that nothing answers makes it flare.
-- **What breaks has a gold line**, in every land and in town, and a thumb may miss: 42 px from the edge of a thing, 62 from a critter. A mouse gets 24.
+- **What breaks can have a gold line** (Settings, Outlines; off until it is wanted, like every outline), and a thumb may miss: 42 px from the edge of a thing, 62 from a critter. A mouse gets 24.
 - **The lower edge belongs to the picture.** Nothing paints the safe edge. The controls keep `--foot` (.4 of it) from the glass, panels all of it; what lies on the very edge ends before the round corners.
 
 ## Icons
@@ -183,7 +184,7 @@ for s in 390x844 390x664 844x390 1280x720; do node tools/review/ui.js /tmp/ui_$s
 node tools/tests/style.mjs                                                                 # colours, faces, small type, words
 ```
 
-`ui.js` also measures: words and buttons that lie on each other, are cut, stand on the iron or off the screen, or are too small or too close for a thumb, and words the drawn iron runs through (the nail of the great skill, the horns of the orbs: their pictures are asked, not their boxes). Besides the fourteen screens it takes `stagger`, `broken` and `row`; `hands=tap|thumbs|pad|pad.ps|pad.ni` shows them to another hand, `notch=1` on a phone with a notch. It must say 0; what is so on purpose stands in its list `MEANT`, with the reason.
+`ui.js` also measures: words and buttons that lie on each other, are cut, stand on the iron or off the screen, or are too small or too close for a thumb, and words the drawn iron runs through (the nail of the great skill, the horns of the orbs: their pictures are asked, not their boxes). Besides the fourteen screens it takes `stagger`, `broken` and `row`; `hands=tap|thumbs|pad|pad.ps|pad.ni` shows them to another hand, `notch=1` on a phone with a notch. `menus.js` opens what it does not: chests, breaking down, the craft, every shop, on five phones in seconds. It must say 0; what is so on purpose stands in its list `MEANT`, with the reason.
 
 ## Checklist
 

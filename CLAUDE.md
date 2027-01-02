@@ -73,6 +73,7 @@ node tools/review/kiln.mjs barbarian; node tools/review/notes.mjs barbarian     
 node tools/tests/bites.mjs barbarian v=1           # does the BLADE meet the foe: head out before the fist, edge towards him, no flat after the hit; show=R only=swing1: from picture to picture. The owner's notes on it: docs/briefs/kiln_notes
 node tools/review/hilts.mjs out kinds=sword side=1  # where the hand is on every weapon: under the guard, never on the pommel
 node tools/tests/arrives.mjs                      # at the instant of the hit the weapon is before him and points at the foe; whoever leans on a staff has its foot on the floor; skills=1: every skill that strikes too
+python tools/tests/boards.py                      # no shield can be looked through from the front; the cure: tools/forge/board.py
 node tools/tests/locktop.mjs                      # is a pistol the right way up when it speaks: lock on top, guard below
 node tools/tests/rates.mjs gunner                 # does a deed look the same at 30, 60 and 120 pictures a second
 node tools/tests/carried.mjs                       # is a hero who runs and turns drawn where he is, and does he lean the same, at 12 to 120 pictures a second
@@ -120,6 +121,7 @@ node tools/tests/name.js                          # a new hero is named by the p
 node tools/tests/deaths.js area=amber_wastes class=barbarian seed=3 lvl=30     # whole walks on Auto: how often he dies, by whom, and the last seconds of each death. One run says little: take four seeds or more
 node tools/tests/guardian.js area=forsaken_wilds class=barbarian     # round after round with one guardian: how long each takes, and does anybody ever just stand there
 node tools/tests/walk.js area=forsaken_wilds class=wizard            # one whole walk on auto-play
+node tools/review/menus.js out v=1                 # seconds: bag, chests, craft, every shop and the skills on five phones: all in sight? size=, only=
 node tools/review/ui.js out size=390x844           # every screen of the interface, as a picture
 node tools/review/auto.js out size=390x844 class=paladin             # a film strip of Auto, and what it was about at each picture
 node tools/review/judge.js out paladin mourner    # what the critics see: looks, walk, run, every deed in eight moments

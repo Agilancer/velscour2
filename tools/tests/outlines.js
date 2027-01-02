@@ -16,7 +16,7 @@ const args = Object.fromEntries(process.argv.slice(2).map(s => s.split('=')));
       const { Stage } = await import('/src/render/stage.js'), { lineSettings } = await import('/src/render/outline.js');
       const { Game } = await import('/src/game/game.js');
       const st = new Stage(canvas, q), post = st.post, lines = post.lines;
-      check(lines.want.characters === 1, 'Default off');
+      check(lines.want.characters === 0 && !lines.want.vermin && !lines.want.loot && !lines.want.breaks, 'Default on'); lines.want.characters = 1;      // off until somebody wants them; here they are wanted
       const { HUES, CHARACTERS, EXTRAS, hueOf } = await import('/src/render/outline.js'), ids = Object.keys(HUES);
       check(ids.length === 20 && new Set(ids.map((k) => HUES[k].css)).size === 20, 'Not twenty colours');
       check(ids.every((k) => Math.max(...HUES[k].c) === 1), 'A colour the pass cannot draw as it is shown');
@@ -25,9 +25,12 @@ const args = Object.fromEntries(process.argv.slice(2).map(s => s.split('=')));
       check(chosen.hues.foes === 'sky' && Object.keys(chosen.hues).length === 1 && hueOf(chosen, 'me') === HUES.royal && chosen.mates === 0, 'Saved colours');
       for (const old of [0, 1]) {
         const migrated = lineSettings({ me: 1, foes: 0, elites: old, pets: old, loot: 2, vermin: 0 });
-        check(migrated.foes === 2 && migrated.elites === 2 && migrated.loot === 2 && !migrated.vermin, 'Old preset');
+        check(!migrated.characters && migrated.foes === 2 && migrated.elites === 2 && migrated.loot === 2 && !migrated.vermin, 'Old preset');
       }
-      check(lineSettings({ characters: 0, pets: 1 }).characters === 0, 'Saved off');
+      const was = { characters: 1, me: 2, mates: 2, pets: 2, folk: 2, foes: 2, elites: 2, loot: 0, vermin: 2, hues: { me: 'gold' } }, now = lineSettings(was);
+      check(!now.characters && !now.vermin && now.hues.me === 'gold', 'The old default, saved with a colour, is still on');
+      check(lineSettings({ ...was, foes: 1 }).characters === 1, 'Somebody chose, and it was taken away');
+      check(lineSettings({ ...now, characters: 1 }).characters === 1 && lineSettings({ ...now, vermin: 2 }).vermin === 2, 'Switched on again and not kept');
       const scene = new T.Scene(), camera = new T.OrthographicCamera(-6, 6, 3, -3, 1, 30);
       camera.position.z = 10; scene.background = new T.Color(0);
       const mat = new T.MeshBasicMaterial({ color: 0x222222 }); mat.userData.u = {};
@@ -71,7 +74,7 @@ const args = Object.fromEntries(process.argv.slice(2).map(s => s.split('=')));
         const G2 = { ...solo };
         if (kind === 'me') G2.hero = hero; if (kind === 'mates') G2.party = { others: () => [friend] }; if (kind === 'pets') G2.allies = [{ ...friend, team: 0 }]; if (kind === 'folk') G2.town = { all: [friend] };
         if (kind === 'foes') G2.foes = [friend]; if (kind === 'elites') G2.foes = [{ ...friend, champion: true }]; if (kind === 'loot') G2.loot = { all: [{ g: friend.body.root, x: hero.x, z: hero.z, it: { q: 0 } }] };
-        if (kind !== 'vermin') G2.vigil = {}; if (kind === 'loot') lines.want.loot = 2; lines.want.hues[kind] = id;
+        if (kind !== 'vermin') G2.vigil = {}; if (kind === 'loot') lines.want.loot = 2; if (kind === 'vermin') lines.want.vermin = 2; lines.want.hues[kind] = id;
         Game.prototype.outlines.call(G2, lines); post.render(scene, camera, { near: [] }, 0);
         const row = await st.R.readRenderTargetPixelsAsync(result, 0, Math.floor(post.h / 2), post.w, 1, device.on ? 0 : new Uint8Array(post.w * 4)), c = HUES[id].c; let far = 999;
         for (let i = 0; i < post.w; i++) far = Math.min(far, Math.max(...c.map((v, k) => Math.abs(v * 255 - row[i * 4 + k]))));

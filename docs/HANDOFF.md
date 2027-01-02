@@ -118,6 +118,7 @@ node tools/tests/town.js                         # if the town, a shop or a pane
 node tools/tests/vigil.js                        # if src/live changed
 node tools/tests/fight.js lvls=10,60           # if a fight, a number or a guardian changed
 node tools/tests/perf.js class=paladin q=mid     # if the renderer, a kit or loading changed: compare draws, triangles, megabytes with STATUS.md
+node tools/review/menus.js /tmp/menus v=1       # seconds: bag, chests, craft, every shop and the skills on five phones: must say 0 wrong
 node tools/review/ui.js /tmp/ui size=390x844     # if css/ or src/ui changed; also 390x664, 844x390 and 1280x720: must say 0 wrong
 ```
 
@@ -295,6 +296,8 @@ The owner looked at him in the before/after viewer (`node tools/review/compare.m
 Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's boot (`loll` in `rig.js`), seat before back, no weapon under a skull (`shove` in `body.js`). Still open from it: left haft over his mouth in `swing2`, Howl and Taunt alike, Grim Ward, Earthquake and Leap Attack alike, one leg in the air after Boulder Toss and Double Throw, the zigzag at the start of `swing5`, `guard` crosses only from in front.
 
 ## 10. Where everything stands
+
+**Crafting in town, and every menu in sight on a phone** (2 January 2027). The Forge has left the bag: Homunculus makes and enchants weapons, off-hands and jewellery, Stevie the Stronger armour, each under a tab *Craft* at their counter in Herrington Hollow only. Measured on five phones with the new `node tools/review/menus.js <out>` (a few seconds, no game behind it; `v=1` says how much of each box is in sight): 0 wrong. The rules are in [SYSTEMS](SYSTEMS.md), the layout in [the interface guide](style/interface.md).
 
 **The weight of a strike** (1 January 2027). Twenty books, one ordinary stroke from each and all forty signs. Start with [the pictures](look/great_strokes.jpg), [what to run](research/strike.md) and [the critics](critics/round61/). Trails now keep their length in seconds. Marks, beams, sigils and arcs retire in place. The preview can show real hits. A quiet target in that tool no longer means an invulnerable one.
 
@@ -586,6 +589,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 **The whole glass has not been seen on a phone** (2 January 2027). The missing 62 px of an iPhone are rebuilt in `veil.js part=glass`; whether iOS draws and feels a finger in the strip that lies outside the page it reports can only be seen on the device. If a strip is still there: `missing` and `html.tall`. Android's whole screen at the first touch is not tried on a device either.
 
+**The god's tree at 1280x720** (2 January 2027). `ui.js` finds two names of ways ("Long Division", "Groundwork") on the bar of ways at the left.
+
 **The body under the armour is painted like a bar code** (1 January 2027). In all seven heroes that were measured 400 to 1,100 of its 1,736 triangles run over half the paint sheet; it can show through torn skirts, though the artist found it in no deed of the Barbarian. The cure, `tools/forge/stripes.py`, comes with the next hero. A finished hero who gets it goes back to the character artist.
 
 **The motion comparison on 70038a0** (1 January 2027). `unique.mjs --all` still fails on 66,411 pairs. The test does see movement. [Only two books](../src/anim/own/all.js) have their own new motion. The other eighteen use [the base](../src/anim/ual/base.js), where, for example, every area blow of a class uses its slam. The same take can therefore match at zero distance. That corrects the 31 December diagnosis below. The test indexes reported pairs in both orders to save time. Its distance, threshold and failing exit are unchanged. No animation was replaced to make an effects check pass.
@@ -854,6 +859,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 ## 14. What was on the table
 
 **2 January 2027, the screen.** The owner: "Make sure the game runs full screen on mobile. Remove the black bars from the bottom using up space for no reason", the fading, the lock, "significantly larger area to tap", "a way to outline or make it easier to distinguish which things you can tap in the world to destroy them", "Use critics. Push PR and merge when done", and then: the red lock "down into the corner of the screen so it isn't right in the middle". Done (STATUS). **Open:** a look on their iPhone.
+
+**2 January 2027.** The owner: "Make sure that crafting weapons/armor is something you do in town with Homonculus and Stevie the Stronger. Also fix the UI on phones so everything is visible on the menu you've selected." Done. Chosen here, and the owner may decide otherwise: rings and amulets are Homunculus's; breaking down stays in the bag; Auto does not craft.
 
 **Next check on glass** (1 January 2027). Hold a real iPad Air in both directions. In the Ruined Temple use Meteor, then cast through a full pack. Check the leading edge, return to the hero, red warnings and the first three minutes of sustained play. Compare the same seed on WebGL and WebGPU. A software renderer is good for catching disappearing geometry and bad shaders. It cannot certify frame pacing or heat on that device. The next motion work belongs to the eighteen books still on the shared set.
 

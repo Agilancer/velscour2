@@ -6,6 +6,12 @@ Read first, in this order: the ten rules in `CLAUDE.md`; [`human_swings.md`](hum
 
 **The Rogue has a brief of her own besides: [`rogue.md`](rogue.md)** ("Make sure to spend extra attention and detail on the rogue making sure she comes out perfect").
 
+## The order of work, by the owner's word of 1 January 2027: body first, Kiln before the critics, critics in pairs
+
+1. **Body, clay and hands first.** `bench.mjs <out> <hero> rows=clay z=1` and `rows=grips z=1`, both again with `lod=1`. Mend face, hands, thumbs, holes and scraps; the character artist must APPROVE the body with 8.0 and no must before clips are dealt or a blow is built.
+2. **Kiln before the critics of motion.** Clip audit, nine views, gaits, blows, books, signs, chains, `suite.sh`; film all; then `node tools/review/kiln.mjs <hero>`, look at every suspect hit, grip and wrist in Kiln Studio and mend it before a critic is paid.
+3. **Critics two at a time.** Weapon master and physiologist until both approve (8.0, no must); then animator and technical lead, with the far clay; then the character artist on the sheets of motion. The Rogue needs 9.0 from all five. Whatever is changed after a yes goes back to whoever said it. Every look: eight sides and one from above, whole sheets.
+
 ## The owner's rules, in their words where it matters
 1. **The clips lead.** "YOU SHOULD BE USING THE CLIPS MORE THAN DOING THIS BY HAND." Every move starts as the bare clip: legs, hips, trunk, the striking arm and the timing as recorded. Typed keys only for what no clip can know: a second weapon, the face of a shield, the edge, the grip, two hands on one shaft, a joint past a man's limit, clipping. If a clip does not fit, take another clip, do not pose over it.
 2. **Go through EVERY clip** of all three sources (UAL 1, UAL 2, Custom Kine) before choosing. Write down in `docs/briefs/clips/<hero>.md`, one line a clip: what you used it for, or in five words why not. Then one line for each move: clip and cut, and what was set by hand.

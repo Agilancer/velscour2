@@ -72,8 +72,8 @@ Dragon Fang Strike is swing1 to swing7 in a row. `~` is the clip in a mirror; se
 | Elder Red Drake | harvest .1 to 2 | draws half a ring in the ash, tears it upwards | right arm throughout, trunk and hips, head, shield |
 | Dragonflight Swarm | idle-torch .05 to 1.2 | sweeps the sky, sends them over his head | right arm throughout, trunk and hips, a boot, head, shield |
 | True Dragon Form | leap-start .04 to .3; leap-land .02 to .8 | leaps, lands heavy, straightens taller | right arm throughout, trunk and hips, head, fold moved from the back to the hips, shield |
-| Wyrmfire Thrust | punch-cross .04 to .56 | straight from the hip | right arm throughout, trunk and hips, a boot, shield |
-| Wyrmfire Thrust 2 | punch-jab .02 to .44 | over the rim, downwards: the sting | right arm throughout, trunk and hips, shield |
+| Wyrmfire Thrust | punch-cross .04 to .46 (1 January 2027; for a while row-air 7.64, which was a level cut) | fist back at the hip, straight out, and back along the same line | right arm drawn back and led out by hand, trunk and hips, a boot, shield |
+| Wyrmfire Thrust 2 | ~punch-jab .03 to .44 (1 January 2027; for a while light-d .17) | over the rim, fist at shoulder height, down into the breast | right arm drawn back and led out by hand, trunk and hips, shield |
 | Prism Breath | idle-sword .05 to 1.3 | leans in and breathes past the lowered shield | right arm throughout, trunk and hips, a boot, head, shield |
 | Meteor Impact | hook .02 to .62 | hooks a stone out of the sky and tears it down | right arm throughout, trunk and hips, a boot, head, shield |
 | Wyrmfire Barrier | k-scattering-seeds .3 to 1.05 | sows a half ring at his feet | right arm throughout, trunk and hips, a boot, head, shield |

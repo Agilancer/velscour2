@@ -74,6 +74,7 @@ node tools/tests/bites.mjs barbarian v=1           # does the BLADE meet the foe
 node tools/review/hilts.mjs out kinds=sword side=1  # where the hand is on every weapon: under the guard, never on the pommel
 node tools/tests/arrives.mjs                      # at the instant of the hit the weapon is before him and points at the foe; whoever leans on a staff has its foot on the floor; skills=1: every skill that strikes too
 node tools/tests/locktop.mjs                      # is a pistol the right way up when it speaks: lock on top, guard below
+node tools/tests/rates.mjs gunner                 # does a deed look the same at 30, 60 and 120 pictures a second
 node tools/tests/whole.mjs                        # one number that is not a number and a hero is gone from the picture: every deed of all twenty, half a minute
 node tools/tests/human.mjs barbarian              # could a man do that: shoulder, elbow, back, neck, hip and knee of every deed against what a body can do; only=slam v=1, at=slam; the limits: src/anim/human.js
 node tools/tests/shiver.mjs                       # no weapon goes to and fro from picture to picture

@@ -33,7 +33,7 @@ A woman, 1.70 m, the Nightblade: short black hair, pale face over a green scarf,
 - All cuts of others are in [`clips/`](clips/): take other ones.
 
 ## How she is looked at
-- Sixteen sides and both hands, **twelve moments or more for everything**, and the fast blows at every second picture round the hit.
+- Eight sides and one from above (the owner, 1 January 2027; before, sixteen and both hands), **twelve moments or more for everything**, and the fast blows at every second picture round the hit.
 - After each book of nine skills: the nine hit pictures side by side, seen from the front and from the game's camera at 120 pixels. Whoever is mistaken for a neighbour is made anew.
 - At least two passes: when all is there, start again with the first and look at each with fresh eyes.
 - Every suit: the peace pose, run and walk in all nine (`armoury.js`, `stowed.mjs`), because coats and hoods differ.

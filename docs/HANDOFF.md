@@ -570,6 +570,9 @@ Earlier measurements follow. Down from 1,139 to about 270 thousand triangles and
 Hold from level 1 to 100 on paper and in `fight.js`. **The Infernal Forge used to kill whoever fights from afar** (a level 11 Ranger died 56 times and never finished). After taking turns, true shapes for dodging, breath between fights and the Grudge: Ranger 0, Wizard 1, Necromancer 0, Gunner 1, Totem Master 1, Arcane Sorcerer 4 at level 11 in about 230 seconds, all of these below the Forge's own level. **At its true level (45) the Arcane Sorcerer went through the whole area and its guardian with 2 deaths.** Whole areas to the end for all twenty classes (`bal.sh`) are due again. Goal for guardians: 60 to 110 seconds for every class, any Night; Nights 3 to 20 have not been watched. The 80 builds have had one critique; another round is due, by somebody who plays them.
 
 ### 10.8 Sound
+
+**Field recordings (1 January 2027).** The owner's Velscour 2 audio handoff, packs 01–09. The voices of 571 characters, eight animals, 469 enemies and 100 boss identities are in `assets/audio/field`. Named encounters have 81 sets of calls. Keep the MP3 banks with their three indexes. The packer, event rules and tests are in [Sound](style/sound.md). Hero skill recordings and the score stay in their own libraries.
+
 **The soundtrack** (27 December): `src/data/songs.js`, `src/audio/tune.js`, `assets/audio/ost`. Source: the owner's `velscour2_ost.zip` (34 songs, Blastorama Gaming); the game holds one MP3 of each (about 190 kbit/s, made from the 320 kbit/s ones, so that every phone can play them), the zip stays with the owner. **Open:** ears on loudness and fades; places of the Vale without a song of their own share one (table in `songs.js`).
 **Hero abilities, 28 December.** All 720 skills and 40 signatures and ultimates have recordings. The player uses the opening of a delayed effect at release and the rest on contact. Repeats, inline cues and cache misses use recorded accents. Run `node tools/tests/ability-audio.js` after changes to the books or the mixer. The Wizard’s Meteor (`wizard.0.5.mp3`) is a new Sound recording mixed with the game's fire, stone and slam clips. Preserve its .82 s cut, gain and versioned URL when importing another pack.
 
@@ -584,6 +587,9 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 **Equipment and crafting, 28 December.** Equip Best is manual in the lands; in a town a hero on Auto does the same by themselves (30 December). Bag → Forge and Bag → Chests share the inventory panel. The full sheet opens from the three statistics beneath the hero. The container limits and boss sources are in SYSTEMS.md.
 
 ## 11. The list of known faults
+
+**Field recordings.** Four of the voices are marked temporary in the listening panel. Replace them from pack 09 when final readings exist. Only recorded lines are spoken. A slow first request can miss its playback window. Scripted boss moves without a floor warning use a short default lead. The 149 future areas have no live entrance yet. The browser test verifies decoding and routing, and cannot judge pronunciation or a phone speaker's balance. The unrelated skill comparison still flags 24,733 similar movements on the original tree and this one, with zero duplicate sounds.
+
 
 **Shields and gear** (1 January 2027). Three shields are over 8,000 triangles (8,733, 8,866, 9,456); the Portcullis loses uprights in the far level. `edgeOf()` in `src/anim/edge.js` takes the katana's spine for its edge, and `clash`, `wrists`, `hops` and `arrives` measure the Ninja's nunchaku while it is hidden: mend these tests before his reds are believed.
 
@@ -855,6 +861,9 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 **A neck may stop short of its skull, and nobody sees it** (1 January 2027): half a finger of air while he stands straight, a hand's breadth as soon as he bends. Look at every new enemy from both sides in `hurt`, large. A check that measures the gap in the model was tried and dropped: it took hats, hoods and cages for heads (82 names, on small pictures of 40 of them no clear case) and missed one of the two that did.
 
 ## 14. What was on the table
+
+**Field audio on a device.** Enter Herrington Hollow, hear Homunculus and skip a sentence. Visit the same counter in Bellmourn and listen for Ketil. Turn the phone while previewing an NPC, close Settings and change areas. Check for stale speech, a held note after a stun, double attacks and whether a low-life warning cuts through a crowded fight.
+
 
 **1 and 2 January 2027, heroes handed over.** The owner: "wrap up everything you've got, push PR and merge, then write that .md handoff file. We're far too low on compute to continue." Done: shields without holes, all gear measured and drawn from both sides, and the message for the next account, [`HEROES_HANDOFF_PROMPT.md`](HEROES_HANDOFF_PROMPT.md), written anew. Ninja, Slime Lord and Bard wait unfinished on `claude/ual-heroes`; the other eight wait for the owner's word.
 

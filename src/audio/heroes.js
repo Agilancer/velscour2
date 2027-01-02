@@ -58,11 +58,12 @@ export class HeroVoice {
     if (still) return; this.t += dt; if (G.live && !G.town && !G.hero.dead) this.watch(dt, G);
     if (!this.due.length) return; this.due = this.due.filter((o) => this.t <= o.till); if (c?.state !== 'running' || !this.books[this.cls] || this.books[this.cls].then) return;
     let b = null; for (const o of this.due) if (o.at <= this.t && (!b || o.w > b.w) && this.may(o, G, A)) b = o; if (!b) return; b.f ||= this.pick(b.k); const s = b.f && this.ready(b.f); if (!b.f) { this.due.splice(this.due.indexOf(b), 1); return; } if (!s) return;
+    if (A.spoken?.passing || b.e === 'death') A.hushLine?.();
     this.now?.stop(); this.due.splice(this.due.indexOf(b), 1); this.now = A.line(s, b.w > 2 || b.e === 'cast' ? .95 : .7); if (!this.now) return; this.now.w = b.w; this.now.e = b.e; this.lock[b.e] = this.t + SAID[b.e][1]; this.last[b.k] = b.f; if (b.e === 'cast') { this.last.call = b.k; this.callAt = this.t + rnd(8, 12); } else if (b.w > 2) this.callAt = Math.max(this.callAt, this.t + 4); if (b.w > 1) this.jokeAt = Math.max(this.jokeAt, this.t + 15); if (b.e === 'joke') this.jokeAt = this.t + rnd(90, 170); this.log?.push({ e: b.e, k: b.k, f: b.f, t: this.t });
   }
   /** Is it their turn? */
   may(o, G, A) {
-    if (o.e !== 'death' && (G.quests?.talk || G.conversation || A.spoken)) return false;
+    if (o.e !== 'death' && (G.quests?.talk || G.conversation || (A.spoken && !(A.spoken.passing && NOW.has(o.e))))) return false;
     const N = this.now; if (N && !(o.w > N.w && (o.w >= CUTS || N.w === 1))) return false; if (G.hero.dead && o.e !== 'death') return false; if (NOW.has(o.e)) return true; if (!N && this.t < (this.rest || 0)) return false;
     const L = this.app.hud.lord, B = G.boss, c = A.ac.currentTime; if (L && (L.on || (L.due.length && !(B && !B.dead)))) return false; if (B && !B.dead && B.act && B.busy > 0 && !B.struck) return false; return c - Math.max(A.last.legend ?? -9, A.last.legend_drop ?? -9) > .9;
   }

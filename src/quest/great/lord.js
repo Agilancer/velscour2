@@ -28,7 +28,7 @@ export class Part extends Unit {
 export class Lord extends Unit {
   constructor(H, D, bodies, lvl) {
     const G = H.G, hp = foeLife(D.hp, lvl, G.night, true); super(G, { F: { boss: true, heavy: true, name: D.name, title: D.title, glow: ['holy'], voice: D.voice, blood: D.blood, do: [], hush: true }, name: D.short, kind: 'grateful', r: 1, hpMax: hp, lvl, team: 1, blood: D.blood, dmg: foeBite(D.dmg, lvl, G.night, true), asleep: false });
-    this.hp = hp; this.H = H; this.D = D; this.bodies = bodies; this.P = bodies[0]; this.body = stub(this.P); this.parts = {}; this.phase = 0; this.t = 0; this.took = 0; this.seen = {}; this.token = 0; this.floorAt = [.70, .35]; this.scale = 1; this.mouth = { F: 1, name: D.short, x: 0, z: 0, scale: 1, body: { height: 10 }, huge: true }; this.waits = []; this.press = []; this.lights = []; this.told = [];
+    this.soundKind = 'great:' + H.id; this.hp = hp; this.H = H; this.D = D; this.bodies = bodies; this.P = bodies[0]; this.body = stub(this.P); this.parts = {}; this.phase = 0; this.t = 0; this.took = 0; this.seen = {}; this.token = 0; this.floorAt = [.70, .35]; this.scale = 1; this.mouth = { F: 1, name: D.short, x: 0, z: 0, scale: 1, body: { height: 10 }, huge: true }; this.waits = []; this.press = []; this.lights = []; this.told = [];
   }
   lifeOf() { return this.hp; }
   /** A part has been struck, or a wound closes. Between two thirds nobody is quicker than the tale: at seven tenths, and at a third and a bit, he stops until the place has changed. */
@@ -44,7 +44,7 @@ export class Lord extends Unit {
   /** Runs a script; whatever ran before is over, and what it had told will not land. */
   run(gen) { this.co = gen; this.wait = 0; this.token++; for (const [k, d] of this.told) { this.G.fx.m.remove(k, .1); if (d) d.left = 0; } this.told = []; }
   /** What lies on the floor belongs to the script that told it. */
-  mark(o) { const G = this.G, k = G.warn(o); this.told.push([k, G.dangers[G.dangers.length - 1]]); if (this.told.length > 40) this.told.splice(0, 12); return k; } drawn(o) { const k = this.G.fx.m.add(o); this.told.push([k]); return k; }
+  mark(o) { const G = this.G, k = G.warn(o); G.audio?.field?.warning(this, o.life); this.told.push([k, G.dangers[G.dangers.length - 1]]); if (this.told.length > 40) this.told.splice(0, 12); return k; } drawn(o) { const k = this.G.fx.m.add(o); this.told.push([k]); return k; }
   tick(dt) {
     this.t += dt; if (this.co && (this.wait -= dt) <= 0) { const r = this.co.next(); if (r.done) this.co = null; else this.wait = r.value > 0 ? r.value : 1e-6; }
     for (const k in this.parts) { const p = this.parts[k]; if (p.till && this.t > p.till) p.close(); }
@@ -53,7 +53,7 @@ export class Lord extends Unit {
   /** Nobody stands inside him. */
   shove() { const G = this.G, h = G.hero; if (this.over === 2) return; for (const P of this.bodies) { if (P.gone) continue; const k = P.scale, s = Math.sin(P.yaw), c = Math.cos(P.yaw); for (const [f, r] of [[.02, .26], [-.38, .24], [-.78, .20]]) { const x = P.x + s * f * k, z = P.z + c * f * k; for (const u of G.friends || [h]) { const dx = u.x - x, dz = u.z - z, d = hyp(dx, dz) || .01, m = r * k + u.r; if (d < m && !u.dead) G.nav.move(u, dx / d * Math.min(.22, m - d), dz / d * Math.min(.22, m - d)); } } } }
   after(sec, fn) { const t = this.token; this.G.after(sec, () => { if (t === this.token && !this.H.gone && !this.over) fn(); }); }
-  say(k) { const G = this.G, t = this.D.says[k]; if (!t || G.hud?.lord?.on) return; this.seen[k] = (this.seen[k] || 0) + 1; G.hud?.above?.(this.mouth, t); G.audio?.voice?.(this.F.voice, 'wake', this.mouth.x - G.hero.x, this.mouth.z - G.hero.z, 2.4); }
+  say(k) { const G = this.G, t = this.D.says[k]; if (!t || G.hud?.lord?.on) return; this.seen[k] = (this.seen[k] || 0) + 1; G.hud?.above?.(this.mouth, t); if (!G.audio?.field?.script(this, k, true)) G.audio?.voice?.(this.F.voice, 'wake', this.mouth.x - G.hero.x, this.mouth.z - G.hero.z, 2.4); }
   // ------------------------------------------------------------------------------------------- told on the floor
   round(x, z, r, life, o = {}) { if (o.hole) return this.band(x, z, o.hole, r, life); this.dark(M.pit, { x, z, r: r * 1.15 }, life); this.mark({ type: M.warn, x, z, r, y: .07, c: o.c || MARK, a: .85, life, fout: .05 }); return this; }
   lane(x, z, yaw, w, l, life, o = {}) { this.dark(M.line, { x, z, yaw, w: w * 1.1, l }, life); this.mark({ type: M.line, x, z, yaw, w, l, y: .07, c: o.c || MARK, a: .9, p: 0, life, fout: .05 }); this.drawn({ type: M.line, x, z, yaw, w: w * .16, l, y: .08, c: o.c || MARK, a: .6, life, fout: .05 }); return this; }
@@ -61,7 +61,7 @@ export class Lord extends Unit {
   wedge(x, z, yaw, r, life) { const G = this.G, s = Math.sin(yaw), c = Math.cos(yaw); this.dark(M.pit, { x: x + s * r * .55, z: z + c * r * .55, r: r * .7 }, life); this.mark({ type: M.cone, x, z, yaw, r, y: .07, c: MARK, a: .85, life, fout: .05 }); return this; }
   dark(type, o, life) { this.drawn({ type, y: .055, c: [.03, .012, .012], a: type === M.line ? 1.4 : .9, p: type === M.line ? 1 : undefined, life: life + .06, fin: .12, fout: .12, add: 0, ...o }); }
   // ------------------------------------------------------------------------------------------- and done
-  bite(u, k, dx, dz, o = {}) { const G = this.G; G.hurt(u, { c: this, el: o.el || 'phys', d: [this.dmg * k * .85, this.dmg * k * 1.15], crit: 0, critD: 50, m: o.m || {}, knock: o.dot ? 0 : o.knock ?? 6, dot: !!o.dot, quiet: !!o.dot }, dx || .01, dz); if (!u.dead && o.stun) G.afflict(u, 'stun', 100, o.stun); if (!u.dead && o.slow) G.afflict(u, 'slow', 40, o.slow); }
+  bite(u, k, dx, dz, o = {}) { const G = this.G; G.hurt(u, { c: this, cue: this.cue, el: o.el || 'phys', d: [this.dmg * k * .85, this.dmg * k * 1.15], crit: 0, critD: 50, m: o.m || {}, knock: o.dot ? 0 : o.knock ?? 6, dot: !!o.dot, quiet: !!o.dot }, dx || .01, dz); if (!u.dead && o.stun) G.afflict(u, 'stun', 100, o.stun); if (!u.dead && o.slow) G.afflict(u, 'slow', 40, o.slow); }
   hitRound(x, z, r, k = 1, o = {}) { this.G.circle(this, x, z, r, (u) => { if (o.hole && hyp(u.x - x, u.z - z) < o.hole - u.r * .5) return; this.bite(u, k, u.x - x, u.z - z, o); }); }
   hitLane(x, z, yaw, w, l, k = 1, o = {}) { const s = Math.sin(yaw) * l, c = Math.cos(yaw) * l; this.G.line(this, x - s, z - c, x + s, z + c, w, (u) => { const d = (u.x - x) * Math.cos(yaw) - (u.z - z) * Math.sin(yaw), g = d < 0 ? -1 : 1; this.bite(u, k, Math.cos(yaw) * g, -Math.sin(yaw) * g, o); }); }
   hitWedge(x, z, yaw, r, k = 1, o = {}) { this.G.arc(this, x, z, yaw, r, 84, (u) => this.bite(u, k, u.x - x, u.z - z, o)); }

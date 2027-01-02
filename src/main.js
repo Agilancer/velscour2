@@ -34,7 +34,7 @@ const bootTemplate = $('#boot').cloneNode(true);
 const FACE = Math.PI / 4 + .45; // how a hero stands in the hall: they fight side on, so a little further round than the camera
 
 class App {
-  constructor() { this.roster=roster; this.opts = { quality: 'auto', zoom: 1, vol: null, ...store.opts }; this.audio = new Audio(''); this.audio.lib.on = Q.get('sounds') !== 'old'; this.audio.light = matchMedia('(pointer: coarse)').matches; if (this.opts.vol) this.audio.vol = { ...this.opts.vol }; this.paused = false; this.view = null; this.ms = 16; this.n = 0; this.up = 0; this.sunk = 0; this.hands = new Hands(this); this.speaker = new HeroVoice(this); }
+  constructor() { this.roster=roster; this.opts = { quality: 'auto', zoom: 1, vol: null, ...store.opts }; this.audio = new Audio(''); this.audio.field.muted = !!this.opts.muteNPC; this.audio.lib.on = Q.get('sounds') !== 'old'; this.audio.light = matchMedia('(pointer: coarse)').matches; if (this.opts.vol) this.audio.vol = { ...this.opts.vol }; this.paused = false; this.view = null; this.ms = 16; this.n = 0; this.up = 0; this.sunk = 0; this.hands = new Hands(this); this.speaker = new HeroVoice(this); }
   useRoster(next) {
     roster=this.roster=next; store=next.data;
     if (this.gallery) this.gallery.roster=next;
@@ -48,7 +48,7 @@ class App {
     }
     this.party?.close(); this.played=false; location.reload();
   }
-  keep() { if (this.loading || this.failed) return; store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, pace: this.opts.pace, lines: this.opts.lines, mood: this.opts.mood, taunts: this.opts.taunts, silent: this.opts.silent, touch: this.opts.touch, skills: this.opts.skills, still: this.opts.still, away: this.opts.away, taught: this.opts.taught, vol: this.audio.vol };
+  keep() { if (this.loading || this.failed) return; store.opts = { quality: this.opts.quality, zoom: this.opts.zoom, shake: this.opts.shake, pace: this.opts.pace, lines: this.opts.lines, mood: this.opts.mood, taunts: this.opts.taunts, silent: this.opts.silent, muteNPC: this.audio.field.muted, touch: this.opts.touch, skills: this.opts.skills, still: this.opts.still, away: this.opts.away, taught: this.opts.taught, vol: this.audio.vol };
     if (this.played && this.G?.hero) {
       const s = this.party?.local || this.G.hero.save;
       if (!this.party?.local) s.smite = this.G.hero.smite;
@@ -371,7 +371,7 @@ class App {
     catch (e) { this.fail(e); return false; }
     finally { this.loading = false; this.resetTime = true; }
   }
-  pause(on, view) { if (on && view !== 'shop') this.audio.hushLine(); this.party?.paused(on); this.paused = on; this.look(on && view ? view : null); if (!on) this.keep(); }
+  pause(on, view) { if (on) this.audio.field.stop(); if (on && view !== 'shop') this.audio.hushLine(); this.party?.paused(on); this.paused = on; this.look(on && view ? view : null); if (!on) this.keep(); }
   worldMap(host, close) { const G = this.G, s = G.hero.save, here = G.place.id; const D = fallen(s), on = PLACES[here].town ? bound(s, here).to.id : onward(here); return import('./ui/worldmap.js').then((m) => host.isConnected && m.openWorldMap(host, { sound: (n) => this.audio.play(n, .5), here, lord: (id) => (PLACES[id] ? told(s, id) : null), area: open(s, on) || D[here] ? on : onward(here), onClose: close, face: (el) => faceIcon(el, s.cls), level: (id) => (PLACES[id] && !PLACES[id].town && open(s, id) ? night(baseOf(s, id), (D[id] || 0) + 1).lvl : null), state: (id) => (!PLACES[id] ? 'none' : D[id] > 0 || id === HOME ? 'done' : open(s, id) ? 'open' : 'none'), shut: (id) => { const q = PLACES[WAY[WAY.indexOf(id) - 1]]; return !PLACES[id] ? 'Not open yet' : open(s, id) ? '' : `First ${q.town ? 'go through' : 'clear'} ${q.name.replace(/^The /, 'the ')}`; }, onTravel: (id) => { close(); this.travel(id); } })); }
   // ------------------------------------------------------------------------------------------- camera moods
   /** Portrait light for the hall and the doll: high and warm from the camera's left, a colder edge from behind. */

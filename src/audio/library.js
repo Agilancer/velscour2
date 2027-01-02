@@ -36,7 +36,8 @@ export class Library {
     if (!this.A.ac) return null; const n = { b: null, used: t, keep }; this.has.set(f, n);
     // A versioned URL also refreshes the copy held by a previously installed service worker.
     const version = f === meteorFile ? '?v=2' : '';
-    n.come = fetch(`${this.A.base}assets/audio/${f}.mp3${version}`).then((r) => { if (!r.ok) throw new Error(f); return r.arrayBuffer(); }).then((q) => this.A.ac.decodeAudioData(q)).then((b) => { n.b = b; this.sec += b.duration; if (this.sec > this.most) this.trim(); }).catch(() => { setTimeout(() => this.has.get(f) === n && this.has.delete(f), 20000); });      // the net was gone: asked again later
+    const bytes = Array.isArray(f) ? this.A.field.bytes(f) : fetch(`${this.A.base}assets/audio/${f}.mp3${version}`).then((r) => { if (!r.ok) throw new Error(f); return r.arrayBuffer(); });
+    n.come = bytes.then((q) => this.A.ac.decodeAudioData(q)).then((b) => { n.b = b; this.sec += b.duration; if (this.sec > this.most) this.trim(); }).catch(() => { n.failed = true; setTimeout(() => this.has.get(f) === n && this.has.delete(f), 20000); });      // the net was gone: asked again later
     return null;
   }
   /** What has not been heard for longest goes. */

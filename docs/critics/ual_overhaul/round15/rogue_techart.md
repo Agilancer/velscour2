@@ -55,3 +55,47 @@ Opened whole, all nine rows: stow, great stroke, Cloak of Shadows, as filmed ane
 - **Cloak of Shadows, right wrist at the start: good.** The blade comes from low before her (0.14) up past her face and out to the right (0.43) in one line, nothing through scarf, arm or head. The dagger at the sky @0.33 is still passed through, not held: no fault.
 
 The shoulds 2 to 6 of the first look stand as they are (slam +0.025 s, swing1 +0.03 s, left dagger off the forearm, new daggers and flask that appear, cast and Choke Powder alike from above). They are what keeps the motion from more than 8.1.
+
+## The whole, second look
+
+### rogue, the motion: 8.2 APPROVE, no must
+### rogue, the whole with the body in it: 8.1 APPROVE, no must
+
+Works: the two sheaths end the worst thing about her back. At peace the blades sit in something, in the fight the empty leather still says "two daggers" from behind at 120 pixels, and the front apron now lies on the lap in every squat and lunge. Skin at hips, groin, shoulders and knees holds in all the new films; I found no tear.
+
+### The old points
+
+| Point | Now |
+|---|---|
+| [body, must] bare blades at peace | **cured**: two sheaths, mouth at the belt, tips together, clear of both thighs in walk, run and peace run |
+| [body, must] thumbs open at the end, slit beside them | **cured**: the end is shut, cut off square. A hairline crack on the knuckle and one on the back of the right hand are left, under 2 mm wide: should |
+| [body] left ring finger one flat red | **STILL**, a should: seen in the grips sheet only, never at game distance |
+| [body] blades nearly black with green grime | **STILL**, should |
+| [body] flat planes at the crown, far model | **STILL**, should: clay far, back of the head; the paint hides it |
+| stow: daggers fly | **cured**, stays so; but see 2 |
+| left dagger off the forearm | **STILL**, should: 50 in stand and walk, 52 to 58 in the run |
+| new daggers appear in the fist | **half**: the hand is open and empty after the throw now, and that reads; the blade still comes out of nothing before the hip (throw 0.76 to 0.84) |
+| flask | **half**: it lies in the palm and its neck is at her mouth; still about two thirds of her head, still there from one picture to the next |
+| slam +0.025 s, swing1 +0.03 s; cast and Choke Powder alike from above | **not looked at again**: no new film of them; counted as open shoulds |
+
+### What is left, worst first
+
+1. [should] 03, 07 | Shadowstrike @0.12 to 0.29: both sheaths go into the floor, measured 10 cm deep at 0.22, under it for 0.18 s; they look cut off at the ground -> while she sits that low turn them up by 35 to 40 degrees about the belt, or lift the hips 10 cm.
+2. [should] 03, 05, 07 | stow @0.37 to 0.53: the blade does not go in at the mouth. It lies 76 to 79 degrees across the sheath with the grip 15 cm from its seat, and turns into it through the leather within 0.10 s (left 0.37 to 0.47, right 0.43 to 0.53) -> first turn to under 15 degrees with the point at the mouth, grip 30 cm up, then push it straight down in 0.10 s. Too quick and too small to be seen on a phone.
+3. [should] 02, 03, 07 | die @0.96 to 1.17, die2 @0.53 to 0.74: the sheaths run into the ground as she sits down and falls, up to 24 and 29 cm deep. From then on she lies on them and nothing shows -> lay them flat along the back of the thighs, 60 to 70 degrees, from the moment she touches the floor.
+4. [should] 03 | great stroke @1.07 to 1.45: in the deep lunge the sheaths stand 5 to 7 cm off the skirt at the mouth, with daylight between -> tip them 10 degrees after the back of the pelvis, or 4 cm in.
+5. [should] 03 | roar @0.22: left wrist 117 degrees (limit passed for 4 % of the deed) -> 25 degrees less. At game distance it reads as two crossed blades.
+6. [should] 01, 03 | Fangs of the Earth until 0.80: the left boot trembles five times (by the test; on the older film I do not see it) -> hold the sole.
+
+Apron: no thigh comes through it in leap @0.69, Death from Above @0.74 to 0.92, Shadowstrike, great, die or die2. In die2 (03 @0.74 on) its edge stands 2 to 3 cm off the belly as she lies: no fault.
+
+`landed` names great (4 cm up) and Night of Knives (15 cm up): both are flights, she stands in the next picture, not counted. `bites` 5 (swing5, Sinister Strike 5, Eviscerate, Fangs of the Earth, signature): of these I judge the look only, it reads; the line of the edge is for the weapon master.
+
+### What it costs on a phone
+
+Sheath: 2,170 triangles near, 899 as phones draw it, 409 in the shadow. Two of them: about 1,800 drawn and 820 in the shadow, two more things to draw and two in the shadow, one shared sheet of paint, 100 kB of file. That is cheap. The apron uses bones she already had: nothing more to draw. Counted from the files, not timed on a machine.
+
+### What I ran and what I did not
+
+Run: clash free; inside 0 of 82; hops 0 of 74; flesh 0 of 73; jerk ok; stowed 18 things, at most 3.7 cm of air, 0 cm under her clothes; silhouette 0; landed 2; wrists 1; ankles 1 trembles; bites 5. Depth of the sheaths in the floor and their angle to the blade: read from her skeleton in the first suit, 60 a second. `paint.py` does not run here (its Python is missing), so there are no numbers on paint.
+Opened whole, all nine rows: the sixteen new films, drink, Crimson Vial, throw and Fan of Knives (the last four are older and show no sheaths), clay near and far, hands, both painted stands; crops on top. Not opened again: the other, older films. The other eight suits were only measured, not seen.

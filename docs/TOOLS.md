@@ -1696,6 +1696,15 @@ What the ready rules of src/lands/quick.js do, and whether auto-play knows them:
 hits: how often the rule itself struck the hero; still: the longest he stood on one spot with nobody near; led: how many seconds auto-play was on its way because of the rule. It ends with 1 if anything threw or he stood still for more than 9 s.
 ```
 
+### `tools/tests/rates.mjs`
+
+```text
+Does a deed look the same on every screen? Each deed is played at 30, 60, 120 and 240 steps a second, and what he holds has to point the same way in all of them.
+  node tools/tests/rates.mjs gunner [lancer ...]      no name: everybody who is new from zero (src/anim/own/all.js)
+A pose at the very edge of what a wrist gives, or two recordings joined while an arm is far apart in them, may fall to one side at 60 and to the other at 120: then a test that counts in fine steps sees a good shot and the player
+sees the pistol beside the cheek (the Gunner's Rocket Launcher, 1 January 2027). The cure: fold the forearm less, or a key of its own on the way there.
+```
+
 ### `tools/tests/recoil.mjs`
 
 ```text
@@ -2539,10 +2548,10 @@ along the upper arm, with its paint, a little thicker, on the upper arm's bone, 
 ### `tools/forge/lit.py`
 
 ```text
-The far level of a feathered or scaled skirt, lit like the near one: python tools/forge/lit.py <model> [from=.50] [to=1.02] [near=.035] [--fix]
+The far level of a feathered or scaled skirt, lit like the near one: python tools/forge/lit.py <model> [from=.50] [to=1.02] [near=.035] [wide=1] [--fix]
 
 Made coarser, a skirt of scales keeps some of its old points with their old normals, and many of those belonged to the underside of a scale: on phones the Dragon Knight's skirt stood there nearly black where the near one is red (artist and technical lead, rounds 14 and 15).
-Here every point of the far level between from= and to= (metres high) that lies on a triangle looking outwards gets the mean normal of what the near level shows within near= of it. Only the far level gets such points, of its own; the near one and every outline stay as they are. Once only.
+Here every point of the far level between from= and to= (metres high) that lies on a triangle looking outwards gets the mean normal of what the near level shows within near= of it. Only the far level gets such points, of its own; the near one and every outline stay as they are. Once only. wide=1: not only what hangs on skirt bones and thighs but cape, sleeves and waist as well (the Wizard's coat, round 16; then give to=1.6); head, hands and boots never.
 ```
 
 ### `tools/forge/logo.py`
@@ -2660,6 +2669,14 @@ Nearly black in the trunk and lighter in the limbs (all black he was one blot at
 ```text
 The first suit of the Ninja as pure shape: every piece is a distance field (metres, he stands facing +Z, his left is +X), drawn on a skeleton that is the same on both sides.
 tools/forge/ninja.py makes the model out of it; what a piece is made of is in ninja_paint.py. Nothing here is taken from a scan or a picture: numbers only.
+```
+
+### `tools/forge/original.py`
+
+```text
+original.py [names] [from=<folder>]: a helmet as it was sculpted, for mixed gear too. (The owner, 1 January 2027: "grab the original helmet models for everything and actually use THAT", and of hair on them: "If it's sculpted into it, it's fine.")
+recast.py had pressed what flows from these helmets flat, put domes on them or mirrored one half. The whole suit as it was made still lies in every file (extras.whole), so nothing is fetched: what belongs to the head there is the helmet, with the locks that hang from it.
+Run it after recast.py / under.py / loose.py, never before. Afterwards pack.py --check, skins.py, and look: node tools/review/mixes.js
 ```
 
 ### `tools/forge/pack-effects.mjs`

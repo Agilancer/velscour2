@@ -1,5 +1,50 @@
 # Round 16, Barbarian: the technical art lead
 
+## Third look
+
+### barbarian: 8.2 APPROVE
+Works: on a slow phone he now moves as he does on a fast one, and he is where he is meant to be. Both musts are cured, none is left. The earlier verdicts stand below as they were.
+
+`src/anim/rig.js`, `update()`: the goal has names of its own (`placedLast`, `placedNext`), used nowhere else. Measured again with my own scripts, his place set anew every picture:
+
+| | 60 steps | 30 | 20 | 15 |
+|---|---|---|---|---|
+| Furious Charge, 7 m/s, straight and in a curve: behind his place, turned short | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| Furious Charge, turning 5 a second: lean in degrees | 13.4 | 13.0 | 12.8 | 12.6 |
+| swing1, 3 m/s, turning 6 a second: behind, turned short | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| the same: lean in degrees | 10.1 | 10.1 | 10.2 | 10.3 |
+
+Furthest any joint is from the run at 240 steps, at 30 in the curve of the charge: 6 cm, as at 60 (21 without the parts). Foes: 1.8 and 2.9 degrees at 30 and 20, as before the change. Point 2 of the first verdict is cured with it.
+
+1. [should] STILL open as agreed: points 3 to 5 of the first verdict (stow beside itself for 3 to 4 pictures, the stripes under the armour, the nick in the far collar).
+
+Run: `carried.mjs` free for all eight; flesh 0 of 71, inside 0 of 80, hops 0 of 72, landed 0 of 57, bites, edges, syntax free. **`rates.mjs` fails 3 times**, all stow. Not run: the game, a browser, a phone; no picture at 30 seen, these are numbers from the real rig.
+
+---
+
+## Second look
+
+### barbarian: 7.6 REJECT
+Works: the foes are free of it: their springs at 30 and 20 steps are what they were before the change (1.8 and 2.9 degrees), and a crowd costs nothing more. That must is cured.
+
+1. [must, new] `src/anim/rig.js` lines 219 to 223, `update()` | every hero, every deed in which he moves or turns, below 48 pictures a second: **he is drawn behind his own place.** The place he is going to is kept in `this.now`, but that name is taken: line 233 sets `this.now = st`, and `plant()` reads it. From the second picture on both are the same object. The first part writes the half-way place into `st`, and with it over the goal; nothing knows the goal any more, and the last part puts him back to where he already is. Measured with his place set anew every picture:
+
+   | | 60 steps | 30 | 20 | 15 |
+   |---|---|---|---|---|
+   | Furious Charge, 7 m/s: behind his place | 0 | 23 cm | 117 cm | 175 cm |
+   | swing1, 3 m/s, turning 6 a second: behind | 0 | 10 cm | 37 cm | 69 cm |
+   | the same: turned short of his aim | 0 | 11.5 degrees | 8.6 | 7.6 |
+   | the same: lean into the curve (60: 10.1) | 10.1 | 5.5 | 7.1 | 8.0 |
+
+   So his axes strike beside the foe he hits, and when the deed ends he jumps forward -> a name of its own for the goal (`this.goal ||= {}`), nothing else. I tried it from outside, without touching the file: 0 cm and 0 degrees at 30, 20 and 15, and a lean of 10.1, 10.2 and 10.3.
+2. [should] Point 2 of the first verdict is STILL open for the same reason, and cured by the same word. Points 3 to 5 are open as agreed.
+
+Done when, at 30, 20 and 15, `st` after `update()` is what it was before it, in a charge and in a curve. `rates.mjs` cannot see this: its man stands on one spot.
+
+Run again: my foes, my curve, flesh 0 of 71, hops 0 of 72, landed 0 of 57, bites, syntax: free. `rates.mjs`: 3, all stow. Not run: the game, a browser, a phone; no picture at 30 seen, these are numbers from the real rig.
+
+---
+
 ### barbarian: 7.8 REJECT
 Works: the man himself is ready (8.2 by his pictures): broad, two axes, red band over the eyes, read at once; the new charge cuts clearly. What I send back is one line of shared code, not him.
 

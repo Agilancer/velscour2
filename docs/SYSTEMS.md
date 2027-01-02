@@ -71,6 +71,8 @@ A pickup fills the bag, then personal storage. Normal gear stays on the ground i
 
 Prices rise by a factor of 1.85 per purchase, rounded to ten. Personal storage lives on the hero and shared storage belongs to the local roster. Transfers and purchases are written in one save. Restoring a backup into a roster with shared contents preserves that roster’s chest. Guests in a LAN session play with temporary equipment and have no access to persistent chests.
 
+**The craft is done in Herrington Hollow and nowhere else** (the owner, 2 January 2027). Tab *Craft* at two counters: Homunculus forges and enchants weapons, off-hands, rings and amulets, Stevie the Stronger the six pieces of armour (`CRAFTERS` in `src/ui/workshop.js`, `craftP` in `src/ui/shop.js`). The bag has no forge; the keepers of other towns do not offer it. Breaking gear down and the chests stay in the bag: they make room on the road.
+
 The eight patterns in `src/game/forge.js` gain new effects at ranks 3, 6 and 10. Replacing a pattern costs the full recipe at its current rank. Forging a new piece costs twice the corresponding enchantment. Regular statistics stack and only the highest copy of each pattern fires. Wear both halves of a pair at rank 6 for an additional rule and at rank 10 for a second. The full character sheet lists active pairs.
 
 Grave iron and witch silver come from salvage. The four champion materials and five guardian materials are awarded at confirmed death only, using the marks, locations and enemy types in `src/data/reagents.js`. The final Crown splinters require Omega. Higher levels and deeper Nights raise yields. A new Abyssal piece costs 2,000 grave iron, 640 witch silver, 280 of its champion material, 240 furnace hearts, 200 bridal frost and 160 Crown splinters.

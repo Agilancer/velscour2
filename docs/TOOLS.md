@@ -418,6 +418,19 @@ The page that is opened by tools/review/lineup.js.
 node tools/review/lineup.js <out.png> "m=w_nail_mace,../../tools/tests/out/graft/w_king_wand&cols=4"      many models in one picture
 ```
 
+### `tools/review/measure.js`
+
+```text
+What lies wrong on a screen of the interface, measured in the page itself. For tools/review/ui.js (the whole game) and tools/review/menus.js (every menu, without a game behind it).
+```
+
+### `tools/review/menus.js`
+
+```text
+Every menu on the phones people really hold, in a minute and without a game behind it: is each one wholly in sight, and how much of it has to be scrolled?   node tools/review/menus.js <outdir> [size=390x664] [only=craft,chests] [v=1]
+No size: five of them, a phone upright in full, two inside a browser's bars, and two lying down. What the whole game shows (the hero, the town, the map, the god, the tales, the settings) is not in these pictures: tools/review/ui.js. v=1: how high each box that scrolls is, and what it holds
+```
+
 ### `tools/review/mixes.js`
 
 ```text
@@ -947,6 +960,14 @@ Paper is rough: tools/tests/fight.js build=0..3 plays them for real, and there t
 kill: how fast its skills, and everything that goes off by itself, wear down one enemy of its level (more is better). stand: how long it lasts. score: kill x stand^.6, 1 is the middle build.
 ```
 
+### `tools/tests/carried.mjs`
+
+```text
+Is a hero drawn where he is, and does he lean into a curve, however slow the phone? rates.mjs has him standing; here he runs and turns while he strikes.
+  node tools/tests/carried.mjs [barbarian ...]        v=1: every number
+For 12, 15, 20, 30, 60 and 120 pictures a second: how far the figure is from the place he was told (cm), how far from the way he was told to look (degrees), and how far his hips lean at most against 120.
+```
+
 ### `tools/tests/chest.mjs`
 
 ```text
@@ -967,6 +988,13 @@ Who draws, WebGPU or WebGL2? Everybody gets WebGPU who has it; every way it can 
 Does what he holds in one hand go through what he holds in the other: axe through axe, blade through blade. Every corner of the one against every corner of the other, sixty times a second, in every deed, skill and sign of whoever carries a weapon in each hand
   node tools/tests/clash.mjs [heroes] [only=Howl,swing1,sign great] [v=1: every picture] [near=1.5: how many centimetres still count as touching] [at=.02: how many seconds are allowed] [part=1/2: half of the deeds] [wait=60: how many pictures he stands before each deed; he breathes, so try others]          a shield on the other arm: door.mjs; the weapon through its own man: inside.mjs
 Written when the Barbarian's axes stood inside each other in twelve deeds and no test had a word for it (December 2026). Not judged: what hangs on the back or lies on the floor.
+```
+
+### `tools/tests/clean.js`
+
+```text
+Is a hero's armour seen? However much is struck out of them, never more blood than STAIN.most; half a minute later a light spatter; none in the bag, none in the town; and it is theirs again when the bag is shut.
+  node tools/tests/clean.js [class=paladin] [size=956x440] [pics=<dir>: the bag, at once after the blows, half a minute later]        half a minute
 ```
 
 ### `tools/tests/clock.mjs`
@@ -2375,6 +2403,18 @@ patch that holds all three of its corners, does not turn over, and shows there w
 Needs numpy, scipy and Pillow only. Foes, props and weapons (`lods`) are only looked at: their cure is tools/forge/relod.py.
 ```
 
+### `tools/forge/cuff.py`
+
+```text
+A glove that ends in a torn rim short of the bracer gets a cuff: python tools/forge/cuff.py <suit> [up=.045] [--fix]        without --fix it only says what it would do
+
+The Ninja's Shadow suit, 1 January 2027: each glove is a shell of its own; its upper rim was jagged and one looked between glove and bracer at the bare wrist.
+  the rim   its teeth are laid level, across the forearm
+  the cuff  one ring more, `up` metres towards the elbow, as wide as the bracer is inside, held by hand and forearm alike: it slips into the bracer and stays there when the wrist bends
+  far       the glove, and a strap round the upper arm that had lost triangles, are taken from the near level: whole fingers on a phone. So are the feathers on the brow (one was sawn off) and the scarf's ends (split and splintered): 2,000 triangles in all
+Only for suits whose gloves are shells of their own. Afterwards: skins.py, pack.py --check, relief.py --add.
+```
+
 ### `tools/forge/darn.py`
 
 ```text
@@ -2386,11 +2426,30 @@ Tried and dropped: turning round the triangles that look inwards (148 in the Bar
 Each piece and the whole, near and far, by itself. Afterwards: python tools/forge/pack.py --check.
 ```
 
+### `tools/forge/facing.py`
+
+```text
+A thin, two-sided thing that is lit inside out on a phone: python tools/forge/facing.py <suit> at=x,y,z [r=.10] [--fix]        without --fix it only counts
+
+When the far level was thinned, front and back of a tag or strap were left with the same corners: one normal for both, so the front is lit as the back (the Slime Lord's tag, round 16). Within `r` metres of `at` (rest pose, his right is -x)
+every far triangle in the plane of the largest one there, whose normals lie more than 50 degrees off its own face gets three corners of its own, with the normals of the near level on the same side of the same thing, or its own face's where there are none.
+Afterwards: pack.py --check, relief.py --add, and look (bench.mjs rows=clay lod=1).
+```
+
 ### `tools/forge/falls.mjs`
 
 ```text
 Where every point of a hero's own first suit is while he falls, leaps and strikes, as the game's own rig moves him. For tools/forge/snags.py, which finds what is drawn out into threads then.
   node tools/forge/falls.mjs <class> <file> [deeds=die,die2,leap,great,throw,dash] [every=.12] [bones=1: the matrices of the bones as well]        -> <file>.bin (three floats a point, one body after the other) and <file>.json (which deed, which second)
+```
+
+### `tools/forge/farhands.py`
+
+```text
+Whole fingers on a phone: python tools/forge/farhands.py <suit ...> [--fix]        the far level's hands are taken from the near level; without --fix it only counts
+
+Thinned to 150 triangles each a hand was a wedge with torn fingers (Slime Lord, Wizard, Bard: round 16). The near hand has some 400. Far triangles that hang on hand and fingers go, the near ones come, with one row more at the wrist, so that no gap opens under the sleeve.
+Costs some 500 triangles a figure. Gloves that are shells of their own: cuff.py. Afterwards: pack.py --check, relief.py --add, and look (bench.mjs rows=grips lod=1).
 ```
 
 ### `tools/forge/fist.py`
@@ -2581,10 +2640,10 @@ along the upper arm, with its paint, a little thicker, on the upper arm's bone, 
 ### `tools/forge/lit.py`
 
 ```text
-The far level of a feathered or scaled skirt, lit like the near one: python tools/forge/lit.py <model> [from=.50] [to=1.02] [near=.035] [--fix]
+The far level of a feathered or scaled skirt, lit like the near one: python tools/forge/lit.py <model> [from=.50] [to=1.02] [near=.035] [wide=1] [--fix]
 
 Made coarser, a skirt of scales keeps some of its old points with their old normals, and many of those belonged to the underside of a scale: on phones the Dragon Knight's skirt stood there nearly black where the near one is red (artist and technical lead, rounds 14 and 15).
-Here every point of the far level between from= and to= (metres high) that lies on a triangle looking outwards gets the mean normal of what the near level shows within near= of it. Only the far level gets such points, of its own; the near one and every outline stay as they are. Once only.
+Here every point of the far level between from= and to= (metres high) that lies on a triangle looking outwards gets the mean normal of what the near level shows within near= of it. Only the far level gets such points, of its own; the near one and every outline stay as they are. Once only. wide=1: not only what hangs on skirt bones and thighs but cape, sleeves and waist as well (the Wizard's coat, round 16; then give to=1.6); head, hands and boots never.
 ```
 
 ### `tools/forge/logo.py`
@@ -2931,6 +2990,16 @@ Where every triangle of every piece of gear is while the hero walks and runs, as
   node tools/forge/strides.mjs <class> <file>        -> <file>.json (what lies where) and <file>.bin (nine floats a triangle, in the order of extras.cuts). For tools/forge/loose.py --stride, which takes away what then hangs in the air; nobody else needs it
 ```
 
+### `tools/forge/stripes.py`
+
+```text
+Cloth painted like a bar code: python tools/forge/stripes.py <suit ...> [over=5] [thin=12] [--fix]        without --fix it only counts
+
+Where a gap between two folds was filled, or cloth was lined, a triangle here and there reaches from one patch of the paint sheet to another and shows everything that lies between: a row of coloured stripes (the Slime Lord's and the Wizard's skirts, 1 January 2027).
+Such a triangle runs over more than `over` times as much of the sheet as is usual for its size, or lies on it `thin` times as long as it is wide. It gets three corners of its own and the paint of the nearest sound triangle that hangs on the same bone: one calm colour. Shape, weights and normals stay.
+Afterwards: pack.py --check, relief.py --add.
+```
+
 ### `tools/forge/suitbook.py`
 
 ```text
@@ -2955,6 +3024,16 @@ Half a minute to two minutes a suit; a short name is enough (bard for bard_trage
 ```text
 Fewer triangles in the near level only, taken where they are wasted: python tools/forge/thin.py <name> <most> [bones=handL,handR]
 For a body that is a little over what its kind may have (tools/tests/paint.py says so). Seams of the paint and open edges stay where they are; the far levels are not touched. Afterwards tools/forge/relief.py --add <name>.
+```
+
+### `tools/forge/throat.py`
+
+```text
+The body under the armour comes through the skin of the throat: python tools/forge/throat.py <suit> [from=1.47] [in=.010] [--fix]        without --fix it only says what it would do
+
+Under a hero's open collar lies his own throat, and a finger's breadth behind it the body that every suit has beneath it (`cuts.under`). Where that body is thicker it stands through the skin as a dark slash (the Bard, round 16).
+Its triangles on neck and head, and those of the breast that reach above `from`, are drawn in towards the axis of the neck by `in` metres, the more the higher, and take the colour of the throat before them: what still touches is skin on skin.
+Afterwards: pack.py --check, skins.py, relief.py --add, and look (bench.mjs rows=clay, near and lod=1).
 ```
 
 ### `tools/forge/title_arms.py`

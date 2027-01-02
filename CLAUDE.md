@@ -75,6 +75,7 @@ node tools/review/hilts.mjs out kinds=sword side=1  # where the hand is on every
 node tools/tests/arrives.mjs                      # at the instant of the hit the weapon is before him and points at the foe; whoever leans on a staff has its foot on the floor; skills=1: every skill that strikes too
 node tools/tests/locktop.mjs                      # is a pistol the right way up when it speaks: lock on top, guard below
 node tools/tests/rates.mjs gunner                 # does a deed look the same at 30, 60 and 120 pictures a second
+node tools/tests/carried.mjs                       # is a hero who runs and turns drawn where he is, and does he lean the same, at 12 to 120 pictures a second
 node tools/tests/whole.mjs                        # one number that is not a number and a hero is gone from the picture: every deed of all twenty, half a minute
 node tools/tests/human.mjs barbarian              # could a man do that: shoulder, elbow, back, neck, hip and knee of every deed against what a body can do; only=slam v=1, at=slam; the limits: src/anim/human.js
 node tools/tests/shiver.mjs                       # no weapon goes to and fro from picture to picture
@@ -84,6 +85,7 @@ node tools/tests/stowed.mjs                       # at peace: weapon on the hip 
 node tools/tests/anew.mjs                         # who of the twenty is new from zero, and what the others still lean on
 node tools/tests/edges.mjs skills=1               # the Barbarian's axes: straight ahead, edges plumb, the edge first in every blow; after changing his blows: write=1, twice
 node tools/tests/hammers.js part=none,fire         # the Paladin's storm of hammers and what it can be turned into (src/data/mods.js): how many fly, what each does, nothing left behind; bolt,ice and big,walk beside it; pics=<dir>
+node tools/tests/clean.js                         # a hero is never lost under blood: at most .42, dry in half a minute, clean in the bag, the hall and a town; class=, size=, pics=<dir>
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
 python tools/tests/pieces.py                      # every suit of armour: all of it is in one of its pieces, hair is a part of its own, a body lies under it; a minute. The cure: tools/forge/recast_all.sh (docs/HANDOFF.md, 10)
 python tools/tests/afloat.py paladin              # six pieces of six suits: does anything hang in the air beside him; no name: all twenty, half a minute. To look: node tools/review/mixes.js out paladin mix=0,1,2,3,4,5,6,7
@@ -121,6 +123,7 @@ node tools/tests/name.js                          # a new hero is named by the p
 node tools/tests/deaths.js area=amber_wastes class=barbarian seed=3 lvl=30     # whole walks on Auto: how often he dies, by whom, and the last seconds of each death. One run says little: take four seeds or more
 node tools/tests/guardian.js area=forsaken_wilds class=barbarian     # round after round with one guardian: how long each takes, and does anybody ever just stand there
 node tools/tests/walk.js area=forsaken_wilds class=wizard            # one whole walk on auto-play
+node tools/review/menus.js out v=1                 # seconds: bag, chests, craft, every shop and the skills on five phones: all in sight? size=, only=
 node tools/review/ui.js out size=390x844           # every screen of the interface, as a picture
 node tools/review/auto.js out size=390x844 class=paladin             # a film strip of Auto, and what it was about at each picture
 node tools/review/judge.js out paladin mourner    # what the critics see: looks, walk, run, every deed in eight moments

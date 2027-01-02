@@ -9,13 +9,51 @@ The owner asked for something besides the outlines that makes heroes, townsfolk 
 - **The look.** The place steps back in light and colour; whoever lives has a key light from the eye's side and the moon along the shoulders; a dark pool lies behind the feet. Both renderers. Outlines are off until the player switches them on; menu and colours stay. Three critics, two rounds: 8, APPROVE ([round 79](critics/round79)).
 - **The dodge.** Shift, a button, or the left stick pressed in. 3.9 m, .22 s safe, two in hand, 4 s each. Auto uses it out of a blow that is about to fall. Twenty motions, five critics, four rounds: all APPROVE, no must ([round 80](critics/round80)). Guests see it; the protocol is version 2, so both sides of a game need the new page.
 - **Mana** comes back from plain blows, kills and guardians. **Common foes** fall sooner, champions and guardians stand as long as before. **DUEL** set anew for Wizard, Dragoon and Monk.
-- **The plain blow of nineteen heroes can be turned three ways** (level 3, 10, 18; the Paladin has his hammers): 57 ways, `turns.js`. **Every Legendary has a power**, a quarter stronger at +10. The Hollow Crown gives a little less.
-- **Interface:** two buttons and a drawer on a phone; badges and filters in the bag; three loadouts; four buttons in the town; at most 18 numbers, added up. **Hits:** a stop on critical blows, a beat before a Great Stroke, white edges on warnings, the camera draws back from a guardian.
+- **The plain blow of nineteen heroes can be turned three ways** (level 3, 10, 18; the Paladin has his hammers): 57 ways, `turns.js`, every hero 8 or more and APPROVE ([round 82](critics/round82)). The button Smith in the town walks to Homunculus, whose craft it is. **Every Legendary has a power**, a quarter stronger at +10. The Hollow Crown gives a little less.
+- **Interface** (three critics, rounds 80 to 82: 8, APPROVE): two buttons and a drawer on a phone; badges and filters in the bag; three loadouts; four buttons in the town; at most 18 numbers, added up. **Hits:** a stop on critical blows, a beat before a Great Stroke, white edges on warnings, the camera draws back from a guardian.
 - **Voice and road:** O. Quill's letter; the music goes down 6 dB while somebody speaks; the next land is fetched ahead.
 - **No 3D model was made or changed**, so neither Blender nor Kiln was used. No Blender MCP was connected to this session.
 - **Red, and left.** `unique --all`, `twins`, `flinch` and `push` fail here as they do on `main` (`push` turns on the clock of a slow machine). The dodge and the dash of the Gunner are one clip. `pop.js` asks for a tenth and does not get it in the Frozen Reach at 1280x720 nor for the Paladin in the Moth Cathedral; the critics passed both by eye. Nothing was tried on a real phone.
-- **Wishes of the critics, next:** eighteen dodges share one pair of legs; large arcs and bolts still cover the hero; two warnings that overlap draw two white edges; Reedmaze and Salt Flats are the weakest lands.
+- **Wishes of the critics, next:** eighteen dodges share one pair of legs; large arcs and bolts still cover the hero; two warnings that overlap draw two white edges; Reedmaze and Salt Flats are the weakest lands. Of the turned blows: the ghost of the Totem Master and the grave of the Necromancer are both violet whirls; Gunner's hollow points and the Slime Lord's little ones are hard to see; the star in a circle is to go from `totem_master.arc`, `ranger.moon` and `bard.drum`.
 - New tools: `pop.js`, `turns.js`, `dodge.js`, `ahead.mjs`.
+
+## Crafting in town, and menus one can see whole (2 January 2027)
+
+**Crafting in town, and every menu in sight on a phone** (2 January 2027). The Forge has left the bag: Homunculus makes and enchants weapons, off-hands and jewellery, Stevie the Stronger armour, each under a tab *Craft* at their counter in Herrington Hollow only. Measured on five phones with the new `node tools/review/menus.js <out>` (a few seconds, no game behind it; `v=1` says how much of each box is in sight): 0 wrong. What was wrong: inside a browser's bars (375x553) the bag's buttons fell out of the screen and the list had no height; a thing's numbers lay under two buttons; the Forge showed two to four patterns of eight, a chest one thing of 31; a skill's words had no room on a low phone.
+
+- Short phones: the doll is smaller (`css/bag.css`), all eight patterns lie open, chests show pictures instead of rows, shops give the chosen thing half the room, skills have their six places in one row.
+- Tested: `workshop.js` (with the new rules), `forge.mjs` (was red before this: two stubs missing, and it did not know that Auto wears what is better), `town.js`, `panels.js`, `hands.js part=reach`, `syntax`, `style`, `ui.js` at 390x664, 740x340, 844x390, 1280x720. Nobody has held a real phone yet.
+- **Red, and left:** `ui.js` 1280x720, the god's tree: two names of ways lie on the bar at the left (not touched here).
+
+## Heroes are no longer lost under blood (1 January 2027)
+
+The owner sent a picture of his Paladin in the bag: "Is that blood on the model or just muddy textures?" It was blood. Every blow added some, up to .62, and nothing but death ever took any away: after one land every hero was one dark red. By his yes ("Yes please!"):
+
+- A blow still bloodies a hero, at most .42, so that gold, steel and cloth can be told apart; it dries to a light spatter (.16) and the cuts close within half a minute (`STAIN`, `stain`, `dry` in `src/game/body.js`).
+- In the bag and in the hall they are clean; what was on them is theirs again when the bag is shut. In a town they are washed.
+- Blood on the floor, on foes and out of every kill is what it was.
+- Test: `node tools/tests/clean.js`. Not seen: heroes of other players online, a real phone.
+
+## The Wizard, made anew (1 January 2027)
+
+Every move of his is cut from the owner's clips, and five critics passed him ([round 16](critics/ual_overhaul/round16)): body in clay 8.0, weapon master 8.2, physiologist 8.2, animator 8.1, technical lead 8.2, character artist 8.0, all APPROVE, no must. The weapon master and the physiologist had sent him back once.
+
+- He walks with his staff: its foot keeps time with the left boot and stands still on the floor while that boot is down (`moves.cane` in `src/anim/arms.js`).
+- The book lies on an upturned palm in every deed. A deed's `elbow: { L: .28 }` says how far `swivel()` in `src/anim/rig.js` may take the elbow round for it: with raised arms the shoulder is at its end first.
+- His third blow strikes with a moving head, his fourth at rib height; Combustion's rays are red-hot compass needles.
+- His body: whole hands on the far level, sleeves closed, no stripes painted on the skin under the robe (new tools in `tools/forge`: `cuff`, `farhands`, `stripes`, `facing`, `throat`).
+- **Red, and meant:** `arrives` 1 (the great stroke: the staff is raised), `glide` with skills 1 (Teleport).
+- **Red, and open:** `ribbons` 3 (great .32 s, Volcano .25, Ice Wall .22; .20 is allowed): two palm-long ribbon ends on his staff come down a little late when it slants.
+- **Wishes of the critics, next:** the second blow's head comes in at 175 cm (every lower version jumped between two pictures); the third's right boot lands .1 s after the hit; the fourth's head touches 46 m/s; six casts look alike from the front; three flinches give too little; the robe's flap ends as a dark clump on the thigh in the second death; when he wakes he leans on the hand with the book.
+
+## The Barbarian's Furious Charge, and slow phones (1 January 2027)
+
+Both axes cut once in passing (.32 to .36), the edge first, and the arms come home without a flick. All five critics judged him again ([round 16](critics/ual_overhaul/round16)): weapon master 8.2, physiologist 8.2, animator 8.1, technical lead 8.2, character artist 8.1, all APPROVE, no must. On the way the weapon master had sent him back once (the right axe struck with its back), the physiologist once, the technical lead twice.
+
+- **Every hero, below 48 pictures a second** (`update()` in `src/anim/rig.js`): while a deed runs, a long step is gone in parts of a sixtieth, each with its share of the way and of the turn. Before, at 30 pictures, the wrong boot stepped first in the great stroke and in Bloodletting Nova and his hips dropped 30 cm. Heroes only: foes have springs of their own behind it, and a crowd must not cost double.
+- New test: `tools/tests/carried.mjs` (is a running, turning hero drawn where he is, at 12 to 120 pictures a second). `rates.mjs` has him standing and could not see it.
+- **Red, and left (Barbarian):** `rates` 3 (stow: the right axe up to 51 degrees beside its way for a tenth of a second, behind his head), `glide` with skills 2 (Whirlwind, Leap Attack), `poses` 1 (Worldsplitter: the crown .42 s), `upright` 1, `weight` 1 and `whips` 1 (signature, great).
+- **Wishes of the critics, next:** the arms stand in one wide cross from .38 to .60 of the charge; holes in the fur at the backs of the knees; the far collar's nick; the two axe heads on his back read as one lump; the body under the armour is painted in stripes.
 
 ## The Gunner, made anew, and twelve helmets as they were sculpted (1 January 2027)
 
@@ -299,7 +337,7 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 | Weapon paths | The Vampire and Rogue no longer show rapid reversals on draw and dash. The Lancer from #113 also passed. Both shield tests are clear for the Lancer and Dragon Knight. Combat event timing is unchanged. |
 | Mobile rendering | [Measurements and sources](MOBILE_RENDERING.md). Smooth mode targets 60 Hz on phones. `?frames` reports the active profile, size and cadence. Ordered WebGPU particle draws, smaller contact buffers, batched floor updates and a softer shadow curve are in. Sustained phone performance remains unverified. |
 
-**Equipment and crafting, 28 December 2026.** The Bag now has Equip Best, protected salvage, a Forge with eight ten-rank enchantments and four paired powers, and expandable personal and shared chests. Materials stack in gear slots. Auto's spare gear preference is per hero. The economy and touch tests are in `tools/tests/forge.mjs` and `tools/tests/workshop.js`.
+**Equipment and crafting, 28 December 2026.** The Bag now has Equip Best, protected salvage, a Forge (since 2 January 2027 in town, not in the Bag) with eight ten-rank enchantments and four paired powers, and expandable personal and shared chests. Materials stack in gear slots. Auto's spare gear preference is per hero. The economy and touch tests are in `tools/tests/forge.mjs` and `tools/tests/workshop.js`.
 
 ## Not done, and known
 

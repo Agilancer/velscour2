@@ -118,6 +118,7 @@ node tools/tests/town.js                         # if the town, a shop or a pane
 node tools/tests/vigil.js                        # if src/live changed
 node tools/tests/fight.js lvls=10,60           # if a fight, a number or a guardian changed
 node tools/tests/perf.js class=paladin q=mid     # if the renderer, a kit or loading changed: compare draws, triangles, megabytes with STATUS.md
+node tools/review/menus.js /tmp/menus v=1       # seconds: bag, chests, craft, every shop and the skills on five phones: must say 0 wrong
 node tools/review/ui.js /tmp/ui size=390x844     # if css/ or src/ui changed; also 390x664, 844x390 and 1280x720: must say 0 wrong
 ```
 
@@ -298,6 +299,8 @@ Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's
 
 **Light instead of lines, and ten recommendations** (2 January 2027). What was built, what is red and what the critics still want: the first section of [`STATUS.md`](STATUS.md). The code: `POP` in `src/render/post.js`, `pools.js`, `src/game/turns.js` with `src/data/turns.js`, `loadouts.js`, `ahead.js`, `src/anim/dodge.js`, `src/ui/towndock.js`.
 
+**Crafting in town, and every menu in sight on a phone** (2 January 2027). The Forge has left the bag: Homunculus makes and enchants weapons, off-hands and jewellery, Stevie the Stronger armour, each under a tab *Craft* at their counter in Herrington Hollow only. Measured on five phones with the new `node tools/review/menus.js <out>` (a few seconds, no game behind it; `v=1` says how much of each box is in sight): 0 wrong. The rules are in [SYSTEMS](SYSTEMS.md), the layout in [the interface guide](style/interface.md).
+
 **The weight of a strike** (1 January 2027). Twenty books, one ordinary stroke from each and all forty signs. Start with [the pictures](look/great_strokes.jpg), [what to run](research/strike.md) and [the critics](critics/round61/). Trails now keep their length in seconds. Marks, beams, sigils and arcs retire in place. The preview can show real hits. A quiet target in that tool no longer means an invulnerable one.
 
 **1 January 2027, the enemies of the Sealed Sanctuary** (`claude/foes-critics`). All five critics approve all eight ([round 76](critics/round76/STATE.md)). Two heads did not reach their necks (`nape` in `tools/blend/sealed_sanctuary_folk.py`), two aprons stood like boards (`lap`), stamp and pole went through their men while they rose (`prop` in `src/lands/sealed_sanctuary/keepers.js`), a hook stood up beside its dead man (`sideways` in `touch.js`). `last` in `men.js` gives a guide the last word after everything else has moved the hand. Next: the Bellfounder's Yard and the Charnel Vaults.
@@ -336,7 +339,8 @@ Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's
 | Death Knight | **finished**, 1 January 2027: round 15 ([verdicts](critics/ual_overhaul/round15)): animator 8.0, physiologist 8.3, weapon master 8.2, technical lead 8.1 for the motion and 8.0 for the whole, character artist 8.1, all APPROVE, no must. Never `recast.py` or `snags.py` after his repairs (`snags.py` cut 1,552 cm² out of his far level) | wishes only: Host of the Damned's wrist, swing1 and Frost Strike too, kneeling leg in great, hand closed in Chains of Ice, a loop for the slab at peace, the blue of the rune, `jerk` 1 (hurtR) |
 | Dragon Knight | **finished**, 1 January 2027: round 15 ([verdicts](critics/ual_overhaul/round15)): animator 8.0, physiologist 8.1, weapon master 8.1, technical lead 8.1 for the motion and 8.0 for the whole, character artist 8.0, all APPROVE, no must. Never `recast.py` after her repairs; `spare.py` keeps her within 26,000 triangles | wishes only: the sword brushes the shield in four deeds (`clash`), Dragon Fear's left arm, both Wyrmfire Thrusts flat, the dead cloth is a stiff board 3 to 6 cm off the thighs, blade before her eyes in Molten Fissure, leaf scales, jaw |
 | Gunner | **finished**, 1 January 2027: round 16 ([verdicts](critics/ual_overhaul/round16)): animator 8.1, physiologist 8.3, weapon master 8.3, technical lead 8.1, character artist 8.1, all APPROVE, no must | wishes only, and the red tests named in `STATUS.md`. `k-` recordings by ACCAD stand in `CREDITS.md` |
-| Wizard, Ninja, Slime Lord | in work on `claude/ual-heroes`; on `main` still the plain base | the Wizard's body passed the artist (8.0); his motion, and the other two whole, are not passed |
+| Wizard | **finished**, 1 January 2027: round 16 ([verdicts](critics/ual_overhaul/round16)): body 8.0, weapon master 8.2, physiologist 8.2, animator 8.1, technical lead 8.2, character artist 8.0, all APPROVE, no must | wishes only, and the three red tests named in `STATUS.md` |
+| Ninja, Slime Lord, Bard | in work on `claude/ual-heroes`; on `main` still the plain base | their bodies passed the artist (8.0 each); their motion is being built and has seen no critic |
 | the other nine | not begun; they share the plain base | next the Bard; then, when the owner says so: Monk, Boomerang Knight, Vampire, Ranger, Totem Master (thumbs: `fingers.py --grow`), Necromancer, Arcane Sorcerer, Carrion Witch |
 
 The verdicts of round 12 with every cure in numbers: [`critics/ual_overhaul/round12`](critics/ual_overhaul/round12).
@@ -585,6 +589,10 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 **From 2 January 2027.** A WebGPU canvas is black in a page screenshot of this container; the picture read from the canvas itself is right (`cost.js gpu=webgpu shot=x`). In `src/anim/dodge.js` the `root` key is absolute: it replaces the recorded hips and does not add to them. `gpuall.js`, `push.js` and `hands.js part=tap` go red on a busy machine; run them alone before believing them. In `twins.mjs` the Gunner's dodge and dash are one clip, on purpose.
 
+**The god's tree at 1280x720** (2 January 2027). `ui.js` finds two names of ways ("Long Division", "Groundwork") on the bar of ways at the left.
+
+**The body under the armour is painted like a bar code** (1 January 2027). In all seven heroes that were measured 400 to 1,100 of its 1,736 triangles run over half the paint sheet; it can show through torn skirts, though the artist found it in no deed of the Barbarian. The cure, `tools/forge/stripes.py`, comes with the next hero. A finished hero who gets it goes back to the character artist.
+
 **The motion comparison on 70038a0** (1 January 2027). `unique.mjs --all` still fails on 66,411 pairs. The test does see movement. [Only two books](../src/anim/own/all.js) have their own new motion. The other eighteen use [the base](../src/anim/ual/base.js), where, for example, every area blow of a class uses its slam. The same take can therefore match at zero distance. That corrects the 31 December diagnosis below. The test indexes reported pairs in both orders to save time. Its distance, threshold and failing exit are unchanged. No animation was replaced to make an effects check pass.
 
 **The Sanctuary's dead** (1 January 2027; approved all the same). Stamp and pole creep round by 25 to 50 degrees after death, heads turn 100 degrees and more in the one picture in which the body lands, the Servitor's door hangs level in the air at 1.12 s, the Saint is painted darker than its kind (`paint.py`: darks .08). A limit on how far a dead arm hangs back measured well and lifted dead hands 11 to 34 cm off the floor: do not try it that way again. The whole list, critic by critic: [round 76](critics/round76/STATE.md).
@@ -800,6 +808,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 
 ## 13. Traps
 
+**A new field on the rig needs a name nobody has** (1 January 2027). `this.now` was taken, the splitting of long steps wrote over it, and every hero was drawn up to 1.2 m behind his place on a slow phone. Standing still, all tests passed: whatever changes `rig.js` is measured on somebody who runs and turns (`carried.mjs`) and on a foe, too.
+
 - **Measure before you turn everything.** 697 models "had their normal maps upside down". Measured patch by patch, 494 were right and 206 were not. The tool knows; do not flip by hand.
 - **`part.sh` once, `touch.py` from the raw sheet.** Never cut a body twice. Without the raw sheet `touch.py` takes the painted one, and then must not run twice.
 - **`env.sh` in the same command** as the Python that needs it, or it quietly uses other folders.
@@ -849,6 +859,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 ## 14. What was on the table
 
 **After 2 January 2027.** Play the dodge, the two phone buttons and the light on a real phone, in a dark land and on the Salt Flats. Then: legs of their own for the dodges that share them, and effects that open round the hero. The owner: push, pull request and merge "as major chunks of this finish".
+
+**2 January 2027.** The owner: "Make sure that crafting weapons/armor is something you do in town with Homonculus and Stevie the Stronger. Also fix the UI on phones so everything is visible on the menu you've selected." Done. Chosen here, and the owner may decide otherwise: rings and amulets are Homunculus's; breaking down stays in the bag; Auto does not craft.
 
 **Next check on glass** (1 January 2027). Hold a real iPad Air in both directions. In the Ruined Temple use Meteor, then cast through a full pack. Check the leading edge, return to the hero, red warnings and the first three minutes of sustained play. Compare the same seed on WebGL and WebGPU. A software renderer is good for catching disappearing geometry and bad shaders. It cannot certify frame pacing or heat on that device. The next motion work belongs to the eighteen books still on the shared set.
 

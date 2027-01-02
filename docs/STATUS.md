@@ -2,6 +2,14 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## Crafting in town, and menus one can see whole (2 January 2027)
+
+**Crafting in town, and every menu in sight on a phone** (2 January 2027). The Forge has left the bag: Homunculus makes and enchants weapons, off-hands and jewellery, Stevie the Stronger armour, each under a tab *Craft* at their counter in Herrington Hollow only. Measured on five phones with the new `node tools/review/menus.js <out>` (a few seconds, no game behind it; `v=1` says how much of each box is in sight): 0 wrong. What was wrong: inside a browser's bars (375x553) the bag's buttons fell out of the screen and the list had no height; a thing's numbers lay under two buttons; the Forge showed two to four patterns of eight, a chest one thing of 31; a skill's words had no room on a low phone.
+
+- Short phones: the doll is smaller (`css/bag.css`), all eight patterns lie open, chests show pictures instead of rows, shops give the chosen thing half the room, skills have their six places in one row.
+- Tested: `workshop.js` (with the new rules), `forge.mjs` (was red before this: two stubs missing, and it did not know that Auto wears what is better), `town.js`, `panels.js`, `hands.js part=reach`, `syntax`, `style`, `ui.js` at 390x664, 740x340, 844x390, 1280x720. Nobody has held a real phone yet.
+- **Red, and left:** `ui.js` 1280x720, the god's tree: two names of ways lie on the bar at the left (not touched here).
+
 ## Heroes are no longer lost under blood (1 January 2027)
 
 The owner sent a picture of his Paladin in the bag: "Is that blood on the model or just muddy textures?" It was blood. Every blow added some, up to .62, and nothing but death ever took any away: after one land every hero was one dark red. By his yes ("Yes please!"):
@@ -314,7 +322,7 @@ the Skull-Lined Catacombs, Thornwick Motte (a night's siege of a castle), the Mo
 | Weapon paths | The Vampire and Rogue no longer show rapid reversals on draw and dash. The Lancer from #113 also passed. Both shield tests are clear for the Lancer and Dragon Knight. Combat event timing is unchanged. |
 | Mobile rendering | [Measurements and sources](MOBILE_RENDERING.md). Smooth mode targets 60 Hz on phones. `?frames` reports the active profile, size and cadence. Ordered WebGPU particle draws, smaller contact buffers, batched floor updates and a softer shadow curve are in. Sustained phone performance remains unverified. |
 
-**Equipment and crafting, 28 December 2026.** The Bag now has Equip Best, protected salvage, a Forge with eight ten-rank enchantments and four paired powers, and expandable personal and shared chests. Materials stack in gear slots. Auto's spare gear preference is per hero. The economy and touch tests are in `tools/tests/forge.mjs` and `tools/tests/workshop.js`.
+**Equipment and crafting, 28 December 2026.** The Bag now has Equip Best, protected salvage, a Forge (since 2 January 2027 in town, not in the Bag) with eight ten-rank enchantments and four paired powers, and expandable personal and shared chests. Materials stack in gear slots. Auto's spare gear preference is per hero. The economy and touch tests are in `tools/tests/forge.mjs` and `tools/tests/workshop.js`.
 
 ## Not done, and known
 

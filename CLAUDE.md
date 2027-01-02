@@ -119,6 +119,7 @@ node tools/tests/name.js                          # a new hero is named by the p
 node tools/tests/deaths.js area=amber_wastes class=barbarian seed=3 lvl=30     # whole walks on Auto: how often he dies, by whom, and the last seconds of each death. One run says little: take four seeds or more
 node tools/tests/guardian.js area=forsaken_wilds class=barbarian     # round after round with one guardian: how long each takes, and does anybody ever just stand there
 node tools/tests/walk.js area=forsaken_wilds class=wizard            # one whole walk on auto-play
+node tools/review/menus.js out v=1                 # seconds: bag, chests, craft, every shop and the skills on five phones: all in sight? size=, only=
 node tools/review/ui.js out size=390x844           # every screen of the interface, as a picture
 node tools/review/auto.js out size=390x844 class=paladin             # a film strip of Auto, and what it was about at each picture
 node tools/review/judge.js out paladin mourner    # what the critics see: looks, walk, run, every deed in eight moments

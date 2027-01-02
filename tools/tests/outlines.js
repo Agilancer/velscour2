@@ -70,17 +70,19 @@ const args = Object.fromEntries(process.argv.slice(2).map(s => s.split('=')));
       check(await draw() === on, 'Did not restore after toggle');
       // Every colour reaches the screen as the settings show it, for whoever may have one, and the next frame has it.
       const solo = { hero: { ...hero, dead: true }, foes: [], allies: [], town: { all: [] }, vigil: { ready: true, outlines: (l) => l.add('vermin', friend.body.root) }, loot: { all: [] } };
+      const deep = new T.PerspectiveCamera(2 * Math.atan(3 / 8.9) * 180 / Math.PI, 2, 1, 30); deep.position.z = 10;
       const seen = async (kind, id) => {
         const G2 = { ...solo };
         if (kind === 'me') G2.hero = hero; if (kind === 'mates') G2.party = { others: () => [friend] }; if (kind === 'pets') G2.allies = [{ ...friend, team: 0 }]; if (kind === 'folk') G2.town = { all: [friend] };
         if (kind === 'foes') G2.foes = [friend]; if (kind === 'elites') G2.foes = [{ ...friend, champion: true }]; if (kind === 'loot') G2.loot = { all: [{ g: friend.body.root, x: hero.x, z: hero.z, it: { q: 0 } }] };
-        if (kind !== 'vermin') G2.vigil = {}; if (kind === 'loot') lines.want.loot = 2; if (kind === 'vermin') lines.want.vermin = 2; lines.want.hues[kind] = id;
-        Game.prototype.outlines.call(G2, lines); post.render(scene, camera, { near: [] }, 0);
+        if (kind !== 'vermin') G2.vigil = {}; if (kind === 'loot') lines.want.loot = 2; if (kind === 'vermin') lines.want.vermin = 2; if (kind === 'breaks') { lines.want.breaks = 2; G2.wreck = { rims: { outlines: (l) => l.add('breaks', friend.body.root) } }; } lines.want.hues[kind] = id;
+        Game.prototype.outlines.call(G2, lines); post.render(scene, kind === 'breaks' ? deep : camera, { near: [] }, 0);      // what breaks is measured against the depth of the picture, and that is asked of a real camera
         const row = await st.R.readRenderTargetPixelsAsync(result, 0, Math.floor(post.h / 2), post.w, 1, device.on ? 0 : new Uint8Array(post.w * 4)), c = HUES[id].c; let far = 999;
         for (let i = 0; i < post.w; i++) far = Math.min(far, Math.max(...c.map((v, k) => Math.abs(v * 255 - row[i * 4 + k]))));
-        delete lines.want.hues[kind]; lines.want.loot = 0; return far;
+        delete lines.want.hues[kind]; lines.want.loot = lines.want.breaks = 0; return far;
       };
       for (const kind of Object.keys({ ...CHARACTERS, ...EXTRAS })) for (const id of ids) { const far = await seen(kind, id); check(far < 16, `${kind} in ${id} is off by ${far}`); }
+      if (!device.on) { const w = new T.Mesh(new T.BoxGeometry(5, 5, .2), mat); w.position.set(4, 0, 4); scene.add(w); check(await seen('breaks', 'gold') > 60, 'A wall looks as if it broke'); scene.remove(w); }
       check(await draw() === on, 'Colours did not go back');
       hero.dead = true; friend.body.root.visible = false; boss.dead = true;
       check(await draw() === 'RR', 'Hidden and dead bodies');

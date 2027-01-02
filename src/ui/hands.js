@@ -62,13 +62,13 @@ export class Hands {
   /** Both sticks are there at once, whichever was touched. */
   wake() { this.idle = 0; if (this.quiet) { this.quiet = false; this.hud.root.classList.remove('unheld'); } }
   /** A thumb comes down on the picture. True: it is the walking one. Its middle comes to the thumb, not the thumb to its middle: nobody walks off by touching the rim. */
-  down(e) {
+  down(e, late) {
     if (!this.sticks || this.walk.id !== null || !this.playing()) return false; const x = e.clientX, y = e.clientY; if (!this.strides(x, y) || (this.app.G.siege || this.app.G.ship)?.onSeal(x, y) || this.app.G.wreck?.lesson.rings(x, y)) return false; /* an order is given at once, and what a hand is just being shown is done and not walked over */
-    this.back?.cancel(); const H = this.place(), W = this.walk; Object.assign(W, { id: e.pointerId, bx: x, by: y, sx: x, sy: y, t: performance.now(), far: 0, x: 0, y: 0 }); if (hyp(x - H.x, y - H.y) < H.r * .22) { W.bx = H.x; W.by = H.y; } this.app.G.vigil.beatOf.tap(); this.w.classList.add('held'); this.wake(); this.lead(e); return true;
+    this.back?.cancel(); const H = this.place(), W = this.walk; Object.assign(W, { id: e.pointerId, bx: x, by: y, sx: x, sy: y, t: performance.now(), far: 0, x: 0, y: 0 }); if (hyp(x - H.x, y - H.y) < H.r * .22) { W.bx = H.x; W.by = H.y; } if (!late) this.app.G.vigil.beatOf.tap(); /* late: this touch has had its say about the beat when it woke the interface */ this.w.classList.add('held'); this.wake(); this.lead(e); return true;
   }
   /** A finger that has been on the glass for a moment already (the one that woke the interface): whichever stick lies under it has it. */
   strikes(x, y) { const r = this.h.getBoundingClientRect(); return this.sticks && r.width > 0 && hyp(x - r.left - r.width / 2, y - r.top - r.height / 2) <= r.width / 2 + RING; }
-  takes(e) { if (this.down(e)) return true; if (this.hit.id !== null || !this.strikes(e.clientX, e.clientY)) return false; this.h.dispatchEvent(new PointerEvent('pointerdown', { ...e, pointerType: 'touch', cancelable: true })); this.app.F?.delete(e.pointerId); return true; }
+  takes(e) { if (this.down(e, true)) return true; if (this.hit.id !== null || !this.strikes(e.clientX, e.clientY)) return false; this.h.dispatchEvent(new PointerEvent('pointerdown', { ...e, pointerType: 'touch', cancelable: true })); this.app.F?.delete(e.pointerId); return true; }
   lead(e) {
     const W = this.walk, R = this.place().r * .62; W.far = Math.max(W.far, hyp(e.clientX - W.sx, e.clientY - W.sy)); let dx = e.clientX - W.bx, dy = e.clientY - W.by; const l = hyp(dx, dy); if (l > R * 1.2) { const k = (l - R * 1.2) / l; W.bx += dx * k; W.by += dy * k; dx -= dx * k; dy -= dy * k; } /* it follows a thumb that wanders off, so that turning back is always near */
     [W.x, W.y, W.m] = ease(dx, dy, R * .16, R * .92); const k = R * .9; /* at the edge of the glass the ring is held back, never its zero */ this.w.style.transform = `translate(${clamp(W.bx, k, innerWidth - k) - this.home.x}px,${clamp(W.by, k, innerHeight - k) - this.home.y}px)`; this.show(this.w, dx / R, dy / R, W.m);

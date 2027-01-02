@@ -123,6 +123,7 @@ export class Post {
           vec4 m = texture2D(tLine, p); vec2 uPx1 = 1. / vec2(textureSize(tLine, 0));
           vec4 o = brighter(brighter(texture2D(tLine, p + vec2(uLine.x, 0.)), texture2D(tLine, p - vec2(uLine.x, 0.))),
                             brighter(texture2D(tLine, p + vec2(0., uLine.y)), texture2D(tLine, p - vec2(0., uLine.y))));
+          o = brighter(o, brighter(brighter(texture2D(tLine, p + vec2(uPx1.x, 0.)), texture2D(tLine, p - vec2(uPx1.x, 0.))), brighter(texture2D(tLine, p + vec2(0., uPx1.y)), texture2D(tLine, p - vec2(0., uPx1.y)))));      // the line is wider than a pixel: also from close by, or a thin blade would have a gap beside it
           float k = peak(o), here = peak(m);
           if (k > .01) {
             // Inside a crowd, ink only the lower-numbered side of a boundary. Never draw a seam between pieces of one model.

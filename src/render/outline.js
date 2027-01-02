@@ -1,7 +1,7 @@
 // Outlines: a thin line with a dark hair outside it round whoever the player wants to keep an eye on, drawn through walls and columns. Each kind is off,
 // shown only where something stands in front of it, or always there. Bodies are drawn once more as flat patches of colour into a picture of their own
 // (`mask`), all their parts together, so that a whole figure is one patch; post.js draws the line where a patch ends, never inside it. rgb: the colour, where the
-// line is wanted; a: how much of the pixel the figure covers (the mask is multisampled: the line is one pixel wide and still smooth).
+// line is wanted; a: how much of the pixel the figure covers (the mask is multisampled: the line is thin and still smooth).
 // Behind something is what lies nearer than the front of the whole body (uB: its middle and its reach), so that a broad back never counts as hiding its own belly.
 import * as THREE from 'three';
 import { UP, UPGLSL } from './lift.js';
@@ -51,7 +51,11 @@ void main(){
 #ifdef SHY
   float d = texture2D(tDepth, gl_FragCoord.xy * uP.xy).r, z = uP.z * uP.w / ((uP.w - uP.z) * d - uP.w); 
 #ifdef OPEN
-  if (z > vZ + .3) discard; gl_FragColor = vec4(uC, 1.);                         // a thing that breaks: only what can be seen of it has a line, or the wall before it would look as if it broke
+  // A thing that breaks: only what can be seen of it has a line, or the wall before it would look as if it broke. Asked of thirteen points round about, and the most of them decide:
+  // the arm of a candle stand, a blade of grass or a flying shard before it does not cut the line to pieces, and no crumb of the thing behind a wall gets a line of its own.
+  float hid = step(vZ + .3, z), R = max(4., .0065 / uP.y * .5);
+  for (int i = 0; i < 12; i++) { float a = float(i) * 1.0472 + (i < 6 ? 0. : .5236); float e = texture2D(tDepth, (gl_FragCoord.xy + vec2(cos(a), sin(a)) * R * (i < 6 ? 1. : 2.)) * uP.xy).r; hid += step(vZ + .3, uP.z * uP.w / ((uP.w - uP.z) * e - uP.w)); }
+  if (hid > 6.5) discard; gl_FragColor = vec4(uC, 1.);
 #else
   gl_FragColor = vec4(z > vZ + .3 ? uC : vec3(0.), 1.);
 #endif
@@ -96,8 +100,8 @@ export class Outline {
     for (const m of Object.values(this.mats)) m.dispose();
     this.mats = {}; this.S.children.length = this.list.length = this.kept.length = 0;
   }
-  /** How many pixels of the drawn picture: one and a quarter of the page's, so that the line is as wide on every glass and at every quality. */
-  width(w) { return Math.max(1, Math.floor(1.25 * w / innerWidth + .4)); }
+  /** How many pixels of the drawn picture: two of the page's and never fewer than two drawn, so that the line is as wide on every glass and at every quality. */
+  width(w) { return Math.max(2, Math.round(2 * w / innerWidth)); }
   size(w, h) { this.mask.setSize(w, h); this.px.x = 1 / w; this.px.y = 1 / h; }
   // The brightest channel is a body number in the 8-bit mask. All meshes under a root get the same number.
   // Post normalizes it back out of the colour. Loot and vermin keep full intensity. Depth belongs to the mask

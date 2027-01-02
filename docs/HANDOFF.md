@@ -858,7 +858,7 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 
 ## 14. What was on the table
 
-**2 January 2027, the screen.** The owner: "Make sure the game runs full screen on mobile. Remove the black bars from the bottom using up space for no reason", the fading, the lock, "significantly larger area to tap", "a way to outline or make it easier to distinguish which things you can tap in the world to destroy them", "Use critics. Push PR and merge when done", and then: the red lock "down into the corner of the screen so it isn't right in the middle". Done (STATUS). **Open:** a look on their iPhone.
+**2 January 2027, the screen.** The owner: "Make sure the game runs full screen on mobile. Remove the black bars from the bottom using up space for no reason", the fading, the lock, "significantly larger area to tap", "a way to outline or make it easier to distinguish which things you can tap in the world to destroy them", "Use critics. Push PR and merge when done", and then: the red lock "down into the corner of the screen so it isn't right in the middle". Done (STATUS). **Open:** a look on their iPhone. About the outlines: "Make them thicker and what not, just don't turn them back on by default is all." Three rounds of critics: everything stands at 8 or more with all three.
 
 **2 January 2027.** The owner: "Make sure that crafting weapons/armor is something you do in town with Homonculus and Stevie the Stronger. Also fix the UI on phones so everything is visible on the menu you've selected." Done. Chosen here, and the owner may decide otherwise: rings and amulets are Homunculus's; breaking down stays in the bag; Auto does not craft.
 

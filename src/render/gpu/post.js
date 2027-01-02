@@ -116,8 +116,9 @@ const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} $
         x = mix(x, x * vec3f(1.05, .22, .18) + vec3f(.16, .004, .002), min(.85, ss(.10, .46, dot(c, c)) * uHurt.r * 2.));
   x = pow(clamp(x, vec3f(0.), vec3f(1.)), vec3f(1. / 2.2)); if (uLine.x > 0.) {
     let m4 = rt(tLine, tLine_s, p); let px1 = 1. / vec2f(textureDimensions(tLine));
-    let o = brighter(brighter(rt(tLine, tLine_s, p + vec2f(uLine.x, 0.)), rt(tLine, tLine_s, p - vec2f(uLine.x, 0.))),
+    let o9 = brighter(brighter(rt(tLine, tLine_s, p + vec2f(uLine.x, 0.)), rt(tLine, tLine_s, p - vec2f(uLine.x, 0.))),
                      brighter(rt(tLine, tLine_s, p + vec2f(0., uLine.y)), rt(tLine, tLine_s, p - vec2f(0., uLine.y))));
+    let o = brighter(o9, brighter(brighter(rt(tLine, tLine_s, p + vec2f(px1.x, 0.)), rt(tLine, tLine_s, p - vec2f(px1.x, 0.))), brighter(rt(tLine, tLine_s, p + vec2f(0., px1.y)), rt(tLine, tLine_s, p - vec2f(0., px1.y)))));
     let k = peak(o); let here = peak(m4);
     if (k > .01) {
       var ink = select(0., 1., m4.a > .999 && o.a > .999 && here > .01 && k < .999 && k > here + .002);

@@ -2,6 +2,13 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## The Death Knight, made anew (1 January 2027)
+
+Every move of his is cut from the owner's clips, and five critics passed him ([round 15](critics/ual_overhaul/round15)): animator 8.0, physiologist 8.3, weapon master 8.2, technical lead 8.1 for the motion and 8.0 for the whole, character artist 8.1, all APPROVE, no must. Weapon master and animator looked a second time at the deeds changed after their first yes; the folded wrist found there (Dark Runeweapon) is straight. Under the skirt a closed seat and full thighs, the far level lit like the near one, the skull on a strap behind his hip, snout down, and it stays with him when he falls. The Dragoon's skull hangs snout down as well now (`arms.js`).
+
+- Tested on top of `main` with the Dragon Knight in it: all motion tests of one hero, the armoury (78 moves, 9 suits), `pieces`, `pack`, `skins`, `silhouette`, `relief`, `style`, `v2ship`, `looks`, 40 s of play. Lancer, Dragoon, Paladin and Barbarian: `inside`, `hops`, `hafts`, `whole`, `clash` as before.
+- **Red, and left:** `bites` 1 (great), `jerk` 1 (hurtR: head 10 cm in one picture at .05), `wrists` 1 (swing1, 31 degrees; with `skills=1` also Frost Strike and Host of the Damned, 27: the weapon master wants that one next), `afloat` mix 5 (mortsafe leggings, three things float; known before). `unique.mjs --all` 46,259 pairs, measured without the Dragon Knight; no two gestures alike.
+
 ## The Dragon Knight, made anew (1 January 2027)
 
 Every move of hers is cut from the owner's clips, and five critics passed her ([round 15](critics/ual_overhaul/round15)): animator 8.0, physiologist 8.1, weapon master 8.1, technical lead 8.1 for the motion and 8.0 for the whole, character artist 8.0. Under the skirt she has a closed seat and full thighs, the far level is lit like the near one, and the green cloth lies across both thighs when she is dead (`lap` in `rig.js`, silent for whoever does not ask for it). Eight of her recordings must name their makers and do so in [`CREDITS.md`](CREDITS.md).

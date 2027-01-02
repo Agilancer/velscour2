@@ -1,0 +1,8 @@
+# full.sh <hero>: every motion test of one hero in four lanes, looks.js and ribbons too (suite.sh leaves ribbons out); R=<a worktree> tests that copy. Results: $LAB/out/f_<hero>, the sum on the screen
+. "$(dirname "$0")/env.sh"; H=$1; T="$LAB/out/f_$H"; mkdir -p "$T"; rm -f "$T"/*
+r(){ n=$1; shift; timeout 560 node "$@" > "$T/$n" 2>&1; echo "exit $?" >> "$T/$n"; }
+(r poses tools/tests/poses.mjs $H; r feet tools/tests/feet.mjs $H; r home tools/tests/home.mjs $H all=1; r door tools/tests/door.mjs $H; r surge tools/tests/surge.mjs $H; r stance tools/tests/stance.mjs $H; r pace tools/tests/pace.mjs $H; r ankles tools/tests/ankles.mjs $H; r limp tools/tests/limp.mjs $H; r flinch tools/tests/flinch.mjs $H) &
+(r landed tools/tests/landed.mjs $H; r upright tools/tests/upright.mjs $H; r folded tools/tests/folded.mjs $H; r arrives tools/tests/arrives.mjs $H skills=1; r whole tools/tests/whole.mjs $H; r human tools/tests/human.mjs $H; r shiver tools/tests/shiver.mjs $H; r hops tools/tests/hops.mjs $H) &
+(r flesh tools/tests/flesh.mjs $H; r inside tools/tests/inside.mjs $H; r wrists tools/tests/wrists.mjs $H; r hafts tools/tests/hafts.mjs $H; r stowed tools/tests/stowed.mjs $H; r ribbons tools/tests/ribbons.mjs $H; r anew tools/tests/anew.mjs; r jerk tools/tests/jerk.mjs $H) &
+(r clash tools/tests/clash.mjs $H; r struck tools/tests/struck.mjs $H; r bites tools/tests/bites.mjs $H; r unique tools/tests/unique.mjs --all; r weight tools/tests/weight.mjs $H; r seams tools/tests/seams.mjs $H; r looks tools/tests/looks.js $H) &
+wait; cd "$T"; for f in *; do echo "== $f: $(grep -v "^$\|trace-dep\|DEP0205" $f | tail -n 3 | cut -c1-210 | tr '\n' '|')"; done

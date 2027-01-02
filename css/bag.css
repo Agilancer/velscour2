@@ -152,3 +152,4 @@
 /* three loadouts beside the hero's feet */
 .ways3 { position: absolute; left: 0; bottom: 20px; display: grid; gap: 8px; } .ways3 button { width: 44px; height: 44px; font: 700 16px/1 Cinzel, serif; color: #8f7a60; background: url(../assets/ui/frame/seal.webp) center/100% 100% no-repeat; } .ways3 .full { color: #ffe2a0; } .ways3 .now { filter: drop-shadow(0 0 5px #ffb43a); } .ways3 .on { filter: brightness(1.6); }
 .card .lo { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; } .card .lo .cell { width: 40px; height: 40px; }
+@media (orientation: portrait) and (max-height: 620px) { .ways3 { top: 0; bottom: auto; left: 14px; grid-template-columns: 44px 44px; gap: 8px 30px; } }

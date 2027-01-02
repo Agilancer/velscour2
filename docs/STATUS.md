@@ -17,6 +17,25 @@ The owner asked for something besides the outlines that makes heroes, townsfolk 
 - **Wishes of the critics, next:** eighteen dodges share one pair of legs; large arcs and bolts still cover the hero; two warnings that overlap draw two white edges; Reedmaze and Salt Flats are the weakest lands. Of the turned blows: the ghost of the Totem Master and the grave of the Necromancer are both violet whirls; Gunner's hollow points and the Slime Lord's little ones are hard to see; the star in a circle is to go from `totem_master.arc`, `ranger.moon` and `bard.drum`.
 - New tools: `pop.js`, `turns.js`, `dodge.js`, `ahead.mjs`.
 
+## Voices, creatures and places (1 January 2027)
+
+Settings → Sound → Listen to voices opens the 571 speakers and their 30 lines each. Switch Townsfolk and travellers to Murmurs for the old conversation sounds. Malakor, Pip, Effie Tranmer and Lotte Quill have temporary readings. A recording plays over matching words. Longer unrecorded story lines still use the speaker's murmur.
+
+The nine audio packs account for 31,046 files, including animals, creatures, boss phases, attacks, effects and places. Chromium decoded all 30,744 distinct recordings. The phone-sized combat test stayed below full scale. Checked the actual shop counters, both changes of phase in Button's fight and eight players on one machine. See [the sound notes](style/sound.md) for the tests. Real speakers, a physical phone and the pronunciation of every name still need listening review.
+
+## The heroes are handed over (2 January 2027)
+
+Nine of twenty are finished and live. **Ninja, Slime Lord and Bard are not finished and not approved**; they stop where they stand for want of compute, all pushed to `claude/ual-heroes`. The whole way of working, the state of each, the open faults and the first day of whoever goes on: [`HEROES_HANDOFF_PROMPT.md`](HEROES_HANDOFF_PROMPT.md). The brief for the five critics lies beside the others now ([`briefs/critics_heroes.md`](briefs/critics_heroes.md)), and so do the scripts of the lab that were on one PC only (`tools/motion/lab`: `full.sh`, `ship.sh`, `film9.sh`, `hero.sh`, `blow.mjs`, `deeds.mjs`; `tools/review`: `gear_out.py`, `gear_scan.py`, `gear_draw.py`, `shieldsheet.cjs`).
+
+## No holes in shields, and gear seen from behind (1 January 2027)
+
+The owner: "Why does the Paladin's shield have holes in it?", then "Go check all the other gear/weapons/shields". All 332 pieces (152 weapons and things held, 180 suits) were measured in Blender from ten sides for places where one looks in through a hole; the worst 40 weapons and 24 suits were drawn and looked at, twelve of them in Kiln Studio, twelve filmed in the game.
+
+- **Three shields had real holes**, left by the modeller behind the crest: Sunburst 16 % of its front open, Saint 12 %, Portcullis 5 to 8 %. Shut with their own board and paint (`tools/forge/board.py`); all 18 shields pass the new test `tools/tests/boards.py`. Three critics ([verdicts](critics/shields)): Sunburst and Saint were sent back once each, and then all passed, no must.
+- **Weapons, quivers, lutes, staves and books** were drawn from the front only: a feather, petal, ribbon or arrow's fletching vanished from behind, and the Sun Tome's cover had holes. Everything held, thrown or lying about is now drawn from both sides (`both` in `src/render/surface.js`), shields excepted: they have a back of their own.
+- **Suits**: none needed mending. All 180 are already drawn from both sides, the inside dark; what the scan counts there is the inside of skirts, cloaks and sleeves.
+- **Left:** the three shields have 8,733, 8,866 and 9,456 triangles near by, 8,000 is the most for a weapon (`paint.py`; two were over before). Wishes of the critics: a pale line low on the Sunburst from 45 degrees; the Portcullis loses uprights in the far level. Saint and Portcullis were filmed alone, not on his arm. What drawing both sides costs on a phone was measured three times each way and is lost in the noise (6.3 and 6.7 ms a picture handed over); nobody has held a real phone.
+
 ## Crafting in town, and menus one can see whole (2 January 2027)
 
 **Crafting in town, and every menu in sight on a phone** (2 January 2027). The Forge has left the bag: Homunculus makes and enchants weapons, off-hands and jewellery, Stevie the Stronger armour, each under a tab *Craft* at their counter in Herrington Hollow only. Measured on five phones with the new `node tools/review/menus.js <out>` (a few seconds, no game behind it; `v=1` says how much of each box is in sight): 0 wrong. What was wrong: inside a browser's bars (375x553) the bag's buttons fell out of the screen and the list had no height; a thing's numbers lay under two buttons; the Forge showed two to four patterns of eight, a chest one thing of 31; a skill's words had no room on a low phone.

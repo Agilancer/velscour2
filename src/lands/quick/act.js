@@ -11,7 +11,7 @@ const pair = (v, d) => (Array.isArray(v) ? v : [v === true || v === 1 ? d[0] : v
 // ------------------------------------------------------------------------------------------------ one deed being done
 class Do {
   constructor(G, f, D, o, t, lead) {
-    this.G = G; this.f = f; this.D = D; this.X = D.X; this.o = o; this.t = t; this.lead = lead; this.k = o.big ? 1 : f.scale || 1; this.hit = new Set();
+    this.G = G; this.f = f; this.cue = f.cue; if (this.cue) this.cue.deferred = true; this.D = D; this.X = D.X; this.o = o; this.t = t; this.lead = lead; this.k = o.big ? 1 : f.scale || 1; this.hit = new Set();
     const boss = f.F?.boss; this.W = Math.max(.6, lead, (o.tell ?? D.dial('tell', .70, .95)) * (boss && !o.tell ? 1.2 : 1)); this.wait = this.W - lead; this.x0 = f.x; this.z0 = f.z; this.yaw = at(f, t); this.H = (k = 1, w = {}) => ({ c: f, el: 'phys', d: [f.dmg * k * .85, f.dmg * k * 1.15], crit: 5, critD: 50, m: {}, ...w }); this.r = (o.r || 1.6) * this.k; this.l = o.l * this.k; this.w = (o.w || .7) * this.k;
   }
   // ---- told
@@ -37,7 +37,7 @@ class Do {
     for (const o of [-w, w]) G.fx.r.add({ mat: 'light', w: .07, c: mul(X.edge, .8), d: mul(X.edge, .2), life: T, draw: 0, out: .1, at: (u) => pt(u, o) }); G.fx.r.add({ mat: 'light', w: w * .55, c: mul(X.edge, .45), d: mul(X.edge, .12), life: T, draw: T, out: .05, at: (u) => pt(u, 0) });
   }
   // ---- done
-  say(what, x, z, v = 1, rate) { this.G.sound(this.D.snd + '_' + what, x, z, v, rate); }
+  say(what, x, z, v = 1, rate) { if (this.G.audio?.field?.beat(this.cue, what, { x, z })) return; this.G.sound(this.D.snd + '_' + what, x, z, v, rate); }
   bite(u, k = 1, dx = 0, dz = 0, o = {}) {
     const { G, f, D: { o: S, does } } = this, m = {}; for (const q of ['burn', 'poison', 'bleed', 'freeze']) if (S[q] ?? does[q]) m[q] = true;
     G.hurt(u, this.H(k * (S.dmg ?? 1), { el: f.aura || this.X.el, m: o.dot ? {} : m, knock: o.dot ? 0 : S.knock ?? 0, ...o }), dx, dz); if (u.dead) return; const w = (q) => S[q] ?? does[q], say = (q, d) => { const v = w(q); if (v) { const [a, s] = pair(v, d); G.afflict(u, q, a, s); } };
@@ -196,7 +196,7 @@ export function act(o, name = JSON.stringify(o)) {
   instruments(() => noises(snd, X, dial('pitch', .80, 1.25))); const id = 'q' + Math.round(hash(name) * 1e9), sum = { ...W.o, ...o };
   const deed = { o, name, shape: o.shape, of: X.name, rhythm: [o.tell ?? dial('tell', .7, .95), sum.gap, sum.stay, sum.n, sum.v].map((v) => (v === undefined ? '-' : Math.round(v * 10) / 10)).join('/'),
     warn(f, S, lead, t) { const q = new Do(f.G, f, D, { ...sum, ...S }, t, lead); (f.acts ||= {})[id] = q; f.aim = false; f.yaw = q.yaw; q.say('tell', f.x, f.z, o.shape === 'ward' || o.shape === 'mend' ? .5 : .85); if (o.cry !== 0 && dial('cry') > .55) f.G.voice(f, 'attack'); W.tell(q); },
-    go(f, S, H, t) { let q = f.acts?.[id]; if (!q) { q = new Do(f.G, f, D, { ...sum, ...S }, t, 0); W.tell(q); } f.acts[id] = null; q.H = H; q.t = q.t && !q.t.dead ? q.t : t; if (q.wait > .02) { q.busy(q.wait + .1); f.G.after(q.wait, () => (o.sure || o.how === 'chase' || live(f)) && W.go(q)); } else W.go(q); } };
+    go(f, S, H, t) { let q = f.acts?.[id]; if (!q) { q = new Do(f.G, f, D, { ...sum, ...S }, t, 0); W.tell(q); } f.acts[id] = null; q.H = H; q.t = q.t && !q.t.dead ? q.t : t; const release = () => { f.G.audio?.field?.beat(q.cue, 'run'); W.go(q); }; if (q.wait > .02) { q.busy(q.wait + .1); f.G.after(q.wait, () => (o.sure || o.how === 'chase' || live(f)) && release()); } else release(); } };
   DONE.set(name, deed); return deed;
 }
 /** A land's deeds: acts({ name: { shape, of, ... }, ... }, what is the same in all of them) is what its index.js gives as `deeds`. A function in the place of a row is a deed written by hand: (tools) => ({ warn, go }). */

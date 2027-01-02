@@ -12,6 +12,15 @@ Writes src/data/bestiary.js: every enemy of the game under the place where one f
 Run it after a foe, a land or a guardian is added; then the portraits: node tools/review/foefaces.js
 ```
 
+### `tools/field_audio.py`
+
+```text
+Pack the V2 dialogue & bestiary handoff. Run from the repository root.
+python3 tools/field_audio.py /path/to/extracted/packs [--verify]
+The directory contains assets/audio/v2voices and OptionalVoices/assets/audio/v2voices.
+Banks are concatenated unmodified MP3s. A ref is [bank, offset, byte count].
+```
+
 ### `tools/glb.mjs`
 
 ```text
@@ -306,6 +315,24 @@ node tools/review/forms.js <outdir> "what=shapes&page=0" "what=mats" …      sh
 
 ```text
 Every element's blast, ring, slash, pillar and bolt on the temple floor, twice in its life: node tools/review/fx.js [els] [what] → tools/tests/out/fx.png
+```
+
+### `tools/review/gear_draw.py`
+
+```text
+blender -b --factory-startup -P tools/review/gear_draw.py -- <list.txt> <out>: draws what gear_scan.py found; a line of the list: name|x,y,z (from where). Grey: outsides; pink: what one sees from inside.
+```
+
+### `tools/review/gear_out.py`
+
+```text
+python tools/review/gear_out.py: the shape of every weapon, shield and suit, unpacked, into $LAB/out/gear/*.npz, for gear_scan.py and gear_draw.py (Blender cannot open our packed models). Half a minute.
+```
+
+### `tools/review/gear_scan.py`
+
+```text
+blender -b --factory-startup -P tools/review/gear_scan.py -- <part> <of>: can one look in through a hole? The share of the outline where the nearest surface turns its back, from nine sides, near and far level: $LAB/out/gear/up_<part>.txt. First gear_out.py. Open skirts, cups and quivers count too: look (gear_draw.py) before mending. Eight parts side by side: two minutes.
 ```
 
 ### `tools/review/ground.js`
@@ -927,6 +954,13 @@ Compare all levels to Three on a real WebGPU device. Odd sizes, bright
 asymmetric input and device replacement catch stale views, flips and clamping.
 ```
 
+### `tools/tests/boards.py`
+
+```text
+Can one look through a shield at the man behind it? Every shield and buckler seen straight from the front, near, middle and far: the share of it where nothing looks at the foe, or only the strap of its back.
+   . tools/meshy/env.sh; $PY tools/tests/boards.py [name...] [most=2.5]      half a minute. The cure: tools/forge/board.py
+```
+
 ### `tools/tests/bones.mjs`
 
 ```text
@@ -1132,6 +1166,18 @@ What the dying let go: does it lie flat on the floor, clear of the body, and nea
 Do the boots stay where they are put, and the foot of a staff too? A minute of every hero standing still, measured without a browser: node tools/tests/feet.mjs [heroes] [secs=60]
   skates: how fast a sole that is on the floor slides at worst (the limit is .10 m/s; a boot that is lifted and set down again may go where it likes) · steps: how often a minute it is lifted · under, over: how deep the soles sink, how high the lower one floats (mm)
   bobs: how often a minute the hips go up and down by 4 mm and more (a breath is 10 to 17 a minute, a sprinter's is 50) · staff: how far the foot of a set down staff wanders (cm; the limit is 5)
+```
+
+### `tools/tests/field-audio.js`
+
+```text
+Exercise the real mixer and both HTTP behaviours on a phone-sized viewport.
+```
+
+### `tools/tests/field-decode.js`
+
+```text
+Decode each unique slice using the browser's MP3 decoder, one bank at a time.
 ```
 
 ### `tools/tests/fight.js`
@@ -2355,6 +2401,17 @@ What a shield looks like to the one who carries it. The modeller drew the crest 
     . tools/meshy/env.sh; $PY tools/forge/backs.py [w_name...]        all shields without a name; once each: the old crest is cut away for good
 
 The sheet grows by a quarter at its foot for the new stuff, everything that was on it stays where it was.
+```
+
+### `tools/forge/board.py`
+
+```text
+Closes the front of a shield. The modeller left flat pieces of the board out behind a crest (the owner, 1 January 2027: "Why does the Paladin's shield have holes in it?"), and the back of tools/forge/backs.py is seen from behind only: one looked through the shield at its man.
+
+    . tools/meshy/env.sh; $PY tools/forge/board.py [name...]        without a name: all of CURE; run again, it finds nothing left to do
+    $PY tools/tests/boards.py                                       the test: how much of each front is open
+
+A hole is filled with the shield's own board: pieces that are there, turned about the middle or mirrored, or the old crest that was taken off the back (its paint is still on the sheet), laid a hair behind what is there. Only what covers a hole is added, to every level.
 ```
 
 ### `tools/forge/bolts.py`
@@ -4326,15 +4383,21 @@ A ninth entry of a shot in tools/ui/spells/<class>.json is the square to cut out
 - `tools/lan/browser.test.mjs`
 - `tools/lan/party.test.mjs`
 - `tools/lan/server.mjs`
+- `tools/motion/lab/blow.mjs`
+- `tools/motion/lab/deeds.mjs`
 - `tools/motion/lab/durs.mjs`
 - `tools/motion/lab/env.sh`
 - `tools/motion/lab/film.sh`
+- `tools/motion/lab/film9.sh`
 - `tools/motion/lab/filmall.sh`
+- `tools/motion/lab/full.sh`
 - `tools/motion/lab/gaits.sh`
 - `tools/motion/lab/gate.sh`
+- `tools/motion/lab/hero.sh`
 - `tools/motion/lab/path.sh`
 - `tools/motion/lab/round.sh`
 - `tools/motion/lab/sheet.py`
+- `tools/motion/lab/ship.sh`
 - `tools/motion/lab/suite.sh`
 - `tools/online/account.test.mjs`
 - `tools/online/browser.mjs`

@@ -16,6 +16,8 @@ const pose=p=>list(p,24) && p.length>=11 && p.slice(0,11).every(int) &&
 function event(e) {
   if (!list(e,6)) return false;
   const [what,v,key,x,z,target]=e;
+  if (what==='field') return text(v) && ['call','tell','run','hit'].includes(key) &&
+    bounded(x) && bounded(z) && list(target,2) && (text(target[0]) || index(target[0])) && index(target[1]);
   if (what==='cast' || what==='turn') return seat(v) && text(key) && bounded(x) && bounded(z) && index(target);
   if (what!=='warn'||!v||!bounded(v.x)||!bounded(v.z)||!bounded(v.life)||
       !list(v.c,3)||v.c.length!==3||!v.c.every(bounded)) return false;

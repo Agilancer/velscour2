@@ -29,7 +29,7 @@ class Pickups {
 export class Loot {
   constructor(G) { this.G = G; this.all = []; this.mats = new Map(); }
   /** lit: small things of metal and bone get an edge of light and more of the sky, or they lie there as black cut-outs in front of their own beam. */
-  mat(m, lit) { if (!this.mats.has(m)) { const M = modelMaterial(m, { wounds: true, env: lit ? 2.4 : 1 }); if (lit) { M.userData.u.uRimK.value = 2.6; M.userData.u.uTint.value.setRGB(.035, .030, .026); } this.mats.set(m, M); } return this.mats.get(m); }
+  mat(m, lit) { if (!this.mats.has(m)) { const M = modelMaterial(m, { wounds: true, both: true, env: lit ? 2.4 : 1 }); if (lit) { M.userData.u.uRimK.value = 2.6; M.userData.u.uTint.value.setRGB(.035, .030, .026); } this.mats.set(m, M); } return this.mats.get(m); }
   /** The thing itself, lying down, its middle at the origin. */
   async figure(it) {
     if (it.gold) { const g = new THREE.Group(), o = heapOf(it.gold); o.castShadow = o.receiveShadow = true; g.add(o); g.userData.lie = false; g.userData.h = .01; return g; }

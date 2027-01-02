@@ -259,6 +259,11 @@ export class Party {
   turn(h,x,z,t) {
     if (!this.guest && this.events.length<48) this.events.push(['turn',h.seat,'',x,z,t?.net||0]);
   }
+  sound(u,event,key,p) {
+    if (this.guest || !this.peers.size || this.events.length>=24) return;
+    const kind=u.soundKind || u.kind;
+    if (kind) this.events.push(['field',kind,event,p.x,p.z,[key,u.net||0]]);
+  }
   warn(o) {
     if (!this.guest && this.events.length<48) {
       const {x,z,r,l,w,yaw,type,c,a,life,hole}=o;

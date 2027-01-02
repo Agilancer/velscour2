@@ -73,6 +73,7 @@ node tools/review/kiln.mjs barbarian; node tools/review/notes.mjs barbarian     
 node tools/tests/bites.mjs barbarian v=1           # does the BLADE meet the foe: head out before the fist, edge towards him, no flat after the hit; show=R only=swing1: from picture to picture. The owner's notes on it: docs/briefs/kiln_notes
 node tools/review/hilts.mjs out kinds=sword side=1  # where the hand is on every weapon: under the guard, never on the pommel
 node tools/tests/arrives.mjs                      # at the instant of the hit the weapon is before him and points at the foe; whoever leans on a staff has its foot on the floor; skills=1: every skill that strikes too
+python tools/tests/boards.py                      # no shield can be looked through from the front; the cure: tools/forge/board.py
 node tools/tests/locktop.mjs                      # is a pistol the right way up when it speaks: lock on top, guard below
 node tools/tests/rates.mjs gunner                 # does a deed look the same at 30, 60 and 120 pictures a second
 node tools/tests/carried.mjs                       # is a hero who runs and turns drawn where he is, and does he lean the same, at 12 to 120 pictures a second

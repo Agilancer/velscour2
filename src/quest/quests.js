@@ -202,7 +202,10 @@ export class Quests {
   /** A finger on the strip: the next line. Held: all of it is heard. */
   tapped(whole) { const T = this.talk; if (!T || T.asked || (T.letter?.quill && T.read && !T.drawn)) return; if (whole) T.i = T.L.length - 1; this.next(); }
   /** A line in passing, over the head of whoever says it: a text, [who, text] or { who, say }. */
-  over(p, l) { if (Array.isArray(l)) l = { who: l[0], say: l[1] }; if (l && typeof l === 'object') { p = this.who(l.who) || p; l = l.say; } if (l) this.G.hud?.above?.(p, l); }
+  over(p, l) { if (Array.isArray(l)) l = { who: l[0], say: l[1] }; if (l && typeof l === 'object') { p = this.who(l.who) || p; l = l.say; } if (l) {
+      this.G.hud?.above?.(p, l);
+      if (p?.id && p !== this.G.hero && typeof l === 'string') this.G.audio?.field?.passing(this.G, p.id, p, l);
+    } }
 
   // ------------------------------------------------------------------------------------------- who asks, and what is answered
   /** The hero stands before whoever wants something. */
@@ -326,7 +329,7 @@ export class Quests {
     if (G.town && this.at === 'herrington_hollow') this.slip(dt); if (this.since) for (const [p, L] of this.since) this.anew(p, L);
     // by hand: whatever one walks into, and whoever one stops in front of
     if ((h.manual > 0 || !this.s.auto) && this.calm && !h.dead && !(G.town?.stop?.blessing && !G.town.stop.done) /* the smith says welcome before he asks for anything */) for (const c of this.goals()) { const p = c.p, d = p ? hyp(p.x - h.x, p.z - h.z) : hyp(c.g.x - h.x, c.g.z - h.z); if (p ? d < 2.3 && (h.stopped || this.want === p) && !this.talk : d < (c.g.r || 1.3)) { this.want = null; this.touch(c); break; } }
-    if (this.calm && !T && !still && (this.gab = (this.gab ?? 6) - dt) < 0) { this.gab = 1.2; for (const [id, p] of this.people) if (p.greet <= 0 && p.say?.length && hyp(p.x - h.x, p.z - h.z) < EARS + 1.6 && !this.asks.some((a) => a.p === p && !a.off)) { p.greet = 40; this.gab = 7; const l = p.say[(p.told = ((p.told ?? -1) + 1) % p.say.length)]; if (l) this.over(p, l); void id; break; } }
+    if (this.calm && !T && !still && (this.gab = (this.gab ?? 6) - dt) < 0) { this.gab = 1.2; for (const [id, p] of this.people) if (p.greet <= 0 && p.say?.length && hyp(p.x - h.x, p.z - h.z) < EARS + 1.6 && !this.asks.some((a) => a.p === p && !a.off)) { p.greet = 40; this.gab = 7; const l = (Math.random() < .6 && G.audio?.field?.remark(id)) || p.say[(p.told = ((p.told ?? -1) + 1) % p.say.length)]; if (l) this.over(p, l); break; } }
   }
   /** What the Hollow lets slip about a Tuesday: each of them one thing, once, about themselves; two on a visit at most. Whoever has heard eight has worked it out (chapter 11 knows it). */
   slip(dt) {

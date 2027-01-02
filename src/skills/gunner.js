@@ -33,9 +33,9 @@ export default voiced({
   // ================================================================================================ Firearms
   // he counts them. The lead is yours to keep, the brass is his, and he will be back for it
   'Burst Fire': {
-    pal: [flash, brass], trail: false, fast: 17, snd: { cast: [['gun', .7, 1.15], ['iron', .18, 2.2, .16]], hit: [['hit', .5, 1.2]] },
+    pal: [flash, brass], trail: false, fast: 17, from: (s) => s.tip(s.turn === 2 ? 'L' : 'R'), snd: { cast: [['gun', .7, 1.15], ['iron', .18, 2.2, .16]], hit: [['hit', .5, 1.2]] },
     shot(s, q) {
-      const a = Math.atan2(q.vx, q.vz), S = Math.sin(a), C = Math.cos(a), w = (s.turn | 0) % 2 ? 'L' : 'R'; s.form('muzzlestar', q.x + S * .10, q.y, q.z + C * .10, .72, { mat: 'ember', c: mul(flash.c, .8), d: flash.d, yaw: a, roll: rnd(0, 6), life: .085, in: .012, how: 'pop', out: .05, tick: (k, u) => { k.s = [.62 - u * .3, .62 - u * .3, .55 + u * .5]; } }); muzzle(s, q.x, q.y, q.z, a, .8); spent(s, 'brasscase', .24, w);
+      const a = Math.atan2(q.vx, q.vz), S = Math.sin(a), C = Math.cos(a), w = s.turn === 2 ? 'L' : 'R'; s.form('muzzlestar', q.x + S * .10, q.y, q.z + C * .10, .72, { mat: 'ember', c: mul(flash.c, .8), d: flash.d, yaw: a, roll: rnd(0, 6), life: .085, in: .012, how: 'pop', out: .05, tick: (k, u) => { k.s = [.62 - u * .3, .62 - u * .3, .55 + u * .5]; } }); muzzle(s, q.x, q.y, q.z, a, .8); spent(s, 'brasscase', .24, w);
       s.fly(q, 'slug', .26, { mat: 'metal', d: LEAD, c: mul(flash.c, .16), in: .02, twirl: 30 }); s.tail(q, 'smoke', .055, { n: 9, c: [.24, .22, .19], d: [.08, .07, .06], a: .7 });
     },
     hit(s, u, h) { s.gush(h.x, h.y, h.z, 7, { dir: [h.dx, .25, h.dz], cone: .22, v: [3, 8] }); s.gush(h.x, h.y, h.z, 3, { dir: [-h.dx, .5, -h.dz], cone: .4, v: [1, 3] }); },
@@ -43,7 +43,7 @@ export default voiced({
   },
   // he was out of shot. So he emptied the kitchen drawer into it, and the drawer had been his grandmother's
   'Shotgun Blast': {
-    pal: [orange, signal], trail: false, fast: 15, snd: { cast: [['gun', 1.1, .62], ['slam', .5, 1.2], ['rattle', .6, 1.7, .03], ['iron', .3, 1.4, .34], ['wood', .4, 1.5, .42]], hit: [['hit', .4, .8], ['iron', .2, 2.4]] },
+    pal: [orange, signal], trail: false, fast: 15, from: (s) => s.tip(), snd: { cast: [['gun', 1.1, .62], ['slam', .5, 1.2], ['rattle', .6, 1.7, .03], ['iron', .3, 1.4, .34], ['wood', .4, 1.5, .42]], hit: [['hit', .4, .8], ['iron', .2, 2.4]] },
     shot(s, q) {
       const a = Math.atan2(q.vx, q.vz), S = Math.sin(a), C = Math.cos(a), [sh, k, mat, d] = [['rustnail', .46, 'metal', RUST], ['latchkey', .42, 'metal', BRASS], ['molar', .36, 'bone', [.62, .56, .40]], ['hexnut', .27, 'metal', IRON], ['bentspoon', .48, 'metal', STEEL], ['rustnail', .40, 'metal', [.17, .10, .07]], ['molar', .30, 'bone', [.50, .42, .27]]][q.i % 7], r = [rnd(-16, 16), rnd(-9, 9), rnd(-16, 16)], Q = new THREE.Quaternion();
       // The hot edges ride three of the seven actual pellets. Freeze their
@@ -71,7 +71,7 @@ export default voiced({
   },
   // the coat falls off after two paces. What was inside it does not notice that there is anybody in the way
   'Piercing Shot': {
-    pal: [gun, copper], trail: false, fast: 24, snd: { cast: [['gun', .8, 1.5], ['~tone', .3, 2600, 700, .22, 'triangle', .02], ['iron', .3, 2.6, .12]], hit: [['~hiss', .4, 5200, 1500, .08, 3], ['squelch', .4, 1.5]] },
+    pal: [gun, copper], trail: false, fast: 24, from: (s) => s.tip(), snd: { cast: [['gun', .8, 1.5], ['~tone', .3, 2600, 700, .22, 'triangle', .02], ['iron', .3, 2.6, .12]], hit: [['~hiss', .4, 5200, 1500, .08, 3], ['squelch', .4, 1.5]] },
     shot(s, q) {
       const a = Math.atan2(q.vx, q.vz), S = Math.sin(a), C = Math.cos(a); muzzle(s, q.x, q.y, q.z, a, .9, { cone: .07 }); s.fly(q, 'sabotdart', .92, { mat: 'metal', d: STEEL, c: mul(copper.c, .10), in: .02, twirl: 9 }); spent(s, 'longcase', .34);
       for (let i = 0; i < 3; i++) { const g = i / 3 * TAU, Q = new THREE.Quaternion(), u0 = [C * Math.cos(g), Math.sin(g), -S * Math.cos(g)]; let gone = 0, p = [q.x, q.y, q.z], v = [0, 0, 0]; s.form('sabotpetal', q.x, q.y, q.z, .42, { mat: 'metal', d: COPPER, c: mul(copper.c, .10), life: 1.5, in: .02, out: .4, bye: 'burn', tick: (k, u, dt, t) => { if (t < .055 && !q.gone) { p = [q.x, q.y, q.z]; k.x = p[0] + u0[0] * .02; k.y = p[1] + u0[1] * .02; k.z = p[2] + u0[2] * .02; k.q = Q.copy(along(a, g)); return; } if (!gone) { gone = 1; v = [q.vx * .28 + u0[0] * 2.6, 1.0 + u0[1] * 2.4, q.vz * .28 + u0[2] * 2.6]; } v[1] -= 13 * dt; p[0] += v[0] * dt; p[1] += v[1] * dt; p[2] += v[2] * dt; if (p[1] < .05) { p[1] = .05; v = [v[0] * .3, Math.abs(v[1]) * .25, v[2] * .3]; } k.x = p[0]; k.y = p[1]; k.z = p[2]; if (p[1] > .06) k.q = Q.multiply(QA.setFromEuler(EU.set(dt * 14, dt * 5, 0))); } }); }
@@ -82,7 +82,7 @@ export default voiced({
   },
   // there is a hair in the glass. It is his, and he has got used to aiming with it
   Snipe: {
-    pal: [signal, brass], trail: false, fast: 32, snd: { cast: [['iron', .35, 1.9], ['~tone', .18, 1500, 1500, .06, 'sine', .04], ['gun', 1.1, .8, .05], ['thunder', .35, 1.7, .10], ['iron', .3, 1.2, .5]], hit: [['slam', .7, 1.5], ['gib', .5, 1.1]] },
+    pal: [signal, brass], trail: false, fast: 32, from: (s) => s.tip(), snd: { cast: [['iron', .35, 1.9], ['~tone', .18, 1500, 1500, .06, 'sine', .04], ['gun', 1.1, .8, .05], ['thunder', .35, 1.7, .10], ['iron', .3, 1.2, .5]], hit: [['slam', .7, 1.5], ['gib', .5, 1.1]] },
     cast(s, x, z) {
       const u = s.G.nearest?.(s.c, x, z, 2.4), P0 = [x, z], up = .62, F = (sh, o) => { const Q = new THREE.Quaternion(); s.form(sh, x, 1, z, .92, { life: .85, in: .05, out: .22, ...o, tick: (k, f, dt, t) => { if (u && !u.gone && !u.dead) { P0[0] = u.x; P0[1] = u.z; } const w = 1 + .9 * Math.exp(-t * 26); k.x = P0[0] - BX * .75; k.z = P0[1] - BZ * .75; k.y = 1.05 + up; k.s = .92 * w; k.q = Q.setFromEuler(EU.set(-.58, CAM, o.r * Math.exp(-t * 12), 'YXZ')); } }); }; F('scopering', { mat: 'metal', d: DARK, c: mul(brass.c, .05), r: 1.6 }); F('crosswire', { mat: 'ember', d: signal.d, c: mul(signal.c, .85), r: 0 });
     },
@@ -95,7 +95,7 @@ export default voiced({
   },
   // the belt is four metres long. It comes out of a box on which somebody has written TEA
   'Full Auto': {
-    pal: [brass, orange], trail: false, fast: 17, snd: { cast: [['iron', .4, 1.1], ['rattle', .5, 1.2]], hit: [['hit', .3, 1.5]] },
+    pal: [brass, orange], trail: false, fast: 17, from: (s, i = 0) => s.tip(i % 2 ? 'L' : 'R'), each: true, snd: { cast: [['iron', .4, 1.1], ['rattle', .5, 1.2]], hit: [['hit', .3, 1.5]] },
     cast(s) {
       const c = s.c, a = c.yaw, S = Math.sin(a), C = Math.cos(a), bx = c.x - C * .85 - S * .10, bz = c.z + S * .85 - C * .10, N = 13, D = 1.0; s.form('ammobox', bx, 0, bz, .62, { mat: 'metal', d: OLIVE, c: mul(brass.c, .02), yaw: a + .3, life: D + 1.2, in: .06, how: 'slam', out: .4, bye: 'burn', tick: (k, u, dt, t) => { k.x = bx + Math.sin(t * 90) * .012 * (t < .8 ? 1 : 0); } });
       const at = (u) => { const h = s.hand('R'), p = Math.min(1, Math.max(0, u)); return [lerp(bx, h.x, p) - C * Math.sin(p * Math.PI) * .22, .46 + (h.y - .50) * p * p + Math.sin(p * Math.PI) * .22, lerp(bz, h.z, p) + S * Math.sin(p * Math.PI) * .22]; }; for (let i = 0; i < N; i++) { const Q = new THREE.Quaternion(); s.form('beltlink', bx, .3, bz, .27, { mat: 'metal', d: i % 5 ? BRASS : [.42, .10, .06], c: mul(brass.c, .06), life: D, in: .05, how: 'fade', out: .12, bye: 'burn', tick: (k, f, dt, t) => { const u = ((i / N + t * 2.6) % 1), p = at(u), r = at(u + .05); k.x = p[0]; k.y = p[1]; k.z = p[2]; k.s = .27 * Math.min(1, u * 9, (1 - u) * 9 + .2); k.q = Q.setFromEuler(EU.set(-HALF + .2 + Math.sin(t * 40 + i) * .10, Math.atan2(r[0] - p[0], r[2] - p[2]) + HALF, 0, 'YXZ')); } }); }
@@ -106,7 +106,7 @@ export default voiced({
   },
   // your name is on the bullet in the sixth chamber. It is on the other five as well, he likes to be sure
   'Magnum Execution': {
-    pal: [wine, brass], trail: false, fast: 15, snd: { cast: [['iron', .5, .9], ['iron', .4, 1.1, .04], ['wood', .4, 1.8, .07], ['gun', 1.3, .5, .08], ['slam', .6, .8, .08], ['bell', .25, .5, .10]], hit: [['slam', .7, .9], ['gib', .7, .8]] },
+    pal: [wine, brass], trail: false, fast: 15, from: (s) => s.tip(), snd: { cast: [['iron', .5, .9], ['iron', .4, 1.1, .04], ['wood', .4, 1.8, .07], ['gun', 1.3, .5, .08], ['slam', .6, .8, .08], ['bell', .25, .5, .10]], hit: [['slam', .7, .9], ['gib', .7, .8]] },
     cast(s) {
       const c = s.c, K = .60, pose = (t) => { const [x, z] = s.ahead(-.10, -.66); return { x, y: 1.80 + Math.sin(t * 3) * .02, z, yaw: c.yaw + .25, pitch: -.10 }; }, turn = (t) => TAU / 6 * (ease(clamp(t / .09)) + ease(clamp((t - .42) / .12))), base = { life: .95, in: .05, how: 'pop', out: .2, bye: 'burn' }; rig(s, [['revcylinder', { mat: 'metal', d: [.085, .085, .095], c: mul(wine.c, .05), rot: (t) => [0, 0, -turn(t)] }], ['revrounds', { mat: 'metal', d: LEAD, c: mul(brass.c, .06), rot: (t) => [0, 0, -turn(t)] }], ['revhammer', { mat: 'metal', d: [.13, .13, .145], c: mul(wine.c, .05), at: [0, .16, -.62], rot: (t) => [0, HALF, t < .08 ? lerp(-.1, .95, ease(t / .08)) : lerp(.95, -.35, clamp((t - .08) / .03))], sz: .95 }]], K, base, pose); s.after(.09, () => { const p = pose(0); sparks(s, p.x, p.y + .1, p.z, 6); puff(s, p.x, p.y, p.z, 4, { v: [.4, 1.6] }); });
     },

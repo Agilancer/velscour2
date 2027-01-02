@@ -79,16 +79,16 @@ export class Lair {
   }
   /** Seven tenths, and a third: the place is another. */
   turn() {
-    const { G, f } = this; this.stop(); f.hp = Math.min(f.hp, f.hpMax * this.C.AT[this.k]); this.k++; this.n = 0; this.mode = 'turn'; f.safe = 1; f.dots.length = 0; f.act = null; f.busy = .3; f.body.rig.layers.length = 0; G.dangers.length = 0; for (const p of this.presses.slice()) if (!p.keeps) this.unpress(p); G.slowmo(.35, .7); G.voice(f, 'roar'); if (this.C.SAYS['turn' + this.k]) this.say(this.C.SAYS['turn' + this.k]); this.log['turn' + this.k] = 1; const g = this['turn' + this.k]; this.deed = new Tale(g ? g.call(this, f, G.hero) : (function* () { yield 1.4; })());
+    const { G, f } = this; this.stop(); f.hp = Math.min(f.hp, f.hpMax * this.C.AT[this.k]); this.k++; this.n = 0; this.mode = 'turn'; f.safe = 1; f.dots.length = 0; f.act = null; f.busy = .3; f.body.rig.layers.length = 0; G.dangers.length = 0; for (const p of this.presses.slice()) if (!p.keeps) this.unpress(p); G.slowmo(.35, .7); G.voice(f, 'phase' + (this.k + 1)); if (this.C.SAYS['turn' + this.k]) this.say(this.C.SAYS['turn' + this.k]); this.log['turn' + this.k] = 1; const g = this['turn' + this.k]; this.deed = new Tale(g ? g.call(this, f, G.hero) : (function* () { yield 1.4; })());
   }
   /** Everything he was in the middle of. */
-  stop() { this.deed = null; this.told.length = 0; this.tales.length = 0; for (const o of [...this.mine]) if (!o.stays) this.drop(o); this.haven = null; const f = this.f; if (f) { f.y = 0; f.spin = 0; f.body.root.visible = true; } this.halt?.(); }
+  stop() { if (this.f) this.f.cue = null; this.deed = null; this.told.length = 0; this.tales.length = 0; for (const o of [...this.mine]) if (!o.stays) this.drop(o); this.haven = null; const f = this.f; if (f) { f.y = 0; f.spin = 0; f.body.root.visible = true; } this.halt?.(); }
   /** He has fallen. */
   fell(u) {
     const { G } = this, own = Object.getPrototypeOf(G).bossDies; this.stop(); this.mode = 'end'; this.took = G.t - this.t0; this.f = u; for (const p of this.presses.slice()) this.unpress(p); this.first = !fallen(G.hero.save)[G.place.id]; if (this.plain && this.ending) { WORLD.uFade.value = 0; const c = G.hud?.root?.querySelector?.('.call'); if (c) c.innerHTML = ''; G.hud?.hushOver?.(); }
     if (!this.ending) { own.call(G, u); this.leave9(u); return; }
     // the same accounts as for any guardian, and then his own end
-    const D = fallen(G.hero.save), b = this.body = u.body; D[G.place.id] = (D[G.place.id] || 0) + 1; G.vigil.emit('boss', { u, sec: G.t - (G.bossAt || 0) }); G.boss = null; G.over = true; G.quests?.fell(); G.slowmo(.3, 1); G.audio?.music('after'); G.hud?.boss(null); G.fx.m.clear(); G.dangers.length = 0; for (const f of G.foes.slice()) G.after(rnd(.2, 1), () => G.kill(f, { el: 'blood', big: true, m: {} }, rnd(-1, 1), rnd(-1, 1), 2)); b.rig.layers.length = 0; b.st.look = null; b.st.still = true; b.st.vx = b.st.vz = 0; this.f.vx = this.f.vz = 0; this.tales.push(new Tale(this.ending(u))); this.leave9(u);
+    const D = fallen(G.hero.save), b = this.body = u.body; D[G.place.id] = (D[G.place.id] || 0) + 1; G.vigil.emit('boss', { u, sec: G.t - (G.bossAt || 0) }); G.boss = null; G.over = true; G.quests?.fell(); G.slowmo(.3, 1); G.audio?.music('after'); G.hud?.boss(null); G.fx.m.clear(); G.dangers.length = 0; for (const f of G.foes.slice()) G.after(rnd(.2, 1), () => G.kill(f, { el: 'blood', big: true, m: {} }, rnd(-1, 1), rnd(-1, 1), 2)); b.rig.layers.length = 0; b.st.look = null; b.st.still = true; b.st.vx = b.st.vz = 0; this.f.vx = this.f.vz = 0; G.voice(u, 'die'); this.tales.push(new Tale(this.ending(u))); this.leave9(u);
   }
   /** What ends a story, too: the step of whoever sent him here, and the way in opens. */
   leave9() { const { G } = this, P = G.place; G.after(.4, () => { this.shut(false); this.light(1, 1, 2); try { for (const w of all(G.hero.save)) if (w.e.do === 'lair' && w.e.lair === P.id) G.quests?.done({ w, id: w.q.id }); } catch (e) { console.warn('the quest', e.message); } }); }
@@ -104,11 +104,14 @@ export class Lair {
 
   // ------------------------------------------------------------------------------------------- words, told, done
   /** Over his head. Kept short: whoever reads it is about to step aside. */
-  say(text, p = this.f) { if (!text || !p) return; this.spoken.push([+(this.G.t - this.t0).toFixed(1), text]); this.G.hud?.above?.(p, text); if (p === this.f && this.mode !== 'end') this.G.voice(p, 'attack'); }
+  say(text, p = this.f) { if (!text || !p) return; this.spoken.push([+(this.G.t - this.t0).toFixed(1), text]); this.G.hud?.above?.(p, text); if (p === this.f && this.mode !== 'end') {
+      const key = Object.keys(this.C.SAYS).find(k => this.C.SAYS[k] === text);
+      if (!this.G.audio?.field?.script(p, key, true) && this.mode !== 'turn') this.G.voice(p, 'attack');
+    } }
   /** For auto-play alone: nothing is drawn. o: r and left, and line {l, w} with yaw, or hole. */
   know(o) { const y = o.yaw || 0; this.hear({ x: o.x, z: o.z, yaw: y, ...(o.line ? { l: o.line.l, w: o.line.w } : { r: o.r, hole: o.hole }) }, o.left); this.G.dangers.push({ s: Math.sin(y), c: Math.cos(y), line: null, cone: null, ...o, r: o.r + .2 }); }
   /** What has been told is remembered in its true shape until it has landed: whoever plays by himself is led out of it however large it is (the game's own dodging looks no further than four metres). */
-  hear(o, life) { this.told.push({ ...o, till: this.G.t + life + .08 }); }
+  hear(o, life) { this.G.audio?.field?.warning(this.f, life); this.told.push({ ...o, till: this.G.t + life + .08 }); }
   hotAt(x, z, pad = .5) { let b = null; for (const o of this.told) { const dx = x - o.x, dz = z - o.z; let on; if (o.l) { const s = Math.sin(o.yaw), c = Math.cos(o.yaw); on = Math.abs(dx * c - dz * s) < o.w + pad && Math.abs(dx * s + dz * c) < o.l + pad; } else { const d = hyp(dx, dz); on = d < o.r + pad && !(o.hole && d < o.hole - pad); if (on && o.wide && d > pad * 2) on = Math.abs(turnOf(Math.atan2(dx, dz) - o.yaw)) < o.wide + pad / d; } if (on && (!b || o.till < b.till)) b = o; } return b; }
   /** The nearest floor on which nothing has been told. He goes when it is time to, and not before: until then he strikes. */
   out(h) {
@@ -121,7 +124,7 @@ export class Lair {
   /** A lane from one point to another, w to both sides. */
   lane(x0, z0, x1, z1, w, life, o = {}) { const { G, C } = this, c = o.c || C.EDGE, l = hyp(x1 - x0, z1 - z0) / 2, yaw = Math.atan2(x1 - x0, z1 - z0), x = (x0 + x1) / 2, z = (z0 + z1) / 2; this.hear({ x, z, yaw, l, w }, life); this.under(x, z, w * 1.12, l, yaw, life, M.line); G.warn({ type: M.line, x, z, yaw, w, l, y: .07, c, a: .85, p: 0, life, fout: .05 }); G.fx.m.add({ type: M.line, x, z, yaw, w: w * .16, l, y: .08, c, a: .6, life, fout: .05 }); return life; }
   wedge(x, z, yaw, r, life, o = {}) { const { G, C } = this, s = Math.sin(yaw), c = Math.cos(yaw); this.hear({ x, z, yaw, r, wide: .66 }, life); this.under(x + s * r * .55, z + c * r * .55, r * .66, r * .62, yaw, life, M.pit); G.warn({ type: M.cone, x, z, yaw, r, y: .07, c: o.c || C.EDGE, a: .75, life, fout: .05 }); return life; }
-  H(k = 1, o = {}) { const d = this.f.dmg * this.C.BLOW * k; return { c: this.f, el: 'phys', d: [d * .85, d * 1.15], crit: 5, critD: 50, m: {}, ...o }; }
+  H(k = 1, o = {}) { const d = this.f.dmg * this.C.BLOW * k; return { c: this.f, cue: this.f.cue, el: 'phys', d: [d * .85, d * 1.15], crit: 5, critD: 50, m: {}, ...o }; }
   /** Everybody in a round. k: times his blow. */
   hit(x, z, r, k = 1, o = {}) { let n = 0; this.G.circle(this.f, x, z, r, (u) => { if (o.once) { if (o.once.has(u)) return; o.once.add(u); } if (o.hole && hyp(u.x - x, u.z - z) < o.hole) return; n++; this.G.hurt(u, this.H(k, o), u.x - x, u.z - z); if (o.stun) this.G.afflict(u, 'stun', 100, o.stun); if (o.slow) this.G.afflict(u, 'slow', o.slow, 1.5); }); return n; }
   hitLane(x0, z0, x1, z1, w, k = 1, o = {}) { let n = 0; this.G.line(this.f, x0, z0, x1, z1, w, (u) => { if (o.once) { if (o.once.has(u)) return; o.once.add(u); } n++; const dx = x1 - x0, dz = z1 - z0; this.G.hurt(u, this.H(k, o), o.out ? u.x - (x0 + x1) / 2 : dx, o.out ? u.z - (z0 + z1) / 2 : dz); if (o.stun) this.G.afflict(u, 'stun', 100, o.stun); }); return n; }

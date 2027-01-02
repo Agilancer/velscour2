@@ -2,6 +2,12 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## Voices, creatures and places (1 January 2027)
+
+Settings → Sound → Listen to voices opens the 571 speakers and their 30 lines each. Switch Townsfolk and travellers to Murmurs for the old conversation sounds. Malakor, Pip, Effie Tranmer and Lotte Quill have temporary readings. A recording plays over matching words. Longer unrecorded story lines still use the speaker's murmur.
+
+The nine audio packs account for 31,046 files, including animals, creatures, boss phases, attacks, effects and places. Chromium decoded all 30,744 distinct recordings. The phone-sized combat test stayed below full scale. Checked the actual shop counters, both changes of phase in Button's fight and eight players on one machine. See [the sound notes](style/sound.md) for the tests. Real speakers, a physical phone and the pronunciation of every name still need listening review.
+
 ## The heroes are handed over (2 January 2027)
 
 Nine of twenty are finished and live. **Ninja, Slime Lord and Bard are not finished and not approved**; they stop where they stand for want of compute, all pushed to `claude/ual-heroes`. The whole way of working, the state of each, the open faults and the first day of whoever goes on: [`HEROES_HANDOFF_PROMPT.md`](HEROES_HANDOFF_PROMPT.md). The brief for the five critics lies beside the others now ([`briefs/critics_heroes.md`](briefs/critics_heroes.md)), and so do the scripts of the lab that were on one PC only (`tools/motion/lab`: `full.sh`, `ship.sh`, `film9.sh`, `hero.sh`, `blow.mjs`, `deeds.mjs`; `tools/review`: `gear_out.py`, `gear_scan.py`, `gear_draw.py`, `shieldsheet.cjs`).

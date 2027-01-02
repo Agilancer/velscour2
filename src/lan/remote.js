@@ -110,6 +110,10 @@ export class Mirror {
       if (G.input.foe===f) G.input.foe=null;
     }
     for (const [what,id,key,x,z,target] of this.events.splice(0)) {
+      if (what==='field') {
+        G.audio?.field?.remote(id,key,x,z,target[0],this.foes.get(target[1]));
+        continue;
+      }
       if (what==='warn') { G.warn(id); continue; }
       const h=this.player(id), k=SKILLS[key];
       if (!h || h.dead || !h.netPose) continue;

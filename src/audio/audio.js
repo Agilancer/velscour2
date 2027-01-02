@@ -2,6 +2,7 @@
 // small instruments made here. Everything passes one stone room.
 // Hero abilities and combat cues use recordings. The older sounds remain for other systems and explicit ?sounds=old comparisons.
 const DIR = 'assets/audio/', R = (a, b) => a + (b - a) * Math.random();
+import { FieldAudio } from './field.js';
 import { BANK, cast, phrase } from './dialogue.js';
 import { Tune } from './tune.js';
 import { Score } from './score.js';
@@ -12,7 +13,7 @@ const FILES = {                                                                /
   fire_cast: [['sfx/fireball_1', 'sfx/fireball_2', 'sfx/fireball_3'], .55, .12], fire_boom: [['sfx/rock_meteor_swarm_1', 'sfx/torch_impact_1', 'sfx/torch_impact_2'], .9, .15], fire_hit: [['sfx/torch_impact_1', 'sfx/torch_impact_2'], .4, .2], cold_cast: [['sfx/ice_throw_1', 'sfx/ice_throw_2'], .6, .12], cold_boom: [['sfx/ice_barrage_1', 'sfx/ice_barrage_2'], .8, .12], cold_hit: [['sfx/ice_freeze_1', 'sfx/ice_freeze_2'], .3, .2], shatter: [['sfx/ice_wall_1', 'sfx/ice_barrage_2'], .9, .15], light_boom: [['sfx/thunder_crack'], .5, .25], thunder: [['sfx/thunder_crack'], .8, .15],
   slam: [['sfx/rock_meteor_throw_1', 'sfx/rock_meteor_throw_2', 'sfx/rock_wall_1'], .9, .15], dig: [['sfx/rock_wall_1', 'sfx/rock_wall_2'], .45, .2], crate: [['sfx/wood_run_1', 'sfx/wood_run_2', 'sfx/wood_run_3'], 1.2, .2], step: [['sfx/stone_run_1', 'sfx/stone_run_2', 'sfx/stone_run_3', 'sfx/stone_run_4', 'sfx/stone_run_5'], .5, .1], chest: [['sfx/chest_open_1', 'sfx/chest_open_2'], 1, .05], holy_boom: [['sfx/spell_impact_1', 'sfx/spell_impact_3'], .8, .1], holy_hit: [['sfx/spell_impact_2'], .4, .2], arcane_boom: [['sfx/spell_impact_2', 'sfx/spell_impact_3'], .8, .15], shadow_boom: [['sfx/spell_impact_1'], .9, .1], wind: [['sfx/wave_attack_1', 'sfx/wave_attack_2'], .6, .15], throw: [['sfx/sword_attack_2', 'sfx/sword_attack_3'], .6, .1], jump: [['sfx/sword_attack_1'], .5, .05], wave: [['sfx/wave_attack_1'], .8, .1], gate: [['sfx/portcullis_gate'], .8, 0], water: [['sfx/waterspray_1', 'sfx/waterspray_2'], .5, .1],
 };
-const ALIAS = { poison_cast: 'water', poison_boom: 'water', poison_hit: 'squelch', blood_cast: 'water', blood_boom: 'gib', blood_hit: 'squelch', light_cast: 'zap', light_hit: 'zap', holy_cast: 'chime', arcane_cast: 'chime', arcane_hit: 'chime', shadow_cast: 'curse', shadow_hit: 'curse', hit_cast: 'whoosh', phys_hit: 'hit', blink: 'curse', catch: 'throw', drop: 'coin', fall: 'dig',
+const ALIAS = { boss_roar: 'roar', shot: 'gun', fire: 'fire_cast', poison_cast: 'water', poison_boom: 'water', poison_hit: 'squelch', blood_cast: 'water', blood_boom: 'gib', blood_hit: 'squelch', light_cast: 'zap', light_hit: 'zap', holy_cast: 'chime', arcane_cast: 'chime', arcane_hit: 'chime', shadow_cast: 'curse', shadow_hit: 'curse', hit_cast: 'whoosh', phys_hit: 'hit', blink: 'curse', catch: 'throw', drop: 'coin', fall: 'dig',
   // names the quests call and nobody had made
   moss: 'squelch', cup: 'pot', splash: 'water', horn: 'wardrum', swish: 'whoosh', draw: 'unsheathe', fizzle: 'steam', ice_hit: 'cold_hit',
   // names that came with the pack, and what stands in for them; those that are not here are silent then
@@ -26,12 +27,12 @@ export const heard = (n) => !!(recorded(n) || recorded(ALIAS[n]) || FILES[n] || 
 export const instrument = (n) => ({ files: FILES[n] || FILES[ALIAS[n]], made: MADE[n] || MADE[ALIAS[n]], cry: VOICES[n] });
 export class Audio {
   /** Where we are: its air, and the music that goes with it. */
-  land(P) { if (this.place === P) return; this.hushLine(); this.quiet(); this.place = P; if (this.ac) this.air(); if (/^(land|boss|lord|after)$/.test(this.want)) this.music(this.want = 'land'); }
-  airs() { return (this.lib.on && (airOf(this.place?.id) || (!this.place?.beds && airOf(this.place?.land)))) || this.place?.beds || { 'amb/cave': .35 }; }
+  land(P) { if (this.place === P && this.field.here) return; this.hushLine(); this.field.clear(); this.quiet(); this.place = P; if (this.ac) { this.air(); this.field.arrive(); } if (/^(land|boss|lord|after)$/.test(this.want)) this.music(this.want = 'land'); }
+  airs() { if (this.field.bed) return {}; return (this.lib.on && (airOf(this.place?.id) || (!this.place?.beds && airOf(this.place?.land)))) || this.place?.beds || { 'amb/cave': .35 }; }
   /** Who and what is to be heard in this place is fetched before it is met: the cries, the blows of its people, the ground. */
   cast(id, voices, chief) { const L = this.lib; this.folkHere = () => { if (!L.on) return; L.folk(voices, chief); L.want(movesOf(id)); const g = groundOf(id); L.want([g + '_walk', g + '_run']); }; if (this.ac) this.folkHere(); }
   air() { const W = this.airs(), t = this.ac.currentTime; for (const f in W) this.bed(f, 0); for (const f in this.beds) { const e = this.beds[f]; e.g.gain.setTargetAtTime(W[f] || 0, t, 1.5); if (W[f]) e.play().catch(() => {}); else setTimeout(() => !this.airs()[f] && e.pause(), 7000); } }
-  constructor(base = '') { this.base = base; this.buf = {}; this.last = {}; this.lib = new Library(this); this.vol = { master: .85, music: .5, sfx: .9 }; }
+  constructor(base = '') { this.base = base; this.buf = {}; this.last = {}; this.lib = new Library(this); this.field = new FieldAudio(this); this.vol = { master: .85, music: .5, sfx: .9 }; }
   /** Call from a touch or a key: browsers stay silent until then. */
   start() {
     if (this.disabled) return;
@@ -41,11 +42,11 @@ export class Audio {
     }
   }
   /** Everything stands: the engine and the songs. By itself when the page is hidden; in the game away.js decides (`led`), for there the hero may fight on, and be heard. */
-  sleep() { this.asleep = true; this.ac?.suspend().catch(() => {}); this.tune?.rest(); }
+  sleep() { this.hushLine(); this.field.stop(); this.asleep = true; this.ac?.suspend().catch(() => {}); this.tune?.rest(); }
   wake() { this.asleep = false; this.ac?.resume().catch(() => {}); this.tune?.wake(); }
   setup(AC) {
     const c = this.ac = new AC(), g = (v, to) => { const n = c.createGain(); n.gain.value = v; n.connect(to); return n; }, comp = c.createDynamicsCompressor(); comp.threshold.value = -15; comp.ratio.value = 5; const lim = c.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 2; lim.ratio.value = 20; lim.attack.value = .001; lim.release.value = .12; this.end = g(.77, c.destination); lim.connect(this.end); /* the last gate: song and fight together never crackle (.77 takes back what the browser adds) */ this.master = g(this.vol.master, lim); comp.connect(this.master); this.sfx = g(this.vol.sfx, comp); this.hero = g(1, this.sfx); this.mus = g(this.vol.music, this.master); this.room = c.createConvolver(); const n = c.sampleRate * 2.6, ir = c.createBuffer(2, n, c.sampleRate); for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); let lp = 0; for (let i = 0; i < n; i++) { const t = i / n; lp += ((Math.random() * 2 - 1) - lp) * (.5 - .42 * t); d[i] = lp * (1 - t) ** 3.2 * (i < 900 ? i / 900 : 1); } } this.room.buffer = ir; g(.34, comp).gain.value = .34; const wet = g(.42, comp); this.room.connect(wet); this.send = g(1, this.room);
-    this.noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; document.addEventListener('visibilitychange', () => { if (!this.led) document.hidden ? this.sleep() : this.wake(); }); if (this.lib.on) { this.lib.prime(); this.lib.want(FIRST, true); } else for (const k in FILES) for (const f of FILES[k][0]) this.need(f); this.primeVoice(); this.score = new Score(this); if (this.lib.on) this.tune = new Tune(this); if (this.want) this.music(this.want); this.air(); if (this.still) this.hold(); this.folkHere?.();
+    this.noise = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = this.noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; document.addEventListener('visibilitychange', () => { if (!this.led) document.hidden ? this.sleep() : this.wake(); }); if (this.lib.on) { this.lib.prime(); this.lib.want(FIRST, true); } else for (const k in FILES) for (const f of FILES[k][0]) this.need(f); this.primeVoice(); this.score = new Score(this); if (this.lib.on) this.tune = new Tune(this); if (this.want) this.music(this.want); this.air(); this.field.arrive(); if (this.still) this.hold(); this.folkHere?.();
   }
   async need(f) { if (this.buf[f] !== undefined) return; this.buf[f] = null; try { const r = await fetch(`${this.base}${DIR}${f}.mp3`); this.buf[f] = await this.ac.decodeAudioData(await r.arrayBuffer()); } catch { /* silence then */ } }
   // Only one actor owns the dialogue channel. Cancel even scheduled syllables
@@ -59,13 +60,35 @@ export class Audio {
     q.gain.gain.setTargetAtTime(0, t, .006);
     for (const s of q.sources) s.stop(t + .028);
   }
-  async speak(owner, who, actor, text, cls) {
+  async speak(owner, who, actor, text, cls, opts = {}) {
     this.hushLine();
     const c = this.ac;
     if (!text || c?.state !== 'running' || !this.may('murmur')) return;
+    const q = this.spoken = { owner, sources: new Set(), passing: opts.passing }, start = c.currentTime;
+    this.field.duck(true);
+    if (!this.field.muted && this.lib.on && this.place && who !== 'hero' && who !== 'it' && (!this.field.lines || !this.field.world)) {
+      await Promise.race([Promise.all([this.field.load('world'), this.field.load('lines')]), new Promise(resolve => setTimeout(resolve, 350))]);
+      if (this.spoken !== q) return;
+    }
+    const ref = this.lib.on && (opts.preview || this.field.line(who, text, opts.way));
+    if (ref) {
+      const b = await this.field.ready(ref);
+      if (this.spoken !== q) return;
+      if (c.state !== 'running' || (!opts.preview && c.currentTime - start > .85) || !this.may('murmur')) return this.hushLine();
+      if (b) {
+        const g = q.gain = this.let(opts.passing ? .46 : .78, opts.dx || 0, opts.dz || 0, .07);
+        if (owner?.speaker === actor && Number.isFinite(owner.t)) owner.t = Math.max(owner.t, b.duration + .12);
+        const s = this.sample(b, g);
+        q.sources.add(s);
+        s.onended = () => {
+          q.sources.delete(s); s.disconnect(); g.disconnect();
+          if (this.spoken === q) this.spoken = null;
+        };
+        return;
+      }
+    }
     const profile = cast(who, actor, cls);
-    if (!profile) return;
-    const q = this.spoken = { owner, sources: new Set() }, start = c.currentTime;
+    if (!profile || opts.passing || opts.preview) return this.hushLine();
     if (!this.buf[BANK]) {
       if (this.buf[BANK] === null && !this.loadingVoice && start >= (this.retryVoice || 0)) delete this.buf[BANK];
       if (this.buf[BANK] === undefined) this.primeVoice();
@@ -100,7 +123,7 @@ export class Audio {
   }
   setVol(k, v) { this.vol[k] = v; if (this.ac) (k === 'master' ? this.master : k === 'music' ? this.mus : this.sfx).gain.value = k === 'music' && this.still ? 0 : v; }
   /** Nothing is heard but what `may(name, dx, dz)` lets through ('phrase', 'voice' and 'murmur' are asked for by those names): the music, the beds and every echo go down with it. Without `may`: everything is there again. It ends by itself when the place changes, and in the hall. */
-  quiet(may = null) { if (!may && !this.still) return; this.still = may; if (may) this.hushLine(); this.hold(); }
+  quiet(may = null) { if (!may && !this.still) return; this.still = may; if (may) { this.hushLine(); this.field.stop(); } this.hold(); }
   hold() { const c = this.ac; if (!c) return; const t = c.currentTime, off = !!this.still, to = (n, v, k, d = 0) => { if (!d) n.gain.cancelScheduledValues(t); n.gain.setTargetAtTime(v, t + d, k); }; to(this.mus, off ? 0 : this.vol.music, off ? .15 : .5); to(this.send, off ? 0 : 1, .05); if (off) { to(this.sfx, 0, .05); to(this.sfx, this.vol.sfx, .01, .45); } else to(this.sfx, this.vol.sfx, .01); }          // what is still ringing is cut off, and then the one who may be heard is heard
   /** Boots go by the ground they tread on ('stone_walk'): whoever lets 'step' through lets those through as well. */
   may(n, dx = 0, dz = 0) { return !this.still || !!this.still(n, dx, dz) || (/_(walk|run)$/.test(n) && ALIAS[n] === 'step' && !!this.still('step', dx, dz)); }

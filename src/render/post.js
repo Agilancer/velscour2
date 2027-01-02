@@ -21,6 +21,15 @@ export const SHARP = .55;
  *  glow: how much of the bloom is laid over the picture (was .34); haze: the share of the light a lamp leaves in the air before it (was 1); exp: times the mood's exposure; con: added to the mood's contrast;
  *  lift: a breath of night sky on everything that lives, so that black cloth keeps its folds in the deeper picture (stage.js, wear). */
 export const GRADE = { glow: .155, haze: .35, exp: .86, con: .12, lift: [.009, .010, .012] };
+/** What makes whoever lives stand out, in place of a line round them (the owner, 2 January 2027: something besides the outlines "that make the players, NPCs, and enemies pop out from the background more without looking washed out").
+ *  Nothing is laid over anybody. The place takes a step back (place: its light, its bright patches most; grey: how much of its colour is left); the living have a key light of their own from the eye's side (key: a true light on their own colours, so that somebody in the dark is
+ *  seen too; figure: times the light that is there; both most at head and shoulders), because our moon stands behind them and left their faces in their own shadow; the moon lies along their shoulders in the colour of their own cloth (edge); a dark pool lies behind
+ *  them (pools.js). Where each comes from: docs/RESEARCH.md. A mood may turn it up or down (`pop`, 1 as here, 0 none). Shader: the end of surface.js and of gpu/surface.js. Measured: tools/tests/pop.js. */
+export const POP = { place: .78, grey: .82, figure: 1.5, key: .55, edge: .9, pool: 1 };
+/** On pale ground (world/moods.js, PALE) everybody is darker than what they stand on already, and more light would take just that away from them: there the ground only gives up its colour. */
+/** On ground as light as they are (LEVEL) the floor makes the difference. */
+export const POP_LEVEL = { ...POP, place: .40 };
+export const POP_PALE = { place: 1, grey: .70, figure: 1.18, key: .10, edge: .4, pool: 0 };
 
 export class Post {
   constructor(R, q) {

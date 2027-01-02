@@ -1,5 +1,5 @@
 // The relay chooses the seat. Guests can send controls, never a position or a result.
-export const VERSION = 1, PORT = 8787, ALIAS = 'velscour2.local', LIMIT = 8;
+export const VERSION = 2, PORT = 8787, ALIAS = 'velscour2.local', LIMIT = 8;
 export function localIP(host) {
   const octets = host.split('.');
   if (octets.length !== 4 || octets.some(x => !/^(0|[1-9]\d{0,2})$/.test(x) || +x > 255)) return false;
@@ -19,7 +19,7 @@ export function input(m) {
   if (!Number.isSafeInteger(seq) || seq < 1 || !Number.isSafeInteger(epoch) ||
       !axis(x) || !axis(z) || typeof fire !== 'boolean' || typeof auto !== 'boolean' ||
       (aim !== null && !pair(aim)) || (to !== null && !pair(to)) ||
-      !Number.isSafeInteger(target) || !Number.isInteger(cast) || cast < -1 || cast > 8) return null;
+      !Number.isSafeInteger(target) || !Number.isInteger(cast) || cast < -1 || cast > 9) return null;
   const n = Math.max(1, Math.hypot(x,z)), d = aim && Math.hypot(...aim);
   return { type:'input', seq, epoch, x:x/n, z:z/n, fire, auto, to, target, cast, aim:d ? [aim[0]/d,aim[1]/d] : null };
 }

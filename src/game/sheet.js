@@ -8,13 +8,15 @@ import { enchantments } from './forge.js';
 import { SLOTS, suitName } from '../data/items.js';
 import { KIT_HANDS } from '../data/hands.js';
 import { SKILLS, baseDamage, weaponPart, manaCost, cooldown, MAX_RANK } from '../data/skills.js';
-import { grow, par, tough, graceLost, forged, scarWorth, guardOf, TOP } from '../data/scale.js';
-import { parse, GROUP, ELS, COND, STAT } from '../data/power.js';
+import { grow, par, tough, graceLost, forged, scarWorth, guardOf, TOP, MANA } from '../data/scale.js';
+import { parse, GROUP, ELS, COND, STAT, honed, HONED } from '../data/power.js';
 import { powersOf, BY } from '../data/tree.js';
 import { SUIT_GIFTS } from '../data/suits.js';
 import { RELICS } from '../data/relics.js';
 import { modOf, turned } from '../data/mods.js';
 
+/** What the power of a thing says: a quarter more once it has been raised ten times. */
+export const powerOf = (it) => ((it.up || 0) >= HONED ? honed(RELICS[it.power].text) : RELICS[it.power].text);
 export const SUIT_STEPS = [2, 4, 6];
 /** How many pieces of each suit are worn: {"paladin_dawnguard": 4}. */
 export function worn(save) { const n = {}; for (const k of SLOTS) { const it = save.gear[k]; if (it?.suit) { const s = `${it.cls}_${it.suit}`; n[s] = (n[s] || 0) + 1; } } return n; }
@@ -22,8 +24,8 @@ export function worn(save) { const n = {}; for (const k of SLOTS) { const it = s
 export function sources(save) {
   const L = powersOf(save.nails || []), have = new Set(save.nails || []); const W = worn(save); for (const s in W) SUIT_STEPS.forEach((q, i) => { if (W[s] >= q && SUIT_GIFTS[s]) L.push([`${suitName(s.slice(s.lastIndexOf('_') + 1))}, ${q} pieces`, SUIT_GIFTS[s].gifts[i], 'suit']); });
   L.push(...enchantments(save.gear));
-  for (const k of SLOTS) { const it = save.gear[k]; if (it?.power && RELICS[it.power]) L.push([RELICS[it.power].name, RELICS[it.power].text, 'relic']); }
-  for (const w in save.wounds || {}) { const it = save.wounds[w]; if (!it || !have.has(w) || BY[w]?.kind !== 'wound') continue; if (it.text) L.push([it.name, it.text, 'shard']); if (it.power && RELICS[it.power]) L.push([RELICS[it.power].name, RELICS[it.power].text, 'relic']); }
+  for (const k of SLOTS) { const it = save.gear[k]; if (it?.power && RELICS[it.power]) L.push([RELICS[it.power].name, powerOf(it), 'relic']); }
+  for (const w in save.wounds || {}) { const it = save.wounds[w]; if (!it || !have.has(w) || BY[w]?.kind !== 'wound') continue; if (it.text) L.push([it.name, it.text, 'shard']); if (it.power && RELICS[it.power]) L.push([RELICS[it.power].name, powerOf(it), 'relic']); }
   if (save.boons) for (const b of save.boons) L.push([b.name, b.text, 'boon']); return L;
 }
 /** The same power from two places counts once if it is a rule with a flag; amounts add. */
@@ -50,7 +52,7 @@ export function sheet(save, C, P = EMPTY, live = none) {
   const o = { L, t, g, w, F, P, mods: save.mods, more: M, rank: Math.floor((g.skills || 0) + T('skills')) }, tf = tough(L), main = Math.max(C.str, C.dex, C.int) + (L - 1) * 2.1; o.main = main; o.tough = tf; o.inc = main / 90 * 100 + S('dmg') + scar; o.el = g.el || 0;
   // ---- the body
   const life = (C.life * 1.35 * tf + (g.life || 0)) * (1 + (T('lifeP') + scar * .5) / 100) * (M.lifeP || 1); let ward = T('ward') / 100; o.life = Math.round(life); if (F.has('chalice')) { o.life = Math.round(life * .5); ward += 1.5; } o.ward = Math.round(o.life * (F.has('chalice') ? ward : ward)); o.wardR = 1 + T('wardR') / 100;
-  o.mana = Math.round((C.mana + (L - 1) * 4 + (g.mana || 0)) * (1 + T('manaP') / 100)); o.mregen = (o.mana * .045 + 1.2) * (1 + T('mregenP') / 100); let evade = cap(5 + C.dex * .08 + T('evade'), 60), arm = 1 + T('armorP') / 100; if (F.has('ironreflex')) { arm += evade * .06; evade = 0; } if (F.has('wall')) evade = 0; o.evade = evade;
+  o.mana = Math.round((C.mana + (L - 1) * 4 + (g.mana || 0)) * (1 + T('manaP') / 100)); o.mregen = (o.mana * MANA.regen + MANA.base) * (1 + T('mregenP') / 100); let evade = cap(5 + C.dex * .08 + T('evade'), 60), arm = 1 + T('armorP') / 100; if (F.has('ironreflex')) { arm += evade * .06; evade = 0; } if (F.has('wall')) evade = 0; o.evade = evade;
   o.armor = (armor + 4 * tf + (g.armor || 0)) * arm; o.res = cap(S('res') * 1.0 + 38 - graceLost(L), 75); const K = KIT_HANDS[save.cls], shield = !!(K.offKind && /kite|tower|shield|buckler/.test(K.offKind)); o.shield = shield; o.twin = !!K.twin || save.cls === 'ninja'; let block = (shield || save.cls === 'dragoon' /* he has no shield: he turns blows with the shaft in both hands */ ? 16 : 0) + S('block'); if (F.has('wall')) block *= 1.5; o.block = cap(block, F.has('wall') ? 75 : 60);
   o.reduce = 1 - cap(T('reduce'), 60) / 100; if (T('reduce') < 0) o.reduce = 1 - T('reduce') / 100; o.regen = o.life * (.006 + T('regenP') / 100) + (g.regen || 0); o.leech = cap(S('leech'), 14) / 100; o.thorns = ((g.thorns || 0) / grow(L) * .05 + T('thornP') / 100 * 1.5 + T('thorns') * .5) * (1 + T('thornP') / 500) * par(L) * (1 + S('dmg') / 300);      // they must keep up with what weapons do, or nobody would ever be a hedgehog if (F.has('mirror')) o.thorns *= 3;
   // ---- the hand

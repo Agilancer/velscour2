@@ -34,3 +34,7 @@ export const MOODS = {
   skysnow: { moon: '#d4e4ff', moonK: 3.4, dir: [-.46, .78, .30], sky: '#7f9cc0', ground: '#36424e', hemi: 2.4, env: 1.1, fog: [.110, .140, .185], low: [.100, .130, .175], mist: 1.8, thick: .10, deep: 0, far: 34, exp: 1.12, back: '#0a0e16', wet: .4, tint: [.98, 1, 1.03], shade: [.88, .97, 1.13], sat: .98, con: 1.08, rim: [.26, .36, .50] },
   skyash: { moon: '#ffc8a4', moonK: 3.5, dir: [-.50, .76, .26], sky: '#7c7278', ground: '#8a4428', hemi: 2.9, env: 1.1, fog: [.070, .040, .030], low: [.085, .036, .020], mist: 1.4, thick: .10, deep: 0, far: 44, exp: 1.5, back: '#080404', wet: .05, tint: [1.02, 1, .96], shade: [.96, .95, 1.06], sat: .92, con: 1.10, rim: [.50, .17, .05], heat: .35 },
 };
+/** Places whose ground is paler than most who walk on it: people are told from it another way (POP_PALE, render/post.js). Found by measuring: tools/tests/pop.js. */
+export const PALE = new Set(['salt_flats', 'serpent_sepulcher']);
+/** Places whose ground is as light as most who walk on it, neither paler nor darker: there the floor goes down further than elsewhere (POP_LEVEL; round 77 of the critics). */
+export const LEVEL = new Set(['reedmaze', 'alchemist_cellars', 'frozen_reach']);

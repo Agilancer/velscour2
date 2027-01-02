@@ -32,7 +32,7 @@ export class Caster {
       case 'rain': case 'strike': case 'summon': return 'raise'; case 'beam': return 'channel'; case 'chain': case 'curse': case 'cyclone': return 'push'; case 'leap': return 'leap'; case 'dash': return c.body.rig.clips.charge ? 'charge' : 'dash'; case 'whirl': return 'whirl'; case 'blink': return 'dash'; case 'zone': case 'trap': case 'fissure': return 'slam'; case 'buff': return k.m.transform ? 'roar' : 'raise'; case 'heal': return 'raise'; case 'wall': return 'raise'; case 'orbit': return 'cast'; case 'corpse': return 'push'; default: return 'cast'; }
   }
   /** A blow is raised, and only then it falls. In between it may still be given another aim (turn): A is what it aims at. */
-  raise(c, sec, A, fall) { c.raised = A; this.G.after(sec, () => { if (c.raised === A) c.raised = null; if (c.dead) return; if (A.turned) c.face(A.x, A.z); fall(A); }); }
+  raise(c, sec, A, fall) { c.raised = A; this.G.after(sec, () => { if (c.raised === A) c.raised = null; if (c.dead || A.off) return; if (A.turned) c.face(A.x, A.z); fall(A); }); }
   /** Another aim for the blow that is being raised. False: it has fallen. */
   turn(c, x, z, target) { const A = c.raised; if (!A) return false; Object.assign(A, { x, z, target, turned: true }); if (A.s) { A.s.x = x; A.s.z = z; } return true; }
   /** Start a skill at a point. Returns how long the caster is busy. */

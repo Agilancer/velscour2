@@ -12,6 +12,7 @@ When something large changes, take the picture again with the command beside it,
 | [`lands_portrait.jpg`](lands_portrait.jpg) | all sixteen open places on an upright phone, nobody fighting, nothing of the interface in the way | each has its own ground colour, light and air; a new one must be told from all of them at a glance | `tools/review/neighbours.js` |
 | [`barrow.jpg`](barrow.jpg) | Thornwood Barrow, the newest place, and its people | a torn wedding gown on thorns; seven bodies made without a single credit (the last figure is the Mourner of the temple, as a neighbour) | `survey.js`, `lineup.js` |
 | [`great_strokes.jpg`](great_strokes.jpg) | five classes across, the signature above the great stroke | forty moments from the Ruined Temple, level 30, low setting, 1 January 2027. The names and time of each sample are on the pictures | `node tools/review/skills.js class=<class> skills=signs q=low` |
+| [`pop.jpg`](pop.jpg) | four frozen fights on a phone without and with the light only the living have, 2 January 2027 | find the hero in one glance; nobody chalky, nothing grey over black | `node tools/tests/pop.js areas=... pics=<dir>` |
 | [`interface.jpg`](interface.jpg) | the screens, upright and on their side | iron frames, one red button, free middle | `tools/review/ui.js`, `tools/ui/sheet.py` |
 | [`bands.json`](bands.json) | how dark, dull, rough and heavy approved models of each kind are | the numbers `paint.py` compares with | `. tools/meshy/env.sh; $PY tools/tests/paint.py --write` |
 

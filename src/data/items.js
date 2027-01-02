@@ -38,7 +38,7 @@ export function makeItem(r, o) {
   else { const cls = r.chance(.18) ? r.pick(Object.keys(SUITS)) : o.cls, L = SUITS[cls], n = L.length - 1, i = Math.min(n, Math.max(1, Math.round((q * .85 + r.range(-.1, 1.7)) * n / 5))); it.cls = cls; it.suit = L[i]; base = `${suitName(it.suit)} ${r.pick(WORD[slot])}`; }
   it.w = Math.round(r.range(.92, 1.1) * 100) / 100; bones(it);
   const pool = r.shuffle(Object.keys(AFFIX).filter((k) => !AFFIX[k][4] || AFFIX[k][4].includes(slot))).slice(0, R.n + (slot === 'ring' || slot === 'amulet' ? 1 : 0)); for (const k of pool) { const u = Math.round(r.range(0, 1) * 100) / 100; (it.roll ||= {})[k] = u; it.stats[k] = (it.stats[k] || 0) + amount(k, u, lvl, q); }
-  if (q >= 4 && r.chance([0, 0, 0, 0, .55, 1, 1][q])) it.power = relicFor(r, o.cls);
+  if (q >= 4 && r.chance([0, 0, 0, 0, 1, 1, 1][q])) it.power = relicFor(r, o.cls);
   it.name = (q > 0 && pool[0] ? BEFORE[pool[0]] + ' ' : '') + base + (q > 2 ? ' ' + r.pick(TAIL) : ''); return it;
 }
 /** What a thing is without its magic: a blade's edge, a plate's weight. */

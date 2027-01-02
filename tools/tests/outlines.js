@@ -43,7 +43,7 @@ const args = Object.fromEntries(process.argv.slice(2).map(s => s.split('=')));
       const hero = actor(-3.5, 0), foe = actor(0, 1), boss = actor(1.4, 0), friend = actor(4, 0);
       hero.body.root.add(new T.Mesh(new T.BoxGeometry(.8, 1.2, .5), mat));
       foe.asleep = true; foe.x = 50; boss.F.boss = true;
-      const G = { hero, foes: [foe, boss], allies: [], town: { all: [friend] }, input: { foe }, vigil: {} };
+      const G = { hero, foes: [foe, boss], allies: [], town: { all: [friend] }, input: { foe }, vigil: {}, figures: Game.prototype.figures };
       const mark = () => Game.prototype.outlines.call(G, lines);
       const result = new T.WebGLRenderTarget(post.w, post.h, { depthBuffer: false });
       const go = post.go.bind(post);
@@ -72,7 +72,7 @@ const args = Object.fromEntries(process.argv.slice(2).map(s => s.split('=')));
       const solo = { hero: { ...hero, dead: true }, foes: [], allies: [], town: { all: [] }, vigil: { ready: true, outlines: (l) => l.add('vermin', friend.body.root) }, loot: { all: [] } };
       const deep = new T.PerspectiveCamera(2 * Math.atan(3 / 8.9) * 180 / Math.PI, 2, 1, 30); deep.position.z = 10;
       const seen = async (kind, id) => {
-        const G2 = { ...solo };
+        const G2 = { ...solo, figures: Game.prototype.figures };
         if (kind === 'me') G2.hero = hero; if (kind === 'mates') G2.party = { others: () => [friend] }; if (kind === 'pets') G2.allies = [{ ...friend, team: 0 }]; if (kind === 'folk') G2.town = { all: [friend] };
         if (kind === 'foes') G2.foes = [friend]; if (kind === 'elites') G2.foes = [{ ...friend, champion: true }]; if (kind === 'loot') G2.loot = { all: [{ g: friend.body.root, x: hero.x, z: hero.z, it: { q: 0 } }] };
         if (kind !== 'vermin') G2.vigil = {}; if (kind === 'loot') lines.want.loot = 2; if (kind === 'vermin') lines.want.vermin = 2; if (kind === 'breaks') { lines.want.breaks = 2; G2.wreck = { rims: { outlines: (l) => l.add('breaks', friend.body.root) } }; } lines.want.hues[kind] = id;

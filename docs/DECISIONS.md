@@ -60,6 +60,8 @@ Why things are as they are, so that nobody undoes one by accident. One line each
 - **S** Flight is measured in seconds (1 January 2027). Keep the original 60 Hz length of a tail, interpolate missed intervals, reuse the retired points and keep the front on the missile. A change of refresh rate must neither lengthen a trail nor rub it out. The air about a strike uses the same light grid, forms, strands and particle pool on both renderers. Drop the small pieces before a warning. No new screen pass or shadow map.
 
 ## Interface
+- **O** No outlines round people unless the player switches them on; they stand out by light instead (2 January 2027). The line, its colours and its menu stay. **S** Light on a figure multiplies what is there: whatever is added on top washes out.
+- **S** A phone shows two buttons over the fight, not four. At most 18 numbers stand in the air, blows on one foe are added up, and none stands before the hero's body.
 - **O** The hero's outline is royal purple, and every outline may have one of twenty colours. **S** All twenty are bright: a line one pixel wide in a dark shade cannot be seen in this game's dark.
 - **S** In a fight the party's badge says how many are in, not the code: the code is needed when inviting, and there one touch shows it.
 - **S** Orbs, sculpted iron and bone, `Cinzel` and `Grenze Gotisch`: the genre's own furniture, made by us in 3D and photographed. Flat boxes with gold lines were thrown out after the owner said the interface "really needs work".

@@ -112,7 +112,7 @@ Through `tools/motion/steady.py`: idle-dead gave idle-sag (stretched from 1.3 to
 - The right arm at the instant of every hit, so that the head of the mace lies before him at breast height; before and after it where the recording would have led the mace through him.
 - The whole right arm: swing4, swing5, channel, whirl, stow, fetch, and most of the spells, where the clip gives legs, hips, trunk and time.
 - The arms in both rolls, told as seen from his own breast (`tucked`), and how far his neck bends there.
-- Turn and bow of the trunk and height of the hips (`up:`) in most deeds; the right boot in Acid Geyser.
+- Turn and bow of the trunk and height of the hips (`up:`) in most deeds; the right boot in Acid Geyser; in the signature both boots and the whole tilt of his body, from the leap until he rolls up: the roll gives the time, the flop flat on his belly at .80 is typed.
 - The slopping over after every stop.
 
 ## Clips not used, and why
@@ -151,3 +151,32 @@ All clips below stood in overview sheets (eight sides and from above, seven mome
 | chop | mining heaves with more belly |
 
 In his file and in need of a name in `docs/CREDITS.md`: `k-taunt-1`, `k-taunt-2`, `k-walk-and-bow` (ACCAD). None of 100STYLE, nothing of KayKit, Mesh2Motion or Mixamo.
+
+## Where he stands, 1 January 2027 (broken off: no compute left)
+
+Round 16: weapon master 7.8, physiologist 7.4, both REJECT (`docs/critics/ual_overhaul/round16/`). The cures below came after it; **no critic has seen them, and no film of them was made or looked at**: they are measured only.
+
+| must | before | now | state |
+|---|---|---|---|
+| stow, fetch: fist on the haft | 40 cm and more off, the mace flew | the mace hangs head down, grip behind the right shoulder (`travel.js`, as the Barbarian's axes); at letting go at most 4.0 cm, at taking hold 5.8 falling to 4.2 | stow cured; fetch just misses 5 cm; **both now ask too much of his joints**, see the reds |
+| Bounce, leap: jar arm in the landing | hand from 39 left to 32 right, 28 m/s | Bounce 38 to 45 cm left, at most 4 m/s; leap about 31 to 33 left, 3 m/s in the pictures sampled | cured |
+| signature, Rolling Blob: crown of the head | chin 5 to 19 degrees, crown on the floor | chin 46 to 49 in the signature; 59 in the Blob as last measured, its keys taken down by 10 since and not measured again; right shoulder blade first, crown 24 cm or more over the floor | cured |
+| signature: belly to roll | hips 37 to 72 cm in .12 s, nothing pushed | hips 20 cm on the belly till .93, knees under him by 1.06, push till 1.17: .24 s | cured |
+
+**Set by hand for it:** `canted` (leans him over to the right as he rolls), `chinned` (chin on the breast), `kneels` (belly, knees, push), all in `slime_lord_base.js`; arms of stow and fetch (`BACK`, `UP`); the jar arm `LOW` in leap and Bounce, and 12 degrees less bow there. Rolling Blob and the signature are longer and fall more slowly.
+
+**Shoulds done:** the signature lies flat (hips 33 to 20 cm) and tips over in the air by 24 degrees; the falls of signature and Rolling Blob are slower (4.6 and 4.3 m/s). **Not begun:** the hit of swing4, the fist of swing3 and swing1, Ooze Wave (115 cm, the shortest) and slam down to the floor, the thrust of Gloop Cannon, the mace gone in throw, drink and pray, fall of Bounce and Body Slam, shoulder blades, neck bent back, `hurt4`.
+
+**Reds after these changes** (only these tests were run: whips, hops, flesh, human, landed, weight, jerk, inside, and at the very end syntax and whole, both green):
+
+- human: stow, right upper arm rolled 46 degrees too far at .30; fetch, right forearm 63 too far at .43, right arm 20 at .17, left arm 22 at .42; Rolling Blob, left forearm 44 too far at .85; signature, left blade 6 at 1.80.
+- hops and whips: stow (75 cm in one picture at .13) and fetch. flesh: fetch, the mace 7 cm in the right thigh at .62.
+- landed: Rolling Blob, both boots 4 cm up for .13 s till .65.
+- From before: covered (a test for shields). Style had 8 faults, none in his files.
+- **Not run since the change:** stowed (a copy of its measure gave 2.7 cm of air at most for this mount in all nine suits), clash, rates, hafts, wrists, arrives, looks, armoury, play, the rest of the suite.
+
+**Sheets not looked at:** stow, fetch, signature, Bounce, leap, Rolling Blob in their new form. The sheets in `.lab` of these six are the old ones. Looked at whole before the verdicts: walk, run, both at peace, swing2, both deaths.
+
+**Next:** 1. film those six from nine sides and look. 2. stow and fetch: bring the forearm up beside the ear and over, not outwards round the elbow; keep the fist where it is now (from the breast: 27 cm right, 19 up, 21 behind), lower the upper arm until `human` is content, and give fetch .03 s more before the hand closes. If that fails, hang the grip lower or further out rather than bend him. 3. left forearm at the end of Rolling Blob. 4. the shoulds above, swing4 and Ooze Wave first. 5. suite, clash at=0, rates, then both critics again, then the other three.
+
+**His model** (`slime_lord_runaway.glb`): the board between his legs is gone; two torn tips of the hem now go with the strip they hang on, and six corners of five far triangles are points of their own.

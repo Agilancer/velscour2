@@ -12,7 +12,7 @@ export default {
   moves: {
     shrug: 24, late: 'roll', told: true, lone: true, square: [0, 0, 0, 0], human: {}, hips: .15, bound: { rise: .35, tall: .12, give: 2, walk: 14, stay: .35, land: .65 },
     idle: [m('idle-still')], ...goes('walk-still', 'run-blur'),
-    keep: { arms: [1, 1, .6], fores: [1, 1, .6], hands: [1, 1, .1], spine: [0, .2, .2], chest: [0, .2, .2] }, track: { stand: .12, walk: .09, run: .06, side: .20, toes: 26 }, gaze: { by: .8, most: 52, quick: 20 }, lunge: [.60, .44],
+    keep: { arms: [1, 1, .6], fores: [1, 1, .6], hands: [1, 1, 1], spine: [0, .2, .2], chest: [0, .2, .2] }, track: { stand: .12, walk: .09, run: .06, side: .20, toes: 26 }, gaze: { by: .8, most: 52, quick: 20 }, lunge: [.60, .44],
   },
   clips: { ...swings, ...rest }, skills: { ...blade, ...shadow, ...tools, ...ninpo }, signs,
   peace: { stance: { ...LOOSE, ...OPEN }, gait: { carry: null }, poise: poise(12, { root: [-.08, 0, -.02], kL: [-.07, 0, 0], kR: [-.07, 0, 0], hips: [1, 4, -5], chest: [-1, -3, 4], head: [2, 2, -1] }, { root: [-.03, 0, 0], kL: [-.07, 0, 0], kR: [-.07, 0, 0], hips: [0, 1, -1], chest: [-2, 1, 0], head: [1, -6, 1] }, [0, 27]), moves: { track: { stand: .115, walk: .09, run: .06, side: .20, toes: 24 }, idle: [m('k-idle-relaxed')], ...goes('walk-easy', 'run-easy'), keep: { arms: [.6, 0, 0], fores: [.6, 0, 0], hands: [.6, 0, 0] } } },

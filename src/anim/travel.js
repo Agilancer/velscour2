@@ -16,7 +16,7 @@ export const MOUNTS = {
   arcane_sorcerer: { R: [-.13, -.145, 24, .004], L: [.09, -.245, 0, -.015] },
   carrion_witch: { R: [-.12, -.055, 15, -.012, 'chest', .12], L: [.17, -.355, -4, -.01, 'hips'], pole: true },
   bard: { R: [.015, -.145, 38, .004], lute: true },
-  slime_lord: { R: [-.18, -.19, 12, .004], L: [.13, -.26, 0, -.015, 'hips'] },
+  slime_lord: { R: [-.15, -.06, 205, -.02], L: [.16, -.34, 0, -.015, 'hips'], near: .05 },
   boomerang_knight: { R: [0, -.27, -24, .004], L: [0, -.08, -24, .002], crescents: true, twin: true },
   lancer: { R: [-.12, -.065, 24, .004], L: [.03, -.27, 5, .004], over: true, pole: true, lance: true },
   dragon_knight: { R: [-.18, -.15, -158, -.012], L: [.07, -.16, 5, .002], blade: true },

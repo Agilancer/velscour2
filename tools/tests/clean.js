@@ -1,0 +1,17 @@
+// Is a hero's armour seen? However much is struck out of them, never more blood than STAIN.most; half a minute later a light spatter; none in the bag, none in the town; and it is theirs again when the bag is shut.
+//   node tools/tests/clean.js [class=paladin] [size=956x440] [pics=<dir>: the bag, at once after the blows, half a minute later]        half a minute
+const { open } = require('./lib'), K = Object.fromEntries(process.argv.slice(2).map((s) => s.split('='))), [w, h] = (K.size || '956x440').split('x').map(Number), cls = K.class || 'paladin'; let bad = 0;
+const say = (ok, t) => { console.log((ok ? 'ok    ' : 'WRONG ') + t); if (!ok) bad++; };
+(async () => {
+  const o = await open({ viewport: { width: w, height: h }, touch: true, dpr: K.pics ? 3 : 1 }), P = o.page, pic = (n) => K.pics && P.screenshot({ path: `${K.pics}/clean_${cls}_${n}.png` }), b = () => P.evaluate(() => { const u = APP.G.hero.body.u; return { b: u.uBlood.value, w: u.uWound.value.filter((q) => q.w > 0).length }; });
+  const go = async (q) => { await P.goto(`${o.url}?go&class=${cls}&lvl=16&seed=3&q=high${q}`); await P.waitForFunction(() => window.APP?.G?.build && APP.G.hero?.body && !APP.entering && !APP.going && !APP.loading, null, { timeout: 90000 }); await P.evaluate(() => { APP.hold = true; }); };
+  const age = (s) => P.evaluate((s) => { for (let i = 0; i < s * 30; i++) APP.G.hero.body.update(1 / 30); }, s), strike = () => P.evaluate(() => { const G = APP.G, H = G.hero; for (let i = 0; i < 60; i++) { H.hp = H.hpMax; H.safe = 0; H.block = H.evade = 0; G.hurt(H, { c: null, el: 'phys', d: [H.hpMax * .3, H.hpMax * .3], m: {} }, 1, 0); } H.hp = H.hpMax; });
+  const view = async (v) => { await P.evaluate((v) => { APP.hold = false; if (v) APP.G.hud.open('bag'); else APP.G.hud.close(); for (let i = 0; i < 40; i++) APP.camera(.1); }, v); await P.waitForFunction((v) => !!APP.alone === v, v, { timeout: 30000 }); /* the round is built when it is first wanted */ await P.waitForTimeout(600); await P.evaluate(() => { APP.hold = true; }); };
+  await go(''); await strike(); const a = await b(); say(a.b > .3 && a.b <= .421, `after sixty hard blows: ${a.b.toFixed(2)} blood, ${a.w} wounds (at most .42)`); await pic('struck');
+  await view(true); const c = await b(); say(c.b === 0 && !c.w, `in the bag: ${c.b.toFixed(2)}, ${c.w} wounds`); await pic('bag'); await strike(); const c2 = await b(); say(c2.b === 0 && !c2.w, `struck while the bag is open: ${c2.b.toFixed(2)}`);
+  await view(false); const d = await b(); say(d.b > .2, `the bag shut: ${d.b.toFixed(2)}, it is theirs again`);
+  await age(30); const e = await b(); say(e.b < .2 && e.b > .1 && !e.w, `half a minute later: ${e.b.toFixed(2)}, ${e.w} wounds`); await pic('dried');
+  await P.evaluate(() => { const G = APP.G, H = G.hero; H.hp = 0; H.dead = true; G.revive(); }); await age(30); const f = await b(); say(f.b < .2, `risen from the dead, half a minute later: ${f.b.toFixed(2)}`);
+  await strike(); const t = await P.evaluate(async () => { const { PLACES } = await import('./src/data/places.js'); APP.hold = false; await APP.travel(Object.keys(PLACES).find((k) => PLACES[k].town)); return !!APP.G.place.town; }); const g = await b(); say(t && g.b === 0 && !g.w, `in the town${t ? '' : ' (not reached)'}: ${g.b.toFixed(2)}, ${g.w} wounds`);
+  say(!o.errors.length, `page errors: ${o.errors.length}`); await o.close(); console.log(bad ? `FAILED: ${bad}` : 'the armour is seen'); process.exit(bad ? 1 : 0);
+})();

@@ -169,3 +169,27 @@ Works: the hand that strikes is lifted off the floor, the other carries him. `in
 
 ### What has to be done before I approve all eight
 1. Librarian, `dieB2` from 1.64 on: the whole pole on the floor, nothing of it in it.
+
+---
+
+## Third look: tongue_librarian, and a glance at the seal_bearer's dead
+
+**Looked at:** `5_dieB2` and `5_dieF2` of the Librarian at full size and enlarged; his other four deaths and both blows enlarged at the moments I had accused; the four deaths of the Seal-Bearer enlarged at 1.64 to 2.42. `under` and `path` measured anew. His ways, hurts and `4_rise` I did not open again.
+
+### My must: CURED
+`5_dieB2`, rows 04, 06, 07 @ 1.90, 2.16, 2.42: the haft is one piece again, butt, fist and iron, and lies along the stone; the hook has rolled onto its side and its tags lie beyond the shelf (row 09: a corner of the shelf lies over the haft, as it would). `under` no longer names tip or fingers of the pole at all; before they were 13 cm below the floor.
+
+### tongue_librarian: 8.1, APPROVE
+Works: closed fist at the balance, hook first. `inktongue` clean, pole well outside his robe @ .70, .91, 1.12. `5_dieF2` @ 2.42 (rows 07, 09): the pole now lies beside him, no longer 20 to 30 cm in the air.
+1. [should] `2_atk` rows 01, 03 @ .53, .58: the hook is at the foe @ .50 to .53, the hit counts @ .58, when the hand has been torn from z 1.12 to .47 in .05 s and the pole points 53 degrees aside. NOT CURED -> hit .52, .15 s for the pull, hook within 25 degrees of the foe.
+2. [should] `2_atk` row 01 @ .53: tags on the floor, hook at shin height. NOT CURED -> 35 cm higher.
+3. [should] `5_dieS2`, `5_dieF2`, `5_dieS`, `5_dieF`, row 09 @ 1.64 to 2.16: the pole lies flat (at most 2 degrees from level when he is at rest), but still creeps round 26 to 33 degrees after death. NOT CURED -> at rest by 1.64.
+4. [could] `5_dieB2` rows 03, 04, 07 @ 2.42: the iron end still stands 5 degrees up, about 12 cm -> 3 degrees lower, no more, or it is in the stone again.
+5. [could] `inktongue` @ .77 to .82, the pole hand drops 33 cm in .05 s; `5_dieF` @ .58 and `3_hurt` @ .07 to .13, the pole flicks up: as in the second look.
+
+A correction to my second look: the 54 degrees I put under `dieS` were measured in `dieS2`, from 1.32 on; `dieS` turns as far (53).
+
+### seal_bearer: 8.2, the approval STANDS
+Nothing got worse. In `5_dieS`, `5_dieB`, `5_dieF` @ 2.42 the head of the stamp rests on the stone, haft in the hand, nothing in the floor. The two shoulds on his dead remain: it creeps round 25 to 35 degrees between 1.62 and 2.12 in all four (row 09), and in `5_dieB2` rows 01, 08 @ 2.42 the head still stands 18 degrees up with about 15 cm of air under it -> down, and at rest by 1.64.
+
+**All eight are now approved by the weapon master:** hermit 8.4, scribe 8.1, servitor 8.2, light-eater 8.0, seal-bearer 8.2, librarian 8.1, worm 8.3, saint 8.4.

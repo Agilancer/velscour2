@@ -166,3 +166,51 @@ Works, folded: a beast of four with its load over planted limbs; the palm and bo
 5. Bare legs out of the hem in death (ink_hermit, seal_bearer, tongue_librarian) → skirt chains stay on the thighs until the body lies.
 6. Like pictures after the hit (ink_hermit, seal_bearer, stair_saint) → weight pulls on for 5 cm.
 7. Wrists past 90 degrees (door_servitor 103, stair_saint 108, seal_bearer 95) → share it with forearm and elbow.
+
+## Third look
+
+Seen at full size: every sheet of the Scribe and the Servitor (their hurts as cut-outs of rows 03 and 08 only); of the Seal-Bearer the rise, dieB, dieB2, dieF, dieS, of the Librarian the rise, dieB2, dieF2, dieF, dieS. Centimetres and degrees are measured from picture to picture.
+
+The three musts of the second look:
+- Scribe, head hidden under him in dieB: **CURED**. 5_dieB rows 04, 05, 09, 1.90 to 2.42: the head with its pens lies beside his left shoulder.
+- Servitor, hammer under the floor in dieF: **CURED**. 5_dieF rows 01, 08, 09, 1.38 to 2.42: it lies to his right, clear of the door, never deeper than 7 cm (1.50), level with the floor at the end.
+- Servitor, leaps of the hammer in atk: **CURED**. 2_atk rows 03, 07, 09: behind him .06, over the shoulder .23, up .41 to .58, down over the jamb .76, one arc; no picture over 45 cm (was 46 to 107).
+
+### quill_scribe: 8.1 APPROVE
+Works: the longer neck carries the head forward like a man bent over a desk; planted feet, four clear hurts, and every corpse shows its head.
+1. [should] 5_dieF, rows 03 and 09, 1.52 to 1.60: STILL the skull flips at the contact (107° and 166° in single pictures, no head seen from above at 1.60); in 5_dieB 104° @1.13 → turn the head aside before the chest lands, over six pictures or more, no picture over 40°.
+2. [should] 2_inkline .57 to .60: STILL the pen tips leap 90 and 126 cm in single pictures → spread the wrist's turn over four to five pictures, the elbow first.
+3. [should] 1_atk and 2_atk .03 to .12: STILL he folds up in under .1 s (pens 56 to 77 cm a picture); .70 to .89 are nearly one picture → give the fold .2 s and take it from the hold.
+4. [should] 5_dieB2 1.53 to 1.80, 5_dieS2 1.67, 5_dieB row 09 1.64 to 2.16: STILL the board turns (75 to 90° a picture) or travels while he already lies → hand and board take their last place with the chest, at most 10 cm of slide after it.
+5. [should] deaths: STILL the pens go through the floor in the fall (dieB2 34 cm @.85, dieF 25 @.93, dieB 20 @.97, dieS2 16 @1.37) → bend the wrist up as the hand nears the floor.
+6. [could] 1_walk, 1_run rows 01 and 09: above the belt nearly one picture, chest held about 30° to his right → 5 to 8° of counter-turn in the chest, the head kept on the foe. The rise's 1.62 to 1.82 may also take .1 s longer.
+
+### door_servitor: 8.2 APPROVE
+Works: the door is heavy and he is behind it: inkdoor lifts, sets, pushes, falls and hauls up again like work; the hammer now strikes in one arc.
+1. [should] 5_dieB, dieB2, dieF, dieF2, dieS at 1.12: STILL the door hangs level above its own shadow, then is down at 1.38 → one edge meets the floor first, the door tips over that edge, a small rebound of 3 to 5 cm.
+2. [should] 5_dieF2 1.38: STILL the skull turns 102° in one picture (61° in the one before) → spread over six pictures.
+3. [should] 5_dieB2 1.50 to 1.52: STILL the left hand turns 111° and leaps 54 cm; the hammer slides 1.38 to 1.90 (rows 03, 04) → let the hand go down with the shoulder, the hammer still from the contact.
+4. [should] 0_stand, 1_walk, 1_run, rows 03, 04, 07: STILL the hammer points level behind him like a tail, and above the belt the round is one picture → head of the hammer hanging 30 to 45° lower, 5° of swing a step behind the hip.
+5. [could] 5_dieF2 and dieS .95: hammer 16 and 18 cm in the floor for a moment; 3_inkdoor .93: 71 cm in one picture → raise the wrist as it lands.
+6. [could] 5_dieF row 03, 2.42: a dark opening in the apron between the bent knees, right groin 38° past what a hip does → lower the right knee to the side.
+
+### seal_bearer: 8.2 APPROVE, approval stands
+Works: the rise is clean: the stamp lies beside him from .07, he leans on it, then lifts it (rows 01, 02, 09); in dieB its head now lies on the floor.
+1. [should] 5_dieF 1.80 to 2.42, right hand about 80 cm; 5_dieB2 1.80 to 2.40, about 55 cm; 5_dieS row 09 1.64 to 2.42, the stamp swings round above his head: STILL the stamp wanders while he is dead → still from .2 s after the contact.
+2. [should] 5_dieB2: the stamp's head stays tilted up, the haft's end 5 to 8 cm in the floor → lay the haft on head rim and end.
+3. [could] 5_dieB 1.47: left hand 106° in one picture → over four.
+
+### tongue_librarian: 8.1 APPROVE, approval stands
+Works: the pole stays out to his right the whole rise; in dieB2 and dieF2 it lies whole on the floor from 1.64.
+1. [should] 5_dieF2 1.38 to 2.16: STILL the shelf is flat, stands up again on one edge, then sinks → once down it only settles, one way.
+2. [should] rise 1.96 to 2.19, rows 01 and 08: the hook dips 20 cm under the floor @2.00 and the last stretch is fast → lift the hook first, .1 s longer.
+3. [should] 5_dieB2 1.47 to 1.50: right hand 59 cm and 82° in one picture → over four.
+4. [could] 5_dieF: the middle of the pole lies 11 cm up, 5_dieF2: left hand 10 to 15 cm up → down to the floor.
+
+## Across all of them, third look
+
+1. Skulls and hands snap in the one or two pictures of the contact (Scribe dieB, dieF; Servitor dieF2, dieB2; Seal-Bearer dieB; Librarian dieB2) → cap every joint at 60° a picture, the turn begun before the chest lands.
+2. Things in dead hands still wander after 1.8 s (Scribe, Seal-Bearer) → freeze hand and thing .2 s after the contact.
+3. Boards (door, shelf) land as a whole instead of on an edge → tip over one edge, settle one way.
+
+No must is left from this trade.

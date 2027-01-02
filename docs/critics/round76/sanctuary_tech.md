@@ -77,3 +77,40 @@ Works: both bodies hold. Folded, a shell of black steps on two hands; upright, a
 6. Narrow strips with saw-tooth normals or broken geometry (the hermit's stole, the librarian's apron strip, the Seal-Bearer's straps) → weld, one-sided, normals anew.
 7. Darks too deep for dark floors (hermit .06, scribe .07, Saint .08 where .10 to .18 is usual) → lift edges, not the whole.
 8. The phone pictures show effects, not foes → next time one picture of each foe alone, no effects, in the light of its land.
+
+## Third look
+
+Four foes only, from the sheets filmed anew. Opened whole, all nine rows: both sheets of the rise I had rejected, `5_dieB2` of both and `5_dieF2` of the librarian; of the scribe `0_close`, run, both blows, hurt, hurtB, rise, dieB, dieF, dieS2; of the servitor `0_close`, both blows, rise, dieB, dieB2, dieF, dieF2. The rest of the scribe and the servitor, and walk, blows and two deaths of each of the other two, in four rows of nine (front, his left, back right, from above). Measured: `foes.mjs under` and `flutter` for all four. The other four foes were not judged again.
+
+**The two musts**
+- seal_bearer, stamp through the body in 4_rise: **CURED**. Row 9, 0.07 to 2.05: haft and head lie clear of the robe on his right at every moment; row 8, 0.73 to 1.39: the head rests on the floor before him as a prop; row 5, 0.95, where the seal looked out of his back: nothing there but cloth.
+- tongue_librarian, pole through the body in 4_rise: **CURED**. Row 9, 0.07 to 2.19: the pole stays outside the right sleeve; row 8, 0.78 to 1.72: its whole length is seen before the robe; row 3, 1.02, where it came out behind the skirt: nothing. At 1.48 and 1.72 (row 9) the butt just touches the edge of the robe; it does not go in.
+
+### seal_bearer: 8 APPROVE
+Works: red head, cauldron and stamp read at once; he now gets up leaning on his stamp, which gives it the weight it lacked.
+1. [should] 5_dieB2 rows 1, 7, 8, 2.42: STILL the head of the stamp stands up on a slant beside the dead man, its lower rim off the floor, the haft held by the dead hand; 5_dieS row 1, 2.42, the same → turn the hand until rim and butt both touch, then open the fingers.
+2. [should] 0_close, left shoulder and left from behind: STILL the straps are jagged black pieces that stand off the flank → one strap round the ribs, shrink-wrapped, soft normals.
+3. [could] 5_dieS row 3, 2.42: the apron stands over the belly like a tent; 5_dieB2 row 7: the end of the belt floats → let both sink.
+4. [could] 0_close, head: blotchy wax from near → a few clear runs and a wet highlight.
+
+### tongue_librarian: 8 APPROVE
+Works: shelf, long tongue and hook as before; in 5_dieB2 rows 6, 7 and 9, 2.42, the whole pole now lies on the floor beside him, hand above the floor, hook on its side: that fault is cured too.
+1. [should] 5_dieS2 rows 1, 3, 6, 0.86, and 5_dieF row 9, 1.35: while he falls the pole still cuts through him for a moment, in dieS2 through the front fold of the skirt, in dieF under the chest, with the butt out on the other side. I had not named this in the second look. Not a must: the cloth is collapsing and he lies right a quarter of a second later → keep the pole outside the right knee from 0.6 to 1.4, as in the rise.
+2. [should] 0_close, boots: STILL saw-tooth triangles and a stray fan on the strip of the apron → weld, remove doubled faces, normals anew.
+3. [should] 1_walk row 3: STILL the tongues are black strokes floating beside the hook → thicker, flesh red, hung directly on it.
+4. [could] front, game views: grey-green on a dark floor → lift the value of face and tongue.
+
+### quill_scribe: 8 APPROVE, the approval stands
+Works: the neck goes up into the skull without a seam, pinch or step, from both shoulders and from behind (0_close, near views), and holds when the head is thrown down (2_atk 0.12 to 0.32) and back (5_dieF 0.33). The apron lies round both thighs, the knees push it and do not come through (1_run rows 1, 2, 7). In the deaths 0.0 to 1.3 per cent of him is under the floor.
+1. [should] 0_close, left shoulder; front left: between sash and waist, at the left hip, one sees right through to the background → bring the sash down onto the hip or close the gap behind it.
+2. [should] 5_dieB 1.15, 5_dieF 1.57, 5_dieS2 1.47: STILL the head jumps 59, 55 and 43 cm from one picture to the next → spread it over four or five.
+3. [should] 0_close, left hand and game views: STILL the black blot swallows the hand on the board, and body, sash and board share one camouflage of small writing → smaller blot, fingers over the edge, one plain surface.
+4. [could] 5_dieB row 9, 1.38 to 2.42: one corner of the apron stays spread beside him like a stiff flap → let it sink.
+
+### door_servitor: 8 APPROVE, the approval stands
+Works: the longer neck carries the head to the grille (0_close, his left and left from behind), its root sits in the shoulders without a tear, and it bends cleanly when he is struck (3_hurt row 3, 0.08 to 0.25). He throws himself behind the falling door, and it has weight. 0.8 to 1.5 per cent under the floor in the deaths.
+1. [should] 0_close, left hand: STILL an open palm with the thumb up where he should hold the door → fingers on the face of the door, thumb behind.
+2. [should] 5_dieB, 5_dieB2, 5_dieF, 5_dieF2, row 1, 1.12: STILL the door hangs level in the air over its own shadow → tip it over its lower edge.
+3. [should] 5_dieF rows 8 and 9, 2.42: STILL stones of the pack and the shoulder lie in the corner of the door → 15 cm apart.
+4. [should] 5_dieB rows 3 and 4, 2.42: STILL he lies flat on his back and the bricks are gone beneath him (in dieB2 they are seen at his side) → raise and tilt the chest by the thickness of the pack.
+5. [could] 0_close, left from behind: a small dark slit between collarbone and left shoulder → close it with a few faces.

@@ -1,17 +1,18 @@
-# Round 76, the Sealed Sanctuary: where it stands (1 January 2027)
+# Round 76, the Sealed Sanctuary: all eight approved by all five (1 January 2027)
 
-Not approved as a whole yet, not merged, not live.
+| | Artist | Animator | Technical lead | Physiologist | Weapon master |
+|---|---|---|---|---|---|
+| Ink-Faced Hermit | 8.0 | 8.3 | 8 | 8.5 | 8.4 |
+| Six-Quill Scribe | 8.0 | 8.1 | 8 | 8.1 | 8.1 |
+| Door Servitor | 8.0 | 8.2 | 8 | 8.3 | 8.2 |
+| Light-Eater | 8.1 | 8.2 | 8.5 | 8.5 | 8.0 |
+| Seal-Bearer | 8.0 | 8.2 | 8 | 8.1 | 8.2 |
+| Keeper of Tongues | 8.0 | 8.1 | 8 | 8.2 | 8.1 |
+| Bookworm | 8.2 | 8.5 | 8.5 | 8.7 | 8.3 |
+| The Saint | 8.2 | 8.0 | 8.5 | 8.1 | 8.4 |
 
-| Critic | Approves | Still has to look again at |
-|---|---|---|
-| Artist | all eight | nobody |
-| Physiologist | all eight | nobody |
-| Weapon master | seven | tongue_librarian: the pole in dieB2 (cured since: `sideways` in touch.js) |
-| Animator | six | quill_scribe (dieB), door_servitor (atk, dieF): cured, third look was under way when this was written, see the end of sanctuary_animator.md |
-| Technical lead | six | seal_bearer, tongue_librarian: stamp and pole in the rise (cured since: `prop` in keepers.js) |
+Nobody has a must left. What each critic would still cure stands in their files: [artist](sanctuary_artist.md), [animator](sanctuary_animator.md), [technical lead](sanctuary_tech.md), [physiologist](sanctuary_physiologist.md), [weapon master](sanctuary_weapon.md).
 
-Next: these looks; then play at 1280x720, a walk to the guardian, bestiary.js, style, skins, paint, pack --check and relief --check once more (quill_scribe and door_servitor were built anew after the last run), portraits, STATUS.md, HANDOFF.md 10, 11, 14, FOES_COURT.md, BESTIARY.md, TOOLS.md; then the pull request.
-
-`tools/tests/necks.py` is a first draft and no proof: it catches the old quill_scribe and misses the old door_servitor (4 mm of air while he stands straight, a hand's breadth when he bends). What it names in the other models (`necks_found.txt`, 82 of 781) has not been looked at: a helmet, a hat or a head that is meant to float may be all there is to many of them.
+Not seen: after the last cures not every critic looked at every sheet again. The physiologist looked before the necks of Scribe and Servitor were made anew and before the last changes of stamp, pole and hammer; those were measured with `foes.mjs joints`, not judged. The price there: the right wrist of the Keeper of Tongues is bent 74 degrees in `dieB2` and 83 in `dieF2`, 4 and 13 past the limit.
 
 Tried and dropped: a limit on how far a dead arm hangs back. It measured well and lifted dead hands off the floor by 11 to 34 cm.

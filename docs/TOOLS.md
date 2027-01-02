@@ -1626,22 +1626,6 @@ Read the actual pass on a plain background. Two overlapping enemies must have a 
 but two pieces of the same hero must not. No campaign, random encounters or timing needed.
 ```
 
-### `tools/tests/outlines.js`
-
-```text
-node tools/tests/outlines.js [gpu=webgpu] [q=mid]
-Read the actual pass on a plain background. Two overlapping enemies must have a boundary,
-but two pieces of the same hero must not. No campaign, random encounters or timing needed.
-```
-
-### `tools/tests/outlines.js`
-
-```text
-node tools/tests/outlines.js [gpu=webgpu] [q=mid]
-Read the actual pass on a plain background. Two overlapping enemies must have a boundary,
-but two pieces of the same hero must not. No campaign, random encounters or timing needed.
-```
-
 ### `tools/tests/pace.mjs`
 
 ```text

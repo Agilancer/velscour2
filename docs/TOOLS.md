@@ -161,6 +161,7 @@ The animator's bench: the same bodies, rigs and weapons as in the game under a p
   node tools/review/bench.mjs <outdir> <class>... rows=film clips=swing1,throw [skills=Jump]   -> frame by frame, large, from the front and from his left: how every swing and stab is judged
   node tools/review/bench.mjs <outdir> <class|foe>... rows=clay z=1.2 [suit=dawnguard]   -> the body without its paint: sixteen sides, the face in clay, with its relief and painted, shoulders, hands, hips, knees, boots: always before the critics; rows=grips: both hands large, open and closed, in clay and painted; clay=1 (or 2: with the relief) puts any other rows in clay
   node tools/review/bench.mjs <outdir> <class>... line=1    -> <outdir>/line.jpg: one row a hero, twelve pictures: stance, the same from the game camera and as a black outline, walk, run, the hits of the three blows, cast, guard: who looks like whom?
+  node tools/review/bench.mjs <outdir> stair_saint fold=0 rows=...    -> somebody who goes folded and gets up in the middle of a fight: as he is when he has got up
 One field of the floor is half a metre. Red frame: the moment nearest the hit. Yellow line: the way of the weapon's tip so far; blue: of the free hand. White number: the time.
 ```
 

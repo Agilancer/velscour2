@@ -73,6 +73,14 @@ Three independent critics compared the images at full size and reduced for a pho
 | 74 | Moonless Night | [8](critics/round74/effects_artist.md) | [8.5](critics/round74/effects_animator.md) | [8.5](critics/round74/effects_techart.md) |
 | 75 | Palm of Enlightenment | [8](critics/round75/effects_artist.md) | [8](critics/round75/effects_animator.md) | [8.5](critics/round75/effects_techart.md) |
 
+## Enemies: the Sealed Sanctuary through the five critics (1 January 2027, branch `claude/foes-critics`)
+
+- All eight approved by all five: Hermit, Scribe, Servitor, Light-Eater, Seal-Bearer, Keeper of Tongues, Bookworm and the Saint. Every move filmed from eight sides and from above; bodies looked at in Blender and Kiln. [Round 76](critics/round76/STATE.md).
+- New: necks that reach the skull, aprons that lie on the body, things in the hand that stay outside the body while he gets up and lie on the floor when he is dead.
+- Walked with three heroes at 390x844, 844x390 and 1280x720: no errors, the guardian falls each time. Not looked at on a real phone.
+- Known and open: section 11 of [`HANDOFF.md`](HANDOFF.md), "The Sanctuary's dead" and "The Saint Beneath the Black Stair stands long".
+- Still to come before the five: about 390 enemies of the other lands, Bellfounder's Yard and Charnel Vaults first ([`FOES_COURT.md`](FOES_COURT.md)).
+
 ## Enemies: the Abandoned Barracks in the dress of this game (1 January 2027, branch `claude/foes-critics`)
 
 - **Done: all five critics approve all eleven** (artist, animator, technical lead, physiologist, weapon master; 8 or more each, no must left). The record: `docs/critics/round58` to `round64`, `garrison_*.md`. Nobody has seen them on a real phone.

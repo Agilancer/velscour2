@@ -78,7 +78,7 @@ Verdicts word for word in `docs/critics/round<N>/`.
 
 **Open from these rounds:** wax_priest (the inside of the cope: a single sheet, drawn black by its own shadow; the cure is in `OPEN` of `src/render/surface.js` and `src/render/gpu/surface.js`, not in the paint) · straw_hound's fire · old_tuskfather's three hunters · cup_bearer's tipped cup, veil_maid's stiff arm and hem, briar_knight's stone in `atk`, thicket_man's two deeds that look alike, den_mother's `hunt`, barrow_wight's `bind` (all in `round56/vale3_animator.md`) · moor_wolf and old_tuskfather need a sheet with their attacks (`clips=`).
 
-**The next rounds** (the plan, twenty bodies at most, in the order of the road): 55 Drownmill and the Weeping Orchard; 56 Thornwood Barrow and the Forsaken Wilds; 57 Sealed Sanctuary (the Abandoned Barracks are through: rounds 58 to 64, five critics, all eleven approved); then the rest of the Vale, the Dark Forest, the Fen, the Sands, the Seas, the Deep, and last the cured ones of [MONSTERS.md](MONSTERS.md) (its rounds 49 to 52 were never held; they keep their place in this list under new numbers).
+**The next rounds** (the plan, twenty bodies at most, in the order of the road): 55 Drownmill and the Weeping Orchard; 56 Thornwood Barrow and the Forsaken Wilds; 57 Bellfounder's Yard and the Charnel Vaults (through already, five critics, everybody approved: the Abandoned Barracks, rounds 58 to 64; the Sealed Sanctuary, [round 76](critics/round76/STATE.md)); then the rest of the Vale, the Dark Forest, the Fen, the Sands, the Seas, the Deep, and last the cured ones of [MONSTERS.md](MONSTERS.md) (its rounds 49 to 52 were never held; they keep their place in this list under new numbers).
 
 ## Root causes found and cured (worth more than any single body)
 

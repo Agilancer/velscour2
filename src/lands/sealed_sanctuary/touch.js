@@ -64,3 +64,16 @@ export function blows(P, { t = .10, dur = .58, over = -.14, feet = {}, more = {}
   const O = [0, 0, 0], N = ['root', 'hips', 'spine', 'chest', 'neck', 'head'], C = {}; for (const [n, k] of [['hurt', 'f'], ['hurtB', 'b'], ['hurtL', 'l'], ['hurtR', 'r']]) { const m = {}; N.forEach((c, i) => { const v = P[k][i]; if (!v) return; const l = i > 3 ? .06 : 0; m[c] = [[0, O], [t + l, v, 'o'], [t + l + .08, v.map((x) => x * .88)], [.40, v.map((x) => x * .34)], [dur - .07, v.map((x) => x * over)], [dur, O]]; }); C[n] = { dur, ev: [], more: { ...m, ...more }, keys: feet[k] || [[dur, {}]], soon: { kL: .24, kR: .24 }, out: .18, fade: .05 }; } C.hurt2 = () => null; return C;
 }
 export { sstep };
+/** A hook is no stick: with a dead man it lies on its side. Turned about its own shaft by the nearer way, chosen once he lies, and then it touches the stone. u: where the far end is, as the hand has it. */
+export const sideways = (r, L, u, side = 1, from = 1.2, to = 1.6) => {
+  const w = sstep(from, to, L.t), P = r.G3?.handR?.p, h = r.id.handR; if (w < .01 || !P) { r.crookTo = 0; return; }
+  const K = r.crook ||= (() => { let a = null, b = null, A = 0, B = 0; for (let e = 0; e < P.length; e += 3) { const v = [P[e], P[e + 1], P[e + 2]], d = Math.hypot(...v); if (v[0] * u[0] + v[1] * u[1] + v[2] * u[2] > 0) { if (d > A) { A = d; a = v; } } else if (d > B) { B = d; b = v; } } const s = unit(b.map((x) => -x)), k = a[0] * s[0] + a[1] * s[1] + a[2] * s[2]; return { s, e: unit(a.map((x, c) => x - s[c] * k)) }; })();
+  const s = way(r, 'handR', K.s), e = way(r, 'handR', K.e), m = Math.hypot(s[0], s[2]) || 1, flat = [s[2] / m, 0, -s[0] / m], up = [s[1] * flat[2] - s[2] * flat[1], s[2] * flat[0] - s[0] * flat[2], s[0] * flat[1] - s[1] * flat[0]], x = e[0] * flat[0] + e[1] * flat[1] + e[2] * flat[2], y = e[0] * up[0] + e[1] * up[1] + e[2] * up[2];
+  r.crookTo ||= (x < 0 ? -1 : 1) * (side || 1); const a = Math.atan2(0, r.crookTo) - Math.atan2(y, x), t = Math.atan2(Math.sin(a), Math.cos(a)) * w / 2; Q[0] = s[0] * Math.sin(t); Q[1] = s[1] * Math.sin(t); Q[2] = s[2] * Math.sin(t); Q[3] = Math.cos(t); turnBy(r, h); touches(r, L, K.s, .45, from, to);
+};
+/** What a dead hand holds lies on the stone with its own skin, neither in it nor over it: the far end (more than `off` from the wrist) is let down or lifted until it touches. u: where that end is, as the hand has it. */
+export const touches = (r, L, u, off = .45, from = 1.25, to = 1.6) => {
+  const w = sstep(from, to, L.t), P = r.G3?.handR?.p, h = r.id.handR; if (w < .01 || !P) return;
+  const far = r.farther ||= (() => { const F = []; for (let e = 0; e < P.length; e += 3) if (P[e] * u[0] + P[e + 1] * u[1] + P[e + 2] * u[2] > off * Math.hypot(...u)) F.push([P[e], P[e + 1], P[e + 2]]); return F; })();
+  for (let n = 0; n < 3; n++) { let low = 9, at = null; for (const v of far) { const q = spot(r, 'handR', v); if (q[1] < low) { low = q[1]; at = q; } } if (!at || Math.abs(low - .006) < .004) return; const v = way(r, 'handR', u), l = Math.hypot(at[0] - r.wp[h * 3], at[2] - r.wp[h * 3 + 2]) || 1, a = Math.atan2(v[1], Math.hypot(v[0], v[2])) - Math.atan((low - .006) / l) * w, m = Math.hypot(v[0], v[2]) || 1; look(r, h, u, [v[0] / m * Math.cos(a), Math.sin(a), v[2] / m * Math.cos(a)]); if (w < 1) return; }
+};

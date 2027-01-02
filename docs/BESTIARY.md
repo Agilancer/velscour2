@@ -135,7 +135,7 @@ A house of scribes, bricked up by themselves so that what they had written shoul
 | **Bookworm** `book_worm` | Everything that was ever taken out of the books, bound. | hunter | Opens and throws its leaves; every leaf cuts. | A book that goes like a snake, the boards rattling. |
 | **The Saint Beneath the Black Stair** `stair_saint` | *It was told to hold this up for an hour.* | guardian | **Two carriages.** Folded, on its knuckles, the steps on its back level as steps should be: it sweeps the floor and lays a hand on you, and the next eight steps come up out of the ground. Under two thirds it stands up, for the first time, and lets the stair fall, all forty, round and round. At the last third it takes out of its mouth what was put there, and reads it to you, and what it names gets up out of the ink. | Folded it goes on four; the hand goes with the foot of the other side. Upright it does not know how. |
 
-**Where it stands (27 December 2026): playable from end to end, not approved.** The critics have seen it twice (round 17: [artist](critics/round17/sealed_sanctuary_artist.md), [animator](critics/round17/sealed_sanctuary_animator.md), [technical art](critics/round17/sealed_sanctuary_techart.md)). Marks of the second showing, of three critics each:
+**Where it stands (1 January 2027): all eight approved by all five critics** ([round 76](critics/round76/STATE.md)). Before that, on 27 December 2026, three critics had seen it twice (round 17: [artist](critics/round17/sealed_sanctuary_artist.md), [animator](critics/round17/sealed_sanctuary_animator.md), [technical art](critics/round17/sealed_sanctuary_techart.md)). Marks of the second showing, of three critics each:
 
 | | Artist | Animator | Technical art | 8 from all three |
 |---|---|---|---|---|

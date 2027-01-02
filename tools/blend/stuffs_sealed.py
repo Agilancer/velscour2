@@ -27,7 +27,7 @@ STUFFS = dict(          # a name in the place of the picture: that stuff's own. 
     wick=((.05, .035, .03), 1, one, .9, 0), lining=((.100, .090, .088), 1, one, .95, 0),
     wickfire=((1., .70, .30), 1, one, .6, 0),
     parch=((.56, .47, .33), 1, one, .72, 0),
-    brickred=((.26, .155, .11), 1, one, .94, 0),
+    brickred=((.18, .125, .098), 1, one, .94, 0),
     mortar=((.44, .40, .33), 1, one, .96, 0),
     tongue=((.30, .085, .085), 1, one, .30, 0),
     pallor2=(OWN + 'skin_c.webp', .5, (.77, .885, .925), .60, 0),
@@ -43,7 +43,8 @@ STUFFS = dict(          # a name in the place of the picture: that stuff's own. 
     written=(OWN + 'writskin_c.webp', .36, one, .66, 0),
     soaked=(OWN + 'skin_c.webp', .5, (.44, .45, .53), .28, 0),
     waxskin=((.62, .53, .37), 1, one, .34, 0),
-    leather2=(OWN + 'vellum_c.webp', .6, (.62, .48, .36), .60, 0),
+    leather2=(OWN + 'vellum_c.webp', .6, (.40, .325, .265), .60, 0),
+    oldcord=(OWN + 'wool_c.webp', .30, (.27, .25, .225), .95, 0), stampbrass=((.20, .150, .075), 1, one, .50, .6), blackcalf=(OWN + 'vellum_c.webp', .5, (.25, .19, .155), .62, 0),
     silk=((.25, .030, .022), 1, one, .62, 0),
     goose=((.58, .54, .45), 1, one, .72, 0),
     nosing=((.33, .32, .34), 1, one, .34, 0))

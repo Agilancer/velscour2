@@ -259,6 +259,6 @@ surface.gridTex = 1;
 
 /** The usual material of a loaded model. */
 export function modelMaterial(m, opts = {}) {
-  const T = m.tex, e = T.emissive, M = new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, aoMap: T.orm, metalness: opts.metalness ?? 1, roughness: opts.roughness ?? 1, emissiveMap: e || null, emissive: e ? '#fff' : '#000', emissiveIntensity: e ? opts.glow ?? 3 : 0, alphaTest: m.cutout ? .5 : 0, side: opts.flesh || m.open ? THREE.DoubleSide : THREE.FrontSide });
-  M.envMapIntensity = opts.env ?? 1; return surface(M, { ao: !!m.geo.attributes.ao, open: m.open && !opts.flesh, ...opts });   // open: a skin that was cut apart (tools/forge/part.py) shows its inside, dark
+  const both = opts.both && !m.open && !m.extras?.back, T = m.tex, e = T.emissive, M = new THREE.MeshStandardMaterial({ map: T.base, normalMap: T.normal, roughnessMap: T.orm, metalnessMap: T.orm, aoMap: T.orm, metalness: opts.metalness ?? 1, roughness: opts.roughness ?? 1, emissiveMap: e || null, emissive: e ? '#fff' : '#000', emissiveIntensity: e ? opts.glow ?? 3 : 0, alphaTest: m.cutout ? .5 : 0, side: opts.flesh || m.open || both ? THREE.DoubleSide : THREE.FrontSide, ...(both && { shadowSide: THREE.BackSide }) });
+  M.envMapIntensity = opts.env ?? 1; return surface(M, { ao: !!m.geo.attributes.ao, open: m.open && !opts.flesh, ...opts });   // open: a skin that was cut apart (tools/forge/part.py) shows its inside, dark; both: what is held, thrown or lies about is seen from behind too, or its feathers, petals and ribbons are gone when it turns; not a shield, which has a back of its own (tools/forge/backs.py)
 }

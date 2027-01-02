@@ -58,7 +58,7 @@ export class Body {
     if (outfit) this.outfit = new Outfit(this.o, model, (m) => this.material(m), lod > 0); if (!outfit) M.geometry = cutGeo(model, 255, lod); shadowLow(M);
     if (model.bones.length > 1) this.rig = def.kind ? rigOf(this.o, def, model) : new Rig(this.o, def, model); this.height = model.height; this.st = { x: 0, y: 0, z: 0, yaw: 0, scale: 1, vx: 0, vz: 0, look: null }; this.w = 0; this.hands = {};
   }
-  material(m, held) { const f = this.mats[0]?.userData.u, mat = modelMaterial(m, { ...(held && HELD), wounds: true, wrap: true, uniforms: f, slime: /^slime_lord/.test(m.name || '') && ({ slime_lord_deadmanscoat: 1.794, slime_lord_deepdiver: 1.760 }[m.name] || 1.776) }); this.mats.push(mat); return mat; }
+  material(m, held) { const f = this.mats[0]?.userData.u, mat = modelMaterial(m, { ...(held && HELD), both: !!held, wounds: true, wrap: true, uniforms: f, slime: /^slime_lord/.test(m.name || '') && ({ slime_lord_deadmanscoat: 1.794, slime_lord_deepdiver: 1.760 }[m.name] || 1.776) }); this.mats.push(mat); return mat; }
   set(k, v) { const u = this.u[k]; if (u.value?.set && typeof v === 'object') u.value.set(...v); else if (u.value?.setRGB) u.value.setRGB(...v); else u.value = v; }
   tint(c, k = 1) { this.u.uTint.value.setRGB(c[0] * k, c[1] * k, c[2] * k); }
   /** Another skin over the whole of it (src/live/coats.js): colour, how much, how much of a metal, how rough. Nothing: its own again. */

@@ -58,7 +58,7 @@ The shape on the floor is the shape that hurts, to the centimetre. A foe that is
 
 ## Champions
 
-One in ten packs. A name with a wound in it (*Weeping Verger of the Low Door*), 4.6 times the life of its kind, at most four marks, **each mark one effect that can be seen** (Burning, Hoarfrost, Stormtouched, Vampiric, Frenzied, Colossal, Plagued, Haunted). The outline keeps its kind: a coloured rim, one lamp, a scale of 1.22 at most.
+One in ten packs. A name with a wound in it (*Weeping Verger of the Low Door*), 5.8 times the life of its kind, at most four marks, **each mark one effect that can be seen** (Burning, Hoarfrost, Stormtouched, Vampiric, Frenzied, Colossal, Plagued, Haunted). The outline keeps its kind: a coloured rim, one lamp, a scale of 1.22 at most.
 
 ## Guardians
 

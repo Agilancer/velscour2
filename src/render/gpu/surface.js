@@ -61,7 +61,7 @@ const BLED = wgslFn(`fn bled(t: texture_2d<f32>, s: sampler, q: vec3f, d: f32, r
 /** N(p) reads the noise, G(p) the blood, T(t, uv) a texture: written short, as in the GLSL. */
 const short = (s) => s.replace(/\bN\(/g, 'n1(tNoise, tNoise_s, ').replace(/\bG\(/g, 'gore(tGore, tGore_s, ').replace(/\bT\((\w+),/g, 'textureSample($1, $1_s,').replace(/\bTL\((\w+),/g, 'textureSampleLevel($1, $1_s,');
 
-const STD = 'vW: vec3f, vWN: vec3f, vP: vec3f, vUp: f32, uUp: vec4f, pv: vec3f, vn: vec3f, fc: vec2f, front: bool, view: mat4x4f, tGore: texture_2d<f32>, tGore_s: sampler, tNoise: texture_2d<f32>, tNoise_s: sampler, uGore: vec4f, uTime: f32, uFade: f32, uWet: f32, uHero: vec3f, uEye: vec3f, uBloodCol: vec3f, uBloodK: f32, uRim: vec3f, uLift: vec3f, w0: vec4f, w1: vec4f, w2: vec4f, w3: vec4f, b0: vec4f, b1: vec4f, b2: vec4f, b3: vec4f, uBlood: f32, uIce: f32, uGone: f32, uCoat: vec4f, uCoat2: vec4f, uCoatM: vec3f, uFlash: vec4f, uTint: vec3f, uEdge: vec3f, uRimK: f32';
+const STD = 'vW: vec3f, vWN: vec3f, vP: vec3f, vUp: f32, uUp: vec4f, pv: vec3f, vn: vec3f, fc: vec2f, front: bool, view: mat4x4f, tGore: texture_2d<f32>, tGore_s: sampler, tNoise: texture_2d<f32>, tNoise_s: sampler, uGore: vec4f, uTime: f32, uFade: f32, uWet: f32, uHero: vec3f, uEye: vec3f, uBloodCol: vec3f, uBloodK: f32, uRim: vec3f, uLift: vec3f, uPop: vec4f, uPopC: vec3f, uPopD: vec3f, uPopL: vec3f, w0: vec4f, w1: vec4f, w2: vec4f, w3: vec4f, b0: vec4f, b1: vec4f, b2: vec4f, b3: vec4f, uBlood: f32, uIce: f32, uGone: f32, uCoat: vec4f, uCoat2: vec4f, uCoatM: vec3f, uFlash: vec4f, uTint: vec3f, uEdge: vec3f, uRimK: f32';
 
 const PRE = (o, g, more) => `fn pre(base: vec4f, ${STD}${more}) -> vec4f {
   var diffuse = base.rgb; var alpha = base.a; gGore = 0.; gWet = 0.; gHoar = 0.; gGlow = 0.; gCoat = 0.; gRub = 1.; gGoreN = vec2f(0.); gSlime = 0.; gEye = 0.; gBone = 0.; gDome = 0.; gWobble = vec3f(0.); gCut = 0.;
@@ -150,7 +150,12 @@ ${o.wounds ? `{ let keep = min(ds * vec3f(1., .42, .38), vec3f(.26, .075, .062))
     ${o.open ? 'if (!front) { fr = 0.; o = max(o - sky - ds, vec3f(0.)) * .8; }' : ''}
     o += uLift * min(1., uRimK) * (.62 + .38 * vWN.y) * (1. - gWet * .5);
     o += uRim * uRimK * fr * (1. - gWet * .75) * (.28 + 1.18 * ss(-.24, .72, vWN.y));
-    o += uTint * (fr * 1.6 + .12); o += uEdge * gGlow * 6.; o = mix(o, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }` : ''}
+    o += uTint * (fr * 1.6 + .12); o += uEdge * gGlow * 6.; o = mix(o, uFlash.rgb, uFlash.a * (.35 + .65 * fr)); }
+  { let alive = clamp(uRimK, 0., 1.); let e = 1. - clamp(abs(dot(normalize(vn), normalize(-pv))), 0., 1.); var band = ss(.30, .88, e) * ss(-.10, .55, dot(normalize(vWN), uPopD));
+    ${o.open ? 'if (!front) { band = 0.; }' : ''}
+    let hl = dot(o, vec3f(.25, .6, .15)); let tall = ss(0., 1.5, vW.y); let key = ss(-.15, .85, dot(nf, vec3f(-.41, .62, .67))); let brake = 1. - ss(.20, .44, hl); let more = (uPop.z - 1.) * (key * (.55 + .90 * tall) * brake - .16 * (1. - key));
+    let li = o / (diffuse + .06); let hot = ss(.55, .88, 1. - min(li.r, min(li.g, li.b)) / max(max3(li), .001)) * alive * (1. - ss(.45, 1., hl)); o = mix(o, diffuse * dot(li, vec3f(.25, .6, .15)) * 1.25, .38 * hot);
+    o = max(vec3f(0.), mix(vec3f(hl), o, mix(uPop.y, 1. + (uPop.z - 1.) * (.12 + .30 * tall), alive))) * mix(uPop.x, 1. + more, alive) + uPopL * diffuse * key * (.25 + .75 * tall) * max(1. - ss(.06, .34, hl), .8 * hot * brake) * alive * (1. - .6 * gWet); o += uPopC * (diffuse * 1.6 + .10) * band * uPop.w * alive * (.15 + .85 * brake) * (1. - gWet * .5); }` : `{ let own = ss(.45, 1.6, max3(o)); let gl = dot(o, vec3f(.25, .6, .15)); o = mix(vec3f(gl), o, mix(uPop.y, 1., own)) * mix(mix(sqrt(uPop.x), uPop.x, ss(.004, .028, gl)) / (1. + (1. - uPop.x) * 10. * max(0., gl - .08)), 1., own); }`}
 ${g.out || ''}
   if (!(o.r + o.g + o.b < 1e5)) { o = vec3f(0.); } return o; }`;
 
@@ -233,7 +238,7 @@ function kind(key, o, U) {
   const args = { vW: positionWorld, vWN, vP: varying(positionGeometry, 'vP'), pv: positionView, vn: normalViewGeometry, fc: screenCoordinate.xy, front: frontFacing, view: cameraViewMatrix, ...tex('tGore', WORLD.tGore), ...tex('tNoise', WORLD.tNoise) };
   const inst = o.cull ? chosen() : nodeObject(new Inst()); args.LIB = LIB; args.inst = inst;
   { const foot = modelWorldMatrix.mul(inst.mul(vec4(0, 0, 0, 1))).xz, own = nodeObject(new Own()); args.uUp = world(UP.uUp); args.vUp = varying(o.up === 'own' ? own.x.add(own.yz.dot(positionWorld.xz.sub(foot))) : VUP({ ...tex('tUp', UP.tUp), uUp: args.uUp, w: positionWorld.xz, f: g.up ? g.up(tsl, args) : foot, far: float(o.far ? 1e4 : 1.2) }), 'vUp'); }
-  for (const n of ['uGore', 'uTime', 'uFade', 'uWet', 'uHero', 'uEye', 'uBloodCol', 'uBloodK', 'uRim', 'uLift']) args[n] = world(WORLD[n]);
+  for (const n of ['uGore', 'uTime', 'uFade', 'uWet', 'uHero', 'uEye', 'uBloodCol', 'uBloodK', 'uRim', 'uLift', 'uPop', 'uPopC', 'uPopD', 'uPopL']) args[n] = world(WORLD[n]);
   Object.assign(args, o.wounds ? { w0: mine('uWound', 'vec4', 0), w1: mine('uWound', 'vec4', 1), w2: mine('uWound', 'vec4', 2), w3: mine('uWound', 'vec4', 3), b0: mine('uBled', 'vec4', 0), b1: mine('uBled', 'vec4', 1), b2: mine('uBled', 'vec4', 2), b3: mine('uBled', 'vec4', 3), uBlood: mine('uBlood', 'float'), uIce: mine('uIce', 'float'), uGone: mine('uGone', 'float'), uCoat: mine('uCoat', 'vec4'), uCoat2: mine('uCoat2', 'vec4'), uCoatM: mine('uCoatM', 'vec3'), uFlash: mine('uFlash', 'vec4'), uTint: mine('uTint', 'color'), uEdge: mine('uEdge', 'color'), uRimK: mine('uRimK', 'float') }
     : { w0: vec4(0), w1: vec4(0), w2: vec4(0), w3: vec4(0), b0: vec4(0), b1: vec4(0), b2: vec4(0), b3: vec4(0), uBlood: float(0), uIce: float(0), uGone: float(0), uCoat: vec4(0), uCoat2: vec4(0), uCoatM: vec3(0, 1, 3), uFlash: vec4(0), uTint: vec3(0), uEdge: vec3(0), uRimK: float(1) });
   let more = '', moreV = ''; const argsV = {};

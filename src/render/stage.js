@@ -5,13 +5,14 @@ import { WORLD, surface } from './surface.js';
 import { Lights } from './lights.js';
 import { BONES, earlyBones } from './bones.js';
 import { Gore, SPLAT } from './gore.js';
-import { Post, GRADE } from './post.js';
+import { Post, GRADE, POP, POP_LEVEL, POP_PALE } from './post.js';
 import { Sight } from './sight.js';
 import { Particles, Marks, Beams, Trails, T, M, B } from './fx.js';
 import { Forms, Arcs, Sigils, Strands } from './forms.js';
 import { clamp, lerp, wob } from '../core/math.js';
 import { GPU } from './gpu.js';
 import { LIFT, UP } from './lift.js';
+import { Pools } from './pools.js';
 
 // how much a device can take. lazy: the moon's shadows are drawn for every second picture. `auto` picks one and moves down a step if the frame rate sinks.
 export const QUALITY = {
@@ -110,10 +111,11 @@ export class Stage {
   /** Another mood for a while, over the one of the land; nothing: back to that. What metal mirrors is kept for both, so that going in and out costs nothing. */
   aside(m) { this.asideMood = m; if (this.lost) return; this.wornAside = m; if (m) { this.side ||= new Map(); const M = this.full(m), was = this.land = { rt: this.envRT, bg: this.S.background }; this.wear(M); const k = JSON.stringify(M); if (!this.side.has(k)) { this.envRT = null; this.sky(M); this.side.set(k, this.envRT); } this.envRT = was.rt; this.S.environment = this.side.get(k).texture; this.S.environmentIntensity = M.env; } else if (this.land) { this.wear(this.mooded); this.S.environment = this.land.rt.texture; this.S.environmentIntensity = this.mooded.env; this.land = null; } }
   full(m) {
-    return { moon: '#9db8ff', moonK: 1.5, dir: [-.45, .8, -.28], sky: '#37456a', ground: '#1a1210', hemi: .55, env: .5, fog: [.016, .02, .034], low: [.05, .012, .01], mist: 1.6, thick: .16, deep: .12, far: 26, exp: 1, tint: [1.04, 1, .94], shade: [.92, .97, 1.08], sat: 1.12, con: 1.06, back: '#05060a', rim: [.10, .14, .26], wet: .35, heat: 0, blood: [.225, .007, .005], bloodK: 1, fill: 1, lift: [0, 0, 0], ...m };
+    return { moon: '#9db8ff', moonK: 1.5, dir: [-.45, .8, -.28], sky: '#37456a', ground: '#1a1210', hemi: .55, env: .5, fog: [.016, .02, .034], low: [.05, .012, .01], mist: 1.6, thick: .16, deep: .12, far: 26, exp: 1, tint: [1.04, 1, .94], shade: [.92, .97, 1.08], sat: 1.12, con: 1.06, back: '#05060a', rim: [.10, .14, .26], wet: .35, heat: 0, blood: [.225, .007, .005], bloodK: 1, fill: 1, lift: [0, 0, 0], pop: 1, ...m };
   }
   wear(M) {
     this.moon.color.set(M.moon); this.moon.intensity = M.moonK; this.moonDir.set(...M.dir).normalize(); this.hemi.color.set(M.sky); this.hemi.groundColor.set(M.ground); this.hemi.intensity = M.hemi; this.S.background = new THREE.Color(M.back); const F = this.post.mFog.uniforms, O = this.post.mOut.uniforms; F.uFogC.value.setRGB(...M.fog); F.uLow.value.setRGB(...M.low); F.uF.value.set(M.mist, M.thick, M.deep, M.far); O.uExp.value = M.exp; O.uTint.value.setRGB(...M.tint); O.uShade.value.setRGB(...M.shade); O.uSat.value = M.sat; O.uCon.value = M.con; O.uHeat.value.x = M.heat; WORLD.uRim.value.setRGB(...M.rim); WORLD.uWet.value = M.wet; WORLD.uBloodCol.value.setRGB(...M.blood); WORLD.uBloodK.value = M.bloodK; WORLD.uLift.value.setRGB(...M.lift.map((v, i) => v + GRADE.lift[i])); WORLD.uFill.value = M.fill;
+    { const k = M.pop, W = this.popped = M.pale ? POP_PALE : M.level ? POP_LEVEL : POP, c = WORLD.uPopC.value.set(M.moon), t = Math.max(c.r, c.g, c.b, .01); c.multiplyScalar(1 / t).lerp(new THREE.Color(1, 1, 1), .25); WORLD.uPopD.value.copy(this.moonDir); WORLD.uPopL.value.set(M.moon).lerp(new THREE.Color(1, 1, 1), .55).multiplyScalar(W.key * k / (M.exp * GRADE.exp)); WORLD.uPop.value.set(lerp(1, W.place, k), lerp(1, W.grey, k), lerp(1, W.figure, k), W.edge * k); }
   }
   /** What metal mirrors: a night sky with a moon, warm fires low down, dark ground. */
   sky(M) {
@@ -165,7 +167,7 @@ export class Stage {
   ground(px, py, y = 0, out = new THREE.Vector3()) { const C = this.C.position; out.set(px / this.w * 2 - 1, 1 - py / this.h * 2, .5).unproject(this.C).sub(C); if (!LIFT.on) { const k = (y - C.y) / out.y; return out.multiplyScalar(k).add(C); } const [lo, hi] = LIFT.near(this.at.x, this.at.z), a = (hi + y - C.y) / out.y, b = (lo + y - C.y) / out.y; let k = b; for (let i = 0; i <= 60; i++) { const t = a + (b - a) * i / 60; if (C.y + out.y * t <= LIFT.at(C.x + out.x * t, C.z + out.z * t) + y) { k = t; break; } } out.multiplyScalar(k).add(C); out.y = y; return out; }
   screen(x, y, z, out = {}) { const v = this._v ||= new THREE.Vector3(); v.set(x, y + LIFT.at(x, z), z).project(this.C); out.x = (v.x + 1) / 2 * this.w; out.y = (1 - v.y) / 2 * this.h; out.off = v.z > 1 || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.15; return out; }
   look(dt) {
-    const C = this.C, t = this.t, k = this.shake * this.shake, f = this.aim; this.at.lerp(f, 1 - Math.exp(-7 * dt)); this.shake = Math.max(0, this.shake - dt * 1.7); this.punch *= Math.exp(-6 * dt); const d = this.dist * this.zoom * (1 - this.punch * .06), cp = Math.cos(this.pitch), sx = wob(t * 31) * k * .55, sy = wob(t * 37 + 9) * k * .55, a = this.at;
+    const C = this.C, t = this.t, k = this.shake * this.shake, f = this.aim; this.at.lerp(f, 1 - Math.exp(-7 * dt)); this.shake = Math.max(0, this.shake - dt * 1.7); this.punch *= Math.exp(-6 * dt); this.post.mOut.uniforms.uDesat.value = (this.breath || 0) * .25; const d = this.dist * this.zoom * (1 - this.punch * .06 - (this.breath || 0) * .10), cp = Math.cos(this.pitch), sx = wob(t * 31) * k * .55, sy = wob(t * 37 + 9) * k * .55, a = this.at;
     if (LIFT.on || this.rise) { const up = LIFT.at(a.x, a.z); this.rise = this.was.distanceToSquared(a) > 60 || !LIFT.on ? up : lerp(this.rise, up, 1 - Math.exp(-9 * dt)); } this.was.copy(a); const h = this.rise; UP.uUp.value.w = h;      // the eye goes up the stairs with whoever it follows
     const yaw = this.yaw + (this.orbit || 0);
     C.position.set(a.x + Math.sin(yaw) * cp * d + sx, a.y + h + Math.sin(this.pitch) * d + sy, a.z + Math.cos(yaw) * cp * d + sx * .5); C.lookAt(a.x + sx * .6, a.y + h + .9 + sy * .6, a.z); const J = this.rock; if (J) { C.position.x += J.x; C.position.y += J.y; C.rotateZ(J.r); } C.updateMatrixWorld(); WORLD.uEye.value.copy(C.position); WORLD.uEye.value.y -= h;
@@ -185,7 +187,7 @@ export class Stage {
     if (this.lost) return; if (this.gpu) { this.aged = 0; this.R.updateFrame(); this.R.soft = !!this.live; }      // live: the game runs by itself (main.js), and no picture waits for a shader (gpu/smooth.js)
     const auto = this.S.matrixWorldAutoUpdate; BONES.pass = ++BONES.n;
     try {
-      this.feed(); this.age(dt); const subject = this.subject || this.hero; if (subject) this.watch(subject.x, subject.y || 0, subject.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines);
+      this.feed(); this.age(dt); const subject = this.subject || this.hero; if (subject) this.watch(subject.x, subject.y || 0, subject.z); const O = this.post.mOut.uniforms; O.uHurt.value.setRGB(Math.min(.6, this.hurt + (this.low || 0)), 0, 0); this.R.info.reset(); const S = this.gpu ? this.moon.shadow : this.R.shadowMap; S.autoUpdate = !this.Q.lazy; if (this.Q.lazy && (this.tick = !this.tick)) S.needsUpdate = true; this.marker?.(this.post.lines); if (this.figures) { this.pools ||= new Pools(this.S); this.pools.begin(this.yaw, this.land ? 0 : (this.mooded?.pop ?? 1) * (this.popped?.pool ?? 1)); this.figures(this.pools); this.pools.end(); }
       if (this.cast) { this.S.updateMatrixWorld(); this.S.matrixWorldAutoUpdate = false; }      /* the lamps' shadows want everybody where they are now; three need not do it again */
       if (this.lights.cluster) (this.lampBatch ||= new LampBatch()).run(this.cast, this.lights.cluster, dt);
       else this.cast?.run(dt);

@@ -297,6 +297,8 @@ Critics' round 4 (before this order): 7.8, 7.8, 7.8. Cured since: the dead man's
 
 ## 10. Where everything stands
 
+**Light instead of lines, and ten recommendations** (2 January 2027). What was built, what is red and what the critics still want: the first section of [`STATUS.md`](STATUS.md). The code: `POP` in `src/render/post.js`, `pools.js`, `src/game/turns.js` with `src/data/turns.js`, `loadouts.js`, `ahead.js`, `src/anim/dodge.js`, `src/ui/towndock.js`.
+
 **Crafting in town, and every menu in sight on a phone** (2 January 2027). The Forge has left the bag: Homunculus makes and enchants weapons, off-hands and jewellery, Stevie the Stronger armour, each under a tab *Craft* at their counter in Herrington Hollow only. Measured on five phones with the new `node tools/review/menus.js <out>` (a few seconds, no game behind it; `v=1` says how much of each box is in sight): 0 wrong. The rules are in [SYSTEMS](SYSTEMS.md), the layout in [the interface guide](style/interface.md).
 
 **The weight of a strike** (1 January 2027). Twenty books, one ordinary stroke from each and all forty signs. Start with [the pictures](look/great_strokes.jpg), [what to run](research/strike.md) and [the critics](critics/round61/). Trails now keep their length in seconds. Marks, beams, sigils and arcs retire in place. The preview can show real hits. A quiet target in that tool no longer means an invulnerable one.
@@ -386,7 +388,7 @@ Three things found on the Barbarian that every hero after him needs from the fir
 
 **Outline colours, 31 December.** The hero's line is royal purple; Settings → Outline colours gives each of eight kinds (the hero, other players, pets, townsfolk, enemies, champions, loot, vermin) one of twenty colours. `HUES` in `src/render/outline.js` holds them, `CHARACTERS` and `EXTRAS` the usual ones; `opts.lines.hues` holds only what was chosen, so a new default reaches everybody who chose nothing. One channel of every colour must be full: the mask keeps the body's number in it. Loot shines by rarity until a colour is chosen. Other players used to share the hero's switch and now have their own; they are seen in the colour chosen on this machine, not in the one they chose. Test: `node tools/tests/outlines.js` (and `gpu=webgpu`): every colour on every kind, read from the picture.
 
-**Character outlines, 28 December.** Settings → Outlines → Characters controls the enemy and friendly silhouettes on all quality levels. Each group keeps its own visibility choice when Characters is switched off. Loot and vermin have independent controls.
+**Character outlines, 28 December.** Settings → Outlines → Characters controls the enemy and friendly silhouettes on all quality levels (off by default since 2 January 2027). Each group keeps its own visibility choice when Characters is switched off. Loot and vermin have independent controls.
 
 **Loot and movement, 28 December.** In manual play and Auto, a tap on a breakable or critter clears the old floor target. The hero walks only for drops. Auto finishes an opened chest, a cursed one's three waves and any bonus item included, before the next errand or portal. A new movement or attack command takes over.
 
@@ -587,6 +589,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 **Equipment and crafting, 28 December.** Equip Best is manual in the lands; in a town a hero on Auto does the same by themselves (30 December). Bag → Forge and Bag → Chests share the inventory panel. The full sheet opens from the three statistics beneath the hero. The container limits and boss sources are in SYSTEMS.md.
 
 ## 11. The list of known faults
+
+**From 2 January 2027.** A WebGPU canvas is black in a page screenshot of this container; the picture read from the canvas itself is right (`cost.js gpu=webgpu shot=x`). In `src/anim/dodge.js` the `root` key is absolute: it replaces the recorded hips and does not add to them. `gpuall.js`, `push.js` and `hands.js part=tap` go red on a busy machine; run them alone before believing them. In `twins.mjs` the Gunner's dodge and dash are one clip, on purpose.
 
 **Field recordings.** Four of the voices are marked temporary in the listening panel. Replace them from pack 09 when final readings exist. Only recorded lines are spoken. A slow first request can miss its playback window. Scripted boss moves without a floor warning use a short default lead. The 149 future areas have no live entrance yet. The browser test verifies decoding and routing, and cannot judge pronunciation or a phone speaker's balance. The unrelated skill comparison still flags 24,733 similar movements on the original tree and this one, with zero duplicate sounds.
 
@@ -861,6 +865,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 **A neck may stop short of its skull, and nobody sees it** (1 January 2027): half a finger of air while he stands straight, a hand's breadth as soon as he bends. Look at every new enemy from both sides in `hurt`, large. A check that measures the gap in the model was tried and dropped: it took hats, hoods and cages for heads (82 names, on small pictures of 40 of them no clear case) and missed one of the two that did.
 
 ## 14. What was on the table
+
+**After 2 January 2027.** Play the dodge, the two phone buttons and the light on a real phone, in a dark land and on the Salt Flats. Then: legs of their own for the dodges that share them, and effects that open round the hero. The owner: push, pull request and merge "as major chunks of this finish".
 
 **Field audio on a device.** Enter Herrington Hollow, hear Homunculus and skip a sentence. Visit the same counter in Bellmourn and listen for Ketil. Turn the phone while previewing an NPC, close Settings and change areas. Check for stale speech, a held note after a stun, double attacks and whether a low-life warning cuts through a crowded fight.
 

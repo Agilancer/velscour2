@@ -5,7 +5,11 @@ How the big moving parts of the game work together, so that nobody builds one tw
 ## Numbers (`src/data/scale.js`)
 Every number that grows with level comes from here, nothing grows by hand elsewhere. `usual(l)` is what a well-kept hero has at level l, `par(l)` what he deals; foes' life follows `par`, their bite follows `bite`,
 armour counts against the *foe's* level (`guardOf`). So an ordinary fight lasts as long at 90 as at 9, and good gear is felt as being ahead of the curve.
-Foes' life grows by `temper` on top, so that early fights are short and late ones are not. A champion has 4.6 times the life of its kind (2.6 when three come together).
+Foes' life grows by `temper` on top, so that early fights are short and late ones are not. A champion has 5.8 times the life of its kind (3.3 when three come together; `MARKED`). Ordinary foes fall sooner than before (`toil`), champions and guardians stand as long as they did.
+
+**Mana** (`MANA`): 5.5 % of the whole and 1.6 comes back each second; the first hit of a plain blow gives 6 % (the Barbarian 10 %), a kill 5 %, a champion 15 %, a guardian half.
+
+**The dodge** (`DART` in `src/game/hero.js`): Shift, the button, or the left stick pressed in. 3.9 m in .26 s, the first .22 s nothing hurts him; two in hand, each back after 4 s. Auto uses it when a warning has less than .3 s left. Its motion: `src/anim/dodge.js`.
 **How strong the people of a place are** (`baseOf` in `places.js`, since 30 December 2026): their own level, but never more than one under the hero (`UNDER`) nor more than one over (`OVER`); on a later Night what the Night adds is taken off first. While somebody walks, whoever has not come yet rises with the hero (`Game.rise`), the guardian last of all; whoever stands there already stays as he is. Not in a party, a lair or a trial. The map shows the level the hero would really meet. The road (`WAY`) goes land after land and in each by level, whatever the order of the lines in `places.js`. Check: `node tools/tests/road.mjs`.
 Check: `node tools/tests/scale.mjs` (curves), `tools/tests/balance.js` / `bal.sh` (real play).
 
@@ -85,6 +89,10 @@ about 45 to 60 seconds with three or four keepers and 67 with five, up to three 
 each with the way through the tree, the skills and the gear that make it). Auto-play spends points along the chosen build. Check: `tools/tests/tree.mjs`, `builds.mjs`.
 
 ## What a skill can be turned into (`src/data/mods.js`)
+
+**Since 2 January 2027 every hero has one skill that can be turned three ways**: the plain blow, at level 3, 10 and 18 (`src/data/turns.js`, `src/game/turns.js`, test `tools/tests/turns.js`). The Paladin keeps his hammers' five. Every Legendary thing has a power now. At +10 (`HONED`) a power gives a quarter more; what it costs stays.
+
+**Three loadouts** (`src/game/loadouts.js`): gear, skills, turns and nails, kept under I, II, III in the bag, changed in a town. Only references are kept: what was sold is named and left out.
 
 One modification at a time, chosen on the skill's card, kept in `save.mods[skill]` (`''`: none on purpose). It costs nothing and opens by the hero's level. `tune()` in `src/game/sheet.js` lays it over the skill, so rank, nails, relics, echoes and guests in a party know it without being told. So far one skill has any: the Paladin's **Blessed Hammer**, which is a storm since 31 December (`chant` in its mods; `src/game/hammers.js`): no wait, next to no mana, three small hammers a throw, about 2.3 throws a second, never more than 42 in the air. A foe is struck by one throw every .45 s at most.
 

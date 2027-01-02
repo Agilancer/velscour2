@@ -32,7 +32,7 @@ two_faced|The Two-Faced Coin|Heads, you win. Tails, it does.|cast.fire: rush.col
 executioner_hood|Hood of the Headsman's Boy|Too big for him. It was never washed.|exec+8; champion: rush.dmg 80 15 1
 magpie|The Magpie's Third Egg|Not hers. Not an egg.|orb: rush.dmg 7 8 10; speed+6
 spindle|The Spindle|One prick, and nobody sleeps again.|as+10; cast/12: rush.as 40 5 1
-hollow_crown|The Hollow Crown|It hums when it is about to be worn.|<allies*14> dmg+4; [army] reduce+8
+hollow_crown|The Hollow Crown|It hums when it is about to be worn.|<allies*12> dmg+3; [army] reduce+8
 salt_wife|The Salt Wife|She looked back, and is still looking.|hold@.5: ward 6, cool .8; hold+25
 empty_cup|The Empty Cup|Drink.|[dry] dmg+80; mregenP+20
 leper_bell|The Leper's Bell|Unclean, it says, and everyone agrees.|[near] dot+80; dot+20

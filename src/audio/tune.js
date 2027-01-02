@@ -41,6 +41,6 @@ export class Tune {
     this.on = d; this.fade(d, 10 ** (((ahead(n) ? FRONT : LOUD) - SONGS[n][1]) / 20), come, wait); this.go(d); return true;
   }
   stop(len) { const d = this.on; this.on = null; if (!d) return; this.fade(d, 0, len); clearTimeout(d.end); d.end = setTimeout(() => { if (this.on === d) return; this.at[d.n] = d.e.currentTime; d.n = 0; d.e.pause(); }, len * 1000 + 150); }
-  /** Somebody speaks: the music steps back for as long. */
-  duck(s) { const p = this.out.gain, t = this.A.ac.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(.6, t, .08); p.setTargetAtTime(1, t + s, .35); }
+  /** Somebody speaks, a hero or anybody in a talk: the music steps back by 6 dB for as long. */
+  duck(s) { const p = this.out.gain, t = this.A.ac.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(.5, t, .08); p.setTargetAtTime(1, t + s, .35); }
 }

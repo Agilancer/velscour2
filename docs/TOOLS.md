@@ -12,6 +12,15 @@ Writes src/data/bestiary.js: every enemy of the game under the place where one f
 Run it after a foe, a land or a guardian is added; then the portraits: node tools/review/foefaces.js
 ```
 
+### `tools/field_audio.py`
+
+```text
+Pack the V2 dialogue & bestiary handoff. Run from the repository root.
+python3 tools/field_audio.py /path/to/extracted/packs [--verify]
+The directory contains assets/audio/v2voices and OptionalVoices/assets/audio/v2voices.
+Banks are concatenated unmodified MP3s. A ref is [bank, offset, byte count].
+```
+
 ### `tools/glb.mjs`
 
 ```text
@@ -813,6 +822,12 @@ Continue goes back to where one played last (src/ui/last.js): online heroes for 
 The account service is played by this file: nothing leaves the machine. node tools/tests/again.js [part=last|net] [size=390x844] [shots=<folder>] [gpu=webgl]
 ```
 
+### `tools/tests/ahead.mjs`
+
+```text
+The next place is fetched ahead once the guardian has fallen (src/game/ahead.js): every file it would ask for is there, for every place of the road; whoever saves data is left alone.   node tools/tests/ahead.mjs
+```
+
 ### `tools/tests/alone.js`
 
 ```text
@@ -1086,6 +1101,13 @@ Exercise the actual choice cards for every quest, even in lands not yet open.
 No saved character or world is needed. node tools/tests/dialogue.js
 ```
 
+### `tools/tests/dodge.js`
+
+```text
+The dodge (src/game/hero.js, dodge): two in hand, each back after 4 s, safe for its first .22 s. Shift on the keyboard, a button over the strike on glass, the left stick pressed on a controller (tools/tests/hands.js); Auto uses it too.
+  node tools/tests/dodge.js [of=monk,wizard] [size=390x844] [part=keys|all]
+```
+
 ### `tools/tests/door.mjs`
 
 ```text
@@ -1144,6 +1166,18 @@ What the dying let go: does it lie flat on the floor, clear of the body, and nea
 Do the boots stay where they are put, and the foot of a staff too? A minute of every hero standing still, measured without a browser: node tools/tests/feet.mjs [heroes] [secs=60]
   skates: how fast a sole that is on the floor slides at worst (the limit is .10 m/s; a boot that is lifted and set down again may go where it likes) · steps: how often a minute it is lifted · under, over: how deep the soles sink, how high the lower one floats (mm)
   bobs: how often a minute the hips go up and down by 4 mm and more (a breath is 10 to 17 a minute, a sprinter's is 50) · staff: how far the foot of a set down staff wanders (cm; the limit is 5)
+```
+
+### `tools/tests/field-audio.js`
+
+```text
+Exercise the real mixer and both HTTP behaviours on a phone-sized viewport.
+```
+
+### `tools/tests/field-decode.js`
+
+```text
+Decode each unique slice using the browser's MP3 decoder, one bank at a time.
 ```
 
 ### `tools/tests/fight.js`
@@ -1690,6 +1724,17 @@ Plays the game without waiting for the picture: steps the clock as fast as it wi
   do=<script, G and APP are at hand>  runs before the first step, eval=<expression, G and h>  is printed at the end
 ```
 
+### `tools/tests/pop.js`
+
+```text
+Does whoever stands there stand out from what lies behind them, without a line round them? Measured in frozen pictures of fights, before (no POP, no pools) and now.
+  node tools/tests/pop.js areas=amber_wastes,gallows_oak class=paladin size=390x844 [pics=<dir>] [gpu=webgpu] [q=mid] [light=place,grey,figure,edge,key times]
+edge: how far the lightness just inside a body lies from the lightness just outside of it (0..100, the mean along all edges); body, place: lightness of both; black: the darkest twentieth of the bodies; pale: the share of them that is nearly white.
+form: how much light and shade there is inside the bodies (the spread of their lightness): a black smudge on a light floor has an edge and no form. stand: both together (the root of edge² + form²).
+A pale floor (PALE) is asked only for no loss, and says so.
+Fails if `stand` did not gain a tenth, or if what was black has turned grey, or if more than 3 % more of them is pale (the owner: "washed out").
+```
+
 ### `tools/tests/portal.js`
 
 ```text
@@ -2118,6 +2163,14 @@ The owner, 30 December 2026: a white screen and a reload before leaving the town
   node tools/tests/turned.js [gpu=webgl2|webgpu] [q=low|mid|high] [turns=6] [out=dir]        four minutes; gpu=webgl2 is what a phone gets (render/gpu.js, RUNGS)
 Counted here, not asked of the browser: bytes of every texture and renderbuffer made and deleted (WebGL2) or created and destroyed (WebGPU), and the pixels of every ImageBitmap that is still open.
 What it cannot tell: what a real phone does with that memory. It tells when somebody makes it worse.
+```
+
+### `tools/tests/turns.js`
+
+```text
+What the plain blow of every hero can be turned into (src/data/turns.js, src/game/turns.js): three ways each for the nineteen without the storm of hammers, from level 3, 10 and 18. On paper: the skill is there, free and the hero's own,
+every dust, mark and element exists, no two ways look alike or share a name, the card has room. In the game: each of the 57 is set off once among six foes; it hurts somebody, never sets itself off again, and leaves no job behind.
+  node tools/tests/turns.js [of=ranger,wizard] [pics=dir] [gpu=webgpu] [q=mid]
 ```
 
 ### `tools/tests/twins.mjs`

@@ -1,0 +1,8 @@
+// The next place is fetched ahead once the guardian has fallen (src/game/ahead.js): every file it would ask for is there, for every place of the road; whoever saves data is left alone.   node tools/tests/ahead.mjs
+import './three.mjs'; import fs from 'fs';
+const { wants, ahead } = await import('../../src/game/ahead.js'), { WAY, PLACES, onward } = await import('../../src/data/places.js'); let bad = 0; const no = (...s) => { bad++; console.log('  WRONG', ...s); }, size = []; let few = 0;
+for (const id of WAY) { const P = PLACES[id]; if (P.town || P.train || P.siege || P.ship) continue; /* these are built by their own files: nothing is fetched ahead for them */ const L = await wants(id), gone = L.filter((u) => !fs.existsSync(u)); if (L.length < 4) no(id, 'asks for', L.length); if (gone.length) no(id, 'asks for what is not there:', gone.slice(0, 4).join(' ')); size.push(L.reduce((s, u) => s + (fs.existsSync(u) ? fs.statSync(u).size : 0), 0) / 1e6); }
+size.sort((a, b) => a - b); console.log(`${size.length} places; ${size[size.length >> 1].toFixed(0)} MB in the middle, ${size.at(-1).toFixed(0)} MB at most`);
+const G = { base: '', build: {} }, id = WAY.find((q) => !PLACES[q].town && !PLACES[onward(q)].town), asked = [], f = globalThis.fetch; globalThis.fetch = async (u) => { asked.push(u); if (asked.length === 4) G.build = 0; return { ok: true, arrayBuffer: async () => 0 }; };
+await ahead(G, onward(id)); if (asked.length > 5) no('goes on after the hero has left'); G.build = {}; await ahead(G, onward(id)); if (new Set(asked).size !== asked.length || asked.length < 6) no('asks twice, or not for the rest'); globalThis.fetch = f;
+console.log(bad ? `FAILED: ${bad}` : 'ok'); process.exit(bad ? 1 : 0);

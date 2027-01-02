@@ -46,7 +46,9 @@ A new control uses one of these. If it truly needs another, add it to `frames.py
 | Skills | two rows of three between them | three, the great one, three |
 | The great skill | above them, in the middle | in the middle of the row |
 | Flask, Auto | over the orbs | left and right of the row |
-| Map | top right, its buttons in a column under it; two columns under 720 px of height | top right, four buttons in a row beside it, two under it |
+| Map | top right; under it two buttons on a phone: the bag and the menu, in whose drawer the rest lies | top right, on a desktop four buttons in a row beside it, two under it; a phone lying down has the same two |
+| Dodge | near the striking thumb; beside the flask when nobody uses sticks | the same |
+| In the town | four buttons: sell, smith, stash, onward | the same |
 | Hero | top left: face, name, two gauges | the same |
 | Guardian's bar | top middle | the same |
 | Loot, notices | left edge, three at most | the same |
@@ -152,6 +154,7 @@ Four hands play the same game, and the page always shows the one in use (`html[d
 - **A finger that taps sees that it was heard:** a ring on the floor where he is to go, and there he goes, not to where the picture has slid under the finger by then; a line round the enemy he is to fight. A card is taken when the finger lifts; a finger that slides off it takes nothing.
 - **The skills lie below.** Round the right thumb only by choice and only with the phone on its side: strike in the corner, the four quick skills in a ring about it, the slow two and the great one in a second. Measured in one unit, so that a tablet gets the same hand larger. Life and mana then stand together in the middle with Auto between them. The left stick lies as low as the right one, on a tablet too. Upright they go back below by themselves.
 - **What stands under a thumb moves away**, and only that: loot over the stick, the orders of a siege to the left edge, the two buttons under the map beside it.
+- **Dodge:** its own button by the right thumb, Shift, or the left stick pressed in (held longer it zooms, as before). The button shows how many of the two are left.
 - **A controller:** no sticks on the glass, and on every thing the button that presses it, drawn as it looks on the one that is held (letters for Xbox and Nintendo, signs for PlayStation). Of the cross only the arm that works is lit. In a panel X stands on the one red button and presses it from anywhere; on Nintendo's the right button says yes there and the lower one goes back. Keys and buttons never stand on a thing together. A hint never says "tap" to somebody who has nothing to tap on (`SAID`).
 - **In a panel a golden ring** goes from thing to thing, the nearest in that direction first. Every thing that can be pressed must be reachable (`hands.js part=reach`).
 

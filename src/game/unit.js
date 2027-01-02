@@ -6,7 +6,7 @@ import { SPLAT } from '../render/gore.js';
 import { FOLK, HEROES } from '../anim/heroes.js';
 import { CREATURES } from '../anim/creatures.js';
 import { foretell, strike } from './strikes.js';
-import { foeLife, foeBite, bite, horde } from '../data/scale.js';
+import { foeLife, foeBite, bite, horde, MARKED } from '../data/scale.js';
 import { woke } from './traits.js';
 
 const rnd = (a, b) => a + (b - a) * Math.random(), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), pick = (l) => l[(Math.random() * l.length) | 0], mul = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
@@ -31,8 +31,8 @@ export class Foe extends Unit {
   /** What is built into the floor does not turn round (foes: rooted). */
   face(x, z) { if (!this.F.rooted) super.face(x, z); } turn(a, k) { if (!this.F.rooted) super.turn(a, k); }
   constructor(G, kind, x, z, lvl, o = {}) {
-    const F = FOES[kind], m = o.mark ? MARKS[o.mark] : {}, many = o.champion || F.boss ? 1 : horde(lvl), hp = foeLife(F.hp, lvl, G.night, F.boss) * (o.three ? 2.6 : o.champion ? 4.6 : 1) * (m.hp || 1) * (F.boss ? 1 : rnd(.9, 1.1)) / many ** 1.1; super(G, { kind, F, x, z, lvl, many, team: 1, r: F.r, hp, hpMax: hp, dmg: foeBite(F.dmg, lvl, G.night, F.boss) * (o.three ? 1.12 : o.champion ? 1.3 : 1) * (m.dmg || 1) / many ** .55, speed: F.speed * (m.speed || 1) * rnd(.92, 1.08), as: m.as || 1, blood: F.blood, scale: (o.champion ? 1.22 : 1) * (m.scale || 1) * (F.tall || 1) * (F.boss ? 1 : rnd(.95, 1.06)), asleep: true, ...o });
-    this.r *= this.scale; this.body = G.wardrobe.take(kind, CREATURES[kind], { lod: F.boss ? 0 : undefined }); this.body.u.uBlood.value = rnd(.05, .4); this.cds = F.do.map(() => rnd(.1, .8)); this.yaw = rnd(0, 6.28); this.runs = Math.random() < (F.runs || 0); this.seed = Math.random(); if (o.champion) this.name = eliteName(G.rnd); if (F.sly) this.body.rig.play('stake', { hold: true, fade: .001 }); const g = m.el || F.glow?.[0]; this.aura = m.el; if (m.el) this.body.tint(EL[m.el].c, .10); if (o.champion || F.boss) this.lamp = G.stage.lights.add({ x, z, y: 1.4, c: EL[g || 'blood'].l, p: F.boss ? 24 : 9, r: F.boss ? 9 : 4.5, flick: .3, halo: .5 });
+    const F = FOES[kind], m = o.mark ? MARKS[o.mark] : {}, many = o.champion || F.boss ? 1 : horde(lvl), hp = foeLife(F.hp, lvl, G.night, F.boss) * (o.three ? MARKED.three : o.champion ? MARKED.one : 1) * (m.hp || 1) * (F.boss ? 1 : rnd(.9, 1.1)) / many ** 1.1; super(G, { kind, F, x, z, lvl, many, team: 1, r: F.r, hp, hpMax: hp, dmg: foeBite(F.dmg, lvl, G.night, F.boss) * (o.three ? 1.12 : o.champion ? 1.3 : 1) * (m.dmg || 1) / many ** .55, speed: F.speed * (m.speed || 1) * rnd(.92, 1.08), as: m.as || 1, blood: F.blood, scale: (o.champion ? 1.22 : 1) * (m.scale || 1) * (F.tall || 1) * (F.boss ? 1 : rnd(.95, 1.06)), asleep: true, ...o });
+    this.r *= this.scale; this.body = G.wardrobe.take(kind, CREATURES[kind], { lod: F.boss ? 0 : undefined }); this.body.u.uBlood.value = rnd(.05, .4); this.body.u.uRimK.value = .86; /* the hero stands a step above them in light */ this.cds = F.do.map(() => rnd(.1, .8)); this.yaw = rnd(0, 6.28); this.runs = Math.random() < (F.runs || 0); this.seed = Math.random(); if (o.champion) this.name = eliteName(G.rnd); if (F.sly) this.body.rig.play('stake', { hold: true, fade: .001 }); const g = m.el || F.glow?.[0]; this.aura = m.el; if (m.el) this.body.tint(EL[m.el].c, .10); if (o.champion || F.boss) this.lamp = G.stage.lights.add({ x, z, y: 1.4, c: EL[g || 'blood'].l, p: F.boss ? 24 : 9, r: F.boss ? 9 : 4.5, flick: .3, halo: .5 });
   }
   /** The air shakes round somebody great. hush in his row: only the floor does, and one goes on seeing him. */
   ripple(y, k, r, sec) { const G = this.G; if (this.F.hush) G.fx.m.add({ type: M.ring, x: this.x, z: this.z, r: 6.5, c: [.7, 1.1, .75], a: .5, life: sec * .8, fin: .04, fout: .9 }); else G.stage.post.wave(this.x, y, this.z, k, r, sec); }

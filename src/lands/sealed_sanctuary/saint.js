@@ -1,6 +1,6 @@
 // The Saint Beneath the Black Stair. Two carriages in one body: folded, as it has been all this time, hips and hands on the floor and the steps on its back level as steps should be; and upright, which
 // nobody has seen. rig.fold says how far it is the one or the other (1 folded, 0 up); every blow is written as something added to how it stands, so that the same blow comes from below or from above.
-import { deed } from '../../anim/own_foes.js'; import { go, G } from './men.js'; import { after, blows, doing, inside, lay, outside, put, share, spot, sstep, track } from './touch.js';
+import { deed } from '../../anim/own_foes.js'; import { whole } from '../barracks/lying.js'; import { go, G } from './men.js'; import { after, blows, doing, inside, lay, outside, put, share, spot, sstep, track } from './touch.js';
 const DOWN = { aL: [.46, -.60, .66], fL: [.10, -.90, .42], hL: [.10, -.42, .90], aR: [.46, -.60, .66], fR: [.10, -.90, .42], hR: [.10, -.42, .90] }, UP = { aL: [.34, -.90, .28], fL: [.10, -.76, .64], hL: [.05, -.70, .71], aR: [.36, -.90, .22], fR: [.12, -.70, .70], hR: [.05, -.66, .75] };
 /** What the folding adds, in degrees; and how far the hips come down, in leg lengths. */
 const BENT = { hips: [36, 0, 0], spine: [25, 0, 0], chest: [27, 0, 0], neck: [-26, 0, 1], head: [-32, 0, 4] }, LOW = -.30;
@@ -54,8 +54,9 @@ function writ(r) {
 }
 /** It is felt when one of them lets go: a shoulder comes up, the knees give, a little higher each time. */
 const lighter = (r, add) => { const L = doing(r, /^inkspiral/); if (!L || L.t < .86 || L.t > 3.5) return; const t = (L.t - .86) / .35, i = Math.floor(t), u = (t - i) * .35, k = Math.min(1, u / .05) * Math.exp(-u * 9) * share(L), s = i % 2 ? 1 : -1; add('root', .012 * s * k, -.035 * k + .006 * Math.min(6, t), 0); add('hips', 0, 0, 2.2 * s * k); add('chest', -3.5 * k, 0, 6 * s * k); add('neck', 5 * k, 0, -4 * s * k); };
+/** What has fallen off its head has the last word: whatever slows that head down would take the ring along, through the floor. */
 function pose(r, st, dt, add) {
-  after(r, dt, hands, falls); r.now = st;
+  after(r, dt, hands, falls); whole(r, { bare: true, nod: 3 }); if (!r.rung) { r.rung = true; const was = r.loosed; r.loosed = function (dt) { was.call(r, dt); const L = doing(r, /^die/); if (L) falls(r, L); }; } r.now = st;
   r.fold ??= 1; r.folds ??= 1; const to = r.fold, d = Math.min(1, dt * 1.7); r.folds += Math.max(-d, Math.min(d, to - r.folds)); const u = r.folds * r.folds * (3 - 2 * r.folds), ci = r.ci, PL = r.plus, down = !!st.still;
   for (const c of ['aL', 'fL', 'hL', 'aR', 'fR', 'hR']) { const i = ci[c] * 3, a = UP[c], b = DOWN[c], s = c.at(-1) === 'R' ? 1 : 1; let x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, z = a[2] + (b[2] - a[2]) * u; const l = Math.hypot(x, y, z); r.base[i] = x / l * s; r.base[i + 1] = y / l; r.base[i + 2] = z / l; }
   const L = r.layers[r.layers.length - 1], lies = L && L.name.startsWith('die') ? Math.max(0, 1 - L.t / .9) ** 2 : 1, k = r.foldk = down ? 0 : u * lies; lighter(r, add); if (k < .002) return;                     // dying undoes it
@@ -65,11 +66,13 @@ function pose(r, st, dt, add) {
 }
 export const SAINT_WHO = { stair_saint: [G(1.05, 9, { bob: 1.0, sway: 1.2, limp: .06 }), go('bow/unarmed-idle1', 'great/walk', 'great/walk2', { rest: .5, add: { hips: [-2, 0, 0], spine: [-7, 0, 0], chest: [-11, 0, 0], neck: [8, 0, 3], head: [8, 0, 4] } }), { atk: 'claw+maul@.7' }, , 1] };
 export const SAINT_IS = { stair_saint: { w: 2, feel: 'loose', level: 1, hangs: { bones: ['hngw1', 'hngw2', 'hngw3'], stiff: 3, grav: 14, drag: 3, len: .2, wind: .25 } } }, SAINT_FALLS = { stair_saint: 'B4 B2,F3 F2,S2' };
+/** It is three metres of saint and it has been folded for four hundred years: it does not stand up in a tenth of a second to die. */
+const slowly = Object.fromEntries(['dieB', 'dieB2', 'dieF', 'dieF2', 'dieS'].map((n) => [n, (W) => ({ ...W[n], fade: .42 })]));
 const lean = (root, hips, chest, o = {}) => ({ root, hips, chest, ...o });
 export const SAINT_OWN = { stair_saint: {
-  eyes: -30, pose, sway: [['neck', [3, 4, 0], .10], ['head', [0, 5, 6], .13, .6], ['spine', [2, 0, 2], .16]], stance: UP, moves: { keep: { left: [.95, .9, .6], right: [.95, .9, .6] } }, gaitOf: { step: .74, runStep: .74 },
+  eyes: -30, flat: .50, over: .95, pose, sway: [['neck', [3, 4, 0], .10], ['head', [0, 5, 6], .13, .6], ['spine', [2, 0, 2], .16]], stance: UP, moves: { keep: { left: [.95, .9, .6], right: [.95, .9, .6] } }, gaitOf: { step: .74, runStep: .74 },
   rise: ['throne', { s: 1, dur: 3.4, lie: { root: [0, -.36, -.06], hips: [14, 0, 0], chest: [16, 0, 0], eyes: [36, 0, 14], arms: [.56, -.40, .72], fores: [-.30, -.40, .86] }, mid: { root: [0, -.20, 0], hips: [8, 0, 0], chest: [8, 0, 0], eyes: [20, 0, 6], arms: [.66, -.60, .46], fores: [.1, -.9, .42] }, up: { root: [0, -.02, -.04], hips: [-4, 0, 0], chest: [-14, 0, 0], eyes: [-22, 0, -8], arms: [.70, -.56, .44], fores: [.2, -.86, .46] } }],
-  clips: {
+  clips: { ...slowly,
     // what stands on its back claps together, one after the other, and the ring over its head comes last
     ...blows({ f: [[0, -.05, -.09], [-5, 0, 0], [-4, 3, 0], [-7, 5, 3], [9, 0, 4], [-10, 0, 8]], b: [[0, -.06, .08], [6, 0, 0], [4, 0, 0], [8, -4, 0], [-9, 0, 0], [12, 0, -6]], l: [[-.06, -.04, 0], [0, 4, 5], [0, 4, 4], [0, 8, 6], [0, -4, -6], [0, -8, -10]], r: [[.06, -.04, 0], [0, -4, -5], [0, -4, -4], [0, -8, -6], [0, 4, 6], [0, 8, 10]] }, { t: .09, dur: .62 }),
     // one long arm along the floor, from far out on the right to far over on the left

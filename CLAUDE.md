@@ -85,6 +85,7 @@ node tools/tests/stowed.mjs                       # at peace: weapon on the hip 
 node tools/tests/anew.mjs                         # who of the twenty is new from zero, and what the others still lean on
 node tools/tests/edges.mjs skills=1               # the Barbarian's axes: straight ahead, edges plumb, the edge first in every blow; after changing his blows: write=1, twice
 node tools/tests/hammers.js part=none,fire         # the Paladin's storm of hammers and what it can be turned into (src/data/mods.js): how many fly, what each does, nothing left behind; bolt,ice and big,walk beside it; pics=<dir>
+node tools/tests/clean.js                         # a hero is never lost under blood: at most .42, dry in half a minute, clean in the bag, the hall and a town; class=, size=, pics=<dir>
 node tools/tests/looks.js paladin                 # no skill look throws, leaks or overloads
 python tools/tests/pieces.py                      # every suit of armour: all of it is in one of its pieces, hair is a part of its own, a body lies under it; a minute. The cure: tools/forge/recast_all.sh (docs/HANDOFF.md, 10)
 python tools/tests/afloat.py paladin              # six pieces of six suits: does anything hang in the air beside him; no name: all twenty, half a minute. To look: node tools/review/mixes.js out paladin mix=0,1,2,3,4,5,6,7

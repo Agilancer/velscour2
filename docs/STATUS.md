@@ -2,6 +2,18 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## The Wizard, made anew (1 January 2027)
+
+Every move of his is cut from the owner's clips, and five critics passed him ([round 16](critics/ual_overhaul/round16)): body in clay 8.0, weapon master 8.2, physiologist 8.2, animator 8.1, technical lead 8.2, character artist 8.0, all APPROVE, no must. The weapon master and the physiologist had sent him back once.
+
+- He walks with his staff: its foot keeps time with the left boot and stands still on the floor while that boot is down (`moves.cane` in `src/anim/arms.js`).
+- The book lies on an upturned palm in every deed. A deed's `elbow: { L: .28 }` says how far `swivel()` in `src/anim/rig.js` may take the elbow round for it: with raised arms the shoulder is at its end first.
+- His third blow strikes with a moving head, his fourth at rib height; Combustion's rays are red-hot compass needles.
+- His body: whole hands on the far level, sleeves closed, no stripes painted on the skin under the robe (new tools in `tools/forge`: `cuff`, `farhands`, `stripes`, `facing`, `throat`).
+- **Red, and meant:** `arrives` 1 (the great stroke: the staff is raised), `glide` with skills 1 (Teleport).
+- **Red, and open:** `ribbons` 3 (great .32 s, Volcano .25, Ice Wall .22; .20 is allowed): two palm-long ribbon ends on his staff come down a little late when it slants.
+- **Wishes of the critics, next:** the second blow's head comes in at 175 cm (every lower version jumped between two pictures); the third's right boot lands .1 s after the hit; the fourth's head touches 46 m/s; six casts look alike from the front; three flinches give too little; the robe's flap ends as a dark clump on the thigh in the second death; when he wakes he leans on the hand with the book.
+
 ## The Barbarian's Furious Charge, and slow phones (1 January 2027)
 
 Both axes cut once in passing (.32 to .36), the edge first, and the arms come home without a flick. All five critics judged him again ([round 16](critics/ual_overhaul/round16)): weapon master 8.2, physiologist 8.2, animator 8.1, technical lead 8.2, character artist 8.1, all APPROVE, no must. On the way the weapon master had sent him back once (the right axe struck with its back), the physiologist once, the technical lead twice.

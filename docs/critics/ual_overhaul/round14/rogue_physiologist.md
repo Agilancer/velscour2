@@ -1,0 +1,36 @@
+### Rogue: 7.4 REJECT
+
+Physiologist, round 14. Her gate is 9. Opened: all 74 sheets (68 `p_`, 6 `f_`), all eighteen rows, front first; Sinister Strike again at full size in six parts, twenty other deeds enlarged at the doubtful moments. Angles by eye are good to about 10 degrees. "Measured" means read from the game's own skeleton, sixty pictures a second; a sheet shows one picture in four to fourteen, so the jumps below are mostly not to be seen on it.
+
+Tests I ran: `human` 0 of 76, `elbows` 0, `weight` and `jerk` clean. `wrists` 7 wrong, with `skills=1` 22. `landed` 2 (great, Night of Knives). `glide` 1 (Blood Dance, 151 and 164 cm).
+
+**Works:** No shoulder stands out of its socket in any sheet. In the high reaches (Rain of Daggers, slam, great, Executioner's Blade, Death from Above) blade and collar bone rise with the arm. Sleeve and armpit are neither hollow nor pinched. The best bodies: Backstab, Kidney Shot, Hemorrhage, Executioner's Blade, Open the Vein, push: hind foot, hips, breast, then the arm. Stand and the stand at peace are upright and easy. Flinches read and come from the right side. Stow, fetch, drink, Crimson Vial, raise, pray, Choke Powder, Blade Vortex, Stealth: sound.
+
+**Earlier points**
+There is no earlier verdict of my office on her. What the brief lists and concerns me:
+- 11, the upper arm turning about itself within one picture: **cured** in swing1, 3, 4, 5 (now under 36 degrees a picture). **Not cured** in the great stroke, see 1.
+- 6, the walk: **not cured**. Thigh 49 to 53 degrees forward of the hips instead of 30; both upper arms move 1 to 3 degrees in a whole stride.
+- 7, flinches: **cured**.
+- Seven wrists: **not cured**, still seven, see 2 to 4. Blood Dance: **not cured**, see 5.
+
+**Musts**
+1. [must] 17, 18 | great @.967, 1.017 (right), @1.033 (left): measured, the upper arm turns 158, 146 and 172 degrees about its own length in one picture, the elbow with it, while the forearm hardly changes direction (11 to 13). The sheet has only .97 and 1.13 and does not show it. That is a spiral break of the upper arm and a torn cuff. -> One way of turning kept from .90 to 1.10, no more than 20 degrees a picture; elbow never straighter than 35 there, so that the turn cannot flip.
+2. [must] 16 | whirl @.08-.52 (left 120), roar @.28-.98 (left 122 to 124), signature @.60-1.13 (left up to 123): the left fist is cocked 35 to 45 degrees towards the thumb and HELD; a wrist gives 20. Row 16 shows the bent hand. Ligaments on the thumb side, and no grip left. -> Haft 75 to 100 degrees to the forearm: turn the forearm, not the hand. Roar: besides, arms 41 behind at 66 high with the back arched 22 to 23 for .15 s and more: 10 less of each.
+3. [must] 15, 18 | swing5 and Sinister Strike e @.317 (the hit), Cloak of Shadows @.100: the right hand turns 66 and 65 degrees on the forearm in one picture and stands about 100 from rest; haft down to 32 and 6. Not on the sheets. -> At most 20 degrees a picture, spread over .30 to .37 and .05 to .15; haft never under 40.
+4. [must] 16 | slam @.80-.85, the way home: elbow 102, 113, 147, 124 from picture to picture, upper arm 40 to 52 degrees a picture, haft 9 to 13, so the blade lies in the line of the arm. Elbow at its stop, wrist far past it. The sheet has .81 only. -> Lead the left hand home outside the ribs in .16 s, elbow 110 at most, haft 50 or more. The right wrist @.383 (18) with it.
+5. [must] 01, 13, 14 | Blood Dance (and whirl, the same walk): legs walk, pelvis, breast and arms are a statue (hands move .1 to .5 m/s). Measured on the spot, planted boots are pushed 151 and 164 cm. The sheet does not show her turning; the game's code turns the body meanwhile. A loaded, planted foot under a turning body costs the knee its ligament. -> Real pivots: ball of the foot down, heel free, a new step every 120 to 180 degrees, boot under 20 cm of slide, breast 15 to 20 ahead of the hips.
+
+**Shoulds, worst first**
+6. [should] 13, 17 | too fast for a trunk on two feet: swing5 a whole turn in .30 s (breast 1910 degrees a second), slam @.33-.43 the breast 96 degrees in .10 s (2070), Throwing Knife @.18-.23 (2820), Envenom @.28-.35 (1600), swing2 (1880). The best throwers reach about 1200. -> Breast 1200 at most, hips .03 to .05 s earlier; swing5 in .42 s or half the turn.
+7. [should] 16, 18 | swing2 and Sinister Strike b @.217-.25: the left hand makes 53 cm in one picture (32 m/s), three times a boxer. Also Throwing Knife 29 to 30, both hands; Crimson Tempest 29, Mutilate 26, great 26, slam 24. -> 15 m/s at most, .04 to .06 s more before the hit.
+8. [should] 03, 18 | Shadowstrike @.03-.13: hips 96 to 29 cm in .10 s, more than twice as fast as falling, and the back at once turned 44, bowed 49 and 26 aside. Each is just inside; together they are how a disc goes. -> .22 s down, turned 25 and aside 12 at the lowest point, the hand on the floor with the elbow bent 40.
+9. [should] 01, 07 | Fangs of the Earth @.05-.28: boots at 72 cm by .10 s while the hips never rise over 101: the legs are pulled up, she does not jump. Hangs at 98 for .10 s, then drops at 7.8 m/s. -> Knees give 12 cm for .08 s, hips up to 120, down in .20 s.
+10. [should] 03, 18 | Night of Knives @.20-.30: hips from 56 to 130 cm at up to 11 m/s (a strong jumper: 3.5); head thrown back 40 to 52 through the whole somersault and the landing. Great @.92-1.10 falls 65 cm in .18 s. -> Take-off .10 s longer and 25 cm lower; neck 20 at most, chin in when she is upside down; great .10 s longer.
+11. [should] 01, 17 | neck: Eviscerate 82 @.20, Open the Vein 81 @.23, Rupture 77, Backstab 76, Envenom 75, signature 74 for .35 s. Two degrees past the limit in the first two. -> 65 at most, the breast 15 further round, the eyes do the rest.
+12. [should] 17 | Eviscerate @.35-.40 left upper arm turned in 112 to 119, Death from Above @.37-.42 right 103 to 109, swing5 @.18 left 105: the edge of the joint. Eviscerate lifts the hips 69 to 87 in .05 s besides. -> 85 at most; the rise over .14 s.
+13. [should] 15, 16 | shorter wrists: Eviscerate left 117 @.20-.30, Throwing Knife b left 126 @.08-.15, Death from Above right 123 @.12-.20, Thousand Cuts left 121 @.25-.30, Mutilate right 30 @.23, run left 96 to 110, always. -> 45 to 105. Between the Eyes 23 @.38-.45 is a knife leaving the fingers: open the hand and it is right.
+14. [should] 16 | about 28 deeds (swing1 to 4, 6, slam, Kidney Shot, Shadowstep and more) @.017: the left dagger spins 92 to 112 degrees about its own length inside a closed fist that stands still. No joint, but no hand does it. -> The edge in the stand as in the deed, or the turn over .15 s.
+15. [should] 03, 07 | walk: see above. -> Thigh 30, upper arms 12 to 15 each way against the legs, breast 5 to 6.
+16. [should] 01, 07 | Cheap Shot @.20-.37: both heels off the floor, the standing knee nearly straight, no foot to strike from. leap @.60-.72: down to 52 cm. -> Standing foot flat till .30, knee 25 to 30. Leap lands at 68 to 70.
+
+Why 7.4: the poses are good, most of them better than the speed at which she reaches them. Five musts, every one in a hand, an upper arm or a planted foot, and most between the pictures of the sheet. When 1 to 5 are cured and the trunk is slowed, I see 8.5; the walk, the jumps and the necks are the way from there to 9.

@@ -2,6 +2,15 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## The Rogue, made anew (1 January 2027)
+
+Every move of hers is cut from the owner's clips, and five critics passed her ([round 15](critics/ual_overhaul/round15)): animator 8.2, physiologist 8.2, weapon master 8.8, technical lead 8.2 for the motion and 8.1 for the whole, character artist 8.0, all APPROVE, no must. The owner wishes her at 9: she is not there yet. Her blades sleep in two leather sheaths on the belt (`w_rogue_sheath.glb`, made by `tools/forge/rogue_sheath.py`), which hang there empty while she fights; the front apron has bones of its own and lies on her lap when she squats (`tools/forge/apron.py`, `apron` in `rig.js`); her hands open after a throw; the flask lies in the palm. Weapon master and animator looked again at everything changed after their first yes: in the great stroke the right fist went through her own left forearm, which `clash.mjs` forgives (shorter than .02 s). **`clash.mjs <hero> at=0` forgives nothing: run it too.** Two of her recordings must name their makers and do so in [`CREDITS.md`](CREDITS.md).
+
+- Tested on top of `main` with both knights in it: all motion tests of one hero, the armoury (79 moves, 9 suits), `pieces`, `pack`, `skins`, `paint`, `silhouette`, `relief`, `style`, `v2ship`, `looks`, 40 s of play. Lancer, Dragoon, Paladin and Barbarian: `inside`, `hops`, `hafts`, `whole`, `clash` as before.
+- **Red, and left:** `bites` 5, `wrists` 1 (roar: left 117 degrees), `ankles` 1 (Fangs of the Earth: the left boot trembles till .80), `landed` 2 (great and Night of Knives, both flights; in the great stroke she stands before the hit), `arrives skills=1` 1 (Open the Vein: weapon and wound apart at .30), `clash at=0` 2 (guard .47, Vendetta .12, one picture each), `afloat` mix 0 (ashcoat gloves; known before), `poses` 1 (her stand: 54 % of the weight on the left leg, too even), `unique.mjs --all` 35,063 pairs, all with heroes on the plain base; no two gestures alike.
+- **Wishes of the critics, next:** head 20 degrees more upright in the great stroke and its hit told at 1.03; the blade into the mouth of the sheath in `stow`; sheaths through the floor in Shadowstrike .22 and when she dies; Mutilate's left arm .36 to .49; the guard's right tip over her left forearm at .09 to .11.
+- The Dragoon's item picture shows his new body now.
+
 ## The Death Knight, made anew (1 January 2027)
 
 Every move of his is cut from the owner's clips, and five critics passed him ([round 15](critics/ual_overhaul/round15)): animator 8.0, physiologist 8.3, weapon master 8.2, technical lead 8.1 for the motion and 8.0 for the whole, character artist 8.1, all APPROVE, no must. Weapon master and animator looked a second time at the deeds changed after their first yes; the folded wrist found there (Dark Runeweapon) is straight. Under the skirt a closed seat and full thighs, the far level lit like the near one, the skull on a strap behind his hip, snout down, and it stays with him when he falls. The Dragoon's skull hangs snout down as well now (`arms.js`).

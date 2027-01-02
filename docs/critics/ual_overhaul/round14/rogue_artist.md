@@ -1,0 +1,28 @@
+# Round 14: the Character Artist, rogue
+
+Opened: all 74 sheets of 31 December (6 ways of standing and going, 68 deeds), each whole with its eighteen rows; `p_SinisterStrike` holds six blows and was opened again in three parts, `p_ThrowingKnife` holds two throws. Besides: clay near, clay far, grips; none is missing. Every fault below was looked at again on a crop of the large pictures. Centimetres and degrees are read off the pictures, not measured in the rig. Her gate is 9. Only the suit `nightblade` is on the sheets; the other eight were not seen.
+
+### rogue: 7.5 REJECT
+
+Works: a woman one believes: real waist and hip, level tired eyes, the badly sewn cheek, closed short hair, one green scarf over brown leather; sleeves and bracers keep their thickness at every bent elbow, cloth holds in the turns of Crimson Tempest, Envenom and Shadow Dance; Fangs of the Earth is the poster.
+
+1. [must] rows 15, 16, 17 | throw @ .37 to .60, Between the Eyes @ .52 to .71, Blade Vortex @ .46 to .87, Fan of Knives @ .29 to .55, Rain of Daggers @ .31 to .67, Night of Knives @ .63 to 1.07, Poisoned Volley @ .24 to .63, Ricochet Blade @ .43; grips, both closed hands: the knife is gone and the fist stays clenched, from behind a brown stump without a finger. Where nothing fills the fist one sees what is wrong with it: the thumb is a torn open shard with its inside showing and a hole at the root of the first finger. The hand used to open after a throw; that has been lost -> open hand from the picture of the release (fingers 15 to 25 degrees bent, thumb 30 degrees off), held .15 s, closed again when the new knife is there; close the thumb with a cap and weld the hole (`darn.py`), weights of its last joint on the thumb alone.
+2. [must] row 16 | drink @ .23 to .52; row 15 | Crimson Vial @ .23, .33, .60: the hand is inside the flask; the cuff ends in the glass, no finger lies on it -> move the flask about 6 cm out of the palm, fingers spread round the belly, thumb on the near side; or hold it by the neck.
+3. [must] rows 1, 17 | leap @ .58 to .78, Night of Knives @ .19, Shadowstrike @ .13 to .30: in every squat the thighs come through the front apron, its hem is gone and two grey lumps lie in her lap -> front panel to the thighs by halves from 8 cm under the belt (left half left, right half right, 6 cm of blending), 1.5 cm of air over the trousers, or a bone for the panel that lifts with the higher knee.
+4. [must] rows 5, 7, 18 | peacestand, peacewalk, peace (the run), stow @ .43 to 1.11: STILL no sheath and no strap. Two bare blades stick to the apron, their white edges make a bright V over her seat, the first thing one sees from behind -> two dark leather sheaths with a mouth of iron, hung from the belt beside the pouches, blades in them to the guard, points 10 cm further apart.
+5. [must] rows 1, 9, 10, 17 | great @ 1.13 to 1.44: the biggest picture of her book is the crown of her hair: trunk level, head down, for .3 s no face and hardly any scarf -> neck back 25 to 30 degrees, breastbone up 15, eyes along the right blade.
+6. [should] row 17 | Marked for Death @ .13 (blade level before her own throat), Death from Above @ .17 (before the mouth), swing6 @ .36 and Sinister Strike f @ .33 (left arm over the face), roar @ .16 (both grips before the eyes), Blood Dance, all of it (right blade a line down beside the eye), Rain of Daggers @ .31 to .49 (upper arm over half the face): her face is her best part and the arms hide it -> hand 12 to 15 cm further out, or blade 20 to 30 degrees off the line of the head.
+
+## The older points of this office
+
+- **December, court round 1.** Right hand through pouch and hip: cured. Left hand before the lap: cured. Daggers in the air behind the back: the gap is closed, the sheaths are missing, STILL (point 4). Boots plain brown: half; shafts, straps and buckles are good, the foot is one flat brown without a worn toe.
+- **Round 24.** swing3 leans back at the hit: cured. swing4 a shrug, and both blades folded in after it: both cured, the left arm goes out at full length and stays. swing5 thin elbow: cured. Kidney Shot a small push: cured, she leans in and the left blade goes in low.
+- **Round 21.** guard: STILL; seen from the game's camera both forearms lie before the belly and the blades are lost in the trousers -> both hands up 20 cm, points out past the shoulders. Great stroke: new motion, the old point is void, see 5. Shadow Dance, arm behind the crown: cured. hurt4, hair and back only: cured from the front left camera, half from the front right. Secret Technique, face behind the arm: STILL for one picture, @ .34.
+- **Round 20.** Both blades up and down four times: cured. die, hangs leaning back: new fall, void; new there, [should] row 16 | die @ 2.14: the left hand hangs about 5 cm over the floor with its shadow under it -> upper arm down until the back of the hand lies.
+- **Paint, round 5.** Chest buckle: cured, a whole frame. White burnt edge on the daggers: STILL. Chalk scratches on trousers and apron: STILL, weaker. Scarf an even clean green: STILL -> saturation down by a fifth, dirt in the folds. New, [should] grips: the ring finger of the left hand is one solid red from root to tip, like a painted glove -> three or four spots and a dark nail.
+
+## Across all of them
+
+1. Hands that hold nothing, or something other than a dagger, were never posed: one closed fist serves for everything (points 1 and 2).
+2. The apron is skinned for standing and walking; every squat breaks it (point 3).
+3. The head follows the trunk down instead of looking at the foe (point 5, pray @ .30 to 2.06, signature @ .64 to .76).

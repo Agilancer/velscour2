@@ -22,6 +22,6 @@ export const MOUNTS = {
   dragon_knight: { R: [-.18, -.15, -158, -.012], L: [.07, -.16, 5, .002], blade: true },
   gunner: { R: [-.148, -.32, -154, .002, 'hips'], L: [.148, -.32, 154, .002, 'hips'], twin: true, belt: true },
   monk: { R: [-.14, -.09, 15, .004], L: [.145, -.255, -5, .004], pole: true },
-  rogue: { R: [-.112, -.295, -153, .002, 'hips'], L: [.112, -.295, 153, .002, 'hips'], twin: true, belt: true },
+  rogue: { R: [-.118, -.295, -165, .002, 'hips'], L: [.118, -.295, 165, .002, 'hips'], twin: true, belt: true, sheath: 'rogue_sheath' }          /* sheath: one for each of the two, always on the belt, empty while she fights (tools/forge/rogue_sheath.py) */,
   vampire: { R: [-.084, -.15, -146, .004], L: [.125, -.33, 168, -.03, 'hips', .7], goblet: true },
 };

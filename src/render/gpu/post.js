@@ -115,18 +115,23 @@ const outs = new Map(), OUT = (ms, X = {}) => { const key = `${ms} ${!!X.deep} $
         let toe = max(0., uCon + ${GRADE.con.toFixed(3)} - 1.) * .18; let low = max(vec3f(0.), vec3f(toe) - max(x, vec3f(-toe))); x = max(x, vec3f(-toe)) + low * low / max(4. * toe, 1e-6);      // keep the land’s shadow colours below the old black cutoff
         x = mix(x, x * vec3f(1.05, .22, .18) + vec3f(.16, .004, .002), min(.85, ss(.10, .46, dot(c, c)) * uHurt.r * 2.));
   x = pow(clamp(x, vec3f(0.), vec3f(1.)), vec3f(1. / 2.2)); if (uLine.x > 0.) {
-    let m4 = rt(tLine, tLine_s, p);
-    let o = brighter(brighter(rt(tLine, tLine_s, p + vec2f(uLine.x, 0.)), rt(tLine, tLine_s, p - vec2f(uLine.x, 0.))),
+    let m4 = rt(tLine, tLine_s, p); let px1 = 1. / vec2f(textureDimensions(tLine));
+    let o9 = brighter(brighter(rt(tLine, tLine_s, p + vec2f(uLine.x, 0.)), rt(tLine, tLine_s, p - vec2f(uLine.x, 0.))),
                      brighter(rt(tLine, tLine_s, p + vec2f(0., uLine.y)), rt(tLine, tLine_s, p - vec2f(0., uLine.y))));
+    let o = brighter(o9, brighter(brighter(rt(tLine, tLine_s, p + vec2f(px1.x, 0.)), rt(tLine, tLine_s, p - vec2f(px1.x, 0.))), brighter(rt(tLine, tLine_s, p + vec2f(0., px1.y)), rt(tLine, tLine_s, p - vec2f(0., px1.y)))));
     let k = peak(o); let here = peak(m4);
     if (k > .01) {
       var ink = select(0., 1., m4.a > .999 && o.a > .999 && here > .01 && k < .999 && k > here + .002);
       if (m4.a < .999) {
-        let q = uLine * 3.;
+        let q = uLine + px1 * 2.;
         let slit = max(rt(tLine, tLine_s, p + vec2f(q.x, 0.)).a * rt(tLine, tLine_s, p - vec2f(q.x, 0.)).a, rt(tLine, tLine_s, p + vec2f(0., q.y)).a * rt(tLine, tLine_s, p - vec2f(0., q.y)).a);
         ink = min(1., o.a * 1.15) * (1. - m4.a) * (1. - slit);
       }
       x = mix(x, o.rgb / k, ink * (1. - .84 * uFocus.y));
+    } else if (here < .01) {
+      let q = uLine + px1;
+      let d = max(max(peak(rt(tLine, tLine_s, p + vec2f(q.x, 0.))), peak(rt(tLine, tLine_s, p - vec2f(q.x, 0.)))), max(peak(rt(tLine, tLine_s, p + vec2f(0., q.y))), peak(rt(tLine, tLine_s, p - vec2f(0., q.y)))));
+      x *= 1. - .5 * min(1., d * 2.) * (1. - uFocus.y);
     }
   }
   var seed = fract(fc.xyx * vec3f(.1031, .1030, .0973));

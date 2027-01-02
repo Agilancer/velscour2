@@ -128,20 +128,25 @@ export class Post {
         float l = dot(x, vec3(.25, .6, .15)); x = mix(vec3(l), x, uSat * (1. - uDesat)); x = mix(x * uShade, x * uTint, smoothstep(.0, .6, l)); x = mix(vec3(.18), x, uCon + ${GRADE.con.toFixed(3)});
         float toe = max(0., uCon + ${GRADE.con.toFixed(3)} - 1.) * .18; vec3 low = max(vec3(0.), vec3(toe) - max(x, vec3(-toe))); x = max(x, vec3(-toe)) + low * low / max(4. * toe, 1e-6);      // keep the land’s shadow colours below the old black cutoff
         x = mix(x, x * vec3(1.05, .22, .18) + vec3(.16, .004, .002), min(.85, smoothstep(.10, .46, dot(c, c)) * uHurt.r * 2.));
-        x = pow(clamp(x, 0., 1.), vec3(1. / 2.2)); if (uLine.x > 0.) {                                                      // the lines the player asked for (outline.js): one pixel, round the whole figure
-          vec4 m = texture2D(tLine, p);
+        x = pow(clamp(x, 0., 1.), vec3(1. / 2.2)); if (uLine.x > 0.) {                                                      // the lines the player asked for (outline.js): round the whole figure, as wide as Outline.width says
+          vec4 m = texture2D(tLine, p); vec2 uPx1 = 1. / vec2(textureSize(tLine, 0));
           vec4 o = brighter(brighter(texture2D(tLine, p + vec2(uLine.x, 0.)), texture2D(tLine, p - vec2(uLine.x, 0.))),
                             brighter(texture2D(tLine, p + vec2(0., uLine.y)), texture2D(tLine, p - vec2(0., uLine.y))));
+          o = brighter(o, brighter(brighter(texture2D(tLine, p + vec2(uPx1.x, 0.)), texture2D(tLine, p - vec2(uPx1.x, 0.))), brighter(texture2D(tLine, p + vec2(0., uPx1.y)), texture2D(tLine, p - vec2(0., uPx1.y)))));      // the line is wider than a pixel: also from close by, or a thin blade would have a gap beside it
           float k = peak(o), here = peak(m);
           if (k > .01) {
             // Inside a crowd, ink only the lower-numbered side of a boundary. Never draw a seam between pieces of one model.
             float ink = float(m.a > .999 && o.a > .999 && here > .01 && k < .999 && k > here + .002);
             if (m.a < .999) {
-              vec2 q = uLine * 3.;
+              vec2 q = uLine + uPx1 * 2.;
               float slit = max(texture2D(tLine, p + vec2(q.x, 0.)).a * texture2D(tLine, p - vec2(q.x, 0.)).a, texture2D(tLine, p + vec2(0., q.y)).a * texture2D(tLine, p - vec2(0., q.y)).a);
               ink = min(1., o.a * 1.15) * (1. - m.a) * (1. - slit);
             }
             x = mix(x, o.rgb / k, ink * (1. - .84 * uFocus.y));
+          } else if (here < .01) {                                                           // and a dark hair outside it, so that it holds on light and warm ground
+            vec2 q = uLine + uPx1;
+            float d = max(max(peak(texture2D(tLine, p + vec2(q.x, 0.))), peak(texture2D(tLine, p - vec2(q.x, 0.)))), max(peak(texture2D(tLine, p + vec2(0., q.y))), peak(texture2D(tLine, p - vec2(0., q.y)))));
+            x *= 1. - .5 * min(1., d * 2.) * (1. - uFocus.y);
           }
         }
         // Anchor the fine grain to the pixel. Only the weaker component moves.
@@ -210,7 +215,7 @@ export class Post {
     this.deep?.draw(C);
     const w0 = this.w, h0 = this.h;
     if (!this.bloom?.draw(this)) this.filterBloom();
-    const U = this.mOut.uniforms; U.uMist.value.set(this.fog.width, this.fog.height, C.near, C.far); if (this.deep) { this.deep.heat(C, lights); U.uDeep?.value.set(this.deep.out.width, this.deep.out.height, C.near, C.far); } if (this.lines.draw(R, C, this.main.depthTexture)) U.uLine.value.set(1 / w0, 1 / h0); else U.uLine.value.set(0, 0); U.tBloom.value = up[0].texture; U.tVeil.value = up[Math.min(2, up.length - 1)].texture; if (this.waves.length) {
+    const U = this.mOut.uniforms; U.uMist.value.set(this.fog.width, this.fog.height, C.near, C.far); if (this.deep) { this.deep.heat(C, lights); U.uDeep?.value.set(this.deep.out.width, this.deep.out.height, C.near, C.far); } if (this.lines.draw(R, C, this.main.depthTexture)) { const n = this.lines.width(w0); U.uLine.value.set(n / w0, n / h0); } else U.uLine.value.set(0, 0); U.tBloom.value = up[0].texture; U.tVeil.value = up[Math.min(2, up.length - 1)].texture; if (this.waves.length) {
       let keep = 0;
       for (const o of this.waves) if ((o.t += dt) < o.dur) this.waves[keep++] = o;
       this.waves.length = keep;

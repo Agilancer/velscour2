@@ -1,0 +1,38 @@
+// The whole glass: the picture reaches every edge of a phone, and nothing black stays under it.
+//   an iPhone   that runs the game from its home screen hands the page a height without the strip behind the clock, although the page begins behind the clock: as much as that strip is high
+//               then stays empty at the foot. The true height is known from the screen itself: the page is made that high, and everybody who asks for innerHeight is told the same.
+//   an Android  phone in a browser's tab: the first touch takes the whole screen (Settings, "Full screen"); whoever leaves it is not asked again until the game is opened anew or comes back.
+//   an iPhone   in Safari's tab cannot do either: there the settings say how it goes (Share, Add to Home Screen).
+const W = globalThis, D = W.document, NAV = W.navigator || {}, rule = (q) => !!W.matchMedia?.(q).matches;
+export const APPLE = /iP(hone|ad|od)/.test(NAV.userAgent || '') || (/Mac/.test(NAV.platform || '') && NAV.maxTouchPoints > 1);
+/** Opened from the home screen, without the browser round it. */
+export const alone = () => NAV.standalone === true || rule('(display-mode: standalone)') || rule('(display-mode: fullscreen)');
+/** More than a phone's clock, notch and island together never stand there: then something else takes the room (a keyboard, a second app), and it is left alone. */
+const MOST = 110;
+
+/** How much of the glass the page was not given, in px. w, h: what it was given; a, b: the sides of the screen, whichever way it is held. */
+export const missing = (w, h, a, b) => { const wide = w > h, W2 = wide ? Math.max(a, b) : Math.min(a, b), H2 = wide ? Math.min(a, b) : Math.max(a, b), gap = H2 - h; return Math.abs(W2 - w) <= 1 && gap > 0 && gap <= MOST ? gap : 0; };
+
+class Glass {
+  constructor() {
+    this.gap = 0; this.out = false; this.asked = false; const P = Object.getOwnPropertyDescriptor(W, 'innerHeight'); this.raw = P?.get ? () => P.get.call(W) : () => P?.value ?? W.innerHeight; if (!D) return;
+    if (APPLE && alone()) this.stretch(P);
+    addEventListener('click', () => this.take(), true); D.addEventListener('fullscreenchange', () => { if (this.full) this.had = true; else if (this.had && !D.hidden) this.out = true; }); D.addEventListener('visibilitychange', () => { if (!D.hidden) this.out = this.asked = false; });
+  }
+  // ------------------------------------------------------------------------------------------- the iPhone's missing strip
+  stretch(P) {
+    if (!P?.configurable) return; this.fit(); Object.defineProperty(W, 'innerHeight', { configurable: true, enumerable: true, get: () => this.raw() + this.gap, set() {} });
+    /* first of all who hear of it: whoever measures after it measures right */ addEventListener('resize', () => this.fit(), true); addEventListener('orientationchange', () => { for (const t of [60, 300, 700]) setTimeout(() => { const was = this.gap; this.fit(); if (was !== this.gap) W.dispatchEvent(new Event('resize')); }, t); }, true);
+  }
+  fit() { const h = this.raw(), s = W.screen; this.gap = missing(W.innerWidth, h, s.width, s.height); const r = D.documentElement; r.classList.toggle('tall', this.gap > 0); r.style.setProperty('--tall', h + this.gap + 'px'); }
+  // ------------------------------------------------------------------------------------------- the whole screen of an Android phone
+  get full() { return !!(D.fullscreenElement || D.webkitFullscreenElement); }
+  /** Can this browser do it, and is it of use here? */
+  get can() { return !APPLE && !alone() && rule('(pointer: coarse)') && !!D.fullscreenEnabled && !!D.documentElement.requestFullscreen; }
+  /** On an iPhone in Safari: only the home screen gives the whole glass. */
+  get home() { return APPLE && !alone(); }
+  take(anyway) { if (!this.can || this.full || (!anyway && (this.off || this.out || this.asked))) return; this.asked = true; D.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); }
+  /** The switch in the settings. */
+  set(on) { this.off = !on; this.out = false; if (on) this.take(true); else if (this.full) D.exitFullscreen?.().catch(() => {}); }
+}
+export const glass = W.glass = new Glass();

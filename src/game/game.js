@@ -79,6 +79,7 @@ export class Game {
     if (!h?.body || (this.pose && this.hud?.what !== 'shop')) return;
     if (W.characters) this.figures(o);
     if (W.vermin && this.vigil.ready) this.vigil.outlines(o);
+    if (W.breaks) this.wreck?.rims.outlines(o);
     if (W.loot) for (const l of this.loot.all) if (l.g && Math.abs(l.x - h.x) < 17 && Math.abs(l.z - h.z) < 17) { const q = RARITY[l.it.q || 0]; o.add('loot', l.g, l.it.gold ? GOLDLINE : (q.line ||= q.c.map((v) => v / Math.max(...q.c)))); }
   }
   /** Everybody who stands in the picture, one by one: o.body(kind, body). For the lines and for the shade behind them (render/pools.js). */

@@ -588,7 +588,11 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 **Equipment and crafting, 28 December.** Equip Best is manual in the lands; in a town a hero on Auto does the same by themselves (30 December). Bag → Forge and Bag → Chests share the inventory panel. The full sheet opens from the three statistics beneath the hero. The container limits and boss sources are in SYSTEMS.md.
 
+**The veil, the lock and the whole glass** (2 January 2027): `src/ui/veil.js`, `src/core/glass.js`, `src/live/rims.js`, `css/veil.css`; rules in [`style/interface.md`](style/interface.md), "The veil". A new piece of the interface gets its class in `css/veil.css` and, if it is a kind of its own, a name in `PIECES`; what is drawn on the canvas asks `hud.veil.k`. `innerHeight` is the true height everywhere: never measure the page another way. In the play layer `--sb` is the small distance (`--foot`), in panels the full one.
+
 ## 11. The list of known faults
+
+**The whole glass has not been seen on a phone** (2 January 2027). The missing 62 px of an iPhone are rebuilt in `veil.js part=glass`; whether iOS draws and feels a finger in the strip that lies outside the page it reports can only be seen on the device. If a strip is still there: `missing` and `html.tall`. Android's whole screen at the first touch is not tried on a device either.
 
 **From 2 January 2027.** A WebGPU canvas is black in a page screenshot of this container; the picture read from the canvas itself is right (`cost.js gpu=webgpu shot=x`). In `src/anim/dodge.js` the `root` key is absolute: it replaces the recorded hips and does not add to them. `gpuall.js`, `push.js` and `hands.js part=tap` go red on a busy machine; run them alone before believing them. In `twins.mjs` the Gunner's dodge and dash are one clip, on purpose.
 
@@ -865,6 +869,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 **A neck may stop short of its skull, and nobody sees it** (1 January 2027): half a finger of air while he stands straight, a hand's breadth as soon as he bends. Look at every new enemy from both sides in `hurt`, large. A check that measures the gap in the model was tried and dropped: it took hats, hoods and cages for heads (82 names, on small pictures of 40 of them no clear case) and missed one of the two that did.
 
 ## 14. What was on the table
+
+**2 January 2027, the screen.** The owner: "Make sure the game runs full screen on mobile. Remove the black bars from the bottom using up space for no reason", the fading, the lock, "significantly larger area to tap", "a way to outline or make it easier to distinguish which things you can tap in the world to destroy them", "Use critics. Push PR and merge when done", and then: the red lock "down into the corner of the screen so it isn't right in the middle". Done (STATUS). **Open:** a look on their iPhone. About the outlines: "Make them thicker and what not, just don't turn them back on by default is all." Three rounds of critics: everything stands at 8 or more with all three.
 
 **After 2 January 2027.** Play the dodge, the two phone buttons and the light on a real phone, in a dark land and on the Salt Flats. Then: legs of their own for the dodges that share them, and effects that open round the hero. The owner: push, pull request and merge "as major chunks of this finish".
 

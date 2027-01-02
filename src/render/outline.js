@@ -1,7 +1,7 @@
-// Outlines: a line one pixel wide round whoever the player wants to keep an eye on, drawn through walls and columns. Each kind is off,
+// Outlines: a thin line with a dark hair outside it round whoever the player wants to keep an eye on, drawn through walls and columns. Each kind is off,
 // shown only where something stands in front of it, or always there. Bodies are drawn once more as flat patches of colour into a picture of their own
 // (`mask`), all their parts together, so that a whole figure is one patch; post.js draws the line where a patch ends, never inside it. rgb: the colour, where the
-// line is wanted; a: how much of the pixel the figure covers (the mask is multisampled: the line is one pixel wide and still smooth).
+// line is wanted; a: how much of the pixel the figure covers (the mask is multisampled: the line is thin and still smooth).
 // Behind something is what lies nearer than the front of the whole body (uB: its middle and its reach), so that a broad back never counts as hiding its own belly.
 import * as THREE from 'three';
 import { UP, UPGLSL } from './lift.js';
@@ -49,7 +49,17 @@ void main(){
   if (texture2D(tMap, vU).a < .5) discard;                                      // hair and feathers end where they are painted to end, not where their cards do
 #endif
 #ifdef SHY
-  float d = texture2D(tDepth, gl_FragCoord.xy * uP.xy).r, z = uP.z * uP.w / ((uP.w - uP.z) * d - uP.w); gl_FragColor = vec4(z > vZ + .3 ? uC : vec3(0.), 1.);
+  float d = texture2D(tDepth, gl_FragCoord.xy * uP.xy).r, z = uP.z * uP.w / ((uP.w - uP.z) * d - uP.w); 
+#ifdef OPEN
+  // A thing that breaks: only what can be seen of it has a line, or the wall before it would look as if it broke. Asked of thirteen points round about, and the most of them decide:
+  // the arm of a candle stand, a blade of grass or a flying shard before it does not cut the line to pieces, and no crumb of the thing behind a wall gets a line of its own.
+  float hid = step(vZ + .3, z), R = max(4., .0065 / uP.y * .5);
+  for (int i = 0; i < 12; i++) { float a = float(i) * 1.0472 + (i < 6 ? 0. : .5236); float e = texture2D(tDepth, (gl_FragCoord.xy + vec2(cos(a), sin(a)) * R * (i < 6 ? 1. : 2.)) * uP.xy).r; hid += step(vZ + .3, uP.z * uP.w / ((uP.w - uP.z) * e - uP.w)); }
+  if (hid > 6.5) discard; gl_FragColor = vec4(uC, 1.);
+#else
+  gl_FragColor = vec4(z > vZ + .3 ? uC : vec3(0.), 1.);
+#endif
+
 #else
   gl_FragColor = vec4(uC, 1.);
 #endif
@@ -66,16 +76,16 @@ export const CHARACTERS = {
   me: ['The hero', 'royal'], mates: ['Other players', 'green'], pets: ['Pets and servants', 'green'], folk: ['Townsfolk and allies', 'green'],
   foes: ['Enemies', 'blood'], elites: ['Champions and gods', 'blood'],
 };
-export const EXTRAS = { loot: ['Loot', null], vermin: ['Vermin', 'candle'] };
+export const EXTRAS = { loot: ['Loot', null], vermin: ['Critters', 'ice'], breaks: ['Things that break', 'gold'] };
 const KINDS = { ...CHARACTERS, ...EXTRAS };
 /** The colour of a kind as it stands in the settings (want.hues holds only what was chosen); null: loot by its rarity. */
 export const hueOf = (want, kind) => HUES[want.hues?.[kind]] || HUES[KINDS[kind][1]] || null;
 
-/** Lines are off until somebody wants them (the owner, 2 January 2027: "Just turn it off by default, leave the outlines in the game"): figures stand out by light (POP in post.js, pools.js).
+/** Lines are off until somebody wants them (the owner, 2 January 2027: "Just turn it off by default, leave the outlines in the game"): figures stand out by light.
  *  The menu has always saved every row, also those nobody touched. So what was saved before that day (no `since`) counts as a wish only where it differs from what everybody had then. */
 export function lineSettings(saved) {
   const hues = Object.fromEntries(Object.entries(saved?.hues || {}).filter(([k, v]) => KINDS[k] && HUES[v]));
-  const usual = { characters: 0, me: 2, mates: saved?.me ?? 2 /* they had the hero's switch once */, pets: 2, folk: 2, foes: 2, elites: 2, loot: 0, vermin: 0 }, kinds = Object.keys(CHARACTERS);
+  const usual = { characters: 0, me: 2, mates: saved?.me ?? 2 /* they had the hero's switch once */, pets: 2, folk: 2, foes: 2, elites: 2, loot: 0, vermin: 0, breaks: 0 }, kinds = Object.keys(CHARACTERS);
   if (!saved || saved.since) return { ...usual, ...saved, hues, since: 2 };
   const older = saved.characters == null && saved.me === 1 && saved.foes === 0 && ((saved.pets === 1 && saved.elites === 1) || (saved.pets === 0 && saved.elites === 0));
   const wished = !older && saved.characters !== 0 && kinds.some((k) => saved[k] != null && saved[k] !== 2);
@@ -90,6 +100,8 @@ export class Outline {
     for (const m of Object.values(this.mats)) m.dispose();
     this.mats = {}; this.S.children.length = this.list.length = this.kept.length = 0;
   }
+  /** How many pixels of the drawn picture: two of the page's and never fewer than two drawn, so that the line is as wide on every glass and at every quality. */
+  width(w) { return Math.max(2, Math.round(2 * w / innerWidth)); }
   size(w, h) { this.mask.setSize(w, h); this.px.x = 1 / w; this.px.y = 1 / h; }
   // The brightest channel is a body number in the 8-bit mask. All meshes under a root get the same number.
   // Post normalizes it back out of the colour. Loot and vermin keep full intensity. Depth belongs to the mask
@@ -101,7 +113,7 @@ export class Outline {
     if (!mat) {
       const U = { ...UP, uFoot: foot, tDepth: this.depth, tMap: { value: map }, uC: { value: new THREE.Vector3(...c) }, ...(shy ? { uP: { value: this.px }, uB: { value: new THREE.Vector4(b.center.x, b.center.y, b.center.z, b.radius) } } : {}) };
       mat = this.mats[key] = GPU.on ? GPU.outline(U, shy, !!map, GPU.samples > 1, foot !== NOBODY) : new THREE.ShaderMaterial({
-        vertexShader: VS, fragmentShader: FS, uniforms: U, defines: { ...(shy ? { SHY: 1 } : {}), ...(map ? { CUT: 1 } : {}), ...(foot !== NOBODY ? { FAR: 1 } : {}) }, side: THREE.DoubleSide,
+        vertexShader: VS, fragmentShader: FS, uniforms: U, defines: { ...(shy ? { SHY: 1 } : {}), ...(shy === 2 ? { OPEN: 1 } : {}), ...(map ? { CUT: 1 } : {}), ...(foot !== NOBODY ? { FAR: 1 } : {}) }, side: THREE.DoubleSide,
       });
     }
     mat.userData.lastOutline = this.frame;
@@ -109,7 +121,7 @@ export class Outline {
     return mat;
   }
   /** Ask for a line round everything under `root`. kind: see KINDS; c: a colour of its own where the settings name none. */
-  add(kind, root, c) { const w = this.want[kind]; if (w && root?.visible) this.list.push(root, w === 1, hueOf(this.want, kind)?.c || c || HUES.white.c, kind in CHARACTERS); }
+  add(kind, root, c) { const w = this.want[kind]; if (w && root?.visible) this.list.push(root, kind === 'breaks' && !GPU.on ? 2 /* only what can be seen of it; WebGPU draws it through walls, like everybody's */ : w === 1 ? 1 : 0, hueOf(this.want, kind)?.c || c || HUES.white.c, kind in CHARACTERS); }
   /** A body can be loading, out of view, or dissolved. Leave those out even in Always mode. */
   body(kind, b) { if (b?.root && (b.u?.uGone?.value ?? 0) < .95) this.add(kind, b.root); }
   /** Draw the patches; true if there are any. */

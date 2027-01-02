@@ -23,6 +23,7 @@ exports.open = async (opts = {}) => {
   const srv = await exports.serve();
   const b = await chromium.launch({ args: [...GL, '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
   const cx = await b.newContext({ viewport: opts.viewport || { width: 1280, height: 720 }, deviceScaleFactor: opts.dpr || 1, hasTouch: !!opts.touch, isMobile: !!opts.touch });
+  if (!opts.whole) await cx.addInitScript(() => { Element.prototype.requestFullscreen = undefined; }); /* the game takes the whole screen of a phone at the first touch (src/core/glass.js), and a window that is full cannot be given another size by a test */
   const page = await cx.newPage(), errors = [];
   page.on('pageerror', (e) => { errors.push(String(e.stack || e)); console.log('PAGE ERROR', String(e.stack || e).slice(0, 600)); });
   page.on('console', (m) => { if (m.type() === 'error' || opts.verbose) { errors.push(m.text()); console.log('CONSOLE', m.text().slice(0, 900)); } });

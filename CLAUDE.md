@@ -118,6 +118,7 @@ node tools/tests/dodge.js part=keys               # the dodge: how far, how long
 node tools/tests/ahead.mjs                        # what is fetched ahead for the next land is really what it needs
 node tools/tests/hands.js                         # two thumbs, a tapping finger and a controller play, and the cross reaches every button; part=glass|feel|tap|pad|menus|reach; node tools/tests/push.js part=1/2: the first blow of all twenty goes where the thumb points, however slow the thumb
 node tools/tests/phone-host.js part=hall          # an iPhone or iPad hosts four, against a local copy of the service (needs php); part=fight|room, device=ipad|land; node tools/tests/badge.js: the party badge lies on nothing
+node tools/tests/veil.js size=390x844              # the interface fades while Auto plays and comes back at a touch, the lock, how near a tap must come, an iPhone's whole height; part=glass|fade|lock|reach, size=, notch=1, lie=thumbs
 node tools/tests/panels.js size=390x844           # from every panel to every other one: nothing is left behind
 node tools/tests/alone.js part=button              # Auto pressed in the town with a full bag: sells, buys, hammers, promises, leaves; part=road area=gallows_road class=wizard: a land, and nobody stands about
 node tools/tests/name.js                          # a new hero is named by the player: rules, keyboard, die, renaming; part=rules|play

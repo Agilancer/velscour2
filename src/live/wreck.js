@@ -14,6 +14,7 @@ import { spoils } from '../data/goods.js';
 import { cut, plain } from './cut.js';
 import { Purse } from './purse.js';
 import { Lesson } from './lesson.js';
+import { Rims } from './rims.js';
 import { GPU } from '../render/gpu.js';
 
 const R = Math.random, rnd = (a, b) => a + (b - a) * R(), clamp = (v, a, b) => (v < a ? a : v > b ? b : v), pick = (l) => l[(R() * l.length) | 0], WIDE = 128, CELL = .3;
@@ -63,7 +64,7 @@ class Kind {
 
 export class Wreck {
   constructor(G) {
-    this.G = G; const Q = G.stage.Q.name; this.room = ROOM[Q] || ROOM.mid; const n = this.room[0], H = Math.ceil(n * 2 / WIDE); this.D = new Float32Array(WIDE * H * 4); this.tex = new THREE.DataTexture(this.D, WIDE, H, THREE.RGBAFormat, THREE.FloatType); this.tex.minFilter = this.tex.magFilter = THREE.NearestFilter; this.tex.needsUpdate = true; this.own = { value: this.tex }; this.shade = GPU.on ? undefined : shade(this.own); this.kinds = new Map(); this.heaps = []; this.used = new Uint8Array(n); this.tris = 0; this.piles = new Map(); this.purse = new Purse(this); this.lesson = new Lesson(this); this.row = 0; this.rowT = 0; this.want = []; this.all = []; this.stat = { tap: 0, hero: 0, urge: 0, foe: 0, shook: 0 };
+    this.G = G; const Q = G.stage.Q.name; this.room = ROOM[Q] || ROOM.mid; const n = this.room[0], H = Math.ceil(n * 2 / WIDE); this.D = new Float32Array(WIDE * H * 4); this.tex = new THREE.DataTexture(this.D, WIDE, H, THREE.RGBAFormat, THREE.FloatType); this.tex.minFilter = this.tex.magFilter = THREE.NearestFilter; this.tex.needsUpdate = true; this.own = { value: this.tex }; this.shade = GPU.on ? undefined : shade(this.own); this.kinds = new Map(); this.heaps = []; this.used = new Uint8Array(n); this.tris = 0; this.piles = new Map(); this.purse = new Purse(this); this.lesson = new Lesson(this); this.rims = new Rims(this); this.row = 0; this.rowT = 0; this.want = []; this.all = []; this.stat = { tap: 0, hero: 0, urge: 0, foe: 0, shook: 0 };
   }
   // ------------------------------------------------------------------------------------------- a place begins and ends
   begin() {
@@ -73,7 +74,7 @@ export class Wreck {
   async fetch() { const B = this.G.build; while (this.want.length && this.G.build === B && this.live) { const i = this.want.findIndex((n) => B.models[n]); if (i < 0) { await new Promise((ok) => setTimeout(ok, 400)); continue; } const n = this.want.splice(i, 1)[0], P = saw(n, B.models[n], (f) => this.G.chores.push(f)); if (!P.C) await P.done; if (this.G.build !== B || !this.live) return; await new Promise((ok) => this.G.chores.push(() => { this.kind(n); ok(); })); } }
   kind(n) { let K = this.kinds.get(n); if (K) return K; const m = this.G.build?.models[n], P = DONE.get(n); if (!m || !P?.C) return null; K = new Kind(this, n, m, P.C); this.kinds.set(n, K); return K; }
   kinOf(p) { return kin(p); }
-  clear() { this.lesson.clear(); DONE.clear(); this.live = false; this.purse.clear(); if (this.sight) this.G.stage.sight.jobs.delete(this.sight); this.sight = null; for (const K of this.kinds.values()) K.drop(); this.kinds.clear(); this.heaps.length = 0; this.used.fill(0); this.tris = 0; this.piles.clear(); this.all = []; this.want = []; this.row = 0; }
+  clear() { this.lesson.clear(); this.rims.clear(); DONE.clear(); this.live = false; this.purse.clear(); if (this.sight) this.G.stage.sight.jobs.delete(this.sight); this.sight = null; for (const K of this.kinds.values()) K.drop(); this.kinds.clear(); this.heaps.length = 0; this.used.fill(0); this.tris = 0; this.piles.clear(); this.all = []; this.want = []; this.row = 0; }
   // ------------------------------------------------------------------------------------------- it breaks
   /** how: { x, z which way it is struck, k how hard (1 usual), at [x y z] where, by: 'tap' | 'hero' | 'foe' | 'blast' | 'fall' }. */
   go(p, how = {}) {
@@ -167,13 +168,15 @@ export class Wreck {
   }
   shake(p) { const t = WORLD.uTime.value; if (p.hit && t - p.hit < 1.1 && t > p.hit) return; p.hit = t || .001; this.stat.shook++; this.G.build.refresh(p); const [mt, , r, h] = BRITTLE[p.m] || ['wood', 0, .4, .8], K = MATTER[mt]; this.G.fx.p.burst(p.x, (p.y || 0) + h * .5, p.z, { n: 2, r, v: [.3, 1.2], s: [.02, .05], c: K.chips[1].map((v) => Math.min(v, .5)), life: [.4, .8], t: T.splinter, add: 0, g: 11, land: 3, lit: 1 }); if (this.G.t - (this.bitT || 0) > .3) { this.bitT = this.G.t; this.G.sound('brk_bit', p.x, p.z, .18, rnd(.7, .9)); } }
   // ------------------------------------------------------------------------------------------- a finger
-  /** The thing whose picture lies under the finger, or next to it: of several the one nearest the eye. */
-  under(px, py, reach = 34) {
-    const G = this.G, st = G.stage, h = G.hero, A = this._a ||= {}, B = this._b ||= {}; let best = null, v = 1e9; for (const p of this.all) { if (p.gone || Math.abs(p.x - h.x) > 24 || Math.abs(p.z - h.z) > 24) continue; const [, , r, hi] = kin(p), s = p.s || 1, y = p.y || 0; st.screen(p.x, y, p.z, A); if (A.off && Math.abs(A.x - px) > 200) continue; if (p.rz) st.screen(p.x - Math.cos(p.yaw || 0) * hi * s, y, p.z + Math.sin(p.yaw || 0) * hi * s, B); /* it lies on its side */ else st.screen(p.x, y + hi * s, p.z, B); st.screen(p.x + .7071 * r * s, y, p.z - .7071 * r * s, this._c ||= {}); const w0 = Math.abs(this._c.x - A.x), w = w0 + (p.rz ? Math.abs(A.x - B.x) / 2 : 0), cx = (A.x + B.x) / 2, y0 = Math.min(A.y, B.y) - (p.rz ? w0 * .6 : 0), y1 = Math.max(A.y, B.y) + w0 * .6, ex = Math.max(0, Math.abs(px - cx) - w), ey = Math.max(0, y0 - py, py - y1), d = Math.hypot(ex, ey), m = Math.hypot(px - cx, py - (y0 + y1) / 2); if (d > 0 && m > reach && d > 14) continue; const q = d * 3 - (p.x + p.z + y * 1.2) * 2.2 + Math.min(40, m) * .35; if (q < v) { v = q; best = p; this._d = m; } } return best;
+  /** How far beside a thing a tap is still meant for it, in pixels from its edge: a thumb covers what it aims at, a mouse does not. A sweep goes over many, and has to tell them apart. */
+  get wide() { return this.G.hud?.app?.hands?.by === 'keys' ? 24 : 42; }
+  /** The thing whose picture lies under the finger, or next to it: of several the one nearest the finger, then the one nearest the eye. */
+  under(px, py, reach = this.wide) {
+    const G = this.G, st = G.stage, h = G.hero, A = this._a ||= {}, B = this._b ||= {}; let best = null, v = 1e9; for (const p of this.all) { if (p.gone || Math.abs(p.x - h.x) > 24 || Math.abs(p.z - h.z) > 24) continue; const [, , r, hi] = kin(p), s = p.s || 1, y = p.y || 0; st.screen(p.x, y, p.z, A); if (A.off && Math.abs(A.x - px) > 200) continue; if (p.rz) st.screen(p.x - Math.cos(p.yaw || 0) * hi * s, y, p.z + Math.sin(p.yaw || 0) * hi * s, B); /* it lies on its side */ else st.screen(p.x, y + hi * s, p.z, B); st.screen(p.x + .7071 * r * s, y, p.z - .7071 * r * s, this._c ||= {}); const w0 = Math.abs(this._c.x - A.x), w = w0 + (p.rz ? Math.abs(A.x - B.x) / 2 : 0), cx = (A.x + B.x) / 2, y0 = Math.min(A.y, B.y) - (p.rz ? w0 * .6 : 0), y1 = Math.max(A.y, B.y) + w0 * .6, ex = Math.max(0, Math.abs(px - cx) - w), ey = Math.max(0, y0 - py, py - y1), d = Math.hypot(ex, ey), m = Math.hypot(px - cx, py - (y0 + y1) / 2); if (d > reach) continue; const q = d * 3 - (p.x + p.z + y * 1.2) * 2.2 + Math.min(40, m) * .35; if (q < v) { v = q; best = p; this._d = m; } } return best;
   }
   /** A finger comes down. An enemy right under it is meant sooner than the jar beside him. */
-  tap(px, py, reach) { if (!this.live || !this.G.live) return false; const p = this.under(px, py, reach), st = this.G.stage, A = this._a; if (!p) return false; for (const f of this.G.foes) { if (f.asleep || f.dead) continue; st.screen(f.x, .9 * (f.scale || 1), f.z, A); if (!A.off && Math.hypot(A.x - px, A.y - py) < Math.min(26, this._d * .8)) return false; } this.poke(p, px, py); this.lx = px; this.ly = py; this.dragging = true; return true; }
-  drag(px, py) { if (!this.live || !this.dragging || this.lx === undefined) return false; const n = Math.min(10, Math.ceil(Math.hypot(px - this.lx, py - this.ly) / 18)); let any = false; for (let i = 1; i <= n; i++) { const p = this.under(this.lx + (px - this.lx) * i / n, this.ly + (py - this.ly) * i / n, 20); if (p) { this.poke(p, px, py); any = true; } } this.lx = px; this.ly = py; return any; }
+  tap(px, py, reach) { if (!this.live || !this.G.live) return false; const p = this.under(px, py, reach), st = this.G.stage, A = this._a; if (!p) return false; for (const f of this.G.foes) { if (f.asleep || f.dead) continue; st.screen(f.x, .9 * (f.scale || 1), f.z, A); if (!A.off && Math.hypot(A.x - px, A.y - py) < Math.min(40, this._d * .8)) return false; } this.poke(p, px, py); this.lx = px; this.ly = py; this.dragging = true; return true; }
+  drag(px, py) { if (!this.live || !this.dragging || this.lx === undefined) return false; const n = Math.min(10, Math.ceil(Math.hypot(px - this.lx, py - this.ly) / 18)); let any = false; for (let i = 1; i <= n; i++) { const p = this.under(this.lx + (px - this.lx) * i / n, this.ly + (py - this.ly) * i / n, this.wide * .62); if (p) { this.poke(p, px, py); any = true; } } this.lx = px; this.ly = py; return any; }
   drop() { this.dragging = false; this.lx = undefined; }
   /** Broken by hand: towards the eye, a shove of the picture, a note higher with every one that follows quickly, and from five on it is counted. */
   poke(p, px, py) {

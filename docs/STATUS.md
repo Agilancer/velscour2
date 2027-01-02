@@ -2,6 +2,17 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## The whole glass, an interface that goes, and a lock (2 January 2027)
+
+The owner sent two pictures from an iPhone with a black strip at the foot, and asked for the whole screen, an interface that fades while Auto plays, a lock beside Auto, larger tap areas and a sign of what breaks.
+
+- **No black strip.** Two causes: an iPhone that opens the game from its home screen tells the page a height that lacks the strip behind the clock (62 px on theirs), and the rail of experience painted the safe edge black. `src/core/glass.js` gives the page its true height; the rail is 6 px on the very edge; the controls stand lower (`--foot`). An Android phone in a tab takes the whole screen at the first touch (Settings, "Full screen"). Safari's own tab cannot: the settings say how (Share, Add to Home Screen).
+- **The veil** (`src/ui/veil.js`, `css/veil.css`): with Auto on and no touch for five seconds everything fades; any touch brings it back and does nothing else, except to what one catches in the world. Settings, "While Auto plays": 3, 5, 10 s or Never, and eleven pieces to choose from. Velscour's own words stay unless chosen.
+- **The lock** on the shoulder of the Auto button: shut, it lies red in the lower right corner and all else is gone. A finger then only answers questions with a clock, takes critters, breaks things and meets rings, kneeling foes, heartbeats, souls and candles. L on a keyboard; the menu button of a controller opens it. It is never kept over a reload, and goes with Auto.
+- **Larger to tap, in every mode:** critters 62 px and more round their middle (was 36), things that break 42 px from their edge (was 34 from the middle), candles 60, kneeling foes 80, people and quest things 60 to 62.
+- **Outlines are off until somebody switches them on** (the owner: "don't turn them back on by default"), the new one too: a gold line round what breaks, kegs included (`src/live/rims.js`; Settings, Outlines, "Things that break"). Lines are two page pixels wide on every glass (never under two drawn), with a dark hair outside; what hides a thing is decided by the most of thirteen points, so nothing crumbles behind a candle stand. Under WebGPU the gold line shows through walls, under WebGL2 only what is in sight has it.
+- Test: `node tools/tests/veil.js`. Critics: [veil](critics/veil). **Not seen: a real iPhone or Android phone.** The iPhone's fault is rebuilt in the test from the numbers of the owner's pictures.
+
 ## Who lives stands out, and ten recommendations built (2 January 2027)
 
 The owner asked for something besides the outlines that makes heroes, townsfolk and enemies stand out without looking washed out, and then for the whole list of ten recommendations. Look: [before and now](look/pop.jpg). What other action RPGs do: [`research/readability.md`](research/readability.md).

@@ -14,7 +14,7 @@ const iron = async () => {
   return [...out];
 };
 // what is so on purpose: [what the line looks like, why]
-const MEANT = [
+const MEANT = [[/^on each other: .*Lock the screen: everything fades|^small: "Lock the screen: everything fades/, 'the small lock hangs on the Auto button; it looks 32 wide and feels a finger on 44 (css/veil.css, .lock::before)'], 
   [/^(on each other|close): .*"Drink a flask"/, 'the orb of life is a second, larger place to drink from; what lies over its rim comes first, and the flask has a seal of its own'],
   [/^on the iron: .* of \.usual$/, 'the tag "Else this" hangs on the lower rail of its card'],
   [/^on the iron: "[7890]" of \.(button|usual)$/, 'the key of a card hangs on its corner'],
@@ -28,7 +28,7 @@ let wrong = 0;
     if (/^pad/.test(hands || '')) { const B = Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })), G = { id: { 'pad.ps': 'DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6)', 'pad.ni': 'Pro Controller (STANDARD GAMEPAD Vendor: 057e Product: 2009)' }[hands] || 'Xbox Wireless Controller', index: 0, connected: true, mapping: 'standard', buttons: B, axes: [0, 0, 0, 0] }; window.PAD = G; navigator.getGamepads = () => [G]; const up = setInterval(() => { if (!window.READY && !window.APP?.alone) return; if (document.documentElement.dataset.by === 'pad') { G.axes[3] = 0; clearInterval(up); } else G.axes[3] = .6; }, 120); /* somebody leans on it as soon as the game runs */ }
     if (notch) document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = innerWidth > innerHeight ? ':root{--sl:47px!important;--sr:47px!important;--sb:21px!important}' : ':root{--st:47px!important;--sb:34px!important}'; document.head.append(s); });
   }, { hands: a.hands, notch: a.notch });
-  const run = (s) => P.evaluate((s) => { APP.hold = true; const G = APP.G; for (let i = 0; i < s * 30; i++) { APP.steer(); G.update(1 / 30); G.stage.age(1 / 30); if (i % 3 === 0) { G.hud.frame(.1); APP.camera(.1); } } for (let i = 0; i < 12; i++) APP.camera(.1); G.stage.render(1 / 30); G.stage.render(1 / 30); }, s);
+  const run = (s) => P.evaluate((s) => { APP.hold = true; APP.opts.fades = 0; /* a picture of the interface shows the interface (ui/veil.js) */ const G = APP.G; for (let i = 0; i < s * 30; i++) { APP.steer(); G.update(1 / 30); G.stage.age(1 / 30); if (i % 3 === 0) { G.hud.frame(.1); APP.camera(.1); } } for (let i = 0; i < 12; i++) APP.camera(.1); G.stage.render(1 / 30); G.stage.render(1 / 30); }, s);
   if (['fight', 'long', 'ask', 'boss', 'bag', 'skills', 'tree', 'map', 'options', 'book', 'doors', 'dead', 'stagger', 'row', 'level'].some(want)) {
     await P.goto(`${o.url}?go&whole&class=${a.class || 'paladin'}&seed=${a.seed || 3}&q=mid&lvl=${a.lvl || 30}${a.area ? '&area=' + a.area : ''}`); await there(); await P.waitForFunction(() => APP.G.live, null, { timeout: 60000 }).catch(() => console.log('nobody came')); await P.addStyleTag({ content: '*,*::before,*::after{transition:none!important}.call span,.got,.slot.go::before{animation:none!important}.slot.go::before{display:none}' }); await run(9);
     // the pictures stop the clock of every animation, so a call would stand for ever: it goes when the game's own time says so (2.6 s)

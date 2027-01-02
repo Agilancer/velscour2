@@ -2207,6 +2207,15 @@ Does anybody crouch? The owner: "NONE OF THE CHARACTERS SHOULD BE CROUCHING LIKE
 node tools/tests/v2ship.mjs      does the upload to velscour.com/v2/ do what it should, and never more? Against a real sftp-server on a throwaway folder: no network, no login, half a minute.
 ```
 
+### `tools/tests/veil.js`
+
+```text
+The interface goes while Auto plays, and comes back at a touch; the lock lets through only what one catches in the world; the page is as high as the glass of an iPhone; a finger need not hit exactly.
+  node tools/tests/veil.js                       all of it, 390x844
+  node tools/tests/veil.js size=844x390 notch=1 lie=thumbs hold=tap out=<folder>      another glass, other hands; out: pictures (shown, faded, locked, settings)
+  node tools/tests/veil.js part=glass|fade|lock|reach      one of them; part=line out=<folder> q=low|mid|high kind=crate: pictures of the line round what breaks, in a heap, while one bursts, with a critter
+```
+
 ### `tools/tests/verdict.mjs`
 
 ```text

@@ -21,7 +21,7 @@ export class Hand {
   /** What a finger may have now. */
   get may() { const G = this.G; return this.n >= 1 && !this.on && !G.hero.dead && !G.over && G.hero.save.auto && G.wardrobe.has(MODEL); }
   tap(px, py) {
-    if (!this.may) return false; const G = this.G, P = {}; let b = null, v = 44; for (const u of G.foes) { if (u.dead || u.asleep || u.born > 0 || G.hero.dist(u) > 13) continue; G.stage.screen(u.x, u.body.height * u.scale * .5, u.z, P); if (P.off) continue; const d = hyp(P.x - px, P.y - py) - (u.champion ? 12 : 0) - (u.F.boss ? 40 : 0); if (d < v) { v = d; b = u; } }
+    if (!this.may) return false; const G = this.G, P = {}; let b = null, v = 54; for (const u of G.foes) { if (u.dead || u.asleep || u.born > 0 || G.hero.dist(u) > 13) continue; G.stage.screen(u.x, u.body.height * u.scale * .5, u.z, P); if (P.off) continue; const d = hyp(P.x - px, P.y - py) - (u.champion ? 12 : 0) - (u.F.boss ? 40 : 0); if (d < v) { v = d; b = u; } }
     if (!b) return false; this.take(b, px, py); return true;
   }
   /** It closes. */

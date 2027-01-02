@@ -10,9 +10,9 @@ from scipy import ndimage as nd
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path[:0] = [ROOT, os.path.join(ROOT, 'tools', 'forge')]
 from stretch import Glb, OUT, glb as P
 UNDER = .06                                                                # a new board runs on so far behind the crest: seen from the side one looked through the slit between the two (critics, 1 January 2027)
-CURE = {                                                                # what the holes are filled with, one after the other until none is left; deep: how far forward a point may lie and still be board; under: another width than UNDER (0: only the holes, or the studs of a rim come twice; 9: one sheet behind everything)
+CURE = {                                                                # what the holes are filled with, one after the other until none is left; deep: how far forward a point may lie and still be board; under: another width than UNDER (0: only the holes, or the studs of a rim come twice; 9: one sheet behind everything), or one for each level
     'w_sunburst_shield': dict(deep=.012, under=0, by=[('turn', a) for a in (90, 180, -90, 45, -45, 135, -135, 20, -20, 60, -60)]),
-    'w_portcullis_shield': dict(deep=.045, by=[('mirror', 0), ('mirror', .012), ('mirror', -.012)]),
+    'w_portcullis_shield': dict(deep=.045, under=(UNDER, UNDER, 0), by=[('mirror', 0), ('mirror', .012), ('mirror', -.012)]),
     'w_saint_shield': dict(deep=-.003, under=9, by=[('crest', 0)]),
 }
 
@@ -53,7 +53,7 @@ def one(name):
     C = CURE[name]; G = Glb(os.path.join(OUT, name + '.glb')); g = G.g; pr = g['meshes'][0]['primitives'][0]; A = pr['attributes']; ex = next(n['extras'] for n in g['nodes'] if 'lods' in n.get('extras', {})); T = {k: G.view(i, True).copy() for k, i in A.items()}; raw = G.view(pr['indices'], True); I = raw.reshape(-1, 3).astype(int); L = [I[a // 3:(a + c) // 3] for a, c in ex['lods']]
     nil = np.iinfo(T['NORMAL'].dtype).max; sheet = lambda: T['TEXCOORD_0'].astype(float) / 65535; was = [front(T['POSITION'].astype(float), f, sheet()) for f in L]; was = [100 * o.sum() / t.sum() for o, t, *_ in was]; total = len(T['POSITION'])
     for lv in range(len(L)):
-        src = L[lv]; V = T['POSITION'].astype(float); hole, there, Z, lo, s = front(V, src, sheet(), 640); q = V[src]; n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]); flat = (n[:, 2] > .80 * (np.linalg.norm(n, axis=1) + 1e-12)) & (q[:, :, 2].max(1) < C['deep']) & (sheet()[src][:, :, 1].mean(1) <= .8); base = src[flat]; back = .0012; u = C.get('under', UNDER); inner = nd.binary_erosion(np.pad(there, 1), iterations=max(1, int(.012 * s)))[1:-1, 1:-1]; wide = (hole if not u else inner if u > 1 else nd.binary_dilation(hole, iterations=max(1, int(u * s))) & inner) | hole
+        src = L[lv]; V = T['POSITION'].astype(float); hole, there, Z, lo, s = front(V, src, sheet(), 640); q = V[src]; n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]); flat = (n[:, 2] > .80 * (np.linalg.norm(n, axis=1) + 1e-12)) & (q[:, :, 2].max(1) < C['deep']) & (sheet()[src][:, :, 1].mean(1) <= .8); base = src[flat]; back = .0012; u = C.get('under', UNDER); u = u[lv] if isinstance(u, tuple) else u; inner = nd.binary_erosion(np.pad(there, 1), iterations=max(1, int(.012 * s)))[1:-1, 1:-1]; wide = (hole if not u else inner if u > 1 else nd.binary_dilation(hole, iterations=max(1, int(u * s))) & inner) | hole
         for kind, by in C['by']:
             if wide.sum() < 4 or hole.sum() < 4: break
             if kind == 'crest':                                         # a board of small squares, bent like the one that is there

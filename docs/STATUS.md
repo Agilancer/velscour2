@@ -2,12 +2,44 @@
 
 Kept true by whoever worked last. If it says done, it was tested and looked at. If it was not, it says so.
 
+## The Rogue, made anew (1 January 2027)
+
+Every move of hers is cut from the owner's clips, and five critics passed her ([round 15](critics/ual_overhaul/round15)): animator 8.2, physiologist 8.2, weapon master 8.8, technical lead 8.2 for the motion and 8.1 for the whole, character artist 8.0, all APPROVE, no must. The owner wishes her at 9: she is not there yet. Her blades sleep in two leather sheaths on the belt (`w_rogue_sheath.glb`, made by `tools/forge/rogue_sheath.py`), which hang there empty while she fights; the front apron has bones of its own and lies on her lap when she squats (`tools/forge/apron.py`, `apron` in `rig.js`); her hands open after a throw; the flask lies in the palm. Weapon master and animator looked again at everything changed after their first yes: in the great stroke the right fist went through her own left forearm, which `clash.mjs` forgives (shorter than .02 s). **`clash.mjs <hero> at=0` forgives nothing: run it too.** Two of her recordings must name their makers and do so in [`CREDITS.md`](CREDITS.md).
+
+- Tested on top of `main` with both knights in it: all motion tests of one hero, the armoury (79 moves, 9 suits), `pieces`, `pack`, `skins`, `paint`, `silhouette`, `relief`, `style`, `v2ship`, `looks`, 40 s of play. Lancer, Dragoon, Paladin and Barbarian: `inside`, `hops`, `hafts`, `whole`, `clash` as before.
+- **Red, and left:** `bites` 5, `wrists` 1 (roar: left 117 degrees), `ankles` 1 (Fangs of the Earth: the left boot trembles till .80), `landed` 2 (great and Night of Knives, both flights; in the great stroke she stands before the hit), `arrives skills=1` 1 (Open the Vein: weapon and wound apart at .30), `clash at=0` 2 (guard .47, Vendetta .12, one picture each), `afloat` mix 0 (ashcoat gloves; known before), `poses` 1 (her stand: 54 % of the weight on the left leg, too even), `unique.mjs --all` 35,063 pairs, all with heroes on the plain base; no two gestures alike.
+- **Wishes of the critics, next:** head 20 degrees more upright in the great stroke and its hit told at 1.03; the blade into the mouth of the sheath in `stow`; sheaths through the floor in Shadowstrike .22 and when she dies; Mutilate's left arm .36 to .49; the guard's right tip over her left forearm at .09 to .11.
+- The Dragoon's item picture shows his new body now.
+
+## The Death Knight, made anew (1 January 2027)
+
+Every move of his is cut from the owner's clips, and five critics passed him ([round 15](critics/ual_overhaul/round15)): animator 8.0, physiologist 8.3, weapon master 8.2, technical lead 8.1 for the motion and 8.0 for the whole, character artist 8.1, all APPROVE, no must. Weapon master and animator looked a second time at the deeds changed after their first yes; the folded wrist found there (Dark Runeweapon) is straight. Under the skirt a closed seat and full thighs, the far level lit like the near one, the skull on a strap behind his hip, snout down, and it stays with him when he falls. The Dragoon's skull hangs snout down as well now (`arms.js`).
+
+- Tested on top of `main` with the Dragon Knight in it: all motion tests of one hero, the armoury (78 moves, 9 suits), `pieces`, `pack`, `skins`, `silhouette`, `relief`, `style`, `v2ship`, `looks`, 40 s of play. Lancer, Dragoon, Paladin and Barbarian: `inside`, `hops`, `hafts`, `whole`, `clash` as before.
+- **Red, and left:** `bites` 1 (great), `jerk` 1 (hurtR: head 10 cm in one picture at .05), `wrists` 1 (swing1, 31 degrees; with `skills=1` also Frost Strike and Host of the Damned, 27: the weapon master wants that one next), `afloat` mix 5 (mortsafe leggings, three things float; known before). `unique.mjs --all` 46,259 pairs, measured without the Dragon Knight; no two gestures alike.
+
+## The Dragon Knight, made anew (1 January 2027)
+
+Every move of hers is cut from the owner's clips, and five critics passed her ([round 15](critics/ual_overhaul/round15)): animator 8.0, physiologist 8.1, weapon master 8.1, technical lead 8.1 for the motion and 8.0 for the whole, character artist 8.0. Under the skirt she has a closed seat and full thighs, the far level is lit like the near one, and the green cloth lies across both thighs when she is dead (`lap` in `rig.js`, silent for whoever does not ask for it). Eight of her recordings must name their makers and do so in [`CREDITS.md`](CREDITS.md).
+
+- Tested in a clean copy of `main` with her in it: all motion tests of one hero, the armoury (82 moves, 9 suits), `pieces`, `pack`, `skins`, `style`, `v2ship`, `looks`, 40 s of play. Lancer, Dragoon, Paladin and Barbarian: `whole` and `inside` as before.
+- **Red, and left:** `clash` 4 (swing1 and Dragon Fang Strike .55 to .63, Tail Swipe .70, Wyvern Spirit 1.08: the sword brushes her shield by millimetres; the critics call it a wish), `bites` 5 (swing5 and its twin and the signature are right as they are, both Wyrmfire Thrusts are rightly red), `arrives` 1 (Dragon Charge strikes with horns and shield), `landed` 1 (Dragon Wings, a flight), `door` 1 (stow: the sword lies under the shield), `wrists` 1 (swing3: 36 degrees), `silhouette` 1, **new with her repaired body** (Whitewyrm's breastplate in mix 0: 19 cm² behind the small of the back, 4 cm off anything; `loose.py --last` did not take it and changed six other suits, so it was put back), `human` 1 (Dragon Fear: left arm 7 degrees too far round for .08 s, **new since the physiologist looked**). `unique.mjs --all`: 46,194 pairs, 52,995 before; no two gestures alike.
+
+## The Dragoon, made anew (1 January 2027)
+
+Every move of his is cut from the owner's clips, and five critics passed him ([round 15](critics/ual_overhaul/round15)): 8.0, 8.1, 8.1, 8.0, 8.0. He fights with both hands and without a shield. His left flank is closed, the torn strips hang from under the coat instead of beside it, the ribbons of the spear fall when he stands still (`tools/tests/ribbons.mjs`), and the skull hangs on a strap behind his hip, clear of the hand, and stays with him when he falls.
+
+- Tested in a clean copy of `main` with him in it: all motion tests of one hero, `clash` and `jerk` among them, `pieces`, `afloat`, `pack`, `skins`, `style`, `v2ship`, `looks`, the armoury and 20 s of play. Lancer, Paladin and Barbarian read as before.
+- **Red, and left:** `ribbons` 1 (Thousandfold Impalement: one tail stands up for .30 s), `landed` 1 and `folded` 1 (Storm Dive: boots 5 cm up until .77, folded over for .58 s; the critics saw it and let it pass). `unique.mjs --all` fails through the heroes on the plain base: 52,995 pairs, 59,040 before; no two gestures are alike.
+
+Shared code, silent for everybody who does not ask for it: a charm at the belt has a strap (`arms.js`) and is not let go of by the dead (`body.js`); a hand can open when its weapon has flown (`moves.opens`), a flask can stay in the palm (`flask.slide`), a thigh can be told as thick as it is for the cloth of the dead (`moves.lap`). Tools: `tuck.py` (strips under the coat), `lit.py` (light on the far level as on the near one).
+
 ## The Lancer, made anew (1 January 2027)
 
 Every move of his is cut from the owner's clips, and five critics passed him ([round 15](critics/ual_overhaul/round15), physiologist and technical lead in [round 14](critics/ual_overhaul/round14)): 8.2, 8.1, 8.2, 8.0, 8.0. His first suit lost its blue mail and the threads at the hem; under the skirt there are a closed seat and full thighs; the hands are round fists. Shared code: whoever puts a weapon on his back keeps the slant of the haft in his fist (`arms.js`), and a skirt can be let lie towards the feet of the dead (`laid` in `rig.js`).
 
 - Tested in a clean copy of `main` with him in it: `syntax`, `style`, `v2ship`, `whole`, `shiver`, `hafts`, `wrists`, `inside`, `poses`, `feet`, `home`, `human`, `hops`, `door`, `upright`, `covered`, `surge`, `edges`, `bites`, `pieces`, `afloat`, `pack`, `looks`, the armoury, and 20 s of play. For the other nineteen they read as before.
-- **Red, and left:** `flesh` 1 (Valiant Leap, one picture), `flinch` 1 (hurt2), `landed` 1 (Lance Charge). `unique.mjs --all` still fails through the heroes on the plain base: 59,040 pairs, 66,411 before; none of them is his. `stowed.mjs` stops at the poacher's arrow, on `main` too; for the Lancer alone it is well.
+- **Red, and left:** `flesh` 1 (Valiant Leap, one picture), `flinch` 1 (hurt2), `landed` 1 (Lance Charge), and `clash` 1: in `slam` the lance is within 7 mm of the door for two pictures at .42. That last result came in only after he had been merged, and was missing here. `unique.mjs --all` still fails through the heroes on the plain base: 59,040 pairs, 66,411 before; none of them is his. `stowed.mjs` stops at the poacher's arrow, on `main` too; for the Lancer alone it is well.
 
 ## What a blow leaves behind (1 January 2027)
 
@@ -43,12 +75,15 @@ Three independent critics compared the images at full size and reduced for a pho
 
 ## Enemies: the Abandoned Barracks in the dress of this game (1 January 2027, branch `claude/foes-critics`)
 
-- Done: all eleven bodies and 44 things without muskets, shakos and knapsacks; every move filmed from sixteen sides and cured; checked in Blender and Kiln. How a weapon is steered in the room: `drill` in `src/lands/barracks/lying.js`; when the left hand holds: `second` in a clip (`src/anim/foes_rig.js`); in numbers: `node tools/motion/foes.mjs path <foe>:<clip>`.
-- Played: one whole walk (457 kills, guardian down, 0 errors), both phone sizes looked at, eleven new portraits.
-- The five critics, rounds 58 to 60 (`docs/critics/round58` to `round60`): at their last look the character artist approves 5 of 11, the animator 7, the technical art lead 6, the physiologist 7, the weapon master 6. All five on one enemy: the bombard only. What they named after that has been worked on and NOT been shown to them again.
-- Shared cures for every two-legged body of the garrison in `whole` (`src/lands/barracks/lying.js`): necks, wrists, speed of limbs and falls, the floor. In numbers: `node tools/motion/foes.mjs joints <foe>:<clip>` (it leaves out the roll of arm and forearm and the second man of the welded pair, and breaks off at the bombard).
-- Known and open: the cord that stands off the fire-pot man's head, the rope up off the pikeman's back when he rises, runs of archer, pikeman and fire-pot man are their walk played faster, soft edges of blood.
-- `unique.mjs --all` fails on the Windows machine with 66,411 pairs of hero moves at distance 0, with and without this branch's change to `rig.js`; cause unknown.
+- **Done: all five critics approve all eleven** (artist, animator, technical lead, physiologist, weapon master; 8 or more each, no must left). The record: `docs/critics/round58` to `round64`, `garrison_*.md`. Nobody has seen them on a real phone.
+- All eleven bodies and 44 things are without muskets, shakos and knapsacks; every move filmed from all sides and cured; checked in Blender and Kiln. How a weapon is steered in the room: `drill` in `src/lands/barracks/lying.js`; when the left hand holds: `second` in a clip (`src/anim/foes_rig.js`).
+- Shared rules for every two-legged body of the garrison in `whole` (same file): necks, wrists, speed of limbs and falls, cloth of the dead, and last of all the floor (`over`). The order matters: a limit of speed after the floor pushed spear, sword and mace out of sight, and two critics rejected it.
+- In numbers: `node tools/motion/foes.mjs path|fall|joints|under|flutter <foe>:<clip>`. `flutter` measures every picture of a death: how far anything jumps, and how long a held thing is under the floor. A still picture does not show either.
+- **In every land:** the dead were stopped by the clock after 2.6 s, in the middle of a slow fall. They go on now until they lie (`dead` in `src/game/game.js`; seven seconds at the most).
+- Only who has `runAt` in his line of `src/anim/brood.js` gets a run of his own (archer, pikeman, fire-pot man); it shows when he is hasted or hunts in a pack.
+- Played after the merge: one whole walk (Barbarian from level 8, 457 kills, guardian down, 27 deaths, 234 s with the guardian, 0 errors), seven minutes each at 390x844 and 844x390, seven new portraits.
+- Known and open (all named by the critics as "should"): section 11 of [`HANDOFF.md`](HANDOFF.md), "The Barracks' dead".
+- `unique.mjs --all` failed on the Windows machine with 66,411 pairs of hero moves at distance 0, with and without this branch; cause unknown; not run again after the last merge.
 
 ## Suits cast anew: where it stands (1 January 2027, branch claude/suit-pieces)
 

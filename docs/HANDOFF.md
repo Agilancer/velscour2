@@ -581,6 +581,8 @@ Every skill has its own phrase, every land its own song, every foe a voice. **No
 
 ## 11. The list of known faults
 
+**The body under the armour is painted like a bar code** (1 January 2027). In all seven heroes that were measured 400 to 1,100 of its 1,736 triangles run over half the paint sheet; it can show through torn skirts, though the artist found it in no deed of the Barbarian. The cure, `tools/forge/stripes.py`, comes with the next hero. A finished hero who gets it goes back to the character artist.
+
 **The motion comparison on 70038a0** (1 January 2027). `unique.mjs --all` still fails on 66,411 pairs. The test does see movement. [Only two books](../src/anim/own/all.js) have their own new motion. The other eighteen use [the base](../src/anim/ual/base.js), where, for example, every area blow of a class uses its slam. The same take can therefore match at zero distance. That corrects the 31 December diagnosis below. The test indexes reported pairs in both orders to save time. Its distance, threshold and failing exit are unchanged. No animation was replaced to make an effects check pass.
 
 **The Sanctuary's dead** (1 January 2027; approved all the same). Stamp and pole creep round by 25 to 50 degrees after death, heads turn 100 degrees and more in the one picture in which the body lands, the Servitor's door hangs level in the air at 1.12 s, the Saint is painted darker than its kind (`paint.py`: darks .08). A limit on how far a dead arm hangs back measured well and lifted dead hands 11 to 34 cm off the floor: do not try it that way again. The whole list, critic by critic: [round 76](critics/round76/STATE.md).
@@ -795,6 +797,8 @@ For [LAN co-op](LAN.md), physical Wi-Fi discovery, iPadOS pairing, browser permi
 | The heroes' voices as WAV, their scripts and reels | `Velscour_2_Voices.zip` on the owner's machine | from the owner; `tools/voices.py` brings the MP3s in |
 
 ## 13. Traps
+
+**A new field on the rig needs a name nobody has** (1 January 2027). `this.now` was taken, the splitting of long steps wrote over it, and every hero was drawn up to 1.2 m behind his place on a slow phone. Standing still, all tests passed: whatever changes `rig.js` is measured on somebody who runs and turns (`carried.mjs`) and on a foe, too.
 
 - **Measure before you turn everything.** 697 models "had their normal maps upside down". Measured patch by patch, 494 were right and 206 were not. The tool knows; do not flip by hand.
 - **`part.sh` once, `touch.py` from the raw sheet.** Never cut a body twice. Without the raw sheet `touch.py` takes the painted one, and then must not run twice.

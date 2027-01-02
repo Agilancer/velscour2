@@ -213,7 +213,17 @@ export class Rig {
   kick(dx, dz, s) { const c = Math.cos(this.st.yaw), n = Math.sin(this.st.yaw); this.k[3] += (dx * n + dz * c) * s * 14; this.k[4] += (dx * c - dz * n) * s * 14; }
 
   /** st: {x, y, z, yaw, scale, vx, vz, look (world yaw of the target or null), still} */
+  /** Which boot steps first, and when, is told by looking at the recording again and again: at 30 pictures a second it was looked at too rarely, the other boot went first and the hips fell 30 cm into the split (the Barbarian's great stroke, round 16). So while a deed runs a long step is gone in parts of a sixtieth. */
   update(dt, st) {
+    if (!this.part) {
+      const A = this.placedLast ||= { x: st.x, y: st.y, z: st.z, yaw: st.yaw }, B = this.placedNext ||= {}; B.x = st.x; B.y = st.y; B.z = st.z; B.yaw = st.yaw; const far = Math.hypot(B.x - A.x, B.z - A.z) > 2;          // set down somewhere else: nothing to lead him over
+      if (dt > .0205 && this.layers.length && this.def.moves && this.constructor === Rig && !far) {          // heroes only: a foe has springs of its own behind this, and a crowd must not cost double when the phone is slow
+        const n = Math.min(4, Math.ceil(dt / .0175)), said = this.said ||= [], way = Math.atan2(Math.sin(B.yaw - A.yaw), Math.cos(B.yaw - A.yaw)); said.length = 0; this.part = true;
+        try { for (let i = 1; i <= n; i++) { const k = i / n; if (i < n) { st.x = lerp(A.x, B.x, k); st.y = lerp(A.y, B.y, k); st.z = lerp(A.z, B.z, k); st.yaw = A.yaw + way * k; } else Object.assign(st, B); this.update(dt / n, st); said.push(...this.events); } } finally { Object.assign(st, B); this.part = false; }          // every part has its share of the way and of the turn, or his lean into a curve halves
+        this.events.length = 0; this.events.push(...said); Object.assign(A, B); return;
+      }
+      Object.assign(A, B);
+    }
     if (this.def.peace) this.settle(dt); const D = this.def, G = D.gait, cur = this.cur, ci = this.ci, LL = this.legLen, sc = st.scale || 1; this.t += dt * (D.tempo || 1); const t = this.t; this.events.length = 0;
     // ---- how it moves, in its own frame
     const cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), vx = ((st.vx || 0) * cy - (st.vz || 0) * sy) / sc, vz = ((st.vx || 0) * sy + (st.vz || 0) * cy) / sc; let sp = Math.hypot(vx, vz); const yawv = this.st.yaw0 === undefined || dt <= 0 ? 0 : Math.atan2(Math.sin(st.yaw - this.st.yaw0), Math.cos(st.yaw - this.st.yaw0)) / dt, turn = Math.abs(yawv); this.st.yaw0 = st.yaw; const eff = Math.max(sp, Math.min(1.2, turn * .10));

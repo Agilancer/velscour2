@@ -941,6 +941,14 @@ Paper is rough: tools/tests/fight.js build=0..3 plays them for real, and there t
 kill: how fast its skills, and everything that goes off by itself, wear down one enemy of its level (more is better). stand: how long it lasts. score: kill x stand^.6, 1 is the middle build.
 ```
 
+### `tools/tests/carried.mjs`
+
+```text
+Is a hero drawn where he is, and does he lean into a curve, however slow the phone? rates.mjs has him standing; here he runs and turns while he strikes.
+  node tools/tests/carried.mjs [barbarian ...]        v=1: every number
+For 12, 15, 20, 30, 60 and 120 pictures a second: how far the figure is from the place he was told (cm), how far from the way he was told to look (degrees), and how far his hips lean at most against 120.
+```
+
 ### `tools/tests/chest.mjs`
 
 ```text

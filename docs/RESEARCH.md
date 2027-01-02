@@ -66,3 +66,11 @@ Read in December 2026, every source linked in the notes: [`research/quests_d4.md
 ## What we do not take
 
 Energy, timers that wait for money, daily chores, loot nobody looks at, a wall that only another set opens, one-shots from off the screen, and glowing floors under everything.
+
+## The strip at the foot of an iPhone (2 January 2027)
+
+A page opened from the home screen with `viewport-fit=cover` and `black-translucent` gets a window as much too low as the clock's strip is high (956 of glass, 894 of window, on the owner's iPhone). No layer is drawn under the window, neither a fixed one nor one as high as `screen.height`.
+
+- [LivingSparks10](https://github.com/LivingSparks10/ios-pwa-status-bar-gap): measured over 25 launches on one iPhone, iOS 18.2. Root at `100vh`: the window grows to the whole glass in 0.4 to 0.9 s, with a `resize`. Root at `100%` or `100dvh`, other viewport tags, another manifest, `scrollTo`: the strip stays. Turning the phone and back fills it too. The icon need not be added anew.
+- [uchiyomi 544](https://github.com/AngeloSha/uchiyomi/issues/544): the same rule, with `!important`, confirmed by a player on an iPhone 16, iOS 27.3.1.
+- Others cite the same WebKit fault (301108, 313800, 323403) and have not tried their cures on a phone. Reports from iOS 26 speak of a strip that nothing reaches; there only an opaque bar at the top is left.

@@ -1,6 +1,7 @@
 // The whole glass: the picture reaches every edge of a phone, and nothing black stays under it.
-//   an iPhone   that runs the game from its home screen hands the page a height without the strip behind the clock, although the page begins behind the clock: as much as that strip is high
-//               then stays empty at the foot. The true height is known from the screen itself: the page is made that high, and everybody who asks for innerHeight is told the same.
+//   an iPhone   that runs the game from its home screen opens it in a window as much too low as the strip behind the clock is high, and draws nothing under it, however high a layer is made (tried on
+//               1 January 2027 and seen to fail on the owner's phone). What it does go by is the height of the ROOT: when html and body stand in the flow and are 100vh high, it makes the window as high as
+//               the glass within a second and says `resize`. That is a rule in css/game.css, at the top; here is only what goes with it. Found and measured by others: docs/RESEARCH.md, "The strip at the foot".
 //   an Android  phone in a browser's tab: the first touch takes the whole screen (Settings, "Full screen"); whoever leaves it is not asked again until the game is opened anew or comes back.
 //   an iPhone   in Safari's tab cannot do either: there the settings say how it goes (Share, Add to Home Screen).
 const W = globalThis, D = W.document, NAV = W.navigator || {}, rule = (q) => !!W.matchMedia?.(q).matches;
@@ -15,16 +16,15 @@ export const missing = (w, h, a, b) => { const wide = w > h, W2 = wide ? Math.ma
 
 class Glass {
   constructor() {
-    this.gap = 0; this.out = false; this.asked = false; const P = Object.getOwnPropertyDescriptor(W, 'innerHeight'); this.raw = P?.get ? () => P.get.call(W) : () => P?.value ?? W.innerHeight; if (!D) return;
-    if (APPLE && alone()) this.stretch(P);
+    this.out = false; this.asked = false; if (!D) return;
+    if (alone()) this.still(); if (NAV.standalone === true) D.documentElement.classList.add('home');
     addEventListener('click', () => this.take(), true); D.addEventListener('fullscreenchange', () => { if (this.full) this.had = true; else if (this.had && !D.hidden) this.out = true; }); D.addEventListener('visibilitychange', () => { if (!D.hidden) this.out = this.asked = false; });
   }
   // ------------------------------------------------------------------------------------------- the iPhone's missing strip
-  stretch(P) {
-    if (!P?.configurable) return; this.fit(); Object.defineProperty(W, 'innerHeight', { configurable: true, enumerable: true, get: () => this.raw() + this.gap, set() {} });
-    /* first of all who hear of it: whoever measures after it measures right */ addEventListener('resize', () => this.fit(), true); addEventListener('orientationchange', () => { for (const t of [60, 300, 700]) setTimeout(() => { const was = this.gap; this.fit(); if (was !== this.gap) W.dispatchEvent(new Event('resize')); }, t); }, true);
-  }
-  fit() { const h = this.raw(), s = W.screen; this.gap = missing(W.innerWidth, h, s.width, s.height); const r = D.documentElement; r.classList.toggle('tall', this.gap > 0); r.style.setProperty('--tall', h + this.gap + 'px'); }
+  /** What the window lacks of the glass, in px; 0 as soon as iOS has made it whole. */
+  get gap() { return APPLE && alone() ? missing(W.innerWidth, W.innerHeight, W.screen.width, W.screen.height) : 0; }
+  /** The root stands in the flow there, so a keyboard may push the page up. It goes back when the keyboard does. */
+  still() { const back = () => { if (W.scrollY || D.body?.scrollTop || D.documentElement.scrollTop) { W.scrollTo(0, 0); D.documentElement.scrollTop = D.body.scrollTop = 0; } }; addEventListener('focusout', () => setTimeout(back, 60)); addEventListener('resize', () => { if (!D.activeElement?.matches?.('input, textarea')) back(); }); }
   // ------------------------------------------------------------------------------------------- the whole screen of an Android phone
   get full() { return !!(D.fullscreenElement || D.webkitFullscreenElement); }
   /** Can this browser do it, and is it of use here? */
